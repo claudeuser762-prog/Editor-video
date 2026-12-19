@@ -80,7 +80,7 @@ addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object'||!d.evp
  if(d.evpk==='hello'){for(const k in BR){const q=BR[k];if(q.wait&&e.source){q.wait(e.source,d.files||[]);break}}return}
  const p=PED.get(d.id);if(!p||e.source!==p.src)return;
  if(d.evpk==='head')p.head(d.len||0);else if(d.evpk==='chunk')p.chunk(new Uint8Array(d.buf));else if(d.evpk==='end')p.end();else if(d.evpk==='err')p.err(new Error(d.msg||'pacote'))});
-function ponte(i){const P=PKS[i];if(BR[i]&&BR[i].pr)return BR[i].pr;const q=BR[i]={};
+const FAIL={};function ponte(i){const P=PKS[i];if(BR[i]&&BR[i].pr)return BR[i].pr;if(FAIL[i]&&Date.now()-FAIL[i]<600000)return Promise.reject(new Error('O '+P.nome+' não está disponível agora.'));const q=BR[i]={};
  q.pr=new Promise(async(ok,no)=>{let em=null;try{em=window.claude&&window.claude.use?await window.claude.use('embed'):null}catch(e){}
   if(!em||!em.render){no(new Error('Este navegador não abre o pacote de modelos aqui. Abra o editor pelo Claude ou use o app independente.'));return}
   const b=caixa();b.classList.remove('fora');const box=b.querySelector('.evpk-e');const el=document.createElement('div');el.title=P.nome;el.style.height='150px';el.innerHTML='<a href="'+P.url+'" target="_blank" rel="noopener">Abrir o '+P.nome+'</a>';box.replaceChildren(el);q.el=el;
@@ -89,13 +89,13 @@ function ponte(i){const P=PKS[i];if(BR[i]&&BR[i].pr)return BR[i].pr;const q=BR[i
   try{const h=await em.render(el,{server:'Artifacts',tool:'render_artifact',input:{slug:P.slug},editable:false});q.h=h;
    const chk=s=>{const st=s&&s.status||s;if(st==='blocked'||st==='fallback'){clearTimeout(t);if(q.wait){q.wait=null;no(new Error('Sem acesso ao '+P.nome+'. Peça acesso a ele (mesmas pessoas do editor).'))}}};chk(h&&h.status);h&&h.onStatus&&h.onStatus(chk)}
   catch(e){clearTimeout(t);q.wait=null;no(new Error('Não consegui abrir o '+P.nome+'.'))}});
- q.pr.catch(()=>{delete BR[i]});return q.pr}
+ q.pr.catch(()=>{delete BR[i];FAIL[i]=Date.now()});return q.pr}
 let ativos=0;const fim=()=>{if(--ativos<=0){ativos=0;const b=document.getElementById('evpk');if(b)b.classList.add('fora')}};
 async function doPacote(path){let last=null;for(let i=0;i<PKS.length;i++){let q;try{q=await ponte(i)}catch(e){last=e;continue}if(!q.files.includes(path))continue;
   ativos++;const b=caixa();b.classList.remove('fora');b.querySelector('.evpk-t').textContent='Carregando '+path.split('/').pop()+' do pacote…';
   const id='r'+(++seq);let ctl,len=0;let hd;const hp=new Promise(r=>hd=r);
-  const body=new ReadableStream({start(c){ctl=c}});
-  PED.set(id,{src:q.src,head:n=>{len=n;hd()},chunk:u=>ctl.enqueue(u),end:()=>{PED.delete(id);ctl.close();fim()},err:e=>{PED.delete(id);hd();try{ctl.error(e)}catch(x){}fim()}});
+  const body=new ReadableStream({start(c){ctl=c}});let wd=0;const kick=()=>{clearTimeout(wd);wd=setTimeout(()=>{const p=PED.get(id);if(p){FAIL[i]=Date.now();p.err(new Error('O pacote parou de enviar o arquivo.'))}},30000)};kick();
+  PED.set(id,{src:q.src,head:n=>{len=n;kick();hd()},chunk:u=>{kick();ctl.enqueue(u)},end:()=>{clearTimeout(wd);PED.delete(id);ctl.close();fim()},err:e=>{clearTimeout(wd);PED.delete(id);hd();try{ctl.error(e)}catch(x){}fim()}});
   q.src.postMessage({evpk:'get',id,path},'*');await hp;
   return new Response(body,{status:200,headers:len?{'content-length':String(len),'content-type':'audio/wav'}:{'content-type':'audio/wav'}})}
  throw last||new Error('arquivo fora dos pacotes')}
@@ -1276,7 +1276,10 @@ async function ilustrarTudo(list,sg,q,X){X=X||CR;const sub=ilPick(list.length,X)
 if(sub.length<list.length){const own=new Set(sub);let last=null;
 for(const c of list){if(own.has(c)){if(c.ai)last=c}else if(last&&has(c)){c.im=last.im;c.th=last.th;c.ai=true;c.photo=false;c.svg=last.svg;sh++}}
 if(sh){if(X.refresh)X.refresh();else{draw();render()}}}
-return{ok:r.ok,bad:r.bad,total:todo.length,shared:sh}}
+/* o Claude não desenhou alguma cena (limite, resposta inválida, rede): em vez de deixar o cartão genérico, o ilustrador do aparelho desenha a cena pela fala */
+let loc=0,bad=r.bad;if(window.__ilLocal&&!sg.aborted){const[W,H]=X.wh||aspect;for(const c of list){if(c.ai||c.photo||!has(c))continue;try{const sc=sceneOf(c,X),s=window.__ilLocal(sc,W,H,X.st||'flat',c.sc||0,X.tema||''),im=await svgCanvas(s,W,H);if(!has(c))continue;c.im=im;c.th=X.noth?'':thumb(im);c.ai=true;c.loc=1;c.photo=false;c.svg=s;loc++;if(X.touch)X.touch(c)}catch(e){}if(loc%4==3)await new Promise(r=>setTimeout(r,0))}
+if(loc){bad=Math.max(0,bad-loc);xLog(X,loc+' cena(s) desenhada(s) pelo ilustrador do aparelho porque o Claude não desenhou.');if(X.refresh)X.refresh();else if(!X.has){draw();render()}}}
+return{ok:r.ok,bad,total:todo.length,shared:sh,loc}}
 async function casarFotos(sc,files,sg){const use=files.slice(0,12),ras=[];for(const f of use){try{ras.push(await fileRaster(f))}catch(e){ras.push(null)}}
 const ok=ras.map((r,i)=>r?i:-1).filter(i=>i>=0);if(!ok.length)return null;
 let map=sc.map((_,i)=>ok[i%ok.length]);
@@ -1788,7 +1791,7 @@ const names=await DS.listB(pr.id);let back=0;
 for(const n of names){const m=/^i_(\d+)$/.exec(n);if(!m||+m[1]>=cl.length)continue;const s=await DS.getB(pr.id,n);if(!s)continue;try{const c=cl[+m[1]];c.im=await svgCanvas(s,W,H);c.ai=true;c.svg=s;back++}catch(e){}}
 if(back)cenLog(pr,back+' ilustração(ões) já feita(s) foram recuperadas.');
 X.skip=c=>c.ai;X.touch=c=>{CEN.beat=Date.now();if(c.svg)DS.putB(pr.id,'i_'+c.sc,c.svg);pr.ck.ig=(pr.ck.ig|0)+1;cenSaveSoon(pr)};
-const r=await ilustrarTudo(cl,sg,pr.q,X);cenChk(sg);cenFatal(X);
+const r=await ilustrarTudo(cl,sg,pr.q,X);cenChk(sg);if(r.loc&&X.lastErr&&cl.every(c=>c.ai)){cenLog(pr,'O Claude parou de desenhar; as cenas que faltavam foram desenhadas no aparelho.');X.lastErr=''}cenFatal(X);
 cenLog(pr,r.ok+' ilustração(ões) nova(s)'+(r.bad?', '+r.bad+' ficaram como cartão.':'.')+(r.shared?' As outras '+r.shared+' cenas repetem a ilustração mais próxima.':''));
 if(r.bad&&cenHid(X.t0))throw'O app ficou em segundo plano e algumas ilustrações não saíram. Toque em Continuar para refazer só as que faltam.'}
 else if((pr.im=='ai'||pr.im=='local')&&window.__ilLocal){pr.et='imgs';pr.pi=[0,cl.length];cenUi();let ok=0;
@@ -4442,19 +4445,25 @@ async function narrar(op){op=op||{};if(RUN)throw'A voz já está sendo gerada.';
  try{stop();audio();msg('Preparando…',0);await base(prog);
   const EL=elenco(V),VZ=clips.map(c=>vozCena(c,V,EL)),sr=24000,A=clips.map(()=>null);let feito=0;
   const ids=[...new Set(VZ.map(x=>x.V.id))].sort((a,b)=>(a[0]=='k'?0:1)-(b[0]=='k'?0:1));
-  for(const id of ids){const Vx=VZ.find(x=>x.V.id==id).V;await sessao(Vx,prog);
+  const TROCA={};for(const id of ids){let Vx=VZ.find(x=>x.V.id==id).V;
+   /* a voz escolhida não carregou (arquivo grande no pacote de modelos, rede, memória): troca por outra voz do aparelho em vez de sair sem narração */
+   try{await sessao(Vx,prog)}catch(e0){if(e0==='parado'||sg.aborted)throw e0;let ok=null;
+    const alts=VOZES.filter(x=>x.id!==Vx.id&&(x.e=='p'?Vx.lang=='pt-br':x.lang==Vx.lang)).sort((a,b)=>(a.e==Vx.e?1:0)-(b.e==Vx.e?1:0)||(a.g==Vx.g?-1:1));
+    if(!alts.some(x=>x.e=='p'))alts.push(...VOZES.filter(x=>x.e=='p'));
+    for(const a of alts){if(Vx.e=='k'&&a.e=='k')continue;if(sg.aborted)throw'parado';msg('A voz '+Vx.n+' não carregou. Usando a voz '+a.n+'…',0);try{await sessao(a,prog);ok=a;break}catch(e1){}}
+    if(!ok)throw e0;TROCA[id]=ok;Vx=ok}
    for(let i=0;i<clips.length;i++){if(VZ[i].V.id!==id)continue;if(sg.aborted)throw'parado';feito++;msg(`Gerando a voz: cena ${feito} de ${clips.length}…`,feito/clips.length);
     if(!L[i])continue;const a=await fala(Vx,L[i],cfg.vel*(VZ[i].vel||1),sg);let d=reamostra(a.d,a.sr,sr);if(VZ[i].radio)d=radioFx(d,sr);
     const pz=VZ[i].pausa;if(pz>0){const z=new Float32Array(Math.round(pz*sr));if(VZ[i].radio)chiado(z,sr);const n=new Float32Array(z.length+d.length);n.set(z);n.set(d,z.length);d=n}A[i]={d,sr}}}
-  const nomes=[...new Set(VZ.filter((x,i)=>L[i]).map(x=>x.V.n))];
+  const nomes=[...new Set(VZ.filter((x,i)=>L[i]).map(x=>(TROCA[x.V.id]||x.V).n))];
   /* cenas de imagem crescem ou encolhem para caber a fala; vídeos mantêm a duração */
   clips.forEach((c,i)=>{const a=A[i];if(!a||!c.im)return;const d=Math.max(1.2,a.d.length/sr+.35);c.e=c.s+d*c.sp;c.b=len(c)});
   /* mede a voz de cada cena: volume a 30 quadros por segundo (boca) e trechos falados (legenda e animações no tempo exato) */
   clips.forEach((c,i)=>{const a=A[i];if(!a){delete c.ve;if(c.kvA)delete c.kv;return}try{const v=vozEnv(a.d,sr);c.ve=v.ve;c.kv=v.kv;c.kvA=1}catch(e){}});
   const T=total(),buf=ac.createBuffer(1,Math.max(1,Math.ceil(T*sr)+sr),sr),ch=buf.getChannelData(0);let t=0;
   clips.forEach((c,i)=>{const a=A[i],l=len(c);if(a){const st=Math.round(t*sr),max=c.im?a.d.length:Math.min(a.d.length,Math.round(l*sr));ch.set(a.d.subarray(0,Math.min(max,ch.length-st)),st)}t+=l});
-  voSet({buf,name:(nomes.length>1?'Vozes de IA: '+nomes.join(', '):'Voz de IA: '+V.n)+' ('+V.l+')',parts:1,vol:1,nm:1,src:null,t0:0,duck:true,sp:0,pausas:0,ia:V.id});
-  render();upd();draw();try{voUi()}catch(e){}msg((nomes.length>1?'Narração pronta com '+nomes.length+' vozes ('+Object.entries(EL).map(([k,v])=>k+': '+v.V.n).join(', ')+', narrador: '+V.n+')':'Narração pronta com a voz '+V.n)+'. Ela entra no arquivo exportado.',1);return nomes.length>1?'Narração gerada com '+nomes.length+' vozes.':'Narração gerada com a voz '+V.n+'.'}
+  voSet({buf,name:(nomes.length>1?'Vozes de IA: '+nomes.join(', '):'Voz de IA: '+(nomes[0]||V.n))+' ('+V.l+')',parts:1,vol:1,nm:1,src:null,t0:0,duck:true,sp:0,pausas:0,ia:V.id});
+  render();upd();draw();try{voUi()}catch(e){}msg((nomes.length>1?'Narração pronta com '+nomes.length+' vozes ('+Object.entries(EL).map(([k,v])=>k+': '+v.V.n).join(', ')+', narrador: '+V.n+')':'Narração pronta com a voz '+(nomes[0]||V.n))+'. Ela entra no arquivo exportado.',1);return nomes.length>1?'Narração gerada com '+nomes.length+' vozes.':'Narração gerada com a voz '+(nomes[0]||V.n)+'.'}
  catch(e){msg(e==='parado'?'Parado.':typeof e=='string'&&e!=='arquivo'&&e!=='fonemas'?e:'Não consegui gerar a voz neste aparelho. '+(e==='arquivo'?'Os arquivos da voz não carregaram.':'Tente outra voz ou um computador.'),null);throw e}
  finally{RUN=null;ui()}}
 function vozEnv(d,sr){const fp=Math.round(sr/30),n=Math.ceil(d.length/fp),r=new Float32Array(n);
