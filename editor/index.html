@@ -6495,11 +6495,16 @@ function checar(){const R=[];if(!clips.length){R.push(['x','Nenhum clipe no proj
  else if(vert)R.push(['ok','Duração boa para Shorts, Reels e TikTok ('+Math.round(T)+' s).']);
  if(!vert&&T<20)R.push(['!','Vídeo horizontal muito curto ('+Math.round(T)+' s). Para Shorts e Reels, use o formato 9:16.']);
  if(T<3)R.push(['x','O vídeo tem menos de 3 segundos.']);
+ if(vert&&clips.length){const l0=len(clips[0]);if(clips.length>1&&l0>4.5)R.push(['!','A primeira cena dura '+l0.toFixed(1).replace('.',',')+' s: nos vídeos curtos, mude a imagem ou mostre algo novo nos 3 primeiros segundos para segurar quem está rolando a tela.']);
+  const L3=(window.__LY?window.__LY():[]).some(o=>o.t==='txt'&&o.ini<3&&String(o.tx||'').trim());if(!L3&&!String(clips[0].tx||'').trim())R.push(['!','Nada escrito na tela nos 3 primeiros segundos: um título no começo prende mais gente.','🔤 Pôr título no começo',titulo]);else R.push(['ok','Tem texto na tela logo no começo (gancho).']);
+  if(clips.length>=3){const md=T/clips.length;if(md>6.5)R.push(['!','Ritmo lento: cada cena dura em média '+md.toFixed(1).replace('.',',')+' s. Em vídeo vertical, cenas de 2 a 5 s seguram mais.'])}}
  const cur=clips.filter(c=>len(c)<.45).length;if(cur)R.push(['!',cur+' clipe(s) com menos de meio segundo: podem parecer um pisca-pisca.']);
  return R}
 function conf(){const R=checar(),n=R.filter(r=>r[0]!=='ok').length;cfL.replaceChildren(E('p',{className:'xx-r '+(n?'av':'bom'),textContent:n?n+' ponto(s) para conferir antes de exportar:':'Tudo certo: pode exportar.'}),...R.map(([k,m,bt,fn])=>E('div',{className:'xx-i '+k},E('span',{textContent:k==='ok'?'✅':k==='x'?'⛔':'⚠️'}),E('span',{textContent:m}),bt?B(bt,async e=>{e.target.disabled=true;try{await fn()}catch(x){toast(typeof x=='string'?x:'Não deu certo agora.')}e.target.disabled=false;conf()}):null)));return n}
 async function ilustra(){if(!window.__ilLocal)throw'O ilustrador do aparelho não carregou.';const[W,H]=aspect,cd=cartoes();let k=0;for(const c of cd){try{const sc=sceneOf(c),s=window.__ilLocal(sc,W,H,(proj&&proj.st)||'flat',c.sc||k,(proj&&proj.tema)||''),im=await svgCanvas(s,W,H);c.im=im;c.th=thumb(im);c.ai=true;c.loc=1;c.svg=s;if(!c.ans)c.ans={sc:{fala:String(sc.fala||c.nar||'').slice(0,600),quem:String(sc.quem||'').slice(0,40),genero:sc.genero=='f'?'f':sc.genero=='m'?'m':'',radio:!!sc.radio,imagem:String(sc.imagem||c.nar||'').slice(0,600)},st:(proj&&proj.st)||'flat',i:c.sc||k,tema:(proj&&proj.tema)||'',loc:true};k++}catch(e){}if(k%4==3)await new Promise(r=>setTimeout(r,0))}render();draw();toast(k+' cena(s) ilustrada(s) no aparelho.')}
 async function narra(){if(!window.__vozAuto)throw'A narração não está disponível.';toast('Gerando a narração…');await window.__vozAuto();if(!temVoz())throw'Não consegui gerar a narração. Veja a aba Voz.';toast('Narração pronta.')}
+function titulo(){const base=String((proj&&(proj.tit||proj.titulo))||clips.map(c=>c.nar||c.tx||'').find(t=>String(t).trim())||'').replace(/\s+/g,' ').trim();if(!base)throw'Escreva a fala ou a legenda da primeira cena.';let t=base.split(/(?<=[.!?…])\s/)[0];const w=t.split(' ');if(w.length>7)t=w.slice(0,7).join(' ')+'…';
+ const L=window.__LY?window.__LY():[];L.push({t:'txt',tx:t.toUpperCase(),font:'imp',sz:8.5,col:'#ffffff',col2:'#000000',st:'cont',x:.5,y:.2,ini:0,fim:Math.min(3,total()),a0:'pop',a1:'fade'});window.__lySet(L);try{window.__ce&&window.__ce.redraw&&window.__ce.redraw()}catch(e){}draw();toast('Título colocado nos 3 primeiros segundos. Ajuste na aba Camadas.')}
 function legendas(){const t=$1('#tabs [data-t="ly"]');if(!t)throw'Abra a aba Camadas.';t.click();setTimeout(()=>{const b=$A('#p-ly button').find(q=>/Gerar legendas/.test(q.textContent));const d=b&&b.closest('details');if(d)d.open=true;if(b){b.scrollIntoView({block:'center'});b.click()}},300)}
 /* aviso ao tocar em Exportar (só quando há algo importante) */
 let liberado=false;const ex=$1('#exp');
@@ -6515,32 +6520,61 @@ function zSet(m){if(zon){zon.remove();zon=null;clearInterval(zt)}if(!m)return;co
  w.append(zon);zDraw();zt=setInterval(zDraw,700)}
 zSel.onchange=()=>{zSet(zSel.value);localStorage.setItem('ev-zona',zSel.value)};addEventListener('resize',zDraw);
 /* ---------- 3. efeitos de voz na narração ---------- */
-const FX=[['','Original'],['grave','Grave'],['agudo','Agudo'],['esquilo','Esquilo'],['monstro','Monstro'],['robo','Robô'],['radio','Rádio'],['tel','Telefone'],['mega','Megafone'],['eco','Eco'],['cav','Caverna']];
+const FX=[['','Sem efeito'],['grave','Grave'],['agudo','Agudo'],['esquilo','Esquilo'],['monstro','Monstro'],['robo','Robô'],['radio','Rádio'],['tel','Telefone'],['mega','Megafone'],['eco','Eco'],['cav','Caverna']];
 function pshift(d,r,sr){const N=Math.round(sr*.046),Hh=N>>2,n=d.length,o=new Float32Array(n),ws=new Float32Array(n),w=new Float32Array(N);for(let i=0;i<N;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/N);
  for(let p=0;p<n;p+=Hh){const c=p+N/2;for(let i=0;i<N;i++){const q=p+i;if(q>=n)break;const s=c+(i-N/2)*r;const a=Math.floor(s);if(a<0||a+1>=n)continue;const f=s-a;o[q]+=(d[a]*(1-f)+d[a+1]*f)*w[i];ws[q]+=w[i]}}
  for(let i=0;i<n;i++)if(ws[i]>1e-3)o[i]/=ws[i];return o}
-async function aplicaFx(k){if(!temVoz())throw'Gere ou importe a narração primeiro (aba Voz).';const base=vo.buf0||vo.buf,nm0=vo.nm0||vo.name;
- if(!k){voSet({...vo,buf:base,buf0:null,nm0:null,fx:'',name:nm0});return'Voz original de volta.'}
- const sr=base.sampleRate,len0=base.length,cauda=k==='eco'||k==='cav'?Math.round(sr*1.2):0,oc=new OfflineAudioContext(1,len0+cauda,sr);
+const EQP=[['','Sem ajuste'],['loc','🎙️ Locutor de rádio'],['pod','🎧 Podcast'],['clara','✨ Mais clara'],['quente','🔥 Mais quente'],['suave','🌙 Suave (tira chiado)']];
+const EQV={'':{lo:0,mid:0,hi:0,comp:0,norm:1},loc:{lo:4,mid:-2,hi:3,comp:1,norm:1,sat:1},pod:{lo:2,mid:0,hi:2,comp:1,norm:1},clara:{lo:-3,mid:1,hi:4,comp:0,norm:1},quente:{lo:4,mid:1,hi:-2,comp:0,norm:1},suave:{lo:1,mid:0,hi:-5,comp:1,norm:1,des:1}};
+const eqVazio=q=>!q||(!q.lo&&!q.mid&&!q.hi&&!q.comp&&!q.norm&&!q.sat&&!q.des);
+async function processa(base,k,q){const sr=base.sampleRate,len0=base.length,cauda=k==='eco'||k==='cav'?Math.round(sr*1.2):0,oc=new OfflineAudioContext(1,len0+cauda,sr);
  let d=new Float32Array(base.getChannelData(0));
  if(k==='grave')d=pshift(d,.78,sr);else if(k==='agudo')d=pshift(d,1.3,sr);else if(k==='esquilo')d=pshift(d,1.75,sr);else if(k==='monstro')d=pshift(d,.62,sr);
  else if(k==='robo'){for(let i=0;i<d.length;i++)d[i]=d[i]*(.25+.75*Math.sin(2*Math.PI*55*i/sr))}
  const bf=oc.createBuffer(1,d.length,sr);bf.getChannelData(0).set(d);const s=oc.createBufferSource();s.buffer=bf;let nd=s;
- const lig=x=>{nd.connect(x);nd=x;return x};const bq=(t,f,q)=>{const b=oc.createBiquadFilter();b.type=t;b.frequency.value=f;if(q)b.Q.value=q;return lig(b)};
+ const lig=x=>{nd.connect(x);nd=x;return x};const bq=(t,f,qq,g)=>{const b=oc.createBiquadFilter();b.type=t;b.frequency.value=Math.min(f,sr/2-100);if(qq)b.Q.value=qq;if(g!=null)b.gain.value=g;return lig(b)};
  const dist=a=>{const ws=oc.createWaveShaper(),c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;c[i]=Math.tanh(a*x)/Math.tanh(a)}ws.curve=c;return lig(ws)};
- if(k==='radio'){bq('highpass',300);bq('lowpass',3400);bq('peaking',1800,1).gain.value=6;dist(2.2)}
+ if(k==='radio'){bq('highpass',300);bq('lowpass',3400);bq('peaking',1800,1,6);dist(2.2)}
  else if(k==='tel'){bq('highpass',450);bq('lowpass',2800);dist(1.6)}
  else if(k==='mega'){bq('bandpass',1500,.9);dist(4)}
- else if(k==='monstro'){bq('lowshelf',200).gain.value=6;dist(1.8)}
+ else if(k==='monstro'){bq('lowshelf',200,0,6);dist(1.8)}
  else if(k==='robo'){const dl=oc.createDelay(.1);dl.delayTime.value=.012;const fb=oc.createGain();fb.gain.value=.45;nd.connect(dl);dl.connect(fb);fb.connect(dl);const mx=oc.createGain();nd.connect(mx);dl.connect(mx);nd=mx}
  else if(k==='eco'){const dl=oc.createDelay(1);dl.delayTime.value=.3;const fb=oc.createGain();fb.gain.value=.38;const mx=oc.createGain();nd.connect(mx);nd.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(mx);nd=mx}
  else if(k==='cav'){const cv2=oc.createConvolver(),L=Math.round(sr*2.4),ir=oc.createBuffer(2,L,sr);for(let c=0;c<2;c++){const z=ir.getChannelData(c);for(let i=0;i<L;i++)z[i]=(Math.random()*2-1)*Math.pow(1-i/L,3.2)}cv2.buffer=ir;const wet=oc.createGain();wet.gain.value=.5;const mx=oc.createGain();nd.connect(mx);nd.connect(cv2);cv2.connect(wet);wet.connect(mx);nd=mx}
+ /* voz de estúdio: limpa graves inúteis, equaliza, controla os picos e deixa o volume no padrão */
+ if(q&&!eqVazio(q)){bq('highpass',75,.7);if(q.lo)bq('lowshelf',160,0,q.lo);if(q.mid)bq('peaking',600,.9,q.mid);if(q.hi){bq('peaking',3200,.9,q.hi*.7);bq('highshelf',8000,0,q.hi)}if(q.des)bq('peaking',6500,3,-7);
+  if(q.comp){const c=oc.createDynamicsCompressor();c.threshold.value=-26;c.knee.value=8;c.ratio.value=4;c.attack.value=.004;c.release.value=.16;lig(c)}if(q.sat)dist(1.3)}
  nd.connect(oc.destination);s.start();const out=await oc.startRendering();
- const ch=out.getChannelData(0);let pk=0;for(let i=0;i<ch.length;i++){const a=Math.abs(ch[i]);if(a>pk)pk=a}if(pk>0){const g=Math.min(3,.95/pk);for(let i=0;i<ch.length;i++)ch[i]*=g}
- const lab=(FX.find(f=>f[0]===k)||[,''])[1];voSet({...vo,buf:out,buf0:base,nm0,fx:k,name:nm0+' · efeito '+lab});return'Efeito '+lab+' aplicado na narração. Ele entra no vídeo exportado.'}
+ const ch=out.getChannelData(0);let pk=0,ss=0,nn=0;for(let i=0;i<ch.length;i++){const a=Math.abs(ch[i]);if(a>pk)pk=a;if(a>.003){ss+=a*a;nn++}}
+ let g=pk>0?Math.min(3,.95/pk):1;
+ if(q&&q.norm&&nn){const rms=Math.sqrt(ss/nn),alvo=.16;g=Math.min(alvo/rms,4);if(pk*g>.97){/* limitador suave para não estourar */for(let i=0;i<ch.length;i++){const v=ch[i]*g;ch[i]=Math.tanh(v*1.15)/Math.tanh(1.15)*.97}return out}}
+ for(let i=0;i<ch.length;i++)ch[i]*=g;return out}
+async function aplicaVoz(o){if(!temVoz())throw'Gere ou importe a narração primeiro (aba Voz).';const base=vo.buf0||vo.buf,nm0=vo.nm0||vo.name;
+ const k=o.fx!==undefined?o.fx:(vo.fx||''),q=o.eq!==undefined?o.eq:(vo.eq||null);
+ if(!k&&eqVazio(q)){voSet({...vo,buf:base,buf0:null,nm0:null,fx:'',eq:null,name:nm0});return'Voz original de volta.'}
+ const out=await processa(base,k,q),lab=(FX.find(f=>f[0]===k)||[,''])[1],eqn=q&&!eqVazio(q)?(EQP.find(p=>p[0]===q.pre)||[,'voz de estúdio'])[1].replace(/^\S+\s/,'')||'voz de estúdio':'';
+ voSet({...vo,buf:out,buf0:base,nm0,fx:k,eq:q&&!eqVazio(q)?q:null,name:nm0+(k?' · efeito '+lab:'')+(eqn?' · '+eqn:'')});return(k?'Efeito '+lab:'')+(k&&eqn?' + ':'')+(eqn?'Voz de estúdio ('+eqn+')':'')+' aplicado na narração. Ele entra no vídeo exportado.'}
+const aplicaFx=k=>aplicaVoz({fx:k});
+
 const fxS=E('div',{className:'xx-fx'});let fxRun=false;
-function fxUi(){const at=temVoz()?(vo.fx||''):null;fxS.replaceChildren(...FX.map(([k,n])=>{const b=B(n,async()=>{if(fxRun)return;fxRun=true;b.textContent='…';try{toast(await aplicaFx(k))}catch(e){toast(typeof e=='string'?e:'Não consegui aplicar o efeito.')}fxRun=false;fxUi()},at===k?'on':'');b.disabled=at===null;return b}));fxM.textContent=at===null?'Gere a narração primeiro (aba Voz): depois escolha o efeito aqui.':'O efeito vale para a narração inteira. Toque em Original para voltar.'}
+function fxUi(){const at=temVoz()?(vo.fx||''):null;fxS.replaceChildren(...FX.map(([k,n])=>{const b=B(n,async()=>{if(fxRun)return;fxRun=true;b.textContent='…';try{toast(await aplicaFx(k))}catch(e){toast(typeof e=='string'?e:'Não consegui aplicar o efeito.')}fxRun=false;fxUi()},at===k?'on':'');b.disabled=at===null;return b}));fxM.textContent=at===null?'Gere a narração primeiro (aba Voz): depois escolha o efeito aqui.':'O efeito vale para a narração inteira. Toque em Sem efeito para voltar.';try{eqUi()}catch(e){}}
 const fxM=E('p',{className:'lb'});
+/* ---------- 3b. voz de estúdio e narração em WAV ---------- */
+const EQ={pre:'loc',...EQV.loc};const eqP=E('div',{className:'xx-fx'}),eqM=E('p',{className:'lb'});
+const sl=(k,n)=>{const i=E('input',{type:'range',min:-8,max:8,step:1,value:EQ[k],'aria-label':n});const o=E('b',{textContent:''});const up=()=>{o.textContent=(EQ[k]>0?'+':'')+EQ[k]+' dB'};i.oninput=()=>{EQ[k]=+i.value;EQ.pre='';up();eqUi(true)};up();return[E('label',{className:'xx-sl'},E('span',{textContent:n}),i,o),i,up]};
+const S1=sl('lo','Graves'),S2=sl('mid','Médios'),S3=sl('hi','Agudos');
+const ck=(k,n)=>{const i=E('input',{type:'checkbox',checked:!!EQ[k]});i.onchange=()=>{EQ[k]=i.checked?1:0;EQ.pre='';eqUi(true)};return[E('label',{className:'xx-ck'},i,E('span',{textContent:n})),i]};
+const C1=ck('comp','Compressor (voz mais firme e constante)'),C2=ck('norm','Volume padronizado (sem partes baixas demais)');
+let eqRun=false;const eqAp=B('Aplicar na narração',async()=>{if(eqRun)return;eqRun=true;eqAp.textContent='Aplicando…';try{toast(await aplicaVoz({eq:{...EQ}}))}catch(e){toast(typeof e=='string'?e:'Não consegui aplicar.')}eqRun=false;eqAp.textContent='Aplicar na narração';fxUi()},'pri');
+const eqTira=B('Tirar ajuste',async()=>{try{toast(await aplicaVoz({eq:null}))}catch(e){toast(typeof e=='string'?e:'Não deu.')}fxUi()});
+let tocaS=null;const eqOuve=B('▶ Ouvir 8 s',()=>{if(!temVoz())return;try{if(tocaS){tocaS.stop();tocaS=null;eqOuve.textContent='▶ Ouvir 8 s';return}const c=new (window.AudioContext||window.webkitAudioContext)(),b=c.createBufferSource();b.buffer=vo.buf;b.connect(c.destination);b.start(0,0,8);tocaS=b;eqOuve.textContent='■ Parar';b.onended=()=>{tocaS=null;eqOuve.textContent='▶ Ouvir 8 s';c.close()}}catch(e){toast('Não consegui tocar aqui.')}});
+function wav(buf){const ch=buf.getChannelData(0),n=ch.length,sr=buf.sampleRate,dv=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>{for(let i=0;i<t.length;i++)dv.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');dv.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++){const v=Math.max(-1,Math.min(1,ch[i]));dv.setInt16(44+i*2,v<0?v*32768:v*32767,true)}return new Blob([dv],{type:'audio/wav'})}
+async function baixa2(nome,bl){try{if(window.claude&&window.claude.use){const d=await window.claude.use('downloads');if(d&&d.save){await d.save({filename:nome,data:bl});return}}}catch(e){}const a=E('a',{href:URL.createObjectURL(bl),download:nome});document.body.append(a);a.click();a.remove()}
+const wavB=B('⬇️ Baixar a narração (WAV)',async()=>{if(!temVoz()){toast('Ainda não há narração.');return}const bl=wav(vo.buf);window.__evWav=bl;await baixa2('narracao-'+new Date().toISOString().slice(0,16).replace(/\D/g,'')+'.wav',bl);toast('Narração baixada ('+(bl.size/1048576).toFixed(1).replace('.',',')+' MB).')});
+function eqUi(manual){const at=temVoz();eqP.replaceChildren(...EQP.filter(p=>p[0]).map(([k,n])=>{const b=B(n,()=>{Object.assign(EQ,{lo:0,mid:0,hi:0,comp:0,norm:1,sat:0,des:0},EQV[k],{pre:k});S1[1].value=EQ.lo;S2[1].value=EQ.mid;S3[1].value=EQ.hi;S1[2]();S2[2]();S3[2]();C1[1].checked=!!EQ.comp;C2[1].checked=!!EQ.norm;eqUi(true)},EQ.pre===k?'on':'');return b}));
+ [eqAp,eqTira,eqOuve,wavB].forEach(b=>b.disabled=!at);const q=at&&vo.eq;eqM.textContent=!at?'Gere a narração primeiro (aba Voz).':q?'Na narração agora: '+(vo.name.split(' · ').slice(1).join(' · ')||'voz de estúdio')+'.'+(manual?' Toque em Aplicar para usar o novo ajuste.':''):manual?'Toque em Aplicar para usar na narração.':'Escolha um estilo ou ajuste os controles e toque em Aplicar. Funciona junto com os efeitos.'}
 /* ---------- 4. exportar GIF ---------- */
 function gifPal(fr,np){const H=new Uint32Array(32768);for(const f of fr)for(let i=0;i<f.length;i+=4*5){H[((f[i]>>3)<<10)|((f[i+1]>>3)<<5)|(f[i+2]>>3)]++}
  const ix=[];for(let i=0;i<32768;i++)if(H[i])ix.push(i);ix.sort((a,b)=>H[b]-H[a]);const P=[];
@@ -6576,12 +6610,13 @@ pn.append(E('h3',{textContent:'✨ Extras',className:'xx-h'}),
  sec('✅ Conferir antes de exportar',E('p',{className:'lb',textContent:'Confere imagens, narração, legendas e duração. Ao tocar em Exportar, o editor avisa se faltar algo importante.'}),cfL,E('div',{className:'row'},B('Conferir de novo',conf))),
  sec('📱 Zonas seguras das redes',E('p',{className:'lb',textContent:'Mostra na prévia onde os botões e textos do app cobrem o vídeo. Não aparece no arquivo exportado. Deixe legendas e rostos dentro do quadro tracejado.'}),zSel),
  sec('🎭 Efeitos de voz na narração',fxM,fxS),
+ sec('🎚️ Voz de estúdio',E('p',{className:'lb',textContent:'Equalizador, compressor e volume padronizado para a narração soar como gravada em estúdio.'}),eqP,E('div',{className:'xx-sls'},S1[0],S2[0],S3[0]),C1[0],C2[0],E('div',{className:'row'},eqAp,eqTira,eqOuve),eqM,E('div',{className:'row'},wavB)),
  sec('🎞️ Exportar GIF',E('p',{className:'lb',textContent:'Um trecho do vídeo, a partir do marcador, em GIF animado (sem som) para WhatsApp, sites e apresentações.'}),E('div',{className:'row'},gD,gF,gW),E('div',{className:'row'},gBt),gM));
 const z0=localStorage.getItem('ev-zona');if(z0){zSel.value=z0;setTimeout(()=>zSet(z0),800)}
 tab.addEventListener('click',fxUi);fxUi();
 let fxK='';setInterval(()=>{if(pn.hidden||fxRun)return;const k=temVoz()?'v'+(vo.fx||'')+vo.buf.length:'-';if(k!==fxK){fxK=k;fxUi();conf()}},1500);
 window.__evExtras={checar,conf,aplicaFx,gifMake,gif,zSet,pshift};
-const st=E('style',{textContent:'#p-xx .xx-h{margin:4px 0 8px}#p-xx .xx-s{border:1px solid var(--ln,#3333);border-radius:12px;padding:8px 10px;margin:0 0 10px}#p-xx .xx-s summary{font-weight:700;cursor:pointer;padding:2px 0}#p-xx .xx-l{display:grid;gap:6px;margin:6px 0}#p-xx .xx-r{font-weight:700;margin:4px 0}#p-xx .xx-r.av{color:#e0a100}#p-xx .xx-r.bom{color:#2fa36b}#p-xx .xx-i{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:14px;line-height:1.35}#p-xx .xx-i button{white-space:nowrap}#p-xx .xx-fx{display:flex;flex-wrap:wrap;gap:6px}#p-xx .xx-fx button.on{outline:2px solid var(--ac,#e33);font-weight:700}#p-xx select{max-width:100%}.xx-z{position:absolute;pointer-events:none;z-index:3}.xx-z>div{position:absolute;background:rgba(255,40,60,.22);border:1px dashed rgba(255,80,90,.8);box-sizing:border-box}.xx-z>div span{position:absolute;left:4px;top:2px;font:600 10px system-ui;color:#fff;text-shadow:0 1px 2px #000}.xx-z.pq span{display:none}.xx-z>.xx-zs{background:none;border:2px dashed rgba(80,230,140,.9)}#xx-m{position:fixed;inset:0;background:#0008;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}#xx-m .xx-mb{background:var(--pn,#1c1e22);color:inherit;border-radius:14px;padding:16px;max-width:440px;width:100%;box-shadow:0 10px 40px #0007}#xx-m ul{margin:8px 0 12px;padding-left:18px;line-height:1.45}#xx-m .row{display:flex;flex-wrap:wrap;gap:8px}'});document.head.append(st);
+const st=E('style',{textContent:'#p-xx .xx-h{margin:4px 0 8px}#p-xx .xx-s{border:1px solid var(--ln,#3333);border-radius:12px;padding:8px 10px;margin:0 0 10px}#p-xx .xx-s summary{font-weight:700;cursor:pointer;padding:2px 0}#p-xx .xx-l{display:grid;gap:6px;margin:6px 0}#p-xx .xx-r{font-weight:700;margin:4px 0}#p-xx .xx-r.av{color:#e0a100}#p-xx .xx-r.bom{color:#2fa36b}#p-xx .xx-i{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:14px;line-height:1.35}#p-xx .xx-i button{white-space:nowrap}#p-xx .xx-fx{display:flex;flex-wrap:wrap;gap:6px}#p-xx .xx-fx button.on{outline:2px solid var(--ac,#e33);font-weight:700}#p-xx select{max-width:100%}#p-xx .xx-sls{display:grid;gap:4px;margin:8px 0}#p-xx .xx-sl{display:grid;grid-template-columns:5.5em 1fr 4.5em;align-items:center;gap:8px;font-size:14px}#p-xx .xx-sl b{text-align:right;font-weight:600;font-size:13px}#p-xx .xx-ck{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0}.xx-z{position:absolute;pointer-events:none;z-index:3}.xx-z>div{position:absolute;background:rgba(255,40,60,.22);border:1px dashed rgba(255,80,90,.8);box-sizing:border-box}.xx-z>div span{position:absolute;left:4px;top:2px;font:600 10px system-ui;color:#fff;text-shadow:0 1px 2px #000}.xx-z.pq span{display:none}.xx-z>.xx-zs{background:none;border:2px dashed rgba(80,230,140,.9)}#xx-m{position:fixed;inset:0;background:#0008;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}#xx-m .xx-mb{background:var(--pn,#1c1e22);color:inherit;border-radius:14px;padding:16px;max-width:440px;width:100%;box-shadow:0 10px 40px #0007}#xx-m ul{margin:8px 0 12px;padding-left:18px;line-height:1.45}#xx-m .row{display:flex;flex-wrap:wrap;gap:8px}'});document.head.append(st);
 })();
 </script>
 </body>
