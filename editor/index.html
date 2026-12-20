@@ -4521,7 +4521,7 @@ td.onclick=async()=>{try{const a=await textoParaAudio(tt.value);salvar('audio-'+
 box.append(css,E('div',{className:'lb hd',textContent:'Voz de IA (vai para o arquivo, como no CapCut)'}),E('p',{className:'lb',textContent:'Escolha uma voz, toque em Gerar e pronto: a fala de cada cena vira áudio aqui no aparelho, as cenas se ajustam à voz e a narração sai no vídeo exportado. Na primeira vez a voz é baixada (63 a 92 MB) e fica guardada.'}),
  lista,E('label',{htmlFor:'vi-vel'},'Velocidade da fala ',vv),vel,
  E('label',{className:'sw'},lg,E('span',{textContent:'Usar o texto da legenda quando a cena não tiver fala (vídeos da galeria)'})),
- E('label',{className:'sw'},au,E('span',{textContent:'Automático: gerar a voz sozinho antes de exportar e nos vídeos da Central'})),
+ E('label',{className:'sw'},au,E('span',{textContent:'Automático: a voz entra sozinha assim que o vídeo tem falas e se refaz quando você muda uma fala, a voz ou a velocidade (assim você ouve e corrige antes de exportar)'})),
  E('label',{className:'sw'},pe,E('span',{textContent:'Uma voz para cada personagem quando o roteiro tem diálogo (falas por rádio ou telefone ganham efeito de rádio)'})),
  E('div',{className:'row'},go,pa,bx),pg,st,E('div',{className:'lb',textContent:'Texto para fala'}),tt,E('div',{className:'row'},tb,td),E('hr',{style:'border:0;border-top:1px solid var(--ln);margin:14px 0'}));
 const pv=$('#p-voz');if(pv)pv.prepend(box);ui();
@@ -4530,6 +4530,18 @@ window.__vozAutoOn=()=>cfg.auto;
 /* pré-carrega a voz em segundo plano (enquanto as imagens são feitas), para a narração começar na hora */
 let WARM=null;window.__vozWarm=id=>{if(WARM||RUN)return WARM;const V=VOZES.find(x=>x.id===id)||voz();WARM=(async()=>{try{await base();try{await sessao(V)}catch(e){if(V.e==='k'&&V.lang==='pt-br')await sessao(VOZES.find(x=>x.id==='p:faber'))}}catch(e){}finally{WARM=null}})();return WARM};
 window.__vozAuto=async()=>{if(WARM)try{await WARM}catch(e){}if(vo||RUN)return;if(!clips.some(c=>textoDe(c)))return;try{await narrar()}catch(e){}};
+/* narração automática: entra assim que o vídeo tem falas (para ouvir e conferir antes de exportar) e se refaz sozinha quando uma fala, a voz ou a velocidade mudam; voz gravada ou importada pela pessoa nunca é trocada */
+const vSig=()=>{try{return voz().id+'|'+cfg.vel+'|'+(cfg.pers?1:0)+'|'+clips.map(c=>c.uid+':'+(c.im?1:0)+':'+textoDe(c)).join('\n')}catch(e){return''}};
+let vsPend=null,vsOff=null,vsFalha=0,vsLast=null,vsNosso=false;
+async function vozVigia(){if(!cfg.auto||RUN||WARM)return;if(typeof exporting!='undefined'&&exporting)return;
+ try{if((typeof CR!='undefined'&&CR.run)||(typeof CEN!='undefined'&&CEN.run)||(typeof AU!='undefined'&&AU.run))return}catch(e){}
+ if(typeof playing!='undefined'&&playing)return;
+ if(vsLast&&vsLast.ia&&!vo&&!vsNosso)vsOff=vSig();vsLast=vo;vsNosso=false;
+ if(vo&&!vo.ia)return;if(!clips.length||!clips.some(c=>textoDe(c)))return;if(Date.now()-vsFalha<120000)return;
+ const s=vSig();if(vo){if(vo.sig==null){vo.sig=s;return}if(vo.sig===s){vsPend=null;return}}else if(vsOff===s)return;
+ if(vsPend!==s){vsPend=s;return}vsPend=null;
+ const tinha=!!vo;try{if(vo){vsNosso=true;voSet(null)}vsOff=null;await narrar({auto:1});vsNosso=false;if(vo){vo.sig=vSig();vsLast=vo}toast(tinha?'Narração atualizada com a fala nova. Toque em ▶ para conferir.':'Narração pronta: toque em ▶ para ouvir e conferir antes de exportar.')}catch(e){vsNosso=false;vsLast=vo;vsFalha=Date.now()}}
+setInterval(()=>{vozVigia().catch(()=>{})},2000);window.__vozVigia=vozVigia;
 window.__vozSet=o=>{if(!o||typeof o!='object')return;if(VOZES.some(x=>x.id===o.id))cfg.v=o.id;if(+o.vel>=.7&&+o.vel<=1.4)cfg.vel=+o.vel;if(typeof o.auto=='boolean')cfg.auto=o.auto;if(typeof o.pers=='boolean')cfg.pers=o.pers;salva();vel.value=cfg.vel;au.checked=cfg.auto;ui()};
 if(window.__vozPend){window.__vozSet(window.__vozPend);window.__vozPend=null}
 setInterval(ui,1500);
