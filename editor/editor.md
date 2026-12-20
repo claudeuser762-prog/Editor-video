@@ -564,3 +564,38 @@ Fica no painel **1 clique**, no item **🔁 Remodelar vídeo viral**.
   - o ano não ganha mais ponto de milhar (“2024”, e não “2.024”);
   - o destaque evita ordinais e verbos fracos (“SONO” no lugar de “SEGUNDO”);
   - a etiqueta do topo usa as duas palavras do assunto quando elas aparecem juntas (“VÍDEOS CURTOS”).
+
+## Estilo viral profissional (nível dos vídeos de referência)
+Liga sozinho na edição profissional e no 1 clique. Fica em Extras → “🔥 Estilo viral profissional”, e na tela do 1 clique.
+- **Personagens ilustrados próprios, com história:**
+  - dois personagens fixos, com desenho original: o **Zé** (gorro e moletom, o lado ansioso) e o **Max** (barba, confiante);
+  - a IA lê cada trecho da fala e escolhe:
+    - o cenário: quarto à noite, rua com fachada antiga, academia, escritório, cozinha ou cidade à noite;
+    - quem aparece: o Zé nos problemas, o Max nas soluções, os dois juntos nas comparações (“enquanto um…, o outro…”);
+    - a emoção: medo, raiva, cansaço, tristeza, dúvida, alegria ou preocupação;
+    - o gesto: celular na mão com a luz da tela no rosto, mãos na cabeça, mão no queixo, braços cruzados, bíceps, deitado na cama com cobertor;
+  - animação viva: respiração, piscar, tremor de medo, lágrima, gota de suor, “zzz”, balão de pensamento e gato preto de olhos amarelos em algumas cenas;
+  - câmera de cinema: plano aberto e plano médio no rosto alternados, aproximação lenta, “punch” na entrada e vinheta;
+  - a mesma frase fica no mesmo cenário (continuidade); números grandes continuam com o contador animado.
+- **Legenda viral:** branca, grossa, com contorno preto e no máximo duas linhas.
+  - Fica no topo nas cenas ilustradas, no meio-baixo nas fotos e vídeos, e na divisa na tela dividida.
+  - A palavra falada acende em amarelo.
+- **Medidor na tela:** quando a fala cita CORTISOL, DOPAMINA, SEROTONINA, ANSIEDADE, ESTRESSE, FOCO, ENERGIA, TESTOSTERONA, MOTIVAÇÃO ou VÍCIO, aparece uma barra.
+  - Ela sobe com “aumenta”, “dispara”, “pico” e cai com “diminui”, “despenca”, “baixa”.
+  - A cor muda de verde para vermelho, e a barra treme e mostra “▲ PICO” quando passa do limite.
+- **Lista numerada:** o trecho que começa com “1.”, “primeiro”, “segundo”… ganha um selo amarelo com o número.
+- **Gancho no início:** uma caixa branca no topo nos primeiros 2,5 s, com a pergunta de abertura ou o assunto do vídeo.
+- **“Seguir” animado no final:** um cartão de perfil com foto, nome do canal, selo azul e @. A mão entra, toca e o botão vira “✓ Seguindo”. O nome do canal se escreve no campo da seção.
+- **Tela dividida com apresentador:** botão “🎙️ Vídeo com apresentador”. Você escolhe o vídeo em que fala para a câmera:
+  - o editor ouve a fala no aparelho (Whisper) e corta a cada frase;
+  - você fica na metade de baixo, com o seu áudio;
+  - em cima entram foto, vídeo ou personagem para cada frase;
+  - a legenda fica na divisa;
+  - a narração por IA não é gerada, porque a voz é a sua.
+- **Vídeos reais de fundo (B-roll), no app Android:**
+  - nos trechos com assunto concreto, um a cada dois vira vídeo de verdade em vez de foto;
+  - a fonte é o Wikimedia Commons (sem chave) ou o Pexels, com a sua chave grátis de pexels.com/api no campo da seção, que traz vídeos melhores;
+  - o vídeo entra com fundo borrado quando o formato não bate, e fica guardado no cache do app por 2 dias.
+- **O que não é usado, de propósito:**
+  - desenhos e filmes com direitos autorais (Simpsons, Bob Esponja, cenas de filmes) e personagens de meme de terceiros;
+  - no lugar deles entram os personagens próprios, as suas mídias e imagens e vídeos de licença livre.
