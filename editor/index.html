@@ -7005,7 +7005,14 @@ function linhas(x,fala,W,H,t,L,u,o){if(!fala)return;const all=fala.split(/\s+/).
  /* tempo de cada palavra: o trecho dura o tempo da fala, então a palavra entra quando a voz chega nela */
  const per=Math.max(.1,Math.min(.5,(L*.86)/N));
  /* páginas de até 6 palavras: a frase longa aparece aos poucos, sempre em letra grande */
- const PG=o.dim?7:6;let st=0,ws0=all;if(N>PG){const np=Math.ceil(N/PG),sz=Math.ceil(N/np),cur=Math.min(N-1,Math.max(0,Math.floor(Math.max(0,t)/per)));st=Math.floor(cur/sz)*sz;ws0=all.slice(st,st+sz)}
+ const PG=o.dim?7:6;let st=0,ws0=all;if(N>PG){/* páginas que terminam numa palavra que fecha a ideia (nunca em "de", "em", "a", "que"…), de preferência na pontuação */
+  const fr=/^(o|a|os|as|um|uma|de|da|do|das|dos|em|no|na|nos|nas|por|pela|pelo|para|pra|com|e|ou|que|se|ao|à|seu|sua|seus|suas|mais|muito|tão|nem|mas|como|cada|sem|sob|entre|até)$/i;
+  const pgs=[];let a=0;const np=Math.ceil(N/PG),alvo=Math.ceil(N/np);
+  while(a<N){if(N-a<=PG){pgs.push([a,N]);break}let b=Math.min(N,a+alvo);let best=-1;
+   for(let k=Math.min(N,a+PG);k>=a+3;k--){const w=all[k-1];if(/[.,;:!?…]$/.test(w)){best=k;break}}
+   if(best<0){best=b;while(best>a+2&&fr.test(all[best-1].replace(/[^\p{L}]/gu,'')))best--;if(best<=a+2)best=b}
+   if(N-best<3)best=N;pgs.push([a,best]);a=best}
+  const cur=Math.min(N-1,Math.max(0,Math.floor(Math.max(0,t)/per)));const pg=pgs.find(q=>cur>=q[0]&&cur<q[1])||pgs[pgs.length-1];st=pg[0];ws0=all.slice(pg[0],pg[1])}
  let fs=Math.round(o.fs*u);
  for(let k=0;k<6;k++){x.font='900 '+fs+'px system-ui,sans-serif';const Ls=quebra(x,ws0.map(w=>({w})),o.max),lg=Math.max(...ws0.map(w=>x.measureText(w).width));if((Ls.length<=3&&lg<=o.max-40*u)||fs<28)break;fs=Math.round(fs*.9)}
  x.font='900 '+fs+'px system-ui,sans-serif';const ws=ws0.map(w=>({w,n:NN(w.replace(/[^\p{L}\p{N}%-]/gu,''))}));const Ls=quebra(x,ws,o.max),lh=fs*1.16;

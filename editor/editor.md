@@ -550,3 +550,4 @@ Fica no painel **1 clique**, no item **🔁 Remodelar vídeo viral**.
 - **Segurança das imagens da internet:**
   - o Bing pesquisa com a busca segura no nível máximo;
   - sites e palavras de conteúdo adulto ou violento são bloqueados no app e de novo no editor.
+- **Páginas que fecham a ideia:** as frases longas são divididas em páginas que nunca terminam em “de”, “em”, “a”, “que” e palavras assim. Quando há vírgula ou ponto, a página termina nela.
