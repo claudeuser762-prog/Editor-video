@@ -618,3 +618,11 @@ Liga sozinho na edição profissional e no 1 clique. Fica em Extras → “🔥 
   - a exportação espera as ilustrações terminarem, mostrando quantas faltam;
   - a imagem ganha câmera viva: aproximação lenta, troca de enquadramento a cada 2,4 s e “punch” no corte;
   - dentro do Claude as imagens externas são bloqueadas, então ali ficam os personagens desenhados.
+
+## YouTube: ideias e estilo de edição aprendido
+
+- Botão **📺 YouTube** na tela inicial (e em Estilo viral). Cole uma chave grátis da YouTube Data API v3 (Google Cloud → APIs → YouTube Data API v3 → Credenciais → Chave de API).
+- **Achar vídeos que viralizaram**: busca por tema e mostra quantas vezes o vídeo superou o tamanho do canal (🔥 x o canal) e visualizações por dia. **Em alta no Brasil** mostra os vídeos do momento.
+- **💡 Ideias originais**: 6 ideias novas inspiradas no vídeo, sem copiar; **Criar este vídeo** leva direto ao Vídeo em 1 clique.
+- **🎓 Aprender a edição**: lê a legenda (automática no app Android; ou cole a transcrição) e, opcionalmente, uma gravação de tela para medir os cortes. Guarda o estilo: ritmo de cortes, palavras por segundo, gancho, estrutura e recursos. Com o estilo ligado, os próximos vídeos seguem esse ritmo (legendas, cortes e reenquadramentos).
+- Sem chave (ou dentro do Claude) a busca usa a pesquisa do Claude. Nada é baixado do YouTube nem copiado: só estrutura e técnica.
