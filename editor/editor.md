@@ -521,3 +521,15 @@ Fica no painel **1 clique**, no item **🔁 Remodelar vídeo viral**.
   - O Bing pesquisa em português. A Wikimedia e o Openverse pesquisam em inglês, e em todas as fontes a imagem precisa ter as palavras no título.
   - Na edição profissional os cortes agora são secos: a imagem não surge mais do preto a cada corte, nem no cartão “Seguir”.
   - O 1º trecho de cada cena também ganha ilustração própria quando a cena era só um cartão. Acabou a claquete genérica.
+
+## 🎬 Motion design profissional (no lugar dos bonequinhos)
+- Na edição profissional, todo trecho sem foto real vira motion design de verdade:
+  - o texto da fala entra palavra por palavra, junto com a voz;
+  - a palavra-chave ganha marca-texto na cor do estilo;
+  - números viram contador animado (ex.: “86 BILHÕES”);
+  - a etiqueta do assunto do vídeo fica no topo (ex.: “DOPAMINA”);
+  - o fundo é escuro, com luzes em movimento, grade sutil, câmera viva com “punch” na entrada, granulação e vinheta.
+- São 5 layouts que se alternam: frase centralizada com marca-texto; frase alinhada à esquerda com barra; palavra gigante com a frase embaixo; contador; frase com a palavra colorida.
+- Nesses trechos a legenda de baixo sai, porque o próprio texto animado já é a legenda.
+- As fotos reais da edição profissional ganham acabamento de cinema: vinheta e granulação.
+- Para ligar ou desligar: “🎬 Motion design profissional” no 1 clique e em Extras → edição profissional. Vem ligado. Desligado, volta às ilustrações animadas.
