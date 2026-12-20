@@ -4391,9 +4391,34 @@ const VOZES=[
  {id:'k:am_michael',n:'Michael',g:'Masculina',l:'Inglês (EUA)',e:'k',lang:'en-us',f:'am_michael',mb:92},
  {id:'k:ef_dora',n:'Dora',g:'Feminina',l:'Espanhol',e:'k',lang:'es',f:'ef_dora',mb:92},
  {id:'k:em_alex',n:'Alex',g:'Masculina',l:'Espanhol',e:'k',lang:'es',f:'em_alex',mb:92}];
+VOZES.unshift({id:'x:android',n:'Google neural (do aparelho)',g:'Humana, sem custo — app Android',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'android',mb:0},
+ {id:'x:eleven',n:'ElevenLabs',g:'A mais humana — precisa da sua chave',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'eleven',mb:0},
+ {id:'x:openai',n:'OpenAI natural',g:'Humana — usa a sua chave da OpenAI',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'openai',mb:0});
 let cfg={v:'k:pf_dora',vel:.92,auto:true,leg:false,am:1,pers:true,vm:1};try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(VOZES.some(x=>x.id===s.v))cfg.v=s.v;if(+s.vel>=.6&&+s.vel<=1.6)cfg.vel=+s.vel;/* narração mais calma por padrão: quem estava na velocidade normal (1) passa para 0,92 uma única vez */if(!s.vm&&(s.vel==null||+s.vel===1))cfg.vel=.92;cfg.auto=s.am?!!s.auto:true;cfg.leg=!!s.leg;if(typeof s.pers=='boolean')cfg.pers=s.pers}catch(e){}
 const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
 const voz=()=>VOZES.find(x=>x.id===cfg.v)||VOZES[0];
+/* ---------- vozes humanas: voz neural do Google no aparelho (app Android), ElevenLabs e OpenAI (com a sua chave) ---------- */
+
+const xG=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+const XC=new Map(),XR=new Map();let xSeq=0;
+window.__evVozR=(id,d)=>{const f=XR.get(id);if(f){XR.delete(id);f(d||'')}};
+function xOaKey(){try{const c=JSON.parse(localStorage.getItem('ia-prov')||'{}');if(c.p==='openai'&&c.key)return c.key}catch(e){}return xG('ev-oakey','')}
+function xPronto(V){if(V.x==='android')return!!(window.EVAndroid&&typeof window.EVAndroid.vozFalar=='function')||'A voz neural do Google só existe no app Android.';
+ if(V.x==='eleven')return!!xG('ev-11key','')||'Cole a sua chave da ElevenLabs em Extras → Voz humana.';if(V.x==='openai')return!!xOaKey()||'Configure a OpenAI em “IA própria” ou cole a chave em Extras → Voz humana.';return'voz'}
+async function xDecod(ab){const t=new(window.AudioContext||window.webkitAudioContext)();try{const b=await t.decodeAudioData(ab);return{d:b.getChannelData(0).slice(),sr:b.sampleRate}}finally{try{t.close()}catch(e){}}}
+function xApara(a){/* tira o silêncio das pontas e normaliza o volume */const d=a.d,th=.012;let i=0,j=d.length-1;while(i<j&&Math.abs(d[i])<th)i++;while(j>i&&Math.abs(d[j])<th)j--;i=Math.max(0,i-Math.round(a.sr*.03));j=Math.min(d.length,j+Math.round(a.sr*.08));
+ const o=d.slice(i,j);let pk=0;for(const v of o)pk=Math.max(pk,Math.abs(v));if(pk>0){const g=Math.min(4,.92/pk);for(let k=0;k<o.length;k++)o[k]*=g}return{d:o,sr:a.sr}}
+async function falaX(V,texto,vel,sg){const k=V.id+'|'+(+vel).toFixed(2)+'|'+texto;if(XC.has(k))return XC.get(k);const ok=xPronto(V);if(ok!==true)throw ok;let ab;
+ if(V.x==='android'){const d=await new Promise(res=>{const id='z'+(++xSeq);XR.set(id,res);setTimeout(()=>{if(XR.has(id)){XR.delete(id);res('')}},60000);try{window.EVAndroid.vozFalar(id,texto,+vel||1,xG('ev-andvoz',''))}catch(e){XR.delete(id);res('')}});
+  if(!d)throw'A voz neural do aparelho não respondeu. Confira em Configurações do Android → Saída de texto para fala se o “Google” está instalado com Português (Brasil).';ab=await(await fetch(d)).arrayBuffer()}
+ else if(V.x==='eleven'){const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(xG('ev-11voz','')||'pNInz6obpgDQGcFmaJgB')+'?output_format=mp3_44100_128',{method:'POST',signal:sg,headers:{'xi-api-key':xG('ev-11key',''),'content-type':'application/json'},body:JSON.stringify({text:texto,model_id:'eleven_multilingual_v2',voice_settings:{stability:.42,similarity_boost:.8,style:.25,use_speaker_boost:true,speed:Math.max(.8,Math.min(1.15,+vel||1))}})});
+  if(!r.ok)throw'A ElevenLabs recusou ('+r.status+'): confira a chave e os créditos.';ab=await r.arrayBuffer()}
+ else{const r=await fetch('https://api.openai.com/v1/audio/speech',{method:'POST',signal:sg,headers:{authorization:'Bearer '+xOaKey(),'content-type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini-tts',voice:xG('ev-oavoz','')||'ash',input:texto,response_format:'wav',instructions:'Fale em português do Brasil, com sotaque brasileiro natural. Tom de narrador de vídeos curtos: envolvente, humano, com emoção e pausas naturais nas vírgulas e nos pontos. Ritmo '+((+vel||1)<.97?'calmo':'normal')+'.'})});
+  if(!r.ok)throw'A OpenAI recusou a voz ('+r.status+'): confira a chave.';ab=await r.arrayBuffer()}
+ const a=xApara(await xDecod(ab));if(XC.size>300)XC.clear();XC.set(k,a);return a}
+window.__xFala=(id,t,vel)=>{const V=VOZES.find(x=>x.id===id);if(!V)throw'voz';return falaX(V,t,vel||cfg.vel)};window.__xPronto=id=>{const V=VOZES.find(x=>x.id===id);return V?xPronto(V):false};
+/* no app Android, quem nunca escolheu voz começa com a voz neural do Google (mais humana que as vozes offline) */
+try{if(window.EVAndroid&&typeof window.EVAndroid.vozFalar=='function'&&!xG('ev-xmig','')){localStorage.setItem('ev-xmig','1');let s0={};try{s0=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}if(!s0.v||/^k:p[fm]_|^p:/.test(s0.v))cfg.v='x:android'}}catch(e){}
 /* ---------- carregamento: arquivos do próprio app, guardados no aparelho depois do 1º uso ---------- */
 let ORT=null,MAPA=null,PH=null,PHD=null,PHW=null;const SES={},VB={};
 const idb=(()=>{let p=null;return()=>p||(p=new Promise(ok=>{try{const r=indexedDB.open('evvoz1',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}}))})();
@@ -4413,7 +4438,7 @@ async function base(prog){
  if(!PH){await new Promise((ok,no)=>{const s=document.createElement('script');s.src=BASE+'piper_phonemize.js';s.onload=ok;s.onerror=()=>no('fonemas');document.head.append(s)});PH=window.createPiperPhonemize}
  if(!PHD){PHD=await baixa(['piper_phonemize-data.wav'],'dicionário de pronúncia',prog)}
  if(!PHW){PHW=await baixa(['piper_phonemize.wasm'],'dicionário de pronúncia',prog)}}
-async function sessao(V,prog){const k=V.e=='k'?'kokoro':V.m;if(SES[k])return SES[k];
+async function sessao(V,prog){if(V.e==='x'){const ok=xPronto(V);if(ok!==true)throw ok;return true}const k=V.e=='k'?'kokoro':V.m;if(SES[k])return SES[k];
  const nomes=V.e=='k'?['kokoro-0.wav','kokoro-1.wav','kokoro-2.wav']:[V.m+'-0.wav',V.m+'-1.wav'];
  const buf=await baixa(nomes,'voz '+V.n,prog);
  /* só libera a voz anterior depois que a nova baixou (se a nova falhar, a anterior continua pronta) */
@@ -4451,7 +4476,7 @@ function pronuncia(t,V){if(!/^pt/i.test((V&&V.lang)||'pt'))return t;
    /* sigla que dá para ler como palavra (vogal no lugar certo) fica como palavra; as outras são soletradas */
    const leg=/[aeiou]/.test(l)&&!/^[^aeiou]{2}/.test(l.replace(/^(bl|br|cl|cr|dr|fl|fr|gl|gr|pl|pr|tr|vr)/,'b'))&&!/[^aeiou]{3}/.test(l);
    if(leg&&m.length>=3)return l;if(m.length>=4&&/^[A-Z]+$/.test(m)&&leg)return l;return l.split('').map(c=>LETRA[c]||c).join(' ')})}
-async function fala(V,texto,vel,sg){texto=pronuncia(texto,V);const out=[];let sr=V.e=='k'?24000:22050;for(const f of frases(texto)){if(sg&&sg.aborted)throw'parado';const a=await falaCache(V,f,vel);if(a){sr=a.sr;out.push(a.d,silencio(sr,/[.!?…]$/.test(f)?.5:/[,;:]$/.test(f)?.24:.16))}await yieldUi()}
+async function fala(V,texto,vel,sg){texto=pronuncia(texto,V);if(V.e==='x')return await falaX(V,texto,vel,sg);const out=[];let sr=V.e=='k'?24000:22050;for(const f of frases(texto)){if(sg&&sg.aborted)throw'parado';const a=await falaCache(V,f,vel);if(a){sr=a.sr;out.push(a.d,silencio(sr,/[.!?…]$/.test(f)?.5:/[,;:]$/.test(f)?.24:.16))}await yieldUi()}
  const n=out.reduce((a,b)=>a+b.length,0),all=new Float32Array(n);let o=0;for(const b of out){all.set(b,o);o+=b.length}
  let pk=0;for(let i=0;i<n;i++){const a=Math.abs(all[i]);if(a>pk)pk=a}if(pk>0){const g=Math.min(4,.92/pk);for(let i=0;i<n;i++)all[i]*=g}return{d:all,sr}}
 /* ---------- narração das cenas: a duração de cada cena acompanha a fala ---------- */
@@ -7326,10 +7351,49 @@ function brMatch(chunk,usadas){if(!BR.it.length)return null;const ws=NN(chunk).r
 window.__refVid.meu=async(chunk,W,H,usadas)=>{if(!REF.bv())return null;if(!BR.it.length)await brLoad();const m=brMatch(chunk,usadas);if(!m)return null;
  try{const v=await abreVideo(m.blob?URL.createObjectURL(m.blob):m.url);usadas.add('br:'+m.id);return{im:poster(v,W,H),v,cred:'seu vídeo: '+m.nome,nat:1}}catch(e){return null}};
 window.__refBroll={add:brAdd,load:brLoad,lista:()=>BR.it};
+
+/* ---------- ilustrações geradas por IA no lugar dos desenhos feitos por código (app e site; dentro do Claude as imagens externas são bloqueadas) ---------- */
+const IA={on:()=>lsG('ev-ia','1')!=='0',est:()=>lsG('ev-iaest','meme')};
+const NOCLAUDE=()=>!/(claude|anthropic|claudeusercontent)/i.test(location.hostname);
+const ESTILO={meme:'2D digital cartoon illustration in the style of viral internet meme comics and animated storytime videos, expressive simple characters, thick clean black outlines, flat colors with soft cel shading, moody cinematic lighting',
+ real:'cinematic photorealistic film still, shallow depth of field, natural moody lighting, 35mm photo, high detail',
+ '3d':'3D animated movie style render, soft global illumination, expressive stylized characters, high quality',
+ dark:'dark cinematic documentary still, dramatic low-key lighting, deep shadows, subtle film grain'};
+const PERS={ze:'a skinny anxious young man with very pale grey skin, tired eyes with dark circles, black beanie, dark navy hoodie and blue jeans',max:'a muscular confident man with a thick dark beard, short dark hair, shirtless, blue jeans, calm smirk'};
+const EMO_EN={neutro:'neutral expression',feliz:'confident smile',triste:'sad face with teary eyes',medo:'terrified, wide eyes, sweating',raiva:'furious angry face',cansado:'exhausted, half-closed sleepy eyes',pensando:'thoughtful, hand on chin',preocupado:'worried nervous face'};
+const POSE_EN={baixo:'standing',celular:'staring at a glowing smartphone, screen light on the face',cabeca:'holding his head with both hands',queixo:'hand on chin, thinking',cruzado:'arms crossed',flex:'flexing his biceps'};
+const CENA_EN={quarto:'small messy bedroom at night, moonlight through the window, posters on the wall',rua:'old city street, worn building facade with exposed bricks',academia:'gritty gym with weights and barbells',escritorio:'office with a desk and a computer monitor',cozinha:'small home kitchen',cidade:'city street at night with neon lights and buildings'};
+function iaPrompt(c){const p=plano(c),dr=(c.mg||{}).dir||{};const est=ESTILO[IA.est()]||ESTILO.meme;let en='';try{const b=window.__proBusca&&window.__proBusca(String(c.nar||''),'');if(b&&b.q)en=b.q}catch(e){}
+ const quem=p.quem.map(P=>PERS[P.q]+', '+(EMO_EN[P.emo]||'')+', '+(P.cama?'sitting in bed under a striped blanket':POSE_EN[P.pose]||'')).join('; and ');
+ return(est+'. '+(dr.img?dr.img+'. ':'')+(IA.est()=='meme'||IA.est()=='3d'?'Scene: '+quem+'. ':'')+'Setting: '+(CENA_EN[p.cena]||'')+(p.noite?', night':'')+'. '+(en?'Theme: '+en+'. ':'')+'Vertical 9:16 composition, subject centered, no text, no letters, no captions, no watermark.').replace(/\s+/g,' ').slice(0,900)}
+function iaProv(){let c={};try{c=JSON.parse(localStorage.getItem('ia-prov')||'{}')}catch(e){}if(c.p==='openai'&&c.key)return{t:'openai',key:c.key,url:(c.url||'https://api.openai.com/v1').replace(/\/+$/,'')};if(c.p==='gemini'&&c.key)return{t:'gemini',key:c.key};return{t:'poll',key:lsG('ev-pollkey','')}}
+const IAR=new Map();let iaSeq=0,iaUlt=0;window.__evIaR=(id,d)=>{const f=IAR.get(id);if(f){IAR.delete(id);f(d)}};
+const carregaIm=src=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function iaGera(prompt,W,H,seed){const pv=iaProv();let src='';
+ if(pv.t==='openai'){const r=await fetch(pv.url+'/images/generations',{method:'POST',headers:{authorization:'Bearer '+pv.key,'content-type':'application/json'},body:JSON.stringify({model:'gpt-image-1',prompt,size:H>W?'1024x1536':'1536x1024',quality:'medium',n:1})});if(!r.ok)throw'openai '+r.status;const j=await r.json();src='data:image/png;base64,'+j.data[0].b64_json}
+ else if(pv.t==='gemini'){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key='+encodeURIComponent(pv.key),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:['IMAGE'],imageConfig:{aspectRatio:H>W?'9:16':'16:9'}}})});if(!r.ok)throw'gemini '+r.status;const j=await r.json();const pt=((((j.candidates||[])[0]||{}).content||{}).parts||[]).find(q=>q.inlineData);if(!pt)throw'gemini vazio';src='data:'+(pt.inlineData.mimeType||'image/png')+';base64,'+pt.inlineData.data}
+ else{/* Pollinations: grátis (1 imagem a cada 45 s por rede) ou sem limite com a chave */if(!pv.key){const esp=iaUlt+46000-Date.now();if(esp>0)await new Promise(r=>setTimeout(r,esp))}iaUlt=Date.now();
+  const u='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width='+(H>W?720:1280)+'&height='+(H>W?1280:720)+'&seed='+seed+'&nologo=true&model=flux'+(pv.key?'&token='+encodeURIComponent(pv.key):'');
+  if(window.EVAndroid&&typeof window.EVAndroid.gerarImagem=='function'){const d=await new Promise(res=>{const id='i'+(++iaSeq);IAR.set(id,res);setTimeout(()=>{if(IAR.has(id)){IAR.delete(id);res('erro:t')}},150000);try{window.EVAndroid.gerarImagem(id,u,pv.key)}catch(e){IAR.delete(id);res('erro:x')}});if(!d||d.startsWith('erro:'))throw'pollinations '+d;src=d}
+  else{const r=await fetch(u,pv.key?{headers:{authorization:'Bearer '+pv.key}}:{});if(!r.ok)throw'pollinations '+r.status;src=URL.createObjectURL(await r.blob())}}
+ const im=await carregaIm(src);const en=window.__proEnquadra;return en?en(im,W,H):(()=>{const k=document.createElement('canvas');k.width=W;k.height=H;const g=k.getContext('2d'),sc=Math.max(W/im.width,H/im.height);g.drawImage(im,(W-im.width*sc)/2,(H-im.height*sc)/2,im.width*sc,im.height*sc);return k})()}
+let IARUN=false,iaFalhas=0,iaPausa=0;const iaEst={feitas:0,erro:''};
+function iaPend(){return clips.filter(c=>c.pro&&c.mg&&!c.mgc&&!c.mg.ia&&!c.mg.iaX&&usaCena(c)&&String(c.nar||'').trim())}
+async function iaFila(){if(IARUN||!REF.on()||!IA.on()||!NOCLAUDE()||Date.now()<iaPausa)return;if(typeof exporting!='undefined'&&exporting)return;try{if(typeof CR!='undefined'&&CR.run&&!clips.some(c=>c.cta))return}catch(e){}
+ const c=iaPend()[0];if(!c)return;IARUN=true;const[W,H]=aspect;
+ try{/* espera o diretor de cena (se houver Claude) para usar a descrição dele */if(!c.mg.dir&&!c.mg.dirT&&window.claude){await new Promise(r=>setTimeout(r,2500))}
+  const seed=hs(String(window.__proTag||'')+IA.est())%99999;const k=await iaGera(iaPrompt(c),W,H,seed);if(clips.includes(c)){c.im=k;c.th=thumb(k);c.mg.ia=1;iaEst.feitas++;iaFalhas=0;try{render();draw()}catch(e){}}}
+ catch(e){iaFalhas++;iaEst.erro=String(e);if(iaFalhas>=3){iaPausa=Date.now()+180000;iaFalhas=0;c.mg.iaX=1}}finally{IARUN=false}}
+setInterval(()=>{iaFila().catch(()=>{})},1500);
+window.__refIA={pend:()=>iaPend().length,est:iaEst,prompt:iaPrompt,gera:iaGera};
+/* imagem da IA com câmera viva: aproximação lenta, troca de enquadramento a cada 2,4 s e "punch" no corte */
+function iaDraw(x,c,t,L,W,H){const im=c.im;if(!im||!im.width)return false;const tc=2.4,ci=Math.floor(t/tc),tl=t-ci*tc,q=((c.mg.i||0)+ci)%3;
+ const pin=tl<.16?1.05-.05*ease(tl/.16):1,z=pin*(q==1?1.28:q==2?1.12:1.04)*(1+.045*tl/tc),fy=q==1?.42:.5,fx=q==2?.46:.5;
+ const w=W*z,h=H*z;x.drawImage(im,W*fx-w*fx,H*fy-h*fy,w,h);try{window.__mgAcab&&window.__mgAcab(x,W,H,t,0)}catch(e){}return true}
 /* ---------- ganchos no desenho do editor ---------- */
 const mg0=window.__mgDraw,cap0=window.__mgCap,img0=window.__mgImagem;
 function usaCena(c){if(!REF.on())return false;const m=c.mg||{};const t=String(c.nar||'');const numOk=window.__mgDraw&&/\d/.test(t)&&/(\d[\d.,]*)\s*(%|mil|milh|bilh|vezes|anos|horas|minutos)/i.test(t);if(numOk)return false;return true}
-window.__mgDraw=function(x,c,t,L,W,H){if(usaCena(c)){cena(x,c,t,L,W,H);return}return mg0.apply(this,arguments)};
+window.__mgDraw=function(x,c,t,L,W,H){if(c.mg&&c.mg.ia&&REF.on()&&iaDraw(x,c,t,L,W,H))return;if(usaCena(c)){cena(x,c,t,L,W,H);return}return mg0.apply(this,arguments)};
 window.__mgImagem=function(c,W,H){if(!REF.on())return img0(c,W,H);const k=document.createElement('canvas');k.width=W;k.height=H;try{const g=k.getContext('2d');if(usaCena(c))cena(g,c,1.2,3,W,H);else mg0(g,c,9,10,W,H)}catch(e){}return k};
 window.__mgCap=function(x,c,t,L,W,H){if(REF.on())return;return cap0.apply(this,arguments)};
 /* sobreposições: legenda viral, medidor, número da lista, gancho e Seguir */
@@ -7371,10 +7435,10 @@ async function diretor(){if(DIR||!REF.on()||Date.now()-dirFalha<300000)return;if
  const alvo=clips.filter(c=>c.pro&&c.mg&&!c.mgc&&!c.mg.dir&&!c.mg.dirT&&String(c.nar||'').trim());if(!alvo.length)return;
  let sp=null;try{sp=window.claude&&await window.claude.use('sample')}catch(e){}if(!sp)return;DIR=true;
  try{const lote=alvo.slice(0,24);lote.forEach(c=>c.mg.dirT=1);const rot=clips.filter(c=>c.pro&&String(c.nar||'').trim()).map((c,i)=>(lote.includes(c)?'['+lote.indexOf(c)+'] ':'(foto) ')+String(c.nar).trim()).join('\n');
-  const r=await sp.json('Você é diretor de animação de vídeos curtos em estilo de quadrinho. Personagens fixos: "ze" (rapaz ansioso de gorro e moletom, o lado do problema) e "max" (homem confiante de barba, o lado da solução). Para cada trecho numerado do roteiro abaixo, escolha a cena que ilustra o que está sendo dito, mantendo continuidade (a mesma situação fica no mesmo cenário; "o primeiro" e "o segundo" são sempre os mesmos personagens).\nCenários: '+CENAS.join(', ')+'. Emoções: '+EMOS.join(', ')+'. Gestos: '+POSES.join(', ')+' (flex só para max). "cama":true quando o personagem está deitado na cama (só no quarto). "gato":true raramente, quando combina.\nRoteiro:\n'+rot+'\nResponda só com JSON: {"cenas":[{"i":0,"cena":"quarto","quem":[{"q":"ze","emo":"cansado","pose":"celular","cama":true}],"gato":false}]}',{modelTier:'quick'});
+  const r=await sp.json('Você é diretor de animação de vídeos curtos em estilo de quadrinho. Personagens fixos: "ze" (rapaz ansioso de gorro e moletom, o lado do problema) e "max" (homem confiante de barba, o lado da solução). Para cada trecho numerado do roteiro abaixo, escolha a cena que ilustra o que está sendo dito, mantendo continuidade (a mesma situação fica no mesmo cenário; "o primeiro" e "o segundo" são sempre os mesmos personagens).\nCenários: '+CENAS.join(', ')+'. Emoções: '+EMOS.join(', ')+'. Gestos: '+POSES.join(', ')+' (flex só para max). "cama":true quando o personagem está deitado na cama (só no quarto). "gato":true raramente, quando combina.\nRoteiro:\n'+rot+'\nInclua também "img": uma descrição curta em inglês (até 25 palavras) da imagem ideal para o trecho, concreta e visual, sem texto na imagem.\nResponda só com JSON: {"cenas":[{"i":0,"cena":"quarto","quem":[{"q":"ze","emo":"cansado","pose":"celular","cama":true}],"gato":false,"img":"anxious young man in bed at night scrolling his phone, blue screen light on his face"}]}',{modelTier:'quick'});
   const L=Array.isArray(r&&r.cenas)?r.cenas:[];let n=0;
   for(const o of L){const c=lote[o&&o.i|0];if(!c||!o||!CENAS.includes(o.cena))continue;const q=(Array.isArray(o.quem)?o.quem:[]).slice(0,2).filter(P=>P&&(P.q=='ze'||P.q=='max')).map(P=>({q:P.q,emo:EMOS.includes(P.emo)?P.emo:'neutro',pose:POSES.includes(P.pose)&&!(P.pose=='flex'&&P.q!='max')?P.pose:'baixo',cama:o.cena=='quarto'&&P.cama&&!(Array.isArray(o.quem)&&o.quem.length>1)?1:0}));
-   if(!q.length)continue;c.mg.dir={cena:o.cena,quem:q,gato:!!o.gato};n++}
+   if(!q.length)continue;c.mg.dir={cena:o.cena,quem:q,gato:!!o.gato,img:typeof o.img=='string'?o.img.replace(/[<>]/g,'').slice(0,240):''};n++}
   if(n)try{draw()}catch(e){}}catch(e){dirFalha=Date.now()}finally{DIR=false}}
 setInterval(()=>{diretor().catch(()=>{})},3000);window.__refDiretor=diretor;
 
@@ -7392,9 +7456,33 @@ function caixa(){const d=mk('div',{className:'pro-box',id:'ref-box'});d.append(m
  fi.onchange=async()=>{const f=fi.files&&fi.files[0];fi.value='';if(!f)return;bt.disabled=true;try{st.textContent=await apresentador(f,m=>st.textContent=m)}catch(e){st.textContent=String(e&&e.message||e)}bt.disabled=false};
  const fb=mk('input',{type:'file',accept:'video/*',multiple:true});fb.style.display='none';const bb=mk('button',{textContent:'🎞️ Meus vídeos de fundo (B-roll): adicionar'});bb.style.cssText='width:100%;margin-top:4px';bb.onclick=()=>fb.click();
  fb.onchange=async()=>{const fs=[...(fb.files||[])];fb.value='';if(!fs.length)return;bb.disabled=true;try{const n=await brAdd(fs,m=>st.textContent=m);st.textContent=n+' vídeo(s) guardado(s). Dê nomes que dizem o assunto (ex.: “academia treino.mp4”, “cidade noite.mp4”): a IA encaixa cada vídeo no trecho que fala disso.'}catch(e){st.textContent='Não consegui guardar os vídeos.'}bb.disabled=false};
- d.append(pk,cn,bt,fi,bb,fb,st);return d}
+ d.append(pk,cn,bt,fi,bb,fb,st);
+ /* ilustração por IA */
+ const h2=mk('h4',{textContent:'🖼️ Ilustrações geradas por IA'});h2.style.marginTop='12px';
+ const es=mk('select');[['meme','Quadrinho de meme (como os vídeos virais)'],['real','Foto realista de cinema'],['3d','Animação 3D'],['dark','Documentário sombrio']].forEach(([v,t])=>es.append(mk('option',{value:v,textContent:t})));es.value=IA.est();es.onchange=()=>lsS('ev-iaest',es.value);es.style.cssText='width:100%;margin:4px 0';
+ const pl=mk('input',{type:'password',placeholder:'Chave da Pollinations (opcional: tira o limite de 1 imagem a cada 45 s)',value:lsG('ev-pollkey','')});pl.style.cssText='width:100%;box-sizing:border-box;margin:4px 0';pl.onchange=()=>lsS('ev-pollkey',pl.value.trim());
+ const ist=mk('p',{className:'es-m'});setInterval(()=>{if(!ist.isConnected)return;const n=iaPend().length,pv=iaProv();ist.textContent=!NOCLAUDE()?'Dentro do Claude as imagens externas são bloqueadas: aqui ficam os personagens desenhados. No app e no site, a IA desenha cada cena.':'Gerador: '+(pv.t=='openai'?'OpenAI (gpt-image-1)':pv.t=='gemini'?'Google Gemini':'Pollinations'+(pv.key?' com chave':' grátis (1 imagem a cada 45 s)'))+'. '+(n?'Ilustrando: faltam '+n+' cena(s).':iaEst.feitas?iaEst.feitas+' cena(s) ilustrada(s).':'')+(iaEst.erro&&n?' Último erro: '+iaEst.erro:'')},1500);
+ d.append(h2,chave('ref-ia','ev-ia','Cada cena sem foto vira uma ilustração feita por IA (no estilo escolhido, com os mesmos personagens). Usa a OpenAI ou o Gemini se estiverem em “IA própria”; senão, o Pollinations grátis','1'),es,pl,ist);
+ /* voz humana */
+ const h3=mk('h4',{textContent:'🗣️ Voz humana'});h3.style.marginTop='12px';const vs=mk('select');vs.style.cssText='width:100%;margin:4px 0';
+ [['x:android','Google neural do aparelho (grátis, app Android)'],['x:eleven','ElevenLabs (a mais humana, com a sua chave)'],['x:openai','OpenAI natural (com a sua chave)'],['k:pf_dora','Dora (offline, mais robótica)'],['p:faber','Faber (offline, mais robótica)']].forEach(([v,t])=>vs.append(mk('option',{value:v,textContent:t})));
+ try{const c0=JSON.parse(localStorage.getItem('ev-vozia')||'{}');if(c0.v)vs.value=c0.v}catch(e){}
+ vs.onchange=()=>{try{window.__vozSet&&window.__vozSet({id:vs.value})}catch(e){}};
+ const av=mk('select');av.style.cssText='width:100%;margin:4px 0';av.append(mk('option',{value:'',textContent:'Voz do Google: a melhor automática'}));av.onchange=()=>lsS('ev-andvoz',av.value);
+ const enchAv=()=>{try{if(!(window.EVAndroid&&window.EVAndroid.vozesLista))return false;const js=window.EVAndroid.vozesLista();if(!js)return false;const L=JSON.parse(js);L.sort((a,b)=>(b.pais=='BR')-(a.pais=='BR')||b.q-a.q).forEach(o=>av.append(mk('option',{value:o.n,textContent:o.n+(o.net?' (internet)':'')+' · qualidade '+o.q})));av.value=lsG('ev-andvoz','');return true}catch(e){return false}};
+ if(window.EVAndroid&&window.EVAndroid.vozesLista){let tr=0;const ti=setInterval(()=>{if(enchAv()||++tr>20)clearInterval(ti)},1000)}else av.style.display='none';
+ const k11=mk('input',{type:'password',placeholder:'Chave da ElevenLabs',value:lsG('ev-11key','')}),v11=mk('input',{type:'text',placeholder:'ID da voz na ElevenLabs (opcional)',value:lsG('ev-11voz','')}),koa=mk('input',{type:'password',placeholder:'Chave da OpenAI (se não estiver em “IA própria”)',value:lsG('ev-oakey','')});
+ const voa=mk('select');['ash','onyx','echo','ballad','coral','nova','sage','shimmer','alloy','verse'].forEach(v=>voa.append(mk('option',{value:v,textContent:'Voz OpenAI: '+v})));voa.value=lsG('ev-oavoz','ash');voa.onchange=()=>lsS('ev-oavoz',voa.value);
+ [k11,v11,koa,voa].forEach(e=>e.style.cssText='width:100%;box-sizing:border-box;margin:3px 0');k11.onchange=()=>lsS('ev-11key',k11.value.trim());v11.onchange=()=>lsS('ev-11voz',v11.value.trim());koa.onchange=()=>lsS('ev-oakey',koa.value.trim());
+ const vst=mk('p',{className:'es-m'}),ouv=mk('button',{textContent:'▶ Ouvir um teste da voz escolhida'});ouv.style.cssText='width:100%;margin-top:4px';
+ ouv.onclick=async()=>{const id=vs.value;if(!/^x:/.test(id)){vst.textContent='As vozes offline se ouvem na aba Voz.';return}const ok=window.__xPronto&&window.__xPronto(id);if(ok!==true){vst.textContent=String(ok||'Voz indisponível.');return}
+  ouv.disabled=true;vst.textContent='Gerando…';try{const a=await window.__xFala(id,'Você já percebeu que passa horas no celular e, no fim do dia, não lembra de quase nada? Isso tem explicação.');const t=new(window.AudioContext||window.webkitAudioContext)(),b=t.createBuffer(1,a.d.length,a.sr);b.getChannelData(0).set(a.d);const sn=t.createBufferSource();sn.buffer=b;sn.connect(t.destination);sn.start();sn.onended=()=>t.close();vst.textContent='Tocando.'}catch(e){vst.textContent=String(e&&e.message||e)}ouv.disabled=false};
+ d.append(h3,vs,av,k11,v11,koa,voa,ouv,vst);return d}
 setInterval(()=>{try{if(document.getElementById('ref-box'))return;const a=document.getElementById('mg-x')||document.getElementById('pro-x');if(a){const b=caixa();(a.id=='mg-x'?a:a.firstChild||a).after?((a.id=='mg-x'?a:a.firstChild).after(b)):a.append(b)}
  const u=document.getElementById('uc-mg');if(u&&!document.getElementById('uc-ref')){const lb=u.closest('label');if(lb)lb.after(chave('uc-ref','ev-ref','🔥 Estilo viral: personagens ilustrados com cenário e emoção, legenda viral, medidor na tela e “Seguir” animado','1'))}}catch(e){}},1500);
+
+/* a exportação espera a IA terminar as ilustrações (com aviso do progresso) */
+if(typeof exportGo=='function'){const eg0=exportGo;exportGo=async function(){if(REF.on()&&IA.on()&&NOCLAUDE()&&iaPend().length){const t0=Date.now();while(iaPend().length&&Date.now()-t0<1200000&&Date.now()>=iaPausa&&IA.on()){try{toast('Esperando a IA ilustrar as cenas: faltam '+iaPend().length+'…')}catch(e){}await new Promise(r=>setTimeout(r,3000))}}return eg0.apply(this,arguments)}}
 window.__refOn=REF.on;window.__refCena=cena;window.__refLeg=legenda;window.__refPlano=plano;
 })();
 </script>

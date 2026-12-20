@@ -599,3 +599,22 @@ Liga sozinho na edição profissional e no 1 clique. Fica em Extras → “🔥 
 - **O que não é usado, de propósito:**
   - desenhos e filmes com direitos autorais (Simpsons, Bob Esponja, cenas de filmes) e personagens de meme de terceiros;
   - no lugar deles entram os personagens próprios, as suas mídias e imagens e vídeos de licença livre.
+
+## Voz humana e ilustrações por IA (no lugar das animações fracas e da voz robótica)
+- **Voz humana:**
+  - **Google neural do aparelho (app Android, grátis):** a mesma voz natural dos apps do Google, gerada no próprio celular pelo “Texto para fala” do Android. Passa a ser a voz padrão no app, uma vez, para quem estava numa voz offline.
+  - **ElevenLabs:** a mais humana. Cole a sua chave e, se quiser, o ID de uma voz (Extras → 🔥 Estilo viral → 🗣️ Voz humana).
+  - **OpenAI natural:** usa a chave da OpenAI de “IA própria”, ou a que você colar no campo. Narra com instrução de narrador brasileiro envolvente e pausas naturais.
+  - Com essas vozes, a frase inteira vai de uma vez, com entonação contínua, e depois o áudio é repartido entre os cortes nas pausas. O silêncio das pontas é cortado e o volume é igualado.
+  - O botão “▶ Ouvir um teste” toca a voz escolhida. No app, dá para escolher qual voz do Google usar.
+  - Sem chave ou fora do app, o editor volta sozinho para uma voz offline e avisa.
+- **Ilustrações geradas por IA:**
+  - cada cena sem foto vira uma imagem desenhada por IA, no lugar do desenho feito por código;
+  - estilos: quadrinho de meme (como os vídeos virais), foto realista de cinema, animação 3D ou documentário sombrio;
+  - os personagens são sempre descritos do mesmo jeito (o Zé de gorro e moletom, o Max de barba), com a mesma semente, para manter a continuidade;
+  - a emoção, o gesto e o cenário vêm da leitura da fala. Dentro do Claude e com “IA própria”, o diretor de cena também escreve a descrição da imagem ideal de cada trecho;
+  - geradores: OpenAI (gpt-image-1) ou Google Gemini, se estiverem em “IA própria”; senão, o Pollinations grátis, com 1 imagem a cada 45 s, ou sem limite com a chave dele;
+  - o vídeo aparece na hora com os personagens desenhados, e cada cena é trocada pela ilustração da IA assim que fica pronta;
+  - a exportação espera as ilustrações terminarem, mostrando quantas faltam;
+  - a imagem ganha câmera viva: aproximação lenta, troca de enquadramento a cada 2,4 s e “punch” no corte;
+  - dentro do Claude as imagens externas são bloqueadas, então ali ficam os personagens desenhados.
