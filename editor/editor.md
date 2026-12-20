@@ -533,3 +533,20 @@ Fica no painel **1 clique**, no item **🔁 Remodelar vídeo viral**.
 - Nesses trechos a legenda de baixo sai, porque o próprio texto animado já é a legenda.
 - As fotos reais da edição profissional ganham acabamento de cinema: vinheta e granulação.
 - Para ligar ou desligar: “🎬 Motion design profissional” no 1 clique e em Extras → edição profissional. Vem ligado. Desligado, volta às ilustrações animadas.
+
+## Ritmo calmo, narração sem cortes e estilo refinado
+- **Narração mais calma:** a velocidade padrão passou de 1 para 0,92. Quem usava a velocidade normal passa para 0,92 uma única vez; quem escolheu outra velocidade fica com a sua.
+- **Pausas mais longas:** 0,5 s entre frases e 0,24 s nas vírgulas, para a voz respirar.
+- **Cortes no ritmo da fala:** a edição profissional corta a cada 6 a 15 palavras (cerca de 3 a 5 s), sempre numa pausa natural.
+- **Sem cortes nas falas:** cada frase é narrada inteira, com entonação contínua, e o áudio é dividido nos silêncios entre as palavras.
+- **Pronúncia em português:** só para a voz, sem mudar a legenda.
+  - Siglas são soletradas (TDAH vira “tê dê agá”, DNA vira “dê ene á”) ou lidas como palavra quando dá (NASA, ONU).
+  - Símbolos e unidades saem por extenso: “%” vira “por cento”, “km” vira “quilômetros”, “R$ 50” vira “50 reais”.
+- **Estilo refinado:**
+  - frases longas aparecem em páginas de até 6 palavras, sempre em letra grande;
+  - a página entra inteira e a palavra falada acende na cor do estilo (karaokê);
+  - as fotos reais ganham a mesma legenda animada, com degradê escuro embaixo;
+  - uma barra de progresso fina fica no topo.
+- **Segurança das imagens da internet:**
+  - o Bing pesquisa com a busca segura no nível máximo;
+  - sites e palavras de conteúdo adulto ou violento são bloqueados no app e de novo no editor.
