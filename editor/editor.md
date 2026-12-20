@@ -551,3 +551,16 @@ Fica no painel **1 clique**, no item **🔁 Remodelar vídeo viral**.
   - o Bing pesquisa com a busca segura no nível máximo;
   - sites e palavras de conteúdo adulto ou violento são bloqueados no app e de novo no editor.
 - **Páginas que fecham a ideia:** as frases longas são divididas em páginas que nunca terminam em “de”, “em”, “a”, “que” e palavras assim. Quando há vírgula ou ponto, a página termina nela.
+
+## Imagens mais certeiras e destaques melhores (teste com o vídeo sobre vídeos curtos)
+- **Busca de imagens mais precisa:**
+  - ordinais saem da busca (“O quarto é o tempo” não busca mais quarto de dormir);
+  - verbos no imperativo também (“tire o celular” não traz mais pneu, que é “tire” em inglês);
+  - palavras genéricas também (“problema”, “minutos”, “sensação”…);
+  - o assunto do vídeo entra como contexto (“celular noite tela”, “sono vídeos curtos”).
+- **No Bing:** quando a busca tem duas palavras ou mais, a imagem precisa ter pelo menos duas delas na página ou no título. Redes sociais e lojas ficam de fora, porque trazem prints com a interface do app ou fotos de produto.
+- **Na busca reserva (Wikimedia e Openverse):** não usa mais traduções fracas (“camera”, “food”, “screen”…), que traziam câmeras antigas e catedrais. Imagens de animais de laboratório, diagramas e logotipos ficam de fora.
+- **Motion design:**
+  - o ano não ganha mais ponto de milhar (“2024”, e não “2.024”);
+  - o destaque evita ordinais e verbos fracos (“SONO” no lugar de “SEGUNDO”);
+  - a etiqueta do topo usa as duas palavras do assunto quando elas aparecem juntas (“VÍDEOS CURTOS”).

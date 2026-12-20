@@ -6761,9 +6761,15 @@ function natBusca(q,n,vert){q=String(q||'').trim();if(!q||!NAT())return Promise.
  NCACHE.set(k,pr);pr.then(a=>{if(!a.length)NCACHE.delete(k)});return pr}
 const NSTOP=/^(voce|isso|esse|essa|este|esta|para|porque|quando|entao|muito|mais|pelo|pela|sobre|como|ainda|depois|antes|aqui|agora|tambem|seus|suas|deles|delas|nunca|sempre|tudo|nada|cada|outro|outra|todos|todas|mesmo|onde|qual|quem|sera|seria|foram|estava|tinha|fazer|pode|podem|essas|esses|aquele|aquela|coisa|coisas)$/;
 const NVERB=/^(vive|vivem|viveu|conta|contam|contou|estuda|estudam|disse|dizem|diz|fica|ficam|ficou|existe|existem|parece|parecem|acontece|aconteceu|chegou|chegam|passou|deixa|deixou|tinham|tenho|temos|teria|estao|estavam|fazem|fizeram|vamos|vira|virou|ninguem|alguem|algum|alguma|muitos|muitas|pouco|poucos|anos|vezes|dias|tempo|forma|parte|ainda|apenas|somente|talvez|realmente|simplesmente|exatamente)$/;
-function qNat(chunk,tema){let nome=null;try{const k=window.__pKw?window.__pKw(chunk):null;if(k&&!/\d/.test(k))nome=k.toLowerCase()}catch(e){}
- const ws=String(chunk||'').toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(w=>w.length>3&&!NSTOP.test(NN(w))&&!NVERB.test(NN(w))&&!(nome&&nome.includes(w)));
+const ORD=/\b(primeir|segund|terceir|quart|quint|sext|s[eé]tim|oitav|non|d[eé]cim)[oa]s?\b/gi;
+const NIMP=/^(tire|tira|defina|troque|troca|use|usa|deixe|deixa|abra|abre|faca|coloque|evite|pare|comece|veja|olhe|rolar|role|alimenta|recebe|quer|feitos|feita|feito|acostuma|poderiam|significa|escolheu|atrasa|viram|vira|perceber|percebe|passou|deveria|retomar)$/;
+const NGEN=/^(problema|problemas|segundos|minutos|horas|semana|semanas|tempo|coisa|coisas|favor|controle|noticia|sensacao|forma|maneira|novidade|dose|pequena|pequeno|grande|dificil|perfeita|perfeitas|verdade|geral|exemplo|lugar|parte|resto|motivo|jeito|deslizada|alguns|algumas|todo|toda|qualquer)$/;
+function semOrd(t){return String(t||'').replace(ORD,' ')}
+function qNat(chunk,tema){chunk=semOrd(chunk);const tag=String(window.__proTag||'').toLowerCase();let nome=null;try{const k=window.__pKw?window.__pKw(chunk):null;if(k&&!/\d/.test(k))nome=k.toLowerCase()}catch(e){}
+ const ws=String(chunk||'').toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(w=>w.length>3&&!NSTOP.test(NN(w))&&!NVERB.test(NN(w))&&!NGEN.test(NN(w))&&!NIMP.test(NN(w))&&!(nome&&nome.includes(w)));
  const out=(nome?[nome]:[]).concat(ws).slice(0,nome?2:3);
+ /* o assunto do vídeo entra como contexto ("tela" vira "tela vídeos curtos", não pneu) */
+ if(tag&&out.length<3&&!out.some(w=>tag.includes(w)))out.push(tag);
  if(out.length<2&&tema){const t=String(tema).toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(w=>w.length>3&&!NSTOP.test(NN(w))&&!out.includes(w));if(t[0])out.push(t[0])}
  if(out.length)return out.join(' ');const b=busca(chunk,tema);return b?b.q:null}
 window.__natBusca=natBusca;window.__natOn=NAT;window.__natQ=qNat;
@@ -6776,8 +6782,9 @@ function enquadra(img,W,H){const iw=img.naturalWidth||img.width,ih=img.naturalHe
  let s=W/iw;if(ih*s>H*.72)s=H*.72/ih;if(iw*s>W)s=W/iw;const w=iw*s,h=ih*s,x=(W-w)/2,y=(H-h)*.42;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=30;g.drawImage(img,x,y,w,h);g.shadowBlur=0;return k}
 async function fotoPara(chunk,tema,W,H,usadas){if(!(await redeOk()))return null;
  if(NAT()){/* só pesquisa quando a fala tem um assunto concreto (nome próprio ou objeto); frase sem assunto fica com a ilustração, para não entrar foto aleatória */
-  const b0=busca(chunk,tema);let nome=null;try{const k=window.__pKw?window.__pKw(chunk):null;if(k&&!/\d/.test(k))nome=k}catch(e){}
-  if(nome||(b0&&!b0.tema)){const pt=qNat(chunk,tema),en=b0&&!b0.nome?b0.q:'';const q=pt+(en?'||'+en:'');const L=await natBusca(q,3,H>W);for(const x of L){if(!x||!x.d||usadas.has(x.u))continue;try{const img=await carrega(x.d);usadas.add(x.u);return{im:enquadra(img,W,H),cred:x.cred||'imagem da internet',q:pt,nat:1}}catch(e){}}}
+  const b0=busca(semOrd(chunk),tema);let nome=null;try{const k=window.__pKw?window.__pKw(chunk):null;if(k&&!/\d/.test(k))nome=k}catch(e){}
+  const FRACO=/^(camera|food|research|chart|people|man|woman|men|women|money|screen|light|time|night|bed)$/;/* traduções fracas: trazem foto fora do assunto */
+  if(nome||(b0&&!b0.tema&&!FRACO.test(b0.q))){const pt=qNat(chunk,tema),en=b0&&!b0.nome&&!FRACO.test(b0.q)?b0.q:'';const q=pt+(en?'||'+en:'');const L=await natBusca(q,3,H>W);for(const x of L){if(!x||!x.d||usadas.has(x.u))continue;try{const img=await carrega(x.d);usadas.add(x.u);return{im:enquadra(img,W,H),cred:x.cred||'imagem da internet',q:pt,nat:1}}catch(e){}}}
   return null}
  const b=busca(chunk,tema);if(!b)return null;
  const L=await lista(b.q);for(const x of L){if(usadas.has(x.u))continue;try{const img=await carrega(x.u);usadas.add(x.u);return{im:enquadra(img,W,H),cred:x.cred,q:b.q}}catch(e){}}return null}
@@ -6805,7 +6812,11 @@ function cartaoSeguir(W,H,nome,cor){const k=document.createElement('canvas');k.w
    cl: clipes de imagem com fala; P: cenas; op: {W,H,es,tema,sg,say,cta,fotos} */
 async function proCortar(cl,P,op){op=op||{};const W=op.W||720,H=op.H||1280,es=op.es||'dyn',tema=op.tema||'',sg=op.sg,say=op.say||(()=>{}),creds=[];
  const usadas=new Set(),usM=new Set();await bLoad();const fotosOn=op.fotos!==false&&PRO.fotos();
- const TAG=(()=>{const f=new Map();for(const c of cl)for(const w0 of String(c.nar||'').split(/\s+/)){const w=w0.replace(/[^\p{L}\p{N}]/gu,'');if(w.length<5)continue;const k=NN(w);if(/^(quando|porque|ainda|sobre|entre|muito|muita|todos|todas|depois|antes|agora|tambem|nossa|nosso|outra|outro|sempre|nunca|tempo|forma|parte|coisa|pessoas|existe|fazer|vezes)$/.test(k))continue;f.set(k,[(f.get(k)||[0])[0]+1,w])}let b=null;for(const v of f.values())if(!b||v[0]>b[0])b=v;return b&&b[0]>=3?b[1]:''})();
+ const TAG=(()=>{const f=new Map();for(const c of cl)for(const w0 of String(c.nar||'').split(/\s+/)){const w=w0.replace(/[^\p{L}\p{N}]/gu,'');if(w.length<5)continue;const k=NN(w);if(/^(quando|porque|ainda|sobre|entre|muito|muita|todos|todas|depois|antes|agora|tambem|nossa|nosso|outra|outro|sempre|nunca|tempo|forma|parte|coisa|pessoas|existe|fazer|vezes)$/.test(k))continue;f.set(k,[(f.get(k)||[0])[0]+1,w])}let b=null;for(const v of f.values())if(!b||v[0]>b[0])b=v;if(!(b&&b[0]>=3))return'';/* par de palavras quando o assunto tem duas ("vídeos curtos") */
+  const txt=cl.map(c=>String(c.nar||'')).join(' ').replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(Boolean),k0=NN(b[1]),nx=new Map();
+  for(let q=0;q<txt.length-1;q++)if(NN(txt[q])===k0){const w=txt[q+1];if(w.length>=4)nx.set(NN(w),[(nx.get(NN(w))||[0])[0]+1,w])}
+  let bn=null;for(const v of nx.values())if(!bn||v[0]>bn[0])bn=v;return bn&&bn[0]>=2?b[1]+' '+bn[1]:b[1]})();
+ window.__proTag=TAG;
  const MOS=['zi','zo','pl','pr','zi','zo'],out=[];let gi=0,nF=0,nB=0,nI=0;const total=cl.reduce((a,c)=>a+(c.im&&c.nar?partes(c.nar).length:1),0);
  for(let i=0;i<cl.length;i++){const c=cl[i];if(sg&&sg.aborted)throw'parado';
   if(!c.im||!String(c.nar||'').trim()){out.push(c);gi++;continue}
@@ -6960,9 +6971,10 @@ const PAL={dyn:['#ffcf3a','#ff5a5f'],cin:['#e8c27a','#7aa7e8'],doc:['#d9b85a','#
 const BGS=[['#0b1020','#1b2440'],['#120c1c','#2b1838'],['#08151a','#123038'],['#160d0a','#36201a'],['#0d0d12','#24242e']];
 /* palavra de destaque: número com unidade, nome próprio, ou a palavra de conteúdo mais longa */
 function destaque(t){try{const k=window.__pKw&&window.__pKw(t);if(k)return k}catch(e){}
- const ws=String(t).split(/\s+/).map(w=>w.replace(/[^\p{L}\p{N}%-]/gu,'')).filter(w=>w.length>3&&!STOP.test(NN(w)));
+ const GEN=/^(primeiro|primeira|segundo|segunda|terceiro|terceira|quarto|quarta|quinto|quinta|problema|problemas|coisa|coisas|forma|maneira|pequena|pequeno|grande|tempo|verdade|favor|controle|sensacao|alguns|algumas|quando|percebe|deveria|poderiam|estar|ficando|significa|acostuma|deixa|deixe|prender|recebe|achar|alguns|termo)$/;
+ const ws=String(t).split(/\s+/).map(w=>w.replace(/[^\p{L}\p{N}%-]/gu,'')).filter(w=>w.length>3&&!STOP.test(NN(w))&&!GEN.test(NN(w)));
  if(!ws.length)return'';return ws.sort((a,b)=>b.length-a.length)[0].toUpperCase()}
-function numero(t){const m=String(t).match(/(\d[\d.,]*)\s*(%|mil|milhões|milhoes|bilhões|bilhoes|anos|horas|minutos|segundos|metros|km|quilos|kg|vezes)?/i);if(!m)return null;const v=parseFloat(m[1].replace(/\.(?=\d{3})/g,'').replace(',','.'));if(!isFinite(v))return null;return{v,txt:m[1],u:(m[2]||'').toUpperCase(),ano:/^(1[0-9]|20)\d\d$/.test(m[1])}}
+function numero(t){const m0=String(t).match(/(\d[\d.,]*)\s*(%|mil|milhões|milhoes|bilhões|bilhoes|anos|horas|minutos|segundos|metros|km|quilos|kg|vezes)?/i);const m=m0&&[m0[0],m0[1].replace(/[.,]+$/,''),m0[2]];if(!m)return null;if(!m)return null;const v=parseFloat(m[1].replace(/\.(?=\d{3})/g,'').replace(',','.'));if(!isFinite(v))return null;return{v,txt:m[1],u:(m[2]||'').toUpperCase(),ano:/^(1[0-9]|20)\d\d$/.test(m[1])}}
 /* ruído (granulação) pré-gerado */
 let GR=null;function grao(){if(GR)return GR;GR=[0,1,2].map(()=>{const k=document.createElement('canvas');k.width=k.height=256;const g=k.getContext('2d'),d=g.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);return k});return GR}
 const VIG=new Map();function vinheta(W,H,f){const k=W+'x'+H+'x'+f;if(VIG.has(k))return VIG.get(k);const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),r=g.createRadialGradient(W/2,H*.46,Math.min(W,H)*.25,W/2,H/2,Math.hypot(W,H)*.6);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,'rgba(0,0,0,'+f+')');g.fillStyle=r;g.fillRect(0,0,W,H);VIG.set(k,c);return c}
