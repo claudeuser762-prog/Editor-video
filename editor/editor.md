@@ -1,0 +1,518 @@
+# Editor de vídeo
+Arquivo: `editor.html` (único, para celular, no navegador).
+
+## Funções
+- Importar clipes, cortar, velocidade, filtros, volume, texto, proporção e cortar silêncios.
+- Auto análise e exportação em MP4 ou WebM (gravada em tempo real: mantenha a tela ligada).
+- Aba Canal: modelos por nicho, ideias, capa, pacote de publicação, narração, lotes e séries.
+- Assistente em português: comandos no aparelho e, com o Claude ligado, pedidos livres.
+
+## Assistente
+- `iaParse`: comandos entendidos sem IA.
+- `iaPrompt`: instruções enviadas à IA, com o padrão profissional e o guia de ofício.
+- `iaClean` e `iaExec`: validam e executam só as ações da lista (`iaCat`).
+- Não há treinamento de modelo: o comportamento vem dessas instruções e das preferências do usuário.
+
+## Para continuar em outro lugar
+- Recursos com IA e downloads dependem de `window.claude` (claude.ai publicado). Fora dele, troque por outro provedor e outra forma de baixar; teste a exportação.
+- O código também pede `tts` e `mcp` (GitHub), que não estão ativos no link atual.
+
+## Marca e acabamento
+- Aba Marca (`localStorage ev-marca`): logo enviado ou criado pela IA (SVG), @ do canal, barra de progresso, abertura com o título, botão “Inscreva-se” aos 30%, tela final. Desenhado sobre `draw()`, então vale para a prévia, a exportação e a Central. Prontos: Canal dark, Shorts, Completo, Só marca. Assistente: ação `marca`.
+- Atalhos de teclado: espaço, ←/→ (Shift 5 s), [ ], S, Delete, Ctrl+Z, Ctrl+Shift+Z, E, M, ?.
+
+## IA
+- Nível da IA na aba Mais (`localStorage ev-tier`, `window.__evTier`): todas as chamadas que usavam `default` seguem o nível; Assistente usa `complex` quando “Máxima”. Ação `nivel_ia`.
+- Comando por voz no Assistente (`dictation`): botão “🎤 Falar”; ao parar, envia.
+- Lote da Agência com `auto:{exportar,tier}` liga a exportação automática e o nível.
+
+## Voz de IA no arquivo (estilo CapCut)
+- Aba Voz, bloco “Voz de IA”: vozes para escolher (Dora, Alex, Santa, Faber, Cadu em português; Heart e Michael em inglês; Dora e Alex em espanhol), amostra, velocidade, “Gerar a narração das cenas”, “Baixar a narração (.wav)” e “Texto para fala”.
+- Roda no aparelho: onnxruntime-web (`voz/ort.wasm.bundle.min.mjs` + `.wasm`), fonemas com eSpeak NG (`voz/piper_phonemize.*`), modelos Kokoro-82M q8 (`voz/kokoro-0..2.bin`, vozes em `voz/k/*.bin`) e Piper (`voz/faber-*.bin`, `voz/cadu-*.bin`); `voz/mapa.json` liga os fonemas aos dois modelos. Baixados na 1ª vez e guardados no IndexedDB `evvoz1`.
+- A fala de cada cena vira áudio; as cenas de imagem passam a durar o tempo da fala; o resultado vira a narração (`vo`) que entra no arquivo, com a música baixando.
+- Automático (`localStorage ev-vozia.auto`): gera antes de exportar e em cada vídeo da Central. O pacote da Agência pode trazer `voz:{id,vel,auto}`. Assistente: ação `voz_ia`.
+- Licenças: Kokoro (Apache-2.0), onnxruntime-web e piper-wasm (MIT), vozes Piper conforme o cartão de cada modelo.
+
+## Integração com a Agência
+- O pacote pode trazer `marca:{handle,nome}` (o @ do molde) e o editor guarda na aba Marca.
+- Embutido na Agência, lê `embed.input()`: `{v:1,id,titulo,roteiro,estilo,visual,cores,fo,imagens,contexto}` abre o Criar do zero preenchido; `{v:1,lote:[...]}` põe os vídeos na fila da Central (campos `vi`, `pa`, `ag` da produção).
+- Avisa com `embed.emit({t:'montado'|'exportado',id})`.
+- Central: “Exportar todos os prontos” e “Exportar sozinho cada vídeo que a Central terminar” (`localStorage evcen-exauto`); abre cada produção pronta, exporta, salva com `downloads` e marca `ex`. O Assistente tem a ação `exportar_todos` (com `opcoes.automatico`).
+
+## Pendências
+Camada de provedores intercambiáveis (LLM, voz, download) e render na nuvem.
+
+## ⚡ 1 clique (aba nova, a primeira)
+- 20 tipos de vídeo prontos (`window.__TIPOS`), cada um com formato, duração, ritmo (estilo) e voz de IA próprios. Tema opcional: vazio = o Claude escolhe temas fortes (sem repetir os já feitos).
+- Opções: quantidade (1–10), formato, duração e voz (ou "do tipo"). "🎲 Surpreenda-me" sorteia o tipo.
+- Um clique: liga a exportação automática, a voz de IA automática, a retomada após falhas e todas as etapas de melhoria; enfileira na Central (`cenEnq` com `cx` do tipo, `pr.uc`, `pr.vz`) → roteiro, cenas, ilustrações, ritmo/retenção → a exportação automática abre cada produção, troca para a voz daquela produção, narra, exporta e baixa.
+- Automações no painel: exportar e baixar sozinho, narrar sozinho, retomar sozinho, auto análise, "Ligar todas as automações" e **Piloto agendado** (tipo, a cada 1–24 h, até 1–10 por dia, com o app aberto; `localStorage ev-1c-ag`).
+- Assistente: `um_clique` (tipo, tema, quantidade), `automatizar_tudo`, `piloto_agendado`.
+
+## Imagens de acordo com a fala (correção)
+- Antes: em vídeos longos só 24 cenas (48 no modo rápido) eram ilustradas e as outras repetiam a ilustração mais próxima; o pedido ao Claude aceitava formas abstratas. Agora `ilCap` = 400 (toda cena tem a própria imagem).
+- `svgPrompt` pede o assunto concreto da fala desenhado de forma literal e reconhecível (forma, proporções, cores reais, cenário, números mostrados com objetos) e proíbe formas abstratas; recebe o assunto do vídeo (`X.tema`).
+- `ilUma`: ilustrações usam no mínimo o nível padrão do Claude; tenta de novo se o desenho vier inválido; com a conferência ligada (`localStorage ev-ilchk`, padrão ligado; chave no painel 1 clique) o Claude olha a imagem pronta e, se ela não mostrar o que a fala diz, a refaz com o motivo (até 3 tentativas).
+- O campo `imagem` do plano de cenas pede o assunto citado na fala fazendo a ação dita.
+- Limites aumentados: 1 clique até 50 vídeos por vez, piloto a cada 30 min e "sem limite por dia", lotes da agência até 50.
+
+## Música automática (correção do vídeo mudo)
+- Antes, só os vídeos feitos com um canal da aba Canal ganhavam trilha; os do 1 clique e os lotes da agência saíam mudos quando a voz não era gerada.
+- `window.__musAuto(estilo)`: se o vídeo não tem áudio próprio (só cenas de imagem) e não tem trilha, compõe a música no estilo do vídeo (`auGo('musica')`) antes de exportar. Roda na exportação manual e na automática da Central. Chave no painel 1 clique (`localStorage ev-musauto`, padrão ligado).
+
+## Narração ligada por padrão
+- A voz de IA automática (`ev-vozia.auto`) agora vem ligada para todos, inclusive quem já tinha a configuração salva antes (marca `am`). Toda exportação (manual, Central, 1 clique, lote da agência) narra com a voz escolhida, a menos que a pessoa desligue na aba Voz.
+- Testado com servidor local: Faber (Piper) e Dora/Alex/Santa (Kokoro) geram fala inteligível; transcrição automática dos vídeos de amostra bate com o roteiro.
+
+## Vozes por personagem (roteiro com diálogo)
+- O plano de cenas traz `quem` (narrador ou nome do personagem), `genero`, `radio` e `pausa`; indicações de câmera e som do roteiro ("A câmera se afasta", "O rádio chia", "Silêncio") não são faladas: viram imagem ou pausa. Os campos são salvos no projeto (`pjData`) e lidos por `normPlan`.
+- Na narração (`narrar`): o narrador usa a voz escolhida; `elenco()` dá a cada personagem outra voz do mesmo idioma e gênero; as vozes são geradas em grupos (uma sessão de modelo por vez) e reamostradas para 24 kHz; falas por rádio/telefone recebem `radioFx` (faixa de 280–3800 Hz, leve saturação e chiado) e a `pausa` vira silêncio (com chiado se for rádio) antes da fala.
+- Chave na aba Voz: "Uma voz para cada personagem" (`ev-vozia.pers`, padrão ligado).
+- `frases()`: frase de 1 ou 2 palavras é juntada à seguinte (sozinha a voz pronunciava mal).
+
+## Modo diretor (1 clique com acabamento profissional)
+
+- **Roteiro de nível profissional:** quando o vídeo nasce de um tema, a primeira fala prende em até 3 segundos, a cada quinto do vídeo surge uma virada ou revelação e o final responde ao gancho.
+- **Direção de arte:** antes de ilustrar, o Claude lê o roteiro inteiro e define a aparência fixa dos personagens, lugares e objetos que se repetem, a paleta do vídeo, a luz e o enquadramento de cada cena (plano geral, close, detalhe…). Cada ilustração recebe essas regras, para o vídeo parecer um filme só.
+- **Correção:** as ilustrações da linha de produção agora leem as cenas da própria produção (antes liam as do projeto aberto na tela e perdiam a descrição da imagem de cada cena).
+- **Pacote de publicação:** junto com cada vídeo exportado sozinho são baixados a capa (miniatura com a cena mais forte e texto grande) e um .txt com título, descrição, hashtags e tags. Opção na aba ⚡ 1 clique. Vale também para os vídeos enviados pela Agência.
+
+## Interface do 1 clique e da aba Voz
+
+- Faixa com as etapas do clique: Roteiro → Direção de arte → Imagens → Vozes → Música → Vídeo → Capa e texto.
+- Tipos em cartões compactos: os 8 mais usados à mostra e "Ver todos os 22 tipos".
+- Opções com nome (Quantidade, Formato, Duração, Voz) em grade; "Do tipo" quando a escolha fica com o tipo.
+- Lista "Seus vídeos de 1 clique" com a etapa atual (ex.: desenhando as imagens, 7 de 17) e barra de progresso.
+- Aba Voz: vozes agrupadas por idioma, Português (Brasil) primeiro.
+
+## Modo sem créditos
+
+Liga em **1 clique → 💸 Modo sem créditos**. Com ele ligado, o editor não faz nenhum pedido ao Claude:
+
+- **Roteiro**: o texto colado é o roteiro. O app lê no aparelho os nomes de personagem (`NOME:`), as falas com travessão, as rubricas (pausas) e as falas por rádio ou telefone. A primeira linha curta vira o título. Vários roteiros separados por uma linha `---` viram vários vídeos.
+- **Imagens**: um ilustrador local desenha cada cena pelo que é falado (cenário, hora, clima, cerca de 60 assuntos, personagem que fala em primeiro plano).
+- **Vozes, música, edição, exportação**: já eram locais.
+- **Capa e texto de publicação**: título, descrição, hashtags (inclusive nomes próprios) e tags tirados do roteiro.
+- O tipo de vídeo, no Automático, é escolhido por palavras do texto.
+
+Limites: sem o Claude o app não inventa a história a partir de um tema, e as ilustrações são mais simples. A criação de ideias, a melhoria das falas e a direção de arte ficam desligadas nesse modo.
+
+### Gerador de roteiros no aparelho (sem limite)
+
+No Modo sem créditos não é mais preciso colar roteiro. Escreva só um tema, deixe vazio ou toque em Surpresa, e escolha a quantidade (até 50): o gerador do aparelho escreve cada roteiro sem o Claude.
+- Histórias (terror, mistério, drama, história/conto): 8 cenários (navio, farol, estrada, hospital, escola, prédio, avião, floresta), personagens com nome e voz própria, falas por rádio, pausas de suspense, uma reviravolta e um final que fecha o gancho. A ficção não é apresentada como caso real.
+- Curiosidades, top 5, ciência, viagem, esportes, games e documentário: banco de fatos revisados em 11 assuntos.
+- Receitas, tutoriais, finanças, biografias, motivacional, fé, infantil e review: bancos próprios.
+- Vídeos do mesmo lote saem diferentes entre si, e a criação agendada também funciona sem créditos.
+Limite honesto: o gerador combina partes prontas, então os roteiros são mais simples e repetem estruturas; notícias atuais e fatos fora do banco precisam do Claude.
+
+## Clipes animados pela fala
+
+Toda cena feita pela linha de produção (1 clique, Central e vídeos vindos da Agência) vira um clipe animado, desenhado quadro a quadro no aparelho, sem gastar créditos:
+- Camadas com profundidade: fundo, assunto principal, assunto secundário e personagem se movem em velocidades diferentes junto com o zoom ou a panorâmica.
+- Cada assunto tem o seu movimento (navio balança, sino toca, fantasma flutua, peixe nada, coração bate, chama tremula, planeta orbita, ondas de rádio saem de quem fala pelo rádio, farol com facho girando).
+- Os verbos da fala comandam a ação: afundar, cair, girar, explodir ou bater (câmera treme), acender, apagar, passar, subir, sumir.
+- Clima animado: chuva, neve, neblina passando, ondas brilhando, estrelas piscando, relâmpagos e poeira.
+- Efeitos sonoros automáticos onde a fala pede (sino, impacto na reviravolta, batida de coração).
+- Com ilustrações do Claude, o clipe usa a imagem com câmera, clima e vinheta animados.
+Interruptores em 1 clique → Automações: "Clipes animados" e "Efeitos sonoros automáticos".
+
+## Equipe de IAs (uma IA para cada função)
+
+Em **1 clique → 🤖 Equipe de IAs**, cada função tem a sua IA: Roteirista, Revisor de falas, Diretor de arte, Ilustrador, Conferente de imagens, Pauteiro, Estrategista de publicação, Organizador de mídia, Analista de referências, Tradutor, Assistente e Designer de marca.
+- Opções por função: Automática (segue o nível geral), Claude rápida, Claude padrão, Claude máxima e, onde existe, No aparelho (grátis). ★ marca a recomendada.
+- Perfis prontos: Econômica, Equilibrada, Máxima qualidade e Sem créditos.
+- No aparelho: o Roteirista usa o gerador local, o Ilustrador usa o ilustrador e o animador locais, o Estrategista tira título, capa e hashtags do roteiro; Revisor, Diretor de arte e Conferente pulam a etapa.
+- IAs que já rodam no aparelho: vozes neurais Kokoro e Piper, animador de clipes, compositor de trilhas, gerador de roteiros e capista.
+
+## Remodelar vídeo viral (sem plágio)
+
+Fica no painel **1 clique**, no item **🔁 Remodelar vídeo viral**.
+
+1. Cole a transcrição ou o roteiro do vídeo que viralizou. No YouTube: “…mais” → “Mostrar transcrição”.
+2. Se quiser, informe o título do original (para não repetir) e um novo tema.
+3. Escolha o grau: **leve** (mesmo assunto, ângulo novo), **médio** (assunto vizinho) ou **forte** (só a fórmula). Escolha também a quantidade (1 a 5) e a duração.
+4. **Só estudar a fórmula** mostra o "DNA" do viral: tipo de gancho, ordem das partes, ritmo, técnicas de retenção, padrão do título e o que não pode ser reaproveitado.
+5. **Remodelar e criar** escreve vídeos novos com essa fórmula e coloca na linha de produção.
+
+**Originalidade**
+- Com o Claude, cada roteiro é comparado com o original quando fica pronto. Os trechos parecidos são reescritos.
+- No Modo sem créditos (ou com o Remodelador em "No aparelho"), a fórmula é medida no aparelho e o gerador local escreve o roteiro. O medidor de sequências de 5 palavras dá a nota, e uma versão parecida é trocada por outra.
+
+**Limites**
+- O editor não baixa vídeos nem transcrições do YouTube: o navegador bloqueia.
+- Para buscar os virais de um canal, use a Caçada da Agência.
+
+## Animações pela fala: versão profissional
+
+**Sincronia com a narração**
+- Cada movimento começa no instante em que a palavra é dita: o navio afunda em "afundou", a carta cai em "caiu" e o dinheiro cresce em "cresceu".
+- Assuntos secundários entram em cena quando são falados, com impulso e assentamento.
+
+**Novas ações**
+- Aparece/surgiu: o assunto entra com impulso.
+- Cresce/aumentou: o assunto ganha escala.
+- Sumiu: agora também vale para fogo, vela, lâmpada, estrela e lua.
+- Afundar, subir e apagar seguem o momento da fala.
+
+**Explosão**
+- Clarão, onda de choque, faíscas com rastro e fumaça.
+- A câmera dá um tranco com zoom no instante da palavra.
+- O fogo ganha brasas subindo.
+
+**Câmera de cinema**
+- A aproximação mira o assunto principal.
+- Há profundidade de campo: o fundo desfoca aos poucos enquanto o assunto fica nítido.
+- Os objetos que flutuam, caem ou quicam têm sombra de contato.
+
+**Acabamento**
+- Correção de cor (azul-petróleo e laranja à noite, dourado de dia).
+- Raios de sol nos dias abertos, granulação de filme e vinheta.
+
+**Enquadramento**
+- O contorno real de cada desenho é medido, para nada sair cortado na borda.
+
+**Escolha de assuntos**
+- "Minutos depois" e "três da manhã" não viram mais um relógio. Ações também valem para assuntos secundários (ex.: o barco ao lado afunda).
+
+## Personagens animados e legendas dinâmicas
+
+**Personagens**
+- Quem fala na cena agora é um personagem desenhado e animado, no lugar da silhueta.
+- O rosto pisca, e o olhar passeia pela cena.
+- A boca abre e fecha no ritmo da fala, e a cabeça acompanha a fala.
+- Os braços fazem gestos nas ênfases.
+- **Expressões pela fala:**
+  - medo ("socorro", "cuidado"): olhos arregalados, boca em O e mãos para cima;
+  - tristeza ("morreu", "sozinho"): sobrancelhas caídas e boca para baixo;
+  - alegria ("consegui", "vencemos"): sorriso e aceno;
+  - dúvida (pergunta): cabeça inclinada.
+- Quem fala pelo rádio segura o rádio perto da boca.
+- O mesmo personagem tem sempre a mesma pele, cabelo e roupa em todas as cenas. À noite as cores escurecem e ganham luz de recorte.
+
+**Enquadramento**
+- A aproximação da câmera para antes de cortar o assunto principal.
+
+**Escolha do assunto**
+- Palavras que só lembram um símbolo ficam atrás do objeto concreto da frase. Em "o vigia viu uma carta", aparece a carta, não um olho.
+
+**Legendas animadas** (Automações: "Legendas animadas", ligada por padrão)
+- A frase inteira aparece em blocos curtos, e cada palavra acende em amarelo quando é falada.
+- No formato vertical o estilo é "pop"; no horizontal, "karaokê".
+
+## Sincronia pela voz real, boca por sílaba e figurinos
+
+**Voz medida**
+- Ao gerar a narração, o editor mede a voz de cada cena: o volume a 30 quadros por segundo e os trechos falados, com as pausas.
+- Legendas, animações (afundar, cair, explodir, entrar em cena) e a boca dos personagens seguem esses tempos reais, e não mais uma estimativa.
+
+**Boca por sílaba**
+- A abertura da boca segue o volume real da voz.
+- A forma segue a vogal da sílaba que está sendo dita: "a" aberta, "e"/"i" larga com dentes, "o" redonda, "u" pequena e "m/b/p" fechada.
+
+**Figurinos pelo nome do personagem**
+- Capitão ou marinheiro: quepe e dragonas.
+- Médico: jaleco e estetoscópio.
+- Detetive: chapéu e sobretudo.
+- Policial: boné e botões dourados.
+- Vigia ou guarda: boné e colete.
+- Padre: colarinho.
+- Chef: touca.
+- Cientista ou professor: jaleco.
+- Criança: menor.
+- Avô ou avó: cabelo grisalho.
+- Os penteados variam: liso, cacheado, coque e volumoso.
+
+**Voz sem rosto**
+- "Voz", "uma voz" ou "desconhecido" pelo rádio mostra o rádio, e não uma pessoa.
+
+## Estilo CapCut: camadas, efeitos, transformar e projetos
+
+**Aba Camadas (grupo Editar)**
+- Você pode pôr textos e figurinhas por cima do vídeo, cada um com começo e fim próprios.
+- Para mover uma camada, arraste-a na prévia. Também há controles de tamanho, giro, opacidade e posição.
+- Textos:
+  - 6 fontes;
+  - 7 estilos: contorno, caixa, sombra, neon, degradê, tarja e limpo;
+  - 2 cores.
+- Animação:
+  - entrada: aparecer, subir, zoom, pop, máquina de escrever, deslizar ou quicar;
+  - saída: sumir, descer ou encolher;
+  - repetição: pulsar, balançar, girar, flutuar ou piscar.
+- Modelos prontos: título impacto, nome (lower third), citação, neon, destaque, inscreva-se, contagem 3‑2‑1 e degradê.
+- Figurinhas: 40 emojis e 6 formas para destacar (seta, círculo, moldura, sublinhado, balão de fala e faixa).
+- Cada camada pode ser duplicada, trazida para a frente ou excluída.
+- As camadas são salvas no projeto (`camadas` em `pjData`/`pjLoad`).
+
+**Aba Efeitos (do clipe selecionado)**
+- 20 efeitos com controle de intensidade:
+  - movimento e distorção: tremor, glitch, VHS, separar cores, zoom pulsante, pixelado e espelho;
+  - luz e cor: flash na entrada, desfoque na entrada, luz vazada, brilho, cor → P&B e filme antigo;
+  - enquadramento: faixas de cinema;
+  - partículas: neve, chuva, brilhos, confete e corações.
+- Ajustes: temperatura, vinheta, granulado, nitidez e desfoque.
+- Transformar: zoom, posição, rotação, girar 90°, espelhar, virar e fundo desfocado.
+- **Quadro-chave:** anima o enquadramento do início ao fim do clipe. Prontos: zoom lento, afastar, panorâmica e giro suave.
+- Entrada e saída da imagem: do preto e ao preto. Nos clipes de vídeo, o som também pode entrar e sair aos poucos.
+- Atalhos: aplicar em todos, efeitos variados e copiar tudo deste clipe para todos.
+- Tudo fica em `c.ce` e entra na exportação. O código fica em `window.__tfB` (antes do clipe) e `window.__efA` (depois do clipe, antes da legenda).
+
+**Aba Projetos (grupo Criar)**
+- Rascunhos ficam no aparelho (IndexedDB `evproj1`), com vídeos, fotos, camadas e efeitos.
+- O app salva sozinho a cada 15 s (`ev-pjauto`). Também é possível salvar agora, criar um projeto novo, abrir, duplicar, renomear e apagar.
+- Não há limite de projetos além do espaço do aparelho.
+
+## App independente e sem limites (aba Mais)
+
+- **IA própria:** Claude (padrão aqui), OpenAI, Claude por API, Gemini, Groq, OpenRouter, DeepSeek, outro serviço compatível com OpenAI, ou Ollama/LM Studio grátis no computador.
+  - A chave fica só no aparelho.
+  - O botão "Testar a IA" confere se a configuração funciona.
+  - Sem IA nenhuma, o Modo sem créditos faz tudo.
+- **Baixar o app:** há duas versões.
+  - App leve: 1 arquivo HTML.
+  - App completo e instalável: .zip com as vozes. Os pacotes de vozes Kokoro, Faber e Cadu se baixam à parte.
+  - As duas rodam em qualquer navegador, sem o Claude.
+- **Armazenamento:** mostra o espaço usado e tem o botão "Proteger meus dados", para o navegador não apagar os projetos.
+
+## Legenda automática pelo áudio (Whisper no aparelho)
+
+- Fica na aba Camadas, em "🎙 Legenda automática pelo áudio". O app ouve a fala dos clipes de vídeo, ou da narração importada na aba Voz, e cria legendas sincronizadas como camadas (`auto:1`). Depois de criadas, elas podem ser editadas, movidas na linha do tempo e apagadas de uma vez.
+- Opções:
+  - idioma: detectar sozinho, português, inglês, espanhol, francês, italiano, alemão ou japonês;
+  - 5 estilos;
+  - 2 a 10 palavras por vez, ou a frase inteira;
+  - posição e letras maiúsculas.
+- Configuração guardada em `ev-legauto`.
+- Modelo: Whisper base (OpenAI, licença MIT), em ONNX quantizado, rodando no onnxruntime-web que o app já tem.
+  - Arquivos: `voz/whisper-enc.wav` e `voz/whisper-dec-0/1.wav`, que são o modelo com um cabeçalho WAV de 44 bytes, mais `voz/whisper-vocab.json`.
+  - Na 1ª vez baixa ~77 MB e guarda no IndexedDB `evwh1`.
+- Processo: espectrograma log-mel (80 bandas, janelas de 30 s), decodificação gulosa com marcas de tempo e divisão do texto em blocos pelo tamanho das palavras.
+- Teste: 48 s de narração em português viraram 31 legendas em ~16 s, sem créditos.
+- O pacote "Legenda automática" pode ser baixado junto com o app completo (aba Mais → App independente).
+
+## Clipe ao contrário (aba Efeitos)
+
+- O botão "⏪ Inverter clipe" funciona em clipes de vídeo de até 60 s. Inverte a imagem e o som e pode ser desfeito.
+- Como funciona: o app lê os quadros de trás para frente (24–30 fps, até 1280 px), inverte o áudio e grava um vídeo novo com MediaRecorder. Leva mais ou menos o tempo do clipe.
+
+## Linha do tempo com trilhas (aba Camadas)
+
+- Trilhas:
+  - 🎬 clipes, com miniaturas;
+  - 🔤 camadas, divididas em faixas quando se sobrepõem;
+  - 🎵 música e 🎙 narração.
+- Uma linha vermelha marca o ponto que está tocando.
+- O que dá para fazer:
+  - arrastar um texto ou figurinha para mudar quando aparece;
+  - arrastar as pontas para mudar a duração;
+  - arrastar um clipe para trocar a ordem;
+  - tocar para ir até aquele ponto;
+  - aproximar ou afastar com ＋/－ (`ev-tlz`).
+
+## Vozes Piper compactadas
+
+- Faber e Cadu agora usam pesos int8 por canal: `DequantizeLinear` antes de cada Conv, com o cálculo continuando em fp32.
+- Cada voz caiu de 63 MB para 17 MB. Os arquivos mantêm os mesmos nomes `voz/faber-0/1.wav` e `voz/cadu-0/1.wav`.
+- Teste: transcrição da fala e espectro iguais aos do modelo original. A diferença média do espectro log-mel ficou ≤ 0,02.
+- Motivo: abrir espaço para o modelo de legendas sem passar do limite de 256 MB por versão.
+- Os originais estão guardados fora do app.
+
+## Tela inicial
+
+- Ao abrir o app sem clipes aparece uma tela inicial, no estilo do CapCut. Ela é uma camada fixa (`#hmw`) que fica por cima do editor.
+- O que ela mostra:
+  - um botão grande "＋ Novo projeto";
+  - atalhos para Legenda automática, Remover fundo, Inverter vídeo, Vídeo em 1 clique e Criar com IA;
+  - a grade de modelos de vídeo;
+  - os projetos recentes, salvos no aparelho, com miniatura, duração e data. Tocar em um projeto abre ele.
+- Qualquer botão dela fecha a tela e segue para o editor. "Ir para o editor ✕" fecha sem fazer nada.
+- O botão 🏠 no topo do editor volta para a tela inicial.
+- A tela também fecha sozinha quando chega um comando da agência (`message`) ou quando uma aba é aberta pelo app.
+
+## Remover fundo (pessoa, sem tela verde)
+
+- Fica em Efeitos → "✂️ Remover fundo". Usa o modelo MODNet, com pesos int8 e dequantização Cast+Mul, guardado em `voz/modnet.wav` (9 MB, cache no IndexedDB `evwh1`, chave `mn1`). Tudo roda no aparelho.
+- Foto: recorta em cerca de 1 s.
+- Vídeo: recorta 12 quadros por segundo; 3 s de vídeo levam cerca de 15 s.
+- A máscara fica em `c.mk`. Ela não é salva no rascunho, então depois de reabrir o projeto é preciso recortar de novo.
+- Opções de fundo:
+  - desfocado;
+  - cor;
+  - imagem própria;
+  - preto;
+  - contorno colorido opcional.
+- Também dá para parar o recorte no meio ou desfazer.
+
+## Curvas de velocidade
+
+- Ficam em Efeitos → "🎢 Curva de velocidade". Valem só para clipes de vídeo.
+- Curvas prontas:
+  - Montagem;
+  - Herói;
+  - Bala;
+  - Salto;
+  - Flash de entrada;
+  - Flash de saída;
+  - Câmera lenta no fim;
+  - Personalizada (5 pontos de 0,1× a 5×).
+- A duração do clipe é recalculada pela curva, e a velocidade muda a cada quadro, tanto na prévia quanto na exportação. Fica salva em `ce.vc`.
+
+## Máscaras
+
+- Ficam em Efeitos → "⬭ Máscara".
+- Formas:
+  - círculo;
+  - retângulo;
+  - coração;
+  - estrela;
+  - faixa;
+  - linear.
+- Ajustes:
+  - posição;
+  - tamanho;
+  - giro;
+  - borda suave;
+  - inverter;
+  - cor de fundo.
+- Fica salva em `ce.ms`.
+
+## Biblioteca de sons
+
+- São 37 efeitos sonoros, todos gerados no aparelho, sem baixar nada, em 6 categorias:
+  - Transições;
+  - Impacto;
+  - Interface;
+  - Engraçados;
+  - Suspense;
+  - Ambiente.
+- Ficam em Camadas, abaixo da linha do tempo. "▶" toca uma prévia; "＋ Pôr aqui" coloca o som no ponto atual.
+- Cada som vira uma camada `{t:'snd'}`. Ela aparece na linha 🔊 da linha do tempo, onde dá para arrastar, mudar a duração e o volume. O som toca na prévia, sai na exportação e é salvo no projeto.
+
+## Modelos de vídeo
+
+- São 10 modelos:
+  - Viral rápido;
+  - Vlog do dia;
+  - Antes e depois;
+  - Comemoração;
+  - Promoção de produto;
+  - Viagem;
+  - Motivacional;
+  - Top 5;
+  - Memórias;
+  - Passo a passo.
+- Cada modelo aplica nos clipes:
+  - duração das fotos;
+  - transições;
+  - efeitos e ajustes;
+  - zoom;
+  - curva de velocidade;
+  - título, textos por clipe e chamada final;
+  - sons;
+  - música.
+- Se ainda não há clipes, o app pede os arquivos primeiro e aplica o modelo depois.
+- Também foram incluídos mais 12 modelos de texto na aba Camadas.
+
+## Pacote de modelos (sem limite de tamanho)
+
+- Cada artefato aceita no máximo 256 MB por versão. Para o editor não ficar preso a isso, os arquivos grandes de IA foram para um artefato separado, o "Pacote de modelos do editor" (https://claude.ai/artifact/8epd1cgf4gk5FwiAUKokxN).
+- Arquivos que estão no pacote:
+  - a voz Kokoro (`voz/kokoro-0/1/2.wav`, 92 MB);
+  - a legenda automática (`voz/whisper-enc.wav` e `voz/whisper-dec-0/1.wav`, 77 MB).
+- Arquivos que continuam no editor, e por isso funcionam mesmo sem o pacote:
+  - as vozes Faber e Cadu;
+  - o recorte de fundo;
+  - o motor de IA.
+  - O editor caiu de cerca de 240 MB para 78 MB.
+- Como funciona:
+  - Um script no começo da página troca o `fetch` dos arquivos do pacote.
+  - Quando um desses arquivos é pedido, o editor abre o pacote como embed (`claude.use('embed')`, `render_artifact`) num cartão pequeno no canto da tela.
+  - O pacote avisa que está pronto (`hello`) e envia o arquivo em pedaços de 4 MB por `postMessage`.
+  - O editor monta uma resposta em stream, então a barra de progresso continua funcionando.
+  - Depois disso o arquivo fica no cache do aparelho, e o pacote só é usado de novo se o cache for apagado.
+- O app independente baixado tenta primeiro os arquivos locais e só depois o pacote.
+- Para crescer mais: crie outro pacote e acrescente o slug dele em `PKS`. Cada pacote pode ter até 256 MB.
+- Quem abre o editor precisa também ter acesso ao pacote. Ao compartilhar o editor, compartilhe o pacote com as mesmas pessoas.
+
+## Remover ruído de fundo com IA
+
+- Liga em Montagem → Cor e voz → "Remover ruído de fundo com IA", ou em Efeitos → "🔇 Som do clipe".
+- Usa o RNNoise (licença Apache-2.0, compilado pelo projeto Jitsi) dentro de um AudioWorklet: arquivos `voz/rnnoise-worklet.js` e `voz/rnnoise-sync.js`, 1,9 MB.
+- Limpa o som dos clipes na prévia e no vídeo exportado, porque a exportação grava da mesma cadeia de áudio.
+- O áudio do editor agora roda a 48000 Hz, que é a taxa que o RNNoise pede. Se o aparelho não aceitar essa taxa, o removedor avisa e fica desligado.
+- A escolha fica salva no aparelho (`ev-nr`) e vale para todos os clipes.
+- Teste com fala misturada a ruído rosa: o trecho só de ruído caiu de −36 dB para −104 dB, e a fala ficou praticamente igual (−16 → −17,5 dB).
+
+## Borrar área (rosto, placa, nome)
+
+- Em Camadas, há dois botões novos: "▦ Borrar área" e "◯ Borrar rosto".
+- Cada um cria uma camada `{t:'blr'}` com:
+  - modo: pixelar, desfocar ou tarja preta;
+  - forma: retângulo ou oval;
+  - largura, altura e força.
+- Dá para arrastar a camada na tela e ajustar quando ela aparece na linha do tempo. Atalhos: "Até o fim do vídeo", "Só neste clipe" e "Duplicar".
+- As camadas de borrão são aplicadas antes dos textos e figurinhas, então elas não borram os textos. Vão para a exportação e são salvas no projeto.
+
+## Vídeos de IA sempre completos (imagens e narração)
+- Se a voz escolhida não carregar (por exemplo, a Kokoro, que fica no Pacote de modelos), a narração usa sozinha outra voz do aparelho (Faber ou Cadu) em vez de sair sem voz.
+- Se o Claude não desenhar alguma cena (limite de uso, resposta inválida, rede), o ilustrador do aparelho desenha a cena pela fala, com animação, em vez de deixar o cartão genérico.
+- A ponte do pacote de modelos desiste rápido quando o pacote não responde (vigia de 30 s e 10 min sem tentar de novo), para a voz reserva entrar logo.
+
+## Extras (grupo Publicar → ✨ Extras)
+- **Conferir antes de exportar**: confere imagens (cenas só com cartão), narração, legendas, duração para Shorts/Reels/TikTok e clipes curtos demais, com botões para corrigir (ilustrar no aparelho com animação, gerar narração, gerar legendas). Ao tocar em Exportar, o editor avisa se faltar algo importante (dá para desligar com "Não perguntar mais").
+- **Zonas seguras das redes**: mostra na prévia onde os botões e textos do TikTok, Reels e Shorts (ou o player do YouTube) cobrem o vídeo. Não entra no arquivo.
+- **Efeitos de voz na narração**: Grave, Agudo, Esquilo, Monstro, Robô, Rádio, Telefone, Megafone, Eco e Caverna. O efeito vale para a narração inteira e entra no vídeo exportado; "Original" volta a voz sem efeito.
+- **Exportar GIF**: 3 a 15 s a partir do marcador, 8 a 15 quadros por segundo, 240/320/480 px de largura, com as animações das cenas.
+- **Voz de estúdio** (Extras): estilos Locutor de rádio, Podcast, Mais clara, Mais quente e Suave (tira chiado), ou ajuste manual de graves, médios e agudos, com compressor e volume padronizado. Funciona junto com os efeitos de voz; "Ouvir 8 s" para conferir.
+- **Baixar a narração em WAV** (Extras), já com efeito e ajuste aplicados.
+- **Conferência** agora também olha a retenção: primeira cena longa demais, falta de texto na tela nos 3 primeiros segundos (com botão "Pôr título no começo") e ritmo lento das cenas.
+
+## Mais rápido e mais fácil de achar
+- **Procurar função** (botão 🔎 no topo ou Ctrl+K): acha qualquer botão ou seção do editor pelo nome ("legenda", "GIF", "remover fundo", "exportar"…), abre a aba certa e destaca o botão. Setas escolhem, Enter abre, Esc fecha.
+- **1 clique mais rápido**: a voz começa a carregar em segundo plano enquanto as imagens são feitas, então a narração começa na hora; com o Claude, as ilustrações são feitas 3 por vez (antes 2).
+- Ao trocar de voz, a anterior só é liberada depois que a nova baixou: se a nova falhar, a reserva continua pronta sem baixar de novo.
+
+## Desempenho: vários núcleos e cache da voz
+- **IA em vários núcleos:** no app Android e no site, voz, legendas (Whisper) e remoção de fundo usam até 4 núcleos do aparelho. Medido: a narração ficou ~3,3× mais rápida (4,8 s → 1,5 s para 4 cenas). Dentro do Claude o navegador não permite isso, e o editor continua com 1 núcleo.
+- **Cache da narração:** frases já narradas ficam guardadas na memória (até ~60 MB). Narrar de novo sem mudanças leva ~0,01 s em vez de ~4,8 s. Mudando uma cena, só ela é gerada de novo (~0,6 s).
+
+## Vídeos da IA sempre com som e com imagens que acompanham a fala
+- **Voz garantida no arquivo:** a voz ao vivo (do Claude ou do navegador) não pode ser gravada. Antes de exportar, o editor agora gera sozinho a narração gravada com a voz do aparelho. Se ela ficar mais longa que o vídeo, as cenas são ajustadas sem perguntar. "Exportar sem voz" continua sendo respeitado.
+- **Som liberado:** no celular, o navegador só deixa tocar som depois de um toque. O editor libera o som no primeiro toque na tela. Se mesmo assim estiver bloqueado na hora de exportar, aparece o botão "🔊 Toque aqui para o vídeo sair com som".
+- **Imagem que acompanha o que é dito:** nas ilustrações feitas no aparelho, o número, o ano ou o nome próprio falado na frase (ex.: 1972, 3 bilhões, TETRIS, FOSSA DAS MARIANAS) aparece em destaque na cena, junto com o desenho do assunto.
+
+## Edição profissional (estilo Shorts de canal grande e canal dark)
+- **Corte a cada 2–3 s pelo que é falado:** cada cena é dividida em trechos de 4 a 9 palavras (na pontuação ou antes de "e", "que", "mas"…). Cada trecho vira um corte com a sua narração, a sua legenda, um movimento de câmera diferente e um whoosh no corte. Sem transições escuras: cortes secos, como nos Shorts.
+- **Imagem nova em cada trecho, nesta ordem:** (1) foto do seu **banco de mídia** cujo nome ou etiqueta combina com o trecho; (2) **foto real livre da internet** (Openverse e Wikimedia Commons, no app Android e no site), encaixada com fundo desfocado; (3) ilustração do próprio trecho.
+- **Cartão "Seguir"** no final, com o @ do canal.
+- **Onde ligar:** 1 clique (chaves "Edição profissional" e "Fotos reais"), Criar do zero (automático) e aba Extras → "Aplicar a edição profissional" no vídeo aberto. A Agência manda essas opções junto com os roteiros.
+- **Banco de mídia (Extras):** importe as suas fotos com nomes que digam o assunto (ex.: academia-agachamento.jpg) ou toque em "Etiquetar com o Claude".
+- **Créditos:** os créditos das fotos da internet vão para o arquivo de publicação e ficam em Extras → "Créditos das fotos reais".
+- **Limite:** dentro do Claude a página não pode buscar fotos na internet (regra de segurança do Claude). Ali entram o banco de mídia e as ilustrações.
+
+## 🌐 Conectar navegador (imagens da internet dentro do Claude)
+- **Onde:** aba Publicar → Extras → "🌐 Conectar navegador".
+- **Conector de imagens:** ligue o **Unsplash** ou o **Parallel Search** em claude.ai → Configurações → Conectores e toque em "🔌 Conectar conector de imagens". O editor acha sozinho a ferramenta de busca, pede uma imagem vertical para cada trecho falado (com a palavra certa: nome próprio ou assunto traduzido) e usa as imagens que o conector devolve. Elas entram na edição profissional (1 clique, Criar do zero e Aplicar). "🧪 Testar com uma busca" mostra se está funcionando.
+- **Seu navegador:** cada trecho do vídeo tem "🔎 Buscar" (abre a busca de imagens já com a palavra do trecho), "📋 Colar aqui" (copie a imagem no navegador e cole), "📁 Arquivo" e arrastar e soltar. A imagem entra no trecho com fundo desfocado e também vai para o banco de mídia.
+- **Limite:** dentro do Claude a página só consegue usar imagens que o conector entrega dentro da resposta. Se o conector só mandar links, use o seu navegador e cole. No app Android e no site as fotos reais já vêm direto da internet.
+
+## Narração automática na hora (não só na exportação)
+- Com "Automático" ligado na aba Voz (vem ligado), a narração gravada entra sozinha assim que o vídeo tem falas: dá para tocar ▶, ouvir e corrigir erros de fala antes de exportar.
+- Mudou uma fala, a voz ou a velocidade? A narração se refaz sozinha uns segundos depois (só as frases novas são geradas; o resto vem do cache). As cenas se ajustam à voz de novo.
+- Voz gravada ou importada por você nunca é trocada. Se você tirar a voz de propósito, ela só volta quando você mudar alguma fala.
+- Medido: vídeo novo de 3 cenas ganha a voz em ~9 s; trocar uma fala refaz a narração em ~4 s.
+
+## 🤖 Navegador da IA (app Android)
+- No app Android (Editor 2.1 e Agência 1.7) o editor tem um navegador próprio. Na edição profissional a IA pesquisa na internet a imagem de cada trecho falado. A pesquisa usa as palavras ditas no trecho, por exemplo “tubarão branco oceano” ou “japão pescadores”.
+- O próprio aparelho baixa a imagem, sem bloqueio de navegador, reduz para até 1600 px e a encaixa no formato do vídeo com o fundo desfocado.
+- As fontes, em ordem:
+  1. Bing Imagens, com filtro de licença livre;
+  2. Wikimedia Commons;
+  3. Openverse.
+- Só entra imagem cuja página ou título contém as palavras pesquisadas, para nada aparecer fora do assunto.
+- Os créditos (site e licença) vão para o texto de publicação.
+- Ordem das fontes em cada trecho: banco de mídia → navegador da IA → fotos livres → conector do Claude → ilustração local.
+- Em Extras → “🌐 Conectar navegador”:
+  - “🧪 Testar o navegador da IA” faz uma busca de teste;
+  - em cada trecho, “🤖 IA busca” pede uma imagem nova, diferente das que já vieram.
+- No site, o editor continua com as fotos livres (Openverse e Wikimedia). Dentro do Claude, a página não abre a internet sozinha: use um conector de imagens (Unsplash ou Parallel Search) ou o “🔎 Buscar” + “📋 Colar aqui”.
