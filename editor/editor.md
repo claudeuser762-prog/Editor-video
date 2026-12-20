@@ -621,8 +621,13 @@ Liga sozinho na edição profissional e no 1 clique. Fica em Extras → “🔥 
 
 ## YouTube: ideias e estilo de edição aprendido
 
-- Botão **📺 YouTube** na tela inicial (e em Estilo viral). Cole uma chave grátis da YouTube Data API v3 (Google Cloud → APIs → YouTube Data API v3 → Credenciais → Chave de API).
-- **Achar vídeos que viralizaram**: busca por tema e mostra quantas vezes o vídeo superou o tamanho do canal (🔥 x o canal) e visualizações por dia. **Em alta no Brasil** mostra os vídeos do momento.
+- Botão **📺 YouTube** na tela inicial (e em Estilo viral). A agência tem o mesmo recurso.
+- **Conexão com o YouTube, como a do navegador:**
+  - no app Android a conexão é direta, sem chave: o app busca no YouTube como um navegador e baixa a legenda pública do vídeo;
+  - **🌐 Navegar no YouTube** abre o YouTube dentro do app (dá para entrar na conta). Abra qualquer vídeo e toque em **🎓 Usar este vídeo no editor**: título, canal, duração e visualizações vêm junto, e a transcrição também, se ela estiver aberta (⋯ → Mostrar transcrição);
+  - dentro do Claude, ligue o conector **vidIQ** (claude.ai → Configurações → Conectores) para buscar vídeos em alta e fora da curva; sem ele, o Claude pesquisa na web;
+  - no site, cole uma chave grátis da YouTube Data API v3 (Google Cloud → APIs → YouTube Data API v3 → Credenciais → Chave de API). A chave também vale no app, onde é opcional.
+- **Achar vídeos que viralizaram**: busca por tema e filtro (Shorts ou todos; 30 dias, 90 dias ou 1 ano). Ordena por visualizações por dia; 🔥 mostra quantas vezes o vídeo passou do tamanho do canal (com chave) ou da média da busca (sem chave). **Em alta no Brasil** mostra o que está subindo nesta semana.
 - **💡 Ideias originais**: 6 ideias novas inspiradas no vídeo, sem copiar; **Criar este vídeo** leva direto ao Vídeo em 1 clique.
-- **🎓 Aprender a edição**: lê a legenda (automática no app Android; ou cole a transcrição) e, opcionalmente, uma gravação de tela para medir os cortes. Guarda o estilo: ritmo de cortes, palavras por segundo, gancho, estrutura e recursos. Com o estilo ligado, os próximos vídeos seguem esse ritmo (legendas, cortes e reenquadramentos).
-- Sem chave (ou dentro do Claude) a busca usa a pesquisa do Claude. Nada é baixado do YouTube nem copiado: só estrutura e técnica.
+- **🎓 Aprender a edição**: usa a transcrição (do navegador, da legenda automática ou colada) e, opcionalmente, uma gravação de tela para medir os cortes. Guarda o estilo: ritmo de cortes, palavras por segundo, gancho, estrutura e recursos. Com o estilo ligado, os próximos vídeos seguem esse ritmo (legendas, cortes e reenquadramentos).
+- Nada é baixado do YouTube nem copiado: só estrutura e técnica.

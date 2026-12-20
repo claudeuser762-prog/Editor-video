@@ -7498,6 +7498,48 @@ const API='https://www.googleapis.com/youtube/v3/';
 const chave=()=>lsG('ev-ytkey','').trim();
 const NOCLAUDE=()=>!/(claude|anthropic|claudeusercontent)/i.test(location.hostname);
 const NAT=()=>!!(window.EVAndroid&&typeof window.EVAndroid.youtubeLegenda=='function');
+const NATB=()=>!!(window.EVAndroid&&typeof window.EVAndroid.youtubeBuscar=='function');
+const NAV=()=>!!(window.EVAndroid&&typeof window.EVAndroid.youtubeNavegar=='function');
+/* chamada ao app Android, que responde depois por window.__evYtR */
+function natCall(fn,...a){return new Promise(ok=>{if(!window.EVAndroid||typeof window.EVAndroid[fn]!='function')return ok(null);const cb='y'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ window.__evYtR=window.__evYtR||((k,js)=>{const f=(window.__evYtF||{})[k];if(f){delete window.__evYtF[k];let r=null;try{r=JSON.parse(js)}catch(e){}f(r)}});
+ window.__evYtF=window.__evYtF||{};window.__evYtF[cb]=ok;setTimeout(()=>{if(window.__evYtF[cb]){delete window.__evYtF[cb];ok(null)}},45000);try{window.EVAndroid[fn](cb,...a)}catch(e){delete window.__evYtF[cb];ok(null)}})}
+/* leitura dos textos do YouTube: "17.042.845 visualizações", "1,4 mil", "há 3 sem.", "15:59" */
+const numV=t=>{t=String(t||'').replace(/\u00a0/g,' ').toLowerCase();const m=t.match(/(\d[\d.,]*)\s*(mil|mi|bi)?(?![a-z])/);if(!m)return 0;const u=m[2]||'';const n=u?parseFloat(m[1].replace(/\./g,'').replace(',','.')):+m[1].replace(/[.,]/g,'');return Math.round((n||0)*(u=='mil'?1e3:u=='mi'?1e6:u=='bi'?1e9:1))};
+const diasDe=t=>{t=NN(t).replace(/\u00a0/g,' ');const i=t.lastIndexOf('ha ');if(i<0)return 0;t=t.slice(i);const m=t.match(/(\d+)\s*(segundo|seg|minuto|min|hora|h|dia|semana|sem|mes|ano)/);if(!m)return 0;const n=+m[1],u=m[2];return u=='ano'?n*365:u=='mes'?n*30:/^sem/.test(u)?n*7:u=='dia'?n:0.5};
+const durTx=t=>String(t||'').split(':').reduce((s,x)=>s*60+(+x||0),0);
+/* vídeos de uma página de resultados do YouTube (vídeos normais e Shorts) */
+function achados(j){const L=[],vis=new Set();
+ const walk=o=>{if(!o||typeof o!='object')return;if(Array.isArray(o)){for(const x of o)walk(x);return}
+  for(const k in o){const v=o[k];
+   if(k=='videoRenderer'&&v&&v.videoId){if(!vis.has(v.videoId)){vis.add(v.videoId);const pt=(v.publishedTimeText||{}).simpleText||'',vc=v.viewCountText||{};
+     L.push({id:v.videoId,ti:((v.title||{}).runs||[]).map(r=>r.text).join('')||(v.title||{}).simpleText||'',canal:(((v.ownerText||v.longBylineText||{}).runs||[])[0]||{}).text||'',views:numV(vc.simpleText||(vc.runs||[]).map(r=>r.text).join('')),dur:durTx((v.lengthText||{}).simpleText),pubTxt:pt,dias:diasDe(pt)})}}
+   else if(k=='shortsLockupViewModel'&&v){const id=(((v.onTap||{}).innertubeCommand||{}).reelWatchEndpoint||{}).videoId||String(v.entityId||'').replace(/^shorts-shelf-item-/,'');
+     if(/^[\w-]{11}$/.test(id)&&!vis.has(id)){vis.add(id);const om=v.overlayMetadata||{},st=((((om.secondRow||{}).metadataParts||[])[0]||{}).text||{}).content||(om.secondaryText||{}).content||'',acc=String(v.accessibilityText||'');
+      const ti=(om.primaryText||{}).content||acc.replace(/,[^,]*visualiza[\s\S]*$/,'');L.push({id,ti,canal:'',views:numV(st||(acc.match(/,\s*([^,]*visualiza)/)||[])[1]),dur:0,curto:true,pubTxt:(String(st).split('·')[1]||'').trim(),dias:diasDe(st||acc)})}}
+   else walk(v)}};
+ walk(j);for(const v of L){v.dias=Math.max(1,v.dias||365);v.porDia=Math.round(v.views/v.dias);v.th='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'}return L}
+/* busca sem chave pelo app (como um navegador). O YouTube não ordena por visualizações junto com os filtros, então o editor ordena sozinho por visualizações por dia */
+const SP={c30:['EgQIBBAJ','EgIQCQ=='],c90:['EgQIBRAJ','EgQIBBAJ'],t30:['EgIIBA==',''],t365:['EgIIBQ==','CAM='],alta:['EgIIAw==','EgQIAxAJ']};
+async function natBuscar(tema,f){const R=await Promise.all((SP[f]||SP.c30).map(sp=>natCall('youtubeBuscar',tema,sp)));if(R.every(x=>!x))throw'O YouTube não respondeu. Confira a internet ou use “Navegar no YouTube”.';
+ const mp=new Map();R.forEach(j=>{if(j)achados(j).forEach(v=>{if(!mp.has(v.id))mp.set(v.id,v)})});const T=[...mp.values()];
+ let L=T;if(f&&f[0]=='c')L=L.filter(v=>v.curto||(v.dur&&v.dur<=180));const lim={c30:31,t30:31,c90:92,alta:8}[f]||400;L=L.filter(v=>!v.pubTxt||v.dias<=lim);if(L.length<3)L=T;
+ const pd=L.map(v=>v.porDia).sort((a,b)=>a-b),med=Math.max(1,pd[Math.floor(pd.length/2)]||1);L.forEach(v=>{v.fora=v.porDia/med;v.rel=1});return L.sort((a,b)=>b.porDia-a.porDia).slice(0,30)}
+async function natInfo(id){const r=await natCall('youtubeLegenda',id);if(!r)return null;const i=r.info||{};const v={id,ti:i.ti||'Vídeo '+id,canal:i.canal||'',desc:String(i.desc||'').slice(0,1500),tags:(i.tags||[]).slice(0,20),views:+i.views||0,dur:+i.dur||0,subs:numV(i.subsTxt),segs:Array.isArray(r.segs)?r.segs:[],th:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
+ v.dias=i.pub?Math.max(1,Math.round((Date.now()-Date.parse(i.pub))/864e5)):0;v.porDia=v.dias?Math.round(v.views/v.dias):0;v.fora=v.subs?v.views/v.subs:0;return v}
+/* dentro do Claude: conector vidIQ (ligado em Configurações → Conectores), como o navegador de imagens */
+async function vidiq(){try{const m=window.claude&&await window.claude.use('mcp');if(!m)return null;const L=await m.listTools();const sv=(L.servers||[]).find(x=>/vidiq/i.test(x.server));return sv&&(sv.tools||[]).length?{m,srv:sv.server,tools:sv.tools}:null}catch(e){return null}}
+async function vidiqBusca(tema,modo){const c=await vidiq();if(!c)return null;const nm=t=>t.name||t,pick=re=>c.tools.find(t=>re.test(nm(t)));
+ const tl=modo=='alta'?(pick(/trending/i)||pick(/outlier/i)):(pick(/outlier/i)||pick(/trending/i)||pick(/keyword/i));if(!tl)return null;
+ const sc=(tl.inputSchema||tl.input_schema||{}).properties||{},a={};for(const k of Object.keys(sc)){const ty=sc[k].type;if(/query|keyword|search|topic|niche|term/i.test(k))a[k]=ty=='array'?[tema]:tema;else if(/country|region/i.test(k))a[k]='BR';else if(/lang/i.test(k))a[k]='pt';else if(/^(limit|count|max_results|per_page|n)$/i.test(k))a[k]=ty=='string'?'20':20}
+ if(!Object.keys(a).length&&tema)a.query=tema;const r=await c.m.callTool(c.srv,nm(tl),a);
+ const datas=[];if(r&&r.structuredContent)datas.push(r.structuredContent);for(const b of (r&&r.content)||[])if(b.type=='text'){try{datas.push(JSON.parse(b.text))}catch(e){datas.push(b.text)}}
+ const L=[],vis=new Set();const g=(o,re)=>{for(const k in o)if(re.test(k)&&o[k]!=null&&typeof o[k]!='object')return o[k];return ''};
+ const walk=o=>{if(!o)return;if(typeof o=='string'){for(const mm of o.matchAll(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/g))if(!vis.has(mm[1])){vis.add(mm[1]);L.push({id:mm[1],ti:'Vídeo '+mm[1],canal:'',views:0,dur:0})}return}if(typeof o!='object')return;if(Array.isArray(o)){o.forEach(walk);return}
+  let id=String(g(o,/^(video_?id|videoId|id)$/i)||'');if(!/^[\w-]{11}$/.test(id))id=idDe(String(g(o,/url|link/i)||''));
+  const ti=g(o,/^(title|video_?title|name)$/i);if(id&&ti&&!vis.has(id)){vis.add(id);const sb=+g(o,/subscriber/i)||0,vw=+g(o,/^(views?|view_?count|viewCount)$/i)||0,sco=+g(o,/outlier|multiplier|score/i)||0;
+   L.push({id,ti:String(ti).slice(0,140),canal:String(g(o,/^(channel_?(title|name)?|channelTitle|author)$/i)||'').slice(0,80),views:vw,subs:sb,fora:sco||(sb?vw/sb:0),porDia:+g(o,/^(vph|views_per_(hour|day)|porDia)$/i)||0,dur:+g(o,/^(duration(_?seconds)?|length(_?seconds)?)$/i)||0,th:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'});return}
+  for(const k in o)walk(o[k])};datas.forEach(walk);return L.length?L.slice(0,30):null}
 const fmtN=n=>{n=+n||0;return n>=1e9?(n/1e9).toFixed(1).replace('.',',')+' bi':n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' mi':n>=1e3?Math.round(n/1e3)+' mil':String(n)};
 const durS=iso=>{const m=String(iso||'').match(/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);return m?((+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0)):0};
 const durT=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
@@ -7519,14 +7561,14 @@ async function buscarClaude(tema){let s=null;try{s=window.claude&&await window.c
  const j=await s.json('Pesquise no YouTube e na web vídeos recentes em português que viralizaram sobre: "'+tema+'". Liste até 10, com o que fez cada um funcionar (gancho, formato, edição). Responda só com JSON: {"videos":[{"titulo":"","canal":"","url":"https://www.youtube.com/watch?v=...","views":"cerca de 1,2 mi","porque":"o que fez funcionar"}]}',{modelTier:'default',...(web?{webSearch:true}:{})});
  return(Array.isArray(j&&j.videos)?j.videos:[]).slice(0,10).map(x=>({id:idDe(x.url),ti:String(x.titulo||'').slice(0,140),canal:String(x.canal||'').slice(0,80),viewsTxt:String(x.views||'').slice(0,30),porque:String(x.porque||'').slice(0,300),th:'',views:0,dur:0}))}
 /* legenda/transcrição do vídeo: no app Android o aparelho baixa a legenda pública; senão, você cola a transcrição */
-function legenda(id){return new Promise(ok=>{if(!NAT())return ok(null);const cb='y'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);window.__evYtR=window.__evYtR||((k,js)=>{const f=(window.__evYtF||{})[k];if(f){delete window.__evYtF[k];let r=null;try{r=JSON.parse(js)}catch(e){}f(r)}});
- window.__evYtF=window.__evYtF||{};window.__evYtF[cb]=ok;setTimeout(()=>{if(window.__evYtF[cb]){delete window.__evYtF[cb];ok(null)}},45000);try{window.EVAndroid.youtubeLegenda(cb,id)}catch(e){delete window.__evYtF[cb];ok(null)}})}
+function legenda(id){return NAT()?natCall('youtubeLegenda',id):Promise.resolve(null)}
 /* ---------- estilos aprendidos ---------- */
 const EST={lista:()=>{try{return JSON.parse(lsG('ev-estilos','[]'))||[]}catch(e){return[]}},salva:L=>lsS('ev-estilos',JSON.stringify(L.slice(0,30))),ativo:()=>{const id=lsG('ev-estativo','');return EST.lista().find(x=>x.id===id)||null}};
 function aplicaEstilo(){const e=EST.ativo();if(!e){delete window.__estMax;delete window.__estCorte;delete window.__estBrief;return}
  const cs=Math.max(1,Math.min(6,+e.corte||3)),wps=Math.max(1.6,Math.min(4,+e.wps||2.4));window.__estCorte=cs;window.__estMax=Math.max(5,Math.min(15,Math.round(cs*wps)));window.__estBrief=e}
 aplicaEstilo();
 async function aprender(v,arq,txtCol,say){say=say||(()=>{});let segs=null,txt=String(txtCol||'').trim();
+ if(!txt&&v.segs&&v.segs.length){segs=v.segs;txt=segs.map(s=>s[2]).join(' ')}
  if(!txt&&v.id){say('Baixando a legenda do vídeo…');const r=await legenda(v.id);if(r&&Array.isArray(r.segs)&&r.segs.length){segs=r.segs;txt=r.segs.map(s=>s[2]).join(' ')}}
  let info=null;if(arq){say('Olhando o ritmo de cortes do vídeo…');try{info=await refAnalyze(arq)}catch(e){}}
  const dur=v.dur||(info&&info.dur)||(segs&&segs.length?segs[segs.length-1][0]+segs[segs.length-1][1]:0);const pal=txt?txt.split(/\s+/).filter(Boolean).length:0;
@@ -7550,28 +7592,37 @@ const css=mk('style',{textContent:`.yt-ov{position:fixed;inset:0;z-index:9998;ba
 .yt-l{display:grid;gap:10px;margin-top:10px}.yt-c{border:1px solid #8884;border-radius:12px;overflow:hidden}.yt-c img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0002}.yt-c .b{padding:8px 10px}.yt-c b{display:block;margin-bottom:4px}.yt-c small{opacity:.75;display:block;line-height:1.4}
 .yt-tag{display:inline-block;background:#e5262b;color:#fff;border-radius:8px;padding:1px 7px;font-size:12px;font-weight:700;margin-right:4px}.yt-m{font-size:13px;opacity:.85;line-height:1.45;margin:6px 0}.yt-e{border:1px solid #8884;border-radius:12px;padding:10px;margin:8px 0}.yt-e.on{border-color:#e5262b;background:#e5262b10}
 .yt-sec{margin-top:16px}`});document.head.append(css);
-let OV=null;
+let OV=null,UI=null;
+function natNav(u){try{window.EVAndroid.youtubeNavegar(u||'')}catch(e){tst('Abra pelo app Android para navegar no YouTube.')}}
+/* o navegador do YouTube (no app) manda o vídeo aberto, com a transcrição se ela estiver aberta */
+window.__evYtUsar=r=>{try{if(typeof r=='string')r=JSON.parse(r)}catch(e){r=null}abrir();if(!r||!r.id){UI&&UI.say('Abra um vídeo no YouTube antes de tocar em “Usar este vídeo”.');return}
+ const v={id:r.id,ti:r.ti||'Vídeo '+r.id,canal:r.canal||'',desc:String(r.desc||''),tags:r.tags||[],views:+r.views||0,dur:+r.dur||0,segs:Array.isArray(r.segs)?r.segs:[],th:'https://i.ytimg.com/vi/'+r.id+'/hqdefault.jpg',curto:/\/shorts\//.test(r.url||'')};
+ UI.mostra([v]);UI.say('Vídeo trazido do YouTube'+(v.segs.length?' com a transcrição ('+v.segs.length+' falas). Toque em “Aprender a edição”.':'. Toque em “Aprender a edição” (o app tenta baixar a legenda) ou em “Ideias originais”. Dica: abrir a transcrição no YouTube antes de tocar em “Usar” deixa o aprendizado mais preciso.'));try{OV.scrollTop=0}catch(e){}};
 function abrir(){if(OV){OV.hidden=false;return}const msg=mk('p',{className:'yt-m'}),lst=mk('div',{className:'yt-l'});const say=t=>msg.textContent=t;
- const kk=mk('input',{type:'password',placeholder:'Chave da API do YouTube (grátis no Google Cloud)',value:chave()});kk.onchange=()=>lsS('ev-ytkey',kk.value.trim());
+ const kk=mk('input',{type:'password',placeholder:NATB()?'Chave da API do YouTube (opcional: o app já busca sem chave)':'Chave da API do YouTube (grátis no Google Cloud)',value:chave()});kk.onchange=()=>lsS('ev-ytkey',kk.value.trim());
  const ajuda=mk('details',{},mk('summary',{textContent:'Como pegar a chave grátis (2 minutos)'}),mk('p',{className:'yt-m',textContent:'1) Entre em console.cloud.google.com com a sua conta Google. 2) Crie um projeto. 3) Em “APIs e serviços” → “Biblioteca”, ative “YouTube Data API v3”. 4) Em “Credenciais” → “Criar credenciais” → “Chave de API”. 5) Copie e cole aqui. A cota grátis dá para cerca de 90 buscas por dia.'}));
  const tema=mk('input',{type:'text',placeholder:'Tema ou nicho (ex.: psicologia, curiosidades, finanças)'});
  const fil=mk('select');[['c30','Shorts dos últimos 30 dias'],['c90','Shorts dos últimos 90 dias'],['t30','Todos dos últimos 30 dias'],['t365','Todos do último ano']].forEach(([v,t])=>fil.append(mk('option',{value:v,textContent:t})));
  const bB=mk('button',{className:'pri',textContent:'🔎 Achar vídeos que viralizaram'}),bA=mk('button',{textContent:'📈 Em alta no Brasil'});
  const link=mk('input',{type:'url',placeholder:'Ou cole o link de um vídeo do YouTube'}),bL=mk('button',{textContent:'📎 Abrir este vídeo'});
- const estBox=mk('div',{className:'yt-sec'});
+ const estBox=mk('div',{className:'yt-sec'});const con=mk('p',{className:'yt-m'});const bN=mk('button',{className:'pri',textContent:'🌐 Navegar no YouTube'});bN.hidden=!NAV();
+ bN.onclick=()=>{const id=idDe(link.value),t=tema.value.trim();natNav(id?'https://m.youtube.com/watch?v='+id:t?'https://m.youtube.com/results?search_query='+encodeURIComponent(t):'')};
  const fecha=mk('button',{textContent:'✕ Fechar'});fecha.onclick=()=>{OV.hidden=true};
- OV=mk('div',{className:'yt-ov'},mk('h2',{},mk('span',{textContent:'📺 YouTube: ideias e edição profissional'}),fecha),kk,ajuda,tema,fil,mk('div',{className:'yt-row'},bB,bA),link,bL,msg,lst,estBox);document.body.append(OV);
+ OV=mk('div',{className:'yt-ov'},mk('h2',{},mk('span',{textContent:'📺 YouTube: ideias e edição profissional'}),fecha),con,bN,kk,ajuda,tema,fil,mk('div',{className:'yt-row'},bB,bA),link,bL,msg,lst,estBox);document.body.append(OV);
+ UI={mostra,say};
+ if(NATB())con.textContent='✅ Conectado ao YouTube pelo app: busca sem chave, navegador do YouTube dentro do app e legenda automática. Abra um vídeo no navegador e toque em “Usar este vídeo no editor”.';
+ else{con.textContent=chave()?'✅ Chave do YouTube guardada.':'Conectando…';vidiq().then(c=>{if(c)con.textContent='✅ Conectado ao YouTube pelo conector '+c.srv+' (vídeos em alta e fora da curva).';else if(!chave())con.textContent=window.claude?'Para conectar o YouTube aqui dentro do Claude, ligue o conector vidIQ em claude.ai → Configurações → Conectores (ou cole a chave abaixo). Sem isso, o Claude pesquisa os vídeos na web. No app Android a conexão é direta, sem chave.':'Cole a chave grátis da API do YouTube abaixo. No app Android a conexão é direta, sem chave.'})}
  const ocupado=async(b,f)=>{b.disabled=true;try{await f()}catch(e){say(String(e&&e.message||e))}b.disabled=false};
  bB.onclick=()=>ocupado(bB,async()=>{const t=tema.value.trim();if(!t)throw'Escreva o tema.';say('Procurando…');const f=fil.value;let L;
-  if(chave()&&NOCLAUDE())L=await buscar(t,{curto:f[0]=='c',dias:+f.slice(1)});else{say('O Claude está pesquisando na web os vídeos que estão funcionando…');L=await buscarClaude(t)}
-  mostra(L);say(L.length?L.length+' vídeos. Os que mais passaram do tamanho do próprio canal aparecem primeiro: são as ideias que viralizaram de verdade.':'Nada encontrado.')});
- bA.onclick=()=>ocupado(bA,async()=>{say('Buscando os vídeos em alta…');const L=await emAlta('');mostra(L.sort((a,b)=>b.porDia-a.porDia));say(L.length+' vídeos em alta agora.')});
- bL.onclick=()=>ocupado(bL,async()=>{const id=idDe(link.value);if(!id)throw'Link do YouTube inválido.';say('Abrindo…');let L=[];if(chave()&&NOCLAUDE())L=await detalhes([id]);else L=[{id,ti:'Vídeo '+id,canal:'',desc:'',th:'',views:0,dur:0}];mostra(L);say('')});
+  if(chave()&&NOCLAUDE())L=await buscar(t,{curto:f[0]=='c',dias:+f.slice(1)});else if(NATB())L=await natBuscar(t,f);else{try{say('Buscando no vidIQ…');L=await vidiqBusca(t,'busca')}catch(e){L=null}if(!L){say('O Claude está pesquisando na web os vídeos que estão funcionando…');L=await buscarClaude(t)}}
+  mostra(L);say(L.length?L.length+' vídeos. '+(L.some(v=>v.rel)?'Os que mais tiveram visualizações por dia aparecem primeiro; 🔥 marca quem ficou muito acima da média da busca: são as ideias que viralizaram de verdade.':'Os que mais passaram do tamanho do próprio canal aparecem primeiro: são as ideias que viralizaram de verdade.'):'Nada encontrado.')});
+ bA.onclick=()=>ocupado(bA,async()=>{say('Buscando os vídeos em alta…');let L;if(chave()&&NOCLAUDE())L=await emAlta('');else if(NATB())L=await natBuscar(tema.value.trim()||'viral brasil','alta');else{try{L=await vidiqBusca(tema.value.trim()||'brasil','alta')}catch(e){L=null}if(!L)L=await buscarClaude((tema.value.trim()||'qualquer tema')+' (em alta nesta semana no Brasil)')}mostra(L.sort((a,b)=>b.porDia-a.porDia));say(L.length+' vídeos em alta agora.')});
+ bL.onclick=()=>ocupado(bL,async()=>{const id=idDe(link.value);if(!id)throw'Link do YouTube inválido.';say('Abrindo…');let L=[];if(chave()&&NOCLAUDE())L=await detalhes([id]);else if(NAT()){const v=await natInfo(id);L=v?[v]:[{id,ti:'Vídeo '+id,canal:'',desc:'',th:'',views:0,dur:0}]}else L=[{id,ti:'Vídeo '+id,canal:'',desc:'',th:'',views:0,dur:0}];mostra(L);say('')});
  function mostra(L){lst.textContent='';for(const v of L){const c=mk('div',{className:'yt-c'});if(v.th&&NOCLAUDE())c.append(mk('img',{src:v.th,alt:'',loading:'lazy'}));const b=mk('div',{className:'b'});
-  const tags=mk('div');if(v.fora>=2)tags.append(mk('span',{className:'yt-tag',textContent:'🔥 '+v.fora.toFixed(1).replace('.',',')+'x o canal'}));if(v.dur&&v.dur<=75)tags.append(mk('span',{className:'yt-tag',textContent:'Short'}));
+  const tags=mk('div');if(v.fora>=2)tags.append(mk('span',{className:'yt-tag',textContent:'🔥 '+v.fora.toFixed(1).replace('.',',')+(v.rel?'x a média':'x o canal')}));if(v.dur&&v.dur<=75)tags.append(mk('span',{className:'yt-tag',textContent:'Short'}));
   b.append(tags,mk('b',{textContent:v.ti}),mk('small',{textContent:[v.canal,v.views?fmtN(v.views)+' visualizações':v.viewsTxt,v.porDia?fmtN(v.porDia)+'/dia':'',v.dur?durT(v.dur):'',v.subs?fmtN(v.subs)+' inscritos':''].filter(Boolean).join(' · ')}));if(v.porque)b.append(mk('small',{textContent:'Por que funcionou: '+v.porque}));
   const out=mk('div'),out2=mk('div');const bI=mk('button',{textContent:'💡 Ideias originais'}),bE=mk('button',{textContent:'🎓 Aprender a edição'}),bY=mk('button',{textContent:'▶ Abrir'});
-  bY.onclick=()=>{if(v.id)window.open('https://www.youtube.com/watch?v='+v.id,'_blank')};
+  bY.onclick=()=>{if(!v.id)return;if(NAV())natNav((v.curto?'https://m.youtube.com/shorts/':'https://m.youtube.com/watch?v=')+v.id);else window.open('https://www.youtube.com/watch?v='+v.id,'_blank')};
   bI.onclick=()=>ocupado(bI,async()=>{out.textContent='Pensando em ideias…';const I=await ideias(v);out.textContent='';for(const x of I){const bt=mk('button',{textContent:'🎬 Criar este vídeo'});bt.onclick=()=>{OV.hidden=true;criarVideo(x.ti+'. Gancho: '+x.ga+'. '+x.rs)};out.append(mk('div',{className:'yt-e'},mk('b',{textContent:x.ti}),mk('small',{textContent:'🪝 '+x.ga}),mk('small',{textContent:x.rs}),bt))}});
   bE.onclick=()=>{out2.textContent='';const ta=mk('textarea',{rows:4,placeholder:NAT()?'(opcional) cole a transcrição, se a legenda não vier sozinha':'Cole a transcrição do vídeo (no YouTube: ⋯ → Mostrar transcrição → copiar)'}),fi=mk('input',{type:'file',accept:'video/*'}),go=mk('button',{className:'pri',textContent:'🎓 Aprender e guardar o estilo'}),st=mk('p',{className:'yt-m'});
    out2.append(mk('p',{className:'yt-m',textContent:'Para medir o ritmo exato dos cortes, escolha também uma gravação de tela desse vídeo (opcional). O editor estuda o tempo de cada corte, a velocidade da fala, o gancho, a estrutura e os recursos de edição — nada do conteúdo é copiado.'}),ta,fi,go,st);
@@ -7585,7 +7636,7 @@ function abrir(){if(OV){OV.hidden=false;return}const msg=mk('p',{className:'yt-m
    const n=mk('button',{textContent:'🎬 Novo vídeo neste estilo'});n.onclick=()=>{const t=prompt('Sobre o que é o vídeo novo?');if(t){lsS('ev-estativo',e.id);aplicaEstilo();OV.hidden=true;criarVideo(t)}};
    d.append(mk('div',{className:'yt-row'},u,n,x));estBox.append(d)}}
  estilos()}
-window.__ytAbrir=abrir;window.__yt={buscar,emAlta,detalhes,idDe,aprender,ideias,EST,aplicaEstilo,legenda};
+window.__ytAbrir=abrir;window.__yt={buscar,emAlta,detalhes,idDe,aprender,ideias,EST,aplicaEstilo,legenda,natBuscar,natInfo,achados,numV,diasDe,vidiqBusca};
 /* atalho na tela inicial e em Extras */
 setInterval(()=>{try{const hb=document.querySelector('.hm-b');if(hb&&!document.getElementById('hm-yt')){const p=hb.parentElement,b=mk('button',{type:'button',className:'hm-b',id:'hm-yt',onclick:()=>abrir()},mk('i',{textContent:'📺'}),mk('span',{textContent:'YouTube'}));p.append(b)}
  const rb=document.getElementById('ref-box');if(rb&&!document.getElementById('yt-x')){const b=mk('button',{id:'yt-x',textContent:'📺 YouTube: ideias de vídeos que viralizaram e aprender a edição deles'});b.style.cssText='width:100%;margin:6px 0';b.onclick=()=>abrir();rb.prepend(b)}}catch(e){}},1500);
