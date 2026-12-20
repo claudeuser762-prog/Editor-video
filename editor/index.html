@@ -5051,7 +5051,7 @@ function ilLocal(sc,W,H,st,i,tema){const p=plano(sc,W,H,st,i,tema);let s=p.F.s;
  for(const t of p.it)s+=`<g transform="translate(${t.x.toFixed(0)},${t.y.toFixed(0)}) scale(${t.sz.toFixed(3)})">${itemSvg(t)}</g>`;
  s+=p.cl;s+=`<rect width="${W}" height="${H}" fill="url(#${p.F.v})"/>`;
  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${s}</svg>`}
-window.__ilLocal=ilLocal;
+window.__ilLocal=ilLocal;window.__SUJ=SUJ;window.__pKw=pKw;
 
 /* ---------- personagem animado: rosto, piscada, boca pela fala, braços que gesticulam, expressões ---------- */
 const PSK=['#f2cba8','#e3b08a','#c98e66','#a06a47','#74492f'],PHA=['#1f1b18','#3d2b1f','#6e4b2c','#b98a58','#2b2b35','#8a8f99'],PSH=['#2f6db5','#c0473a','#3d8f6a','#d39b2a','#6b4fa0','#34495e','#b0563f','#1f8a8a'];
@@ -6700,10 +6700,10 @@ const estS=t=>Math.max(1.6,String(t||'').split(/\s+/).filter(Boolean).length/2.7
 /* ---------- palavra de busca (fotos reais): nome próprio, ou o assunto concreto traduzido ---------- */
 const EN={sino:'church bell',navio:'ship',veleiro:'sailing ship',farol:'lighthouse',radio:'old radio',celular:'smartphone',computador:'computer',relogio:'clock',livro:'book',carta:'letter',porta:'door',chave:'key',casa:'house',arvore:'tree',flor:'flower',carro:'car',aviao:'airplane',foguete:'rocket launch',planeta:'planet',lua:'moon',sol:'sun',estrela:'starry sky',buraco:'black hole',coracao:'heart',cerebro:'brain',olho:'human eye',dinheiro:'money',grafico:'chart',comida:'food',bolo:'cake',xicara:'coffee cup',cachorro:'dog',gato:'cat',peixe:'fish',polvo:'octopus',tubarao:'shark',baleia:'whale',passaro:'bird',fogo:'fire',trofeu:'trophy',bola:'soccer',controle:'video game',globo:'earth',vela:'candle',lampada:'light bulb',musica:'music',camera:'camera',microfone:'microphone',remedio:'medicine',castelo:'castle',piramide:'pyramids egypt',fantasma:'ghost',criatura:'monster',onda:'ocean wave',ilha:'island',robo:'robot',neve:'snow',quepe:'sailor',mapa:'map',presente:'gift',pessoa:'people'};
 const PAL={academia:'gym',treino:'workout',treinar:'workout',musculo:'muscle',musculos:'muscle',perna:'legs',pernas:'legs',agachamento:'squat',cientista:'scientist',cientistas:'scientist',estudo:'research',estudos:'research',pesquisa:'research',laboratorio:'laboratory',cidade:'city',praia:'beach',montanha:'mountain',oceano:'ocean',mar:'sea',floresta:'forest',deserto:'desert',guerra:'war',soldado:'soldier',soldados:'soldiers',rei:'king',rainha:'queen',dinossauro:'dinosaur',dinossauros:'dinosaur',mulher:'woman',mulheres:'women',homem:'man',homens:'men',crianca:'child',criancas:'children',bebe:'baby',escola:'school',hospital:'hospital',medico:'doctor',acucar:'sugar',cerveja:'beer',refrigerante:'soda',sono:'sleep',dormir:'sleep',agua:'water',chuva:'rain',tempestade:'storm',vulcao:'volcano',terremoto:'earthquake',espaco:'outer space',astronauta:'astronaut',policia:'police',crime:'crime scene',prisao:'prison',ouro:'gold',diamante:'diamond',tesouro:'treasure',pirata:'pirate',navio:'ship',trem:'train',ponte:'bridge',predio:'building',igreja:'church',templo:'temple',estatua:'statue',museu:'museum',fazenda:'farm',cavalo:'horse',leao:'lion',tigre:'tiger',elefante:'elephant',macaco:'monkey',cobra:'snake',aranha:'spider',inseto:'insect',abelha:'bee',formiga:'ant',urso:'bear',lobo:'wolf',cerebro:'brain',sangue:'blood',osso:'bone',dente:'teeth',pele:'skin',cabelo:'hair',cafe:'coffee',chocolate:'chocolate',pizza:'pizza',hamburguer:'burger',fruta:'fruit',banana:'banana',maca:'apple',ovo:'egg',leite:'milk',pao:'bread',arroz:'rice',carne:'meat',dieta:'diet food',corrida:'running',futebol:'football',basquete:'basketball',jogo:'video game',videogame:'video game',internet:'internet',celular:'smartphone',empresa:'office',escritorio:'office',trabalho:'office work',chefe:'boss',dinheiro:'money',banco:'bank',bitcoin:'bitcoin',bolsa:'stock market',casamento:'wedding',familia:'family',amigos:'friends',festa:'party',noite:'night city',estrada:'road',viagem:'travel',aeroporto:'airport',hotel:'hotel',neve:'snow',gelo:'ice',fogo:'fire',explosao:'explosion',bomba:'bomb',arma:'weapon',espada:'sword',cavaleiro:'knight',castelo:'castle',ruinas:'ruins',caverna:'cave',tumulo:'tomb',mumia:'mummy',fantasma:'ghost',abandonado:'abandoned building',misterio:'mystery fog',floresta:'forest',lago:'lake',rio:'river',cachoeira:'waterfall',ilha:'island',barco:'boat',submarino:'submarine',robo:'robot',computador:'computer',tela:'screen',foto:'camera',filme:'cinema',musica:'concert',livro:'books',biblioteca:'library',professor:'teacher',aluno:'student',idoso:'elderly man',velho:'old man',jovem:'young man'};
-function busca(chunk,tema){try{const k=typeof pKw=='function'?pKw(chunk):null;if(k&&!/\d/.test(k))return{q:k.toLowerCase(),nome:1}}catch(e){}
- const ws=NN(chunk).replace(/[^a-z0-9 ]/g,' ').split(/\s+/);for(const w of ws)if(PAL[w])return{q:PAL[w]};
- try{const n=NN(chunk);for(const [k,re] of SUJ)if(k!=='pessoa'&&re.test(n)&&EN[k])return{q:EN[k]}}catch(e){}
- if(tema){const t=NN(tema).replace(/[^a-z0-9 ]/g,' ').split(/\s+/);for(const w of t)if(PAL[w])return{q:PAL[w],tema:1};try{for(const [k,re] of SUJ)if(k!=='pessoa'&&re.test(NN(tema))&&EN[k])return{q:EN[k],tema:1}}catch(e){}}
+function busca(chunk,tema){try{const k=window.__pKw?window.__pKw(chunk):null;if(k&&!/\d/.test(k))return{q:k.toLowerCase(),nome:1}}catch(e){}
+ const ws=NN(chunk).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);for(const w of ws){if(PAL[w])return{q:PAL[w]};try{for(const [k,re] of (window.__SUJ||[]))if(k!=='pessoa'&&EN[k]&&re.test(' '+w+' '))return{q:EN[k]}}catch(e){}}
+ try{const n=NN(chunk);for(const [k,re] of (window.__SUJ||[]))if(k!=='pessoa'&&re.test(n)&&EN[k])return{q:EN[k]}}catch(e){}
+ if(tema){const t=NN(tema).replace(/[^a-z0-9 ]/g,' ').split(/\s+/);for(const w of t)if(PAL[w])return{q:PAL[w],tema:1};try{for(const [k,re] of (window.__SUJ||[]))if(k!=='pessoa'&&re.test(NN(tema))&&EN[k])return{q:EN[k],tema:1}}catch(e){}}
  return null}
 /* ---------- fotos reais livres (Openverse e Wikimedia Commons): funcionam no app Android e no site; dentro do Claude a página não pode buscar na internet ---------- */
 let NET=null,FALHA=0;const FCACHE=new Map();
@@ -6758,13 +6758,14 @@ async function proCortar(cl,P,op){op=op||{};const W=op.W||720,H=op.H||1280,es=op
    let feito=false;const m=bMatch(t,usM);
    if(m){try{n.im=await bImg(m,W,H);n.th=thumb(n.im);n.photo=true;n.pf=1;n.ai=false;delete n.svg;delete n.ans;usM.add(m.id);nB++;feito=true}catch(e){}}
    if(!feito&&fotosOn&&(j>0||!c.ai||c.loc)){const f=await fotoPara(t,tema,W,H,usadas);if(f){n.im=f.im;n.th=thumb(f.im);n.photo=true;n.pf=1;n.ai=false;n.cred=f.cred;delete n.svg;delete n.ans;creds.push(f.cred);nF++;feito=true}}
+   if(!feito&&window.__webFoto&&(j>0||!c.ai||c.loc)){try{const f=await window.__webFoto(t,tema,W,H);if(f){n.im=f.im;n.th=thumb(f.im);n.photo=true;n.pf=1;n.ai=false;n.cred=f.cred;delete n.svg;delete n.ans;if(f.cred)creds.push(f.cred);nF++;feito=true}}catch(e){}}
    if(!feito&&j>0&&window.__ilLocal){try{const s2={...sc,fala:t,imagem:''},svg=window.__ilLocal(s2,W,H,es,gi,tema);n.im=await svgCanvas(svg,W,H);n.th=thumb(n.im);n.svg=svg;n.ai=true;n.loc=1;n.photo=false;n.ans={...(c.ans||{}),sc:{...((c.ans&&c.ans.sc)||{}),fala:t.slice(0,600),imagem:''},st:es,i:gi,tema,loc:1};nI++}catch(e){}}
    else if(!feito&&j==0&&c.ans)n.ans={...c.ans,sc:{...c.ans.sc,fala:t.slice(0,600)}};
    out.push(n);gi++;if(gi%3==0)await new Promise(r=>setTimeout(r,0))}}
  if(op.cta!==false&&PRO.cta()&&out.length){const nome=PRO.canal()||'',im=cartaoSeguir(W,H,nome?(nome.startsWith('@')?nome:'@'+nome):'',({dyn:'#ffcf3a',cin:'#e8c27a',doc:'#d9b85a',not:'#4aa3ff',inf:'#38c6a4',cal:'#ff9fb3',mot:'#ff7a3a'})[es]||'#ffcc33');
   out.push({uid:++UID,im,th:thumb(im),d:30,s:0,e:2.6,b:2.6,sp:1,vol:1,fl:'none',tx:'segue pra mais 👆',pos:'b',sz:7,col:'#ffffff',mo:'zi',mz:.08,nar:'',sc:null,seed:0,photo:false,ai:false,sx:'pop',cta:1})}
  return{clips:out,fotos:nF,banco:nB,ilu:nI,cortes:out.length,creds:[...new Set(creds)]}}
-window.__proCortar=proCortar;window.__proPartes=partes;window.__proBusca=busca;window.__proOn=PRO.on;window.__proFotosOn=PRO.fotos;
+window.__proEnquadra=enquadra;window.__proBPut=async(blob,nome,tags)=>{await bPut({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome:nome||'colada.png',tags:tags||[],blob});await bLoad()};window.__proCortar=proCortar;window.__proPartes=partes;window.__proBusca=busca;window.__proOn=PRO.on;window.__proFotosOn=PRO.fotos;
 /* ---------- no editor: aplicar a edição profissional ao vídeo aberto ---------- */
 async function proAplicar(){if(typeof exporting!='undefined'&&exporting)throw'O editor está exportando.';if(!clips.length)throw'Crie ou abra um vídeo primeiro.';
  if(!clips.some(c=>c.im&&String(c.nar||'').trim()))throw'As cenas não têm texto de fala. A edição profissional corta o vídeo pelo que é falado.';
@@ -6800,6 +6801,81 @@ async function extras(){const p=document.getElementById('p-xx');if(!p||document.
  bk.append(mk('h4',{textContent:'📁 Banco de mídia'}),bn,mk('div',{className:'row'}),bl,bi);bk.querySelector('.row').append(add,tg,lim,cr);draw();
  p.prepend(box,bk)}
 setInterval(()=>{try{extras()}catch(e){}},1500);
+})();
+</script>
+
+<script>/* ---------- 🌐 conectar navegador: imagens da internet para cada trecho ----------
+   1) conector de imagens da conta Claude (Unsplash ou Parallel Search): o editor pede a imagem de cada trecho;
+   2) o navegador da própria pessoa: busca aberta já com a palavra do trecho, e a imagem copiada é colada de volta no trecho. */
+(()=>{
+const SERV=['Unsplash','Parallel Search'];
+const WEB={m:null,srv:null,tool:null,dl:null,ok:false,st:'Não conectado.',falhas:0,usadas:new Set()};
+const NN=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const mk=(t,p)=>Object.assign(document.createElement(t),p||{});
+const b64Blob=(d,mt)=>{const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:mt||'image/jpeg'})};
+const blobImg=b=>new Promise((ok,no)=>{const u=URL.createObjectURL(b),i=new Image();i.onload=()=>{ok(i);setTimeout(()=>URL.revokeObjectURL(u),3000)};i.onerror=()=>{URL.revokeObjectURL(u);no('img')};i.src=u});
+const urlImg=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';const t=setTimeout(()=>no('tempo'),8000);i.onload=()=>{clearTimeout(t);ok(i)};i.onerror=()=>{clearTimeout(t);no('erro')};i.src=u});
+/* monta a entrada da ferramenta pelo formato que ela pede */
+function entrada(tl,q,extra){const sc=(tl&&(tl.inputSchema||tl.input_schema))||{},pr=sc.properties||{},o={};const ks=Object.keys(pr);
+ const kq=ks.find(k=>/^(query|q|search|search_query|keywords?|term|prompt|objective)$/i.test(k))||ks.find(k=>/query|search|term/i.test(k))||'query';o[kq]=q;
+ for(const k of ks){if(/^(per_page|limit|count|max_results|num_results|n|page_size)$/i.test(k))o[k]=pr[k].type=='string'?'6':6;if(/orientation/i.test(k)){const e=pr[k].enum||[];o[k]=e.includes('portrait')?'portrait':e[0]||'portrait'}}
+ return Object.assign(o,extra||{})}
+async function conectar(silencioso){try{WEB.m=await window.claude?.use('mcp')}catch(e){WEB.m=null}
+ if(!WEB.m){WEB.ok=false;WEB.st='Conectores não disponíveis aqui (só dentro do Claude). No app e no site as fotos reais já vêm direto da internet.';return false}
+ let L=null;try{L=await WEB.m.listTools()}catch(e){WEB.ok=false;WEB.st='Não consegui ver os conectores ('+(e&&e.code||'erro')+').';return false}
+ const sv=(L.servers||[]).filter(x=>SERV.includes(x.server));
+ for(const x of sv){const ts=x.tools||[],nm=t=>t.name||t;const s=ts.find(t=>/search/i.test(nm(t))&&/(image|photo|asset|picture)/i.test(nm(t)))||ts.find(t=>/search/i.test(nm(t))&&!/web_search|collection|bookmark/i.test(nm(t)));
+  if(s){WEB.srv=x.server;WEB.tool=s;WEB.dl=ts.find(t=>/download|get_(photo|asset|image)|^get_image|fetch_image/i.test(nm(t)))||null;WEB.ok=true;WEB.falhas=0;WEB.st='Conectado: '+x.server+' (ferramenta '+nm(s)+'). As imagens entram na edição profissional.';try{localStorage.setItem('ev-webok','1')}catch(e){}return true}}
+ WEB.ok=false;WEB.st=sv.length?'O conector '+sv[0].server+' está ligado, mas não achei uma ferramenta de busca de imagens nele.':'Nenhum conector de imagens ligado. Ligue o Unsplash ou o Parallel Search em claude.ai → Configurações → Conectores e toque em Conectar de novo.';return false}
+/* procura a imagem de um trecho no conector: usa a imagem que vem dentro da resposta; senão tenta baixar pelo id; por último o link (só funciona fora do Claude) */
+async function webFoto(chunk,tema,W,H){if(!WEB.ok||WEB.falhas>=4)return null;
+ const b=(window.__proBusca&&window.__proBusca(chunk,tema))||null;let q=b&&b.q;if(!q){const k=window.__pKw?window.__pKw(chunk):null;q=k&&!/\d/.test(k)?k.toLowerCase():null}if(!q)return null;
+ const nm=WEB.tool.name||WEB.tool;let r;try{r=await WEB.m.callTool(WEB.srv,nm,entrada(WEB.tool,q))}catch(e){WEB.falhas++;if(e&&/not_granted|consent|server_not_connected|needs_reauth/.test(e.code||'')){WEB.ok=false;WEB.st='O conector recusou ('+e.code+'). Toque em Conectar de novo.'}return null}
+ const cred=(WEB.srv=='Unsplash'?'Foto: Unsplash':'Imagem encontrada pelo Parallel Search')+' ('+q+')';
+ for(const bl of (r.content||[]))if(bl.type=='image'&&bl.data){try{const im=await blobImg(b64Blob(bl.data,bl.mimeType));WEB.falhas=0;return{im:window.__proEnquadra(im,W,H),cred}}catch(e){}}
+ const txt=JSON.stringify(r.structuredContent||r.payload||'')+(r.content||[]).filter(x=>x.type=='text').map(x=>x.text).join(' ');
+ if(WEB.dl){const ids=[...new Set([...txt.matchAll(/"id"\s*:\s*"([A-Za-z0-9_-]{6,40})"/g)].map(m=>m[1]))].filter(i=>!WEB.usadas.has(i)).slice(0,2);
+  for(const id of ids){try{const sc=(WEB.dl.inputSchema||{}).properties||{},k=Object.keys(sc).find(x=>/id/i.test(x))||'id',d=await WEB.m.callTool(WEB.srv,WEB.dl.name||WEB.dl,{[k]:id});
+   for(const bl of (d.content||[]))if(bl.type=='image'&&bl.data){const im=await blobImg(b64Blob(bl.data,bl.mimeType));WEB.usadas.add(id);WEB.falhas=0;return{im:window.__proEnquadra(im,W,H),cred}}}catch(e){}}}
+ const urls=[...new Set([...txt.matchAll(/https:\/\/[^"'\s\\]+?\.(?:jpe?g|png|webp)(?:\?[^"'\s\\]*)?/gi)].map(m=>m[0]).concat([...txt.matchAll(/https:\/\/images\.unsplash\.com\/[^"'\s\\]+/g)].map(m=>m[0])))].filter(u=>!WEB.usadas.has(u)).slice(0,3);
+ for(const u of urls){try{const im=await urlImg(u);WEB.usadas.add(u);WEB.falhas=0;return{im:window.__proEnquadra(im,W,H),cred}}catch(e){}}
+ WEB.falhas++;if(WEB.falhas>=4)WEB.st='O conector respondeu, mas sem imagem que a página possa abrir. Use o seu navegador (abaixo) para buscar e colar.';return null}
+window.__webFoto=(c,t,W,H)=>WEB.ok?webFoto(c,t,W,H):Promise.resolve(null);window.__webConectar=conectar;window.__webEstado=()=>({...WEB,m:!!WEB.m});
+/* ---------- buscar no navegador e colar no trecho ---------- */
+function termo(t){try{const k=window.__pKw?window.__pKw(t):null;if(k)return k.toLowerCase()}catch(e){}const ws=String(t||'').replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(w=>w.length>3&&!/^(você|voce|isso|esse|essa|este|esta|para|porque|quando|então|entao|muito|mais|pelo|pela|sobre|como|ainda|depois|antes|aqui|agora|também|tambem|seus|suas|deles|delas)$/i.test(w));return ws.slice(0,4).join(' ')||String(t||'').slice(0,40)}
+async function aplicar(c,file){const W=aspect[0]>aspect[1]?Math.round(720*aspect[0]/aspect[1]):720,H=aspect[0]>aspect[1]?720:Math.round(720*aspect[1]/aspect[0]);
+ const im=await blobImg(file),k=window.__proEnquadra(im,W,H);c.im=k;c.th=thumb(k);c.photo=true;c.pf=1;c.ai=false;delete c.svg;delete c.ans;c.cred=c.cred||'Imagem escolhida no navegador';
+ try{await window.__proBPut(file,'colada-'+NN(termo(c.nar)).replace(/[^a-z0-9]+/g,'-')+'.png',NN(c.nar).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>3))}catch(e){}
+ try{draw();render()}catch(e){}}
+const imgDe=dt=>{if(!dt)return null;for(const it of dt.items||[])if(it.kind=='file'&&/^image\//.test(it.type))return it.getAsFile();for(const f of dt.files||[])if(/^image\//.test(f.type))return f;return null};
+let ARM=null;
+document.addEventListener('paste',async e=>{if(!ARM)return;const f=imgDe(e.clipboardData);if(!f){const tx=e.clipboardData&&e.clipboardData.getData('text');if(tx&&/^https?:/.test(tx.trim()))toast('Você colou o link da imagem. Copie a própria imagem (toque e segure nela → Copiar imagem) e cole de novo.');return}
+ e.preventDefault();const c=clips.find(x=>x.uid==ARM.uid);if(!c)return;try{await aplicar(c,f);ARM=null;toast('Imagem colada no trecho.');lista()}catch(er){toast('Não consegui abrir essa imagem.')}});
+let LBOX=null;
+function lista(){if(!LBOX)return;LBOX.textContent='';const cs=clips.filter(c=>c.im&&String(c.nar||'').trim()).slice(0,60);
+ if(!cs.length){LBOX.append(mk('p',{className:'lb',textContent:'Abra ou crie um vídeo com narração: aqui aparece cada trecho falado com o botão de busca.'}));return}
+ cs.forEach((c,i)=>{const row=mk('div',{className:'web-r'+(ARM&&ARM.uid==c.uid?' on':'')}),th=mk('img',{src:c.th||'',alt:''}),tx=mk('div',{className:'web-t'});tx.append(mk('b',{textContent:(i+1)+'. '}),document.createTextNode(String(c.nar).slice(0,90)));
+  const q=termo(c.nar),bt=mk('div',{className:'web-b'});
+  const b1=mk('a',{className:'b',textContent:'🔎 Buscar',href:'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q),target:'_blank',rel:'noopener noreferrer',title:'Buscar “'+q+'” no navegador'});
+  const b2=mk('button',{textContent:ARM&&ARM.uid==c.uid?'📋 Cole agora (Ctrl+V)':'📋 Colar aqui'});b2.onclick=async()=>{ARM={uid:c.uid};lista();try{if(navigator.clipboard&&navigator.clipboard.read){const its=await navigator.clipboard.read();for(const it of its){const t=it.types.find(x=>/^image\//.test(x));if(t){await aplicar(c,await it.getType(t));toast('Imagem colada no trecho.');ARM=null;lista();return}}}}catch(e){}toast('Agora cole a imagem: Ctrl+V no computador, ou toque e segure → Colar no celular.')};
+  const fi=mk('input',{type:'file',accept:'image/*',hidden:true});fi.onchange=async()=>{const f=fi.files[0];if(f){await aplicar(c,f);toast('Imagem aplicada no trecho.');lista()}};
+  const b3=mk('button',{textContent:'📁 Arquivo'});b3.onclick=()=>fi.click();
+  row.addEventListener('dragover',e=>e.preventDefault());row.addEventListener('drop',async e=>{e.preventDefault();const f=imgDe(e.dataTransfer);if(f){await aplicar(c,f);toast('Imagem aplicada no trecho.');lista()}else toast('Arraste o arquivo da imagem (baixe antes) ou use Copiar imagem → Colar.')});
+  if(ARM&&ARM.uid==c.uid){const z=mk('div',{className:'web-z',contentEditable:'true',textContent:'Toque e segure aqui → Colar'});z.addEventListener('input',()=>{z.textContent='Toque e segure aqui → Colar'});bt.append(z)}
+  bt.prepend(b1,b2,b3,fi);row.append(th,tx,bt);LBOX.append(row)})}
+const st=document.createElement('style');st.textContent='.web-r{display:grid;grid-template-columns:42px 1fr;gap:6px;align-items:start;padding:6px;border-radius:10px;border:1px solid #8883;margin:4px 0}.web-r.on{border-color:#ffcc33;background:#ffcc3314}.web-r img{width:42px;height:62px;object-fit:cover;border-radius:6px}.web-t{font-size:13px;line-height:1.3}.web-b{grid-column:1/3;display:flex;flex-wrap:wrap;gap:4px}.web-b .b,.web-b button{padding:6px 10px;font-size:13px}.web-b a.b,#web-x a.b{display:inline-flex;align-items:center;border:1px solid #8885;border-radius:10px;background:#fff1;color:inherit;text-decoration:none;font-weight:600}.web-z{flex-basis:100%;border:2px dashed #ffcc33;border-radius:8px;padding:10px;text-align:center;font-size:13px;opacity:.85}.web-s{font-size:13px;margin:6px 0}';document.head.append(st);
+async function painel(){const p=document.getElementById('p-xx');if(!p||document.getElementById('web-x'))return;const anc=document.getElementById('pro-x');if(!anc)return;
+ const box=mk('div',{className:'pro-box',id:'web-x'});box.append(mk('h4',{textContent:'🌐 Conectar navegador (imagens da internet)'}));
+ const sts=mk('p',{className:'web-s',textContent:WEB.st});
+ const c1=mk('button',{className:'pri',textContent:'🔌 Conectar conector de imagens'});c1.onclick=async()=>{c1.disabled=true;sts.textContent='Conectando…';await conectar();sts.textContent=WEB.st;c1.disabled=false};
+ const c2=mk('button',{textContent:'🧪 Testar com uma busca'});c2.onclick=async()=>{if(!WEB.ok){await conectar();if(!WEB.ok){sts.textContent=WEB.st;return}}c2.disabled=true;sts.textContent='Buscando “ocean”…';const f=await webFoto('O oceano é enorme.','',360,640);c2.disabled=false;sts.textContent=f?'Funcionou: o conector trouxe uma imagem. Ela entra sozinha em cada trecho na edição profissional.':WEB.st+(WEB.ok?' (nesta busca não veio imagem que a página possa abrir)':'');if(f){const v=mk('img',{src:f.im.toDataURL('image/jpeg',.7),style:'width:90px;border-radius:8px;display:block;margin-top:6px'});sts.after(v)}};
+ const lk=mk('a',{className:'b',textContent:'⚙️ Abrir os conectores do Claude',href:'https://claude.ai/customize/connectors',target:'_blank',rel:'noopener noreferrer'});
+ const ex=mk('p',{className:'lb',textContent:'Dentro do Claude a página não pode abrir a internet sozinha. Há dois jeitos de trazer imagens: ligar um conector de imagens na sua conta (Unsplash ou Parallel Search) e tocar em Conectar; ou usar o seu navegador: em cada trecho, “🔎 Buscar” abre a busca de imagens já com a palavra certa; copie a imagem (toque e segure → Copiar imagem) e toque em “📋 Colar aqui”. A imagem também vai para o banco de mídia.'});
+ const h=mk('h4',{textContent:'🔎 Buscar no seu navegador e colar em cada trecho',style:'margin-top:10px'});LBOX=mk('div');const up=mk('button',{textContent:'↻ Atualizar a lista de trechos'});up.onclick=lista;
+ const row=mk('div',{className:'row'});row.append(c1,c2,lk);box.append(ex,row,sts,h,up,LBOX);anc.after(box);lista()}
+setInterval(()=>{try{painel()}catch(e){}},1500);
+/* conecta sozinho, sem pedir nada, se o conector já estiver ligado e permitido antes */
+setTimeout(()=>{try{if(localStorage.getItem('ev-webok')==='1')conectar(true).then(ok=>{const s=document.querySelector('#web-x .web-s');if(s)s.textContent=WEB.st})}catch(e){}},4000);
 })();
 </script>
 
