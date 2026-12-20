@@ -516,3 +516,8 @@ Fica no painel **1 clique**, no item **🔁 Remodelar vídeo viral**.
   - “🧪 Testar o navegador da IA” faz uma busca de teste;
   - em cada trecho, “🤖 IA busca” pede uma imagem nova, diferente das que já vieram.
 - No site, o editor continua com as fotos livres (Openverse e Wikimedia). Dentro do Claude, a página não abre a internet sozinha: use um conector de imagens (Unsplash ou Parallel Search) ou o “🔎 Buscar” + “📋 Colar aqui”.
+- Ajustes feitos ao produzir o vídeo sobre dopamina:
+  - O navegador da IA só pesquisa quando a fala tem um assunto concreto (nome próprio ou objeto). Frases como “A boa notícia é” ficam com a ilustração, para não entrar foto aleatória.
+  - O Bing pesquisa em português. A Wikimedia e o Openverse pesquisam em inglês, e em todas as fontes a imagem precisa ter as palavras no título.
+  - Na edição profissional os cortes agora são secos: a imagem não surge mais do preto a cada corte, nem no cartão “Seguir”.
+  - O 1º trecho de cada cena também ganha ilustração própria quando a cena era só um cartão. Acabou a claquete genérica.

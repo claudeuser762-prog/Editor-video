@@ -887,11 +887,11 @@ if(cg)cg.gain.value=c.vol;else v.volume=Math.min(1,c.vol);
 const go=()=>{v.playbackRate=c.sp;const same=Math.abs(v.currentTime-t)<.02;v.onseeked=()=>{v.onseeked=null;ok()};v.currentTime=t;if(same)setTimeout(ok,150)};
 if(v.dataset.u===c.u&&v.readyState>0)go();else{v.dataset.u=c.u;v.onloadedmetadata=()=>{v.onloadedmetadata=null;go()};v.src=c.u}setTimeout(ok,3000)})}
 const filt=c=>[F[c.fl]=='none'?'':F[c.fl],c.bx?'brightness('+c.bx+')':'',c.ctr?'contrast('+c.ctr+')':'',c.sat?'saturate('+c.sat+')':''].join(' ').trim()||'none';
-function drawIm(c,W,H){if(c.ans&&window.__anGet){const A=window.__anGet(c,W,H);if(A){x.filter=filt(c);x.globalAlpha=playing?Math.min(1,.15+ip/.2):1;try{window.__anDraw(x,A,c,ip,Math.max(.1,len(c)),W,H,A.loc?null:rim(c.im),fit)}catch(e){}x.globalAlpha=1;x.filter='none';return}}
+function drawIm(c,W,H){if(c.ans&&window.__anGet){const A=window.__anGet(c,W,H);if(A){x.filter=filt(c);x.globalAlpha=playing&&!c.pro?Math.min(1,.15+ip/.2):1;try{window.__anDraw(x,A,c,ip,Math.max(.1,len(c)),W,H,A.loc?null:rim(c.im),fit)}catch(e){}x.globalAlpha=1;x.filter='none';return}}
 const im=rim(c.im),iw=im.width,ih=im.height;if(!iw||!ih)return;
 const L=Math.max(.1,len(c)),p=Math.min(1,ip/L),e=p*p*(3-2*p),r=Math[fit=='cover'?'max':'min'](W/iw,H/ih),mz=c.mz==null?.16:c.mz,m=c.mo||'zi';let z=1,dx=0;
 if(m=='zi')z=1+mz*e;else if(m=='zo')z=1+mz*(1-e);else if(m=='pl'||m=='pr'){z=1+mz*1.3;const sl=Math.max(0,iw*r*z-W);dx=(m=='pl'?.5-e:e-.5)*sl}
-const w=iw*r*z,h=ih*r*z;x.filter=filt(c);x.globalAlpha=playing?Math.min(1,.15+ip/.2):1;x.drawImage(im,(W-w)/2+dx,(H-h)/2,w,h);if(c.mk&&window.__mkV)window.__mkV(c,im,(W-w)/2+dx,(H-h)/2,w,h);x.globalAlpha=1;x.filter='none'}
+const w=iw*r*z,h=ih*r*z;x.filter=filt(c);x.globalAlpha=playing&&!c.pro?Math.min(1,.15+ip/.2):1;x.drawImage(im,(W-w)/2+dx,(H-h)/2,w,h);if(c.mk&&window.__mkV)window.__mkV(c,im,(W-w)/2+dx,(H-h)/2,w,h);x.globalAlpha=1;x.filter='none'}
 function cap(c,W,H){if(!c.tx)return;if(c.kar&&auCap(c,W,H))return;const fs=Math.round(W*c.sz/100),mw=W*.9;x.font='800 '+fs+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=fs/6;
 const ls=[];let ln='';for(const w of c.tx.split(/\s+/)){const t=ln?ln+' '+w:w;if(ln&&x.measureText(t).width>mw){ls.push(ln);ln=w}else ln=t}ls.push(ln);
 const lh=fs*1.18,y0=H*(c.pos=='t'?.12:c.pos=='m'?.5:.86),n=ls.length,top=c.pos=='t'?y0:c.pos=='m'?y0-(n-1)*lh/2:y0-(n-1)*lh;
@@ -6749,7 +6749,10 @@ function enquadra(img,W,H){const iw=img.naturalWidth||img.width,ih=img.naturalHe
  g.imageSmoothingQuality='high';g.drawImage(sm,0,0,W,H);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,0,W,H);
  let s=W/iw;if(ih*s>H*.72)s=H*.72/ih;if(iw*s>W)s=W/iw;const w=iw*s,h=ih*s,x=(W-w)/2,y=(H-h)*.42;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=30;g.drawImage(img,x,y,w,h);g.shadowBlur=0;return k}
 async function fotoPara(chunk,tema,W,H,usadas){if(!(await redeOk()))return null;
- if(NAT()){const q=qNat(chunk,tema);if(q){const L=await natBusca(q,3,H>W);for(const x of L){if(!x||!x.d||usadas.has(x.u))continue;try{const img=await carrega(x.d);usadas.add(x.u);return{im:enquadra(img,W,H),cred:x.cred||'imagem da internet',q,nat:1}}catch(e){}}}}
+ if(NAT()){/* só pesquisa quando a fala tem um assunto concreto (nome próprio ou objeto); frase sem assunto fica com a ilustração, para não entrar foto aleatória */
+  const b0=busca(chunk,tema);let nome=null;try{const k=window.__pKw?window.__pKw(chunk):null;if(k&&!/\d/.test(k))nome=k}catch(e){}
+  if(nome||(b0&&!b0.tema)){const pt=qNat(chunk,tema),en=b0&&!b0.nome?b0.q:'';const q=pt+(en?'||'+en:'');const L=await natBusca(q,3,H>W);for(const x of L){if(!x||!x.d||usadas.has(x.u))continue;try{const img=await carrega(x.d);usadas.add(x.u);return{im:enquadra(img,W,H),cred:x.cred||'imagem da internet',q:pt,nat:1}}catch(e){}}}
+  return null}
  const b=busca(chunk,tema);if(!b)return null;
  const L=await lista(b.q);for(const x of L){if(usadas.has(x.u))continue;try{const img=await carrega(x.u);usadas.add(x.u);return{im:enquadra(img,W,H),cred:x.cred,q:b.q}}catch(e){}}return null}
 /* ---------- banco de mídia: as fotos do próprio usuário, encaixadas pela palavra do nome do arquivo ou pelas etiquetas do Claude ---------- */
@@ -6788,11 +6791,12 @@ async function proCortar(cl,P,op){op=op||{};const W=op.W||720,H=op.H||1280,es=op
    if(m){try{n.im=await bImg(m,W,H);n.th=thumb(n.im);n.photo=true;n.pf=1;n.ai=false;delete n.svg;delete n.ans;usM.add(m.id);nB++;feito=true}catch(e){}}
    if(!feito&&fotosOn&&(j>0||!c.ai||c.loc)){const f=await fotoPara(t,tema,W,H,usadas);if(f){n.im=f.im;n.th=thumb(f.im);n.photo=true;n.pf=1;n.ai=false;n.cred=f.cred;delete n.svg;delete n.ans;creds.push(f.cred);nF++;feito=true}}
    if(!feito&&window.__webFoto&&(j>0||!c.ai||c.loc)){try{const f=await window.__webFoto(t,tema,W,H);if(f){n.im=f.im;n.th=thumb(f.im);n.photo=true;n.pf=1;n.ai=false;n.cred=f.cred;delete n.svg;delete n.ans;if(f.cred)creds.push(f.cred);nF++;feito=true}}catch(e){}}
-   if(!feito&&j>0&&window.__ilLocal){try{const s2={...sc,fala:t,imagem:''},svg=window.__ilLocal(s2,W,H,es,gi,tema);n.im=await svgCanvas(svg,W,H);n.th=thumb(n.im);n.svg=svg;n.ai=true;n.loc=1;n.photo=false;n.ans={...(c.ans||{}),sc:{...((c.ans&&c.ans.sc)||{}),fala:t.slice(0,600),imagem:''},st:es,i:gi,tema,loc:1};nI++}catch(e){}}
+   /* o 1º trecho de cada cena também ganha ilustração própria quando a cena era só um cartão (evita a claquete genérica) */
+   if(!feito&&(j>0||(!c.photo&&!(c.ai&&!c.loc)))&&window.__ilLocal){try{const s2={...sc,fala:t,imagem:''},svg=window.__ilLocal(s2,W,H,es,gi,tema);n.im=await svgCanvas(svg,W,H);n.th=thumb(n.im);n.svg=svg;n.ai=true;n.loc=1;n.photo=false;n.ans={...(c.ans||{}),sc:{...((c.ans&&c.ans.sc)||{}),fala:t.slice(0,600),imagem:''},st:es,i:gi,tema,loc:1};nI++}catch(e){}}
    else if(!feito&&j==0&&c.ans)n.ans={...c.ans,sc:{...c.ans.sc,fala:t.slice(0,600)}};
    out.push(n);gi++;if(gi%3==0)await new Promise(r=>setTimeout(r,0))}}
  if(op.cta!==false&&PRO.cta()&&out.length){const nome=PRO.canal()||'',im=cartaoSeguir(W,H,nome?(nome.startsWith('@')?nome:'@'+nome):'',({dyn:'#ffcf3a',cin:'#e8c27a',doc:'#d9b85a',not:'#4aa3ff',inf:'#38c6a4',cal:'#ff9fb3',mot:'#ff7a3a'})[es]||'#ffcc33');
-  out.push({uid:++UID,im,th:thumb(im),d:30,s:0,e:2.6,b:2.6,sp:1,vol:1,fl:'none',tx:'segue pra mais 👆',pos:'b',sz:7,col:'#ffffff',mo:'zi',mz:.08,nar:'',sc:null,seed:0,photo:false,ai:false,sx:'pop',cta:1})}
+  out.push({uid:++UID,im,th:thumb(im),d:30,s:0,e:2.6,b:2.6,sp:1,vol:1,fl:'none',tx:'segue pra mais 👆',pos:'b',sz:7,col:'#ffffff',mo:'zi',mz:.08,nar:'',sc:null,seed:0,photo:false,ai:false,sx:'pop',cta:1,pro:1})}
  return{clips:out,fotos:nF,banco:nB,ilu:nI,cortes:out.length,creds:[...new Set(creds)]}}
 window.__proEnquadra=enquadra;window.__proBPut=async(blob,nome,tags)=>{await bPut({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome:nome||'colada.png',tags:tags||[],blob});await bLoad()};window.__proCortar=proCortar;window.__proPartes=partes;window.__proBusca=busca;window.__proOn=PRO.on;window.__proFotosOn=PRO.fotos;
 /* ---------- no editor: aplicar a edição profissional ao vídeo aberto ---------- */
