@@ -2905,7 +2905,7 @@ function auPulse(){if(!AU.pulse||!playing||!trk||!trk.bpm)return 1;const b=60/tr
 function auGrab(){const n=clips[cur+1];if(!n||!n.tr)return;const W=cv.width,H=cv.height;
 if(!AU.trc||AU.trc.width!==W||AU.trc.height!==H){AU.trc=document.createElement('canvas');AU.trc.width=W;AU.trc.height=H;AU.trg=AU.trc.getContext('2d')}
 AU.trg.drawImage(cv,0,0,AU.trc.width,AU.trc.height);AU.tr={to:cur+1}}
-const TRN={fade:'Fade',slide:'Deslizar',slider:'Deslizar ←',slideup:'Subir',zoom:'Zoom',iris:'Círculo',wipe:'Cortina',flash:'Flash',glitch:'Glitch',spin:'Giro'};
+const TRN={fade:'Fade',slide:'Deslizar',slider:'Deslizar ←',slideup:'Subir',zoom:'Zoom',iris:'Círculo',wipe:'Cortina',flash:'Flash',glitch:'Glitch',spin:'Giro',preto:'Passagem de tempo (escurece)'};
 /* o quadro antigo sai de cima do clipe novo durante o começo dele */
 function auTrans(c,W,H){const T=AU.tr;if(!T||T.to!==cur||!playing||!c.tr||!AU.trc)return;
 const d=Math.min(c.td||.5,Math.max(.1,len(c)*.45)),lt=ct(c);if(lt>=d){AU.tr=null;return}
@@ -2920,6 +2920,7 @@ case'iris':{x.save();x.beginPath();x.arc(W/2,H/2,Math.max(0,Math.hypot(W,H)/2*(1
 case'wipe':{x.save();x.beginPath();x.rect(0,0,Math.max(0,W*(1-e)),H);x.clip();x.drawImage(A,0,0);x.restore();break}
 case'flash':{x.globalAlpha=Math.max(0,1-p*2);x.drawImage(A,0,0);x.globalAlpha=1;x.fillStyle='rgba(255,255,255,'+Math.sin(Math.PI*p).toFixed(3)+')';x.fillRect(0,0,W,H);break}
 case'glitch':{x.globalAlpha=1-e;const n=8,h=H/n;for(let k=0;k<n;k++)x.drawImage(A,0,k*h,W,h,Math.sin(k*7.3+lt*53)*W*.09*(1-e),k*h,W,h);break}
+case'preto':{if(p<.5){x.drawImage(A,0,0);x.fillStyle='rgba(0,0,0,'+Math.min(1,p*2).toFixed(3)+')'}else x.fillStyle='rgba(0,0,0,'+Math.max(0,2-p*2).toFixed(3)+')';x.fillRect(0,0,W,H);break}
 case'spin':{x.save();x.translate(W/2,H/2);x.rotate(e*.9);x.scale(1+e*.6,1+e*.6);x.globalAlpha=1-e;x.drawImage(A,-W/2,-H/2);x.restore();break}}
 x.globalAlpha=1}
 /* legendas animadas: palavra por palavra, karaokê e pop */
@@ -4394,7 +4395,7 @@ const VOZES=[
 VOZES.unshift({id:'x:android',n:'Google neural (do aparelho)',g:'Humana, sem custo — app Android',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'android',mb:0},
  {id:'x:eleven',n:'ElevenLabs',g:'A mais humana — precisa da sua chave',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'eleven',mb:0},
  {id:'x:openai',n:'OpenAI natural',g:'Humana — usa a sua chave da OpenAI',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'openai',mb:0});
-let cfg={v:'k:pf_dora',vel:.92,auto:true,leg:false,am:1,pers:true,vm:1};try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(VOZES.some(x=>x.id===s.v))cfg.v=s.v;if(+s.vel>=.6&&+s.vel<=1.6)cfg.vel=+s.vel;/* narração mais calma por padrão: quem estava na velocidade normal (1) passa para 0,92 uma única vez */if(!s.vm&&(s.vel==null||+s.vel===1))cfg.vel=.92;cfg.auto=s.am?!!s.auto:true;cfg.leg=!!s.leg;if(typeof s.pers=='boolean')cfg.pers=s.pers}catch(e){}
+let cfg={v:'k:pf_dora',vel:.92,auto:true,leg:false,am:1,pers:true,vm:1};try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(VOZES.some(x=>x.id===s.v))cfg.v=s.v;if(+s.vel>=.6&&+s.vel<=1.6)cfg.vel=+s.vel;/* narração mais calma por padrão: quem estava na velocidade normal (1) passa para 0,92 uma única vez */if(!s.vm&&(s.vel==null||+s.vel===1))cfg.vel=.92;cfg.auto=s.am?!!s.auto:true;cfg.leg=!!s.leg;if(typeof s.pers=='boolean')cfg.pers=s.pers;cfg.est=s.est!==false;cfg.amb=s.amb!==false;cfg.ent=s.ent!==false;cfg.sfx=s.sfx!==false}catch(e){}
 const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
 const voz=()=>VOZES.find(x=>x.id===cfg.v)||VOZES[0];
 /* ---------- vozes humanas: voz neural do Google no aparelho (app Android), ElevenLabs e OpenAI (com a sua chave) ---------- */
@@ -4408,12 +4409,20 @@ function xPronto(V){if(V.x==='android')return!!(window.EVAndroid&&typeof window.
 async function xDecod(ab){const t=new(window.AudioContext||window.webkitAudioContext)();try{const b=await t.decodeAudioData(ab);return{d:b.getChannelData(0).slice(),sr:b.sampleRate}}finally{try{t.close()}catch(e){}}}
 function xApara(a){/* tira o silêncio das pontas e normaliza o volume */const d=a.d,th=.012;let i=0,j=d.length-1;while(i<j&&Math.abs(d[i])<th)i++;while(j>i&&Math.abs(d[j])<th)j--;i=Math.max(0,i-Math.round(a.sr*.03));j=Math.min(d.length,j+Math.round(a.sr*.08));
  const o=d.slice(i,j);let pk=0;for(const v of o)pk=Math.max(pk,Math.abs(v));if(pk>0){const g=Math.min(4,.92/pk);for(let k=0;k<o.length;k++)o[k]*=g}return{d:o,sr:a.sr}}
-async function falaX(V,texto,vel,sg){const k=V.id+'|'+(+vel).toFixed(2)+'|'+texto;if(XC.has(k))return XC.get(k);const ok=xPronto(V);if(ok!==true)throw ok;let ab;
- if(V.x==='android'){const d=await new Promise(res=>{const id='z'+(++xSeq);XR.set(id,res);setTimeout(()=>{if(XR.has(id)){XR.delete(id);res('')}},60000);try{window.EVAndroid.vozFalar(id,texto,+vel||1,xG('ev-andvoz',''))}catch(e){XR.delete(id);res('')}});
+/* emoção da frase: pergunta sobe um pouco o tom, revelação e frase pesada descem e ficam mais graves; pequena variação natural entre frases */
+function emoFrase(t){const n=String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ if(/\?\s*$/.test(t))return{tom:1.045,dir:'É uma pergunta: suba levemente a entonação no fim, com curiosidade genuína.'};
+ if(/^(mas|so que|ate que|de repente|e entao|foi ai|porem|e nao havia|ninguem|nunca)\b/.test(n))return{tom:.955,dir:'É uma revelação: comece com uma micro pausa, voz um pouco mais baixa e firme, criando suspense.'};
+ if(/\b(morre|morte|desaparec|sumiram|nunca|jamais|para sempre|ninguem sabe|misterio|tragedia)\b/.test(n))return{tom:.965,dir:'Frase de peso: fale mais devagar e com seriedade, sem dramatizar demais.'};
+ if(/!\s*$/.test(t))return{tom:1.03,dir:'Frase com energia: um pouco mais animado, sem gritar.'};
+ if(/\b(comente|comentarios|inscreva|siga|curta|compartilhe|escreva aqui)\b/.test(n))return{tom:1.02,dir:'Chamada final: simpático e próximo, como quem conversa com um amigo.'};
+ let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;return{tom:1+((h%21)-10)/1000,dir:'Frase de narração: natural, como quem conta uma história para uma pessoa.'}}
+async function falaX(V,texto,vel,sg){const EM=emoFrase(texto),CX=window.__vozCtx||{};const k=V.id+'|'+(+vel).toFixed(2)+'|'+texto;if(XC.has(k))return XC.get(k);const ok=xPronto(V);if(ok!==true)throw ok;let ab;
+ if(V.x==='android'){const d=await new Promise(res=>{const id='z'+(++xSeq);XR.set(id,res);setTimeout(()=>{if(XR.has(id)){XR.delete(id);res('')}},60000);try{if(typeof window.EVAndroid.vozFalarTom=='function')window.EVAndroid.vozFalarTom(id,texto,+vel||1,EM.tom,xG('ev-andvoz',''));else window.EVAndroid.vozFalar(id,texto,+vel||1,xG('ev-andvoz',''))}catch(e){XR.delete(id);res('')}});
   if(!d)throw'A voz neural do aparelho não respondeu. Confira em Configurações do Android → Saída de texto para fala se o “Google” está instalado com Português (Brasil).';ab=await(await fetch(d)).arrayBuffer()}
- else if(V.x==='eleven'){const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(xG('ev-11voz','')||'pNInz6obpgDQGcFmaJgB')+'?output_format=mp3_44100_128',{method:'POST',signal:sg,headers:{'xi-api-key':xG('ev-11key',''),'content-type':'application/json'},body:JSON.stringify({text:texto,model_id:'eleven_multilingual_v2',voice_settings:{stability:.42,similarity_boost:.8,style:.25,use_speaker_boost:true,speed:Math.max(.8,Math.min(1.15,+vel||1))}})});
+ else if(V.x==='eleven'){const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(xG('ev-11voz','')||'pNInz6obpgDQGcFmaJgB')+'?output_format=mp3_44100_128',{method:'POST',signal:sg,headers:{'xi-api-key':xG('ev-11key',''),'content-type':'application/json'},body:JSON.stringify({text:texto,model_id:'eleven_multilingual_v2',...(CX.p?{previous_text:String(CX.p).slice(-400)}:{}),...(CX.n?{next_text:String(CX.n).slice(0,400)}:{}),voice_settings:{stability:.42,similarity_boost:.8,style:.25,use_speaker_boost:true,speed:Math.max(.8,Math.min(1.15,+vel||1))}})});
   if(!r.ok)throw'A ElevenLabs recusou ('+r.status+'): confira a chave e os créditos.';ab=await r.arrayBuffer()}
- else{const r=await fetch('https://api.openai.com/v1/audio/speech',{method:'POST',signal:sg,headers:{authorization:'Bearer '+xOaKey(),'content-type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini-tts',voice:xG('ev-oavoz','')||'ash',input:texto,response_format:'wav',instructions:'Fale em português do Brasil, com sotaque brasileiro natural. Tom de narrador de vídeos curtos: envolvente, humano, com emoção e pausas naturais nas vírgulas e nos pontos. Ritmo '+((+vel||1)<.97?'calmo':'normal')+'.'})});
+ else{const r=await fetch('https://api.openai.com/v1/audio/speech',{method:'POST',signal:sg,headers:{authorization:'Bearer '+xOaKey(),'content-type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini-tts',voice:xG('ev-oavoz','')||'ash',input:texto,response_format:'wav',instructions:'Fale em português do Brasil, com sotaque brasileiro natural. Tom de narrador de vídeos curtos: envolvente, humano, com emoção e pausas naturais nas vírgulas e nos pontos. Ritmo '+((+vel||1)<.97?'calmo':'normal')+'. '+EM.dir+(CX.p?' Frase anterior (só para dar continuidade, não leia): "'+String(CX.p).slice(-200)+'".':'')+' Nunca soe robótico nem como quem lê uma lista.'})});
   if(!r.ok)throw'A OpenAI recusou a voz ('+r.status+'): confira a chave.';ab=await r.arrayBuffer()}
  const a=xApara(await xDecod(ab));if(XC.size>300)XC.clear();XC.set(k,a);return a}
 window.__xFala=(id,t,vel)=>{const V=VOZES.find(x=>x.id===id);if(!V)throw'voz';return falaX(V,t,vel||cfg.vel)};window.__xPronto=id=>{const V=VOZES.find(x=>x.id===id);return V?xPronto(V):false};
@@ -4470,7 +4479,49 @@ const FCACHE=new Map();let FCB=0;async function falaCache(V,f,vel){const k=V.id+
 /* pronúncia em português: siglas soletradas, símbolos e unidades por extenso (só para a voz; a legenda continua igual) */
 const LETRA={a:'á',b:'bê',c:'cê',d:'dê',e:'é',f:'éfe',g:'gê',h:'agá',i:'í',j:'jóta',k:'cá',l:'éle',m:'ême',n:'êne',o:'ó',p:'pê',q:'quê',r:'érre',s:'ésse',t:'tê',u:'ú',v:'vê',w:'dáblio',x:'xís',y:'ípsilon',z:'zê'};
 const SIGLA={TDAH:'tê dê agá',TOC:'tóque',TEA:'tê é á',DNA:'dê ene á',RNA:'érre ene á',EUA:'Estados Unidos',ONU:'ônu',OMS:'ó ême ésse',IA:'í á',TV:'tevê',PC:'pê cê',CPU:'cê pê ú',USB:'ú ésse bê',GPS:'gê pê ésse',PIX:'píx',CEO:'cê é ó',SUS:'sús',UTI:'ú tê í',QI:'quê í',RH:'érre agá',ONG:'ôngue',NASA:'nása',FBI:'éfe bê í',CIA:'cê í á',HIV:'agá í vê',AVC:'á vê cê',TCC:'tê cê cê',INSS:'í ene ésse ésse',PIB:'píbe',UFC:'ú éfe cê',MMA:'ême ême á',NBA:'ene bê á',FIFA:'fífa',UNESCO:'unésco'};
-function pronuncia(t,V){if(!/^pt/i.test((V&&V.lang)||'pt'))return t;  try{const D=JSON.parse(localStorage.getItem('ev-pron')||'{}');for(const k of Object.keys(D).sort((a,b)=>b.length-a.length)){if(!k||!D[k])continue;const re=new RegExp('(^|[^\\p{L}])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','giu');t=String(t).replace(re,(m,a)=>a+D[k])}}catch(e){}
+/* ---------- fala natural: o texto é falado como uma pessoa leria (números por extenso, datas, horas, ordinais, abreviações; emojis, hashtags e links ficam de fora) ---------- */
+const NX_U=['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezesseis','dezessete','dezoito','dezenove'],NX_D=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'],NX_C=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
+function nx3(n,f){if(n<20)return f&&n==1?'uma':f&&n==2?'duas':NX_U[n];if(n<100){const d=Math.floor(n/10),u=n%10;return NX_D[d]+(u?' e '+nx3(u,f):'')}if(n==100)return'cem';const c=Math.floor(n/100),r=n%100;let cc=NX_C[c];if(f&&c>=2)cc=cc.replace(/os$/,'as');return cc+(r?' e '+nx3(r,f):'')}
+function extenso(n,f){n=Math.floor(Math.abs(n));if(n<1000)return nx3(n,f);const G=[[1e9,'bilhão','bilhões'],[1e6,'milhão','milhões'],[1e3,'mil','mil']];let out=[],r=n;
+ for(const[v,s,p]of G){const q=Math.floor(r/v);if(!q)continue;r%=v;out.push(v==1e3&&q==1?'mil':nx3(q,v==1e3&&f)+' '+(q==1?s:p))}
+ if(r){out.push(nx3(r,f))}if(out.length>1){const last=r;if(last&&(last<100||last%100==0))return out.slice(0,-1).join(' ')+' e '+out[out.length-1];}return out.join(' ')}
+const NX_ORD=['','primeir','segund','terceir','quart','quint','sext','sétim','oitav','non','décim'];
+function ordinal(n,f){const s=f?'a':'o';if(n<=10)return NX_ORD[n]+s;if(n<20)return'décim'+s+' '+NX_ORD[n-10]+s;const D=['','','vigésim','trigésim','quadragésim','quinquagésim','sexagésim','septuagésim','octogésim','nonagésim'];if(n<100)return D[Math.floor(n/10)]+s+(n%10?' '+NX_ORD[n%10]+s:'');return extenso(n,f)}
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const ABREV={'Sr.':'senhor','Sra.':'senhora','Srta.':'senhorita','Dr.':'doutor','Dra.':'doutora','Prof.':'professor','Profa.':'professora','etc.':'etcétera','aprox.':'aproximadamente','p.ex.':'por exemplo','vs.':'contra','vs':'contra','nº':'número','n°':'número','Av.':'avenida','R.':'rua','Sto.':'santo','Sta.':'santa','séc.':'século','pág.':'página','tel.':'telefone','obs.':'observação','min.':'minutos','máx.':'máximo','mín.':'mínimo'};
+function numFala(s){/* "1.300" e "2,5" e "1.300,75" */const t=String(s);if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)||/^\d+(,\d+)?$/.test(t)){const[i,d]=t.replace(/\./g,'').split(',');return extenso(+i)+(d?' vírgula '+(d.length<=2&&d[0]!='0'?extenso(+d):d.split('').map(x=>NX_U[+x]).join(' ')):'')}return t}
+function normFala(t){t=String(t||'');
+ t=t.replace(/https?:\/\/\S+|www\.\S+/gi,' ').replace(/#[\p{L}\p{N}_]+/gu,' ').replace(/\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3]/gu,' ');
+ t=t.replace(/@([\p{L}\p{N}_.]+)/gu,'arroba $1');
+ t=t.replace(/[“”"«»]/g,'').replace(/\s*[—–]\s*/g,', ').replace(/\(([^)]{1,80})\)/g,', $1,').replace(/\s*&\s*/g,' e ');
+ for(const[k,v]of Object.entries(ABREV)){const re=new RegExp('(^|[\\s(])'+k.replace(/[.]/g,'\\.')+'(?=[\\s,;:!?]|$)','g');t=t.replace(re,'$1'+v)}
+ /* datas e horas */
+ t=t.replace(/\b(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/g,(m,d,me,a)=>{me=+me;if(me<1||me>12)return m;if(a.length==2)a=(+a>40?'19':'20')+a;return(+d==1?'primeiro':extenso(+d))+' de '+MESES[me-1]+' de '+extenso(+a)});
+ t=t.replace(/\b(\d{1,2})h(\d{2})\b/gi,(m,h,mi)=>extenso(+h,true)+' e '+extenso(+mi))
+  .replace(/\b(\d{1,2}):(\d{2})\b/g,(m,h,mi)=>+h>23||+mi>59?m:extenso(+h,true)+(+mi?' e '+extenso(+mi):' horas'))
+  .replace(/\b(\d{1,2})\s?h\b(?!\w)/gi,(m,h)=>extenso(+h,true)+(+h==1?' hora':' horas'));
+ /* ordinais, vezes, faixas, mais de */
+ t=t.replace(/\b(\d{1,3})\s?[ºo°](?=\s|[,.;:!?]|$)/g,(m,n)=>ordinal(+n,false)).replace(/\b(\d{1,3})\s?ª/g,(m,n)=>ordinal(+n,true));
+ t=t.replace(/\b(\d+)\s?x\b(?=\s|[,.;:!?]|$)/gi,(m,n)=>extenso(+n)+(+n==1?' vez':' vezes'));
+ t=t.replace(/\bentre\s+(\d{1,4})\s?[-–]\s?(\d{1,4})\b/gi,'entre $1 e $2');
+ t=t.replace(/\b(\d{1,4})\s?[-–]\s?(\d{1,4})\b(?!\s*%)/g,(m,a,b)=>+b>+a?'de '+a+' a '+b:m);
+ t=t.replace(/(^|\s)\+\s?(\d)/g,'$1mais de $2').replace(/\s\+\s/g,' mais ').replace(/\s=\s/g,' igual a ');
+ /* dinheiro e unidades antes dos números soltos */
+ t=t.replace(/R\$\s*(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{2}))?(\s*(milh[õo]es|milh[ãa]o|bilh[õo]es|bilh[ãa]o|mil\b))?/g,(m,i,c,_,mult)=>{const v=+String(i).replace(/\./g,'');if(mult)return extenso(v)+' '+mult+' de reais';return extenso(v)+(v==1?' real':' reais')+(c&&+c?' e '+extenso(+c)+(+c==1?' centavo':' centavos'):'')});
+ t=t.replace(/US\$\s*(\d[\d.]*)(?:,(\d{2}))?/g,(m,i)=>extenso(+String(i).replace(/\./g,''))+' dólares');
+ t=t.replace(/(\d)\s*km\/h\b/gi,'$1 quilômetros por hora').replace(/(\d)\s*m\/s\b/g,'$1 metros por segundo').replace(/(\d)\s*ml\b/gi,'$1 mililitros').replace(/(\d)\s*mg\b/gi,'$1 miligramas').replace(/(\d)\s*g\b(?![\p{L}])/gu,'$1 gramas').replace(/(\d)\s*m\b(?![\p{L}²³])/gu,'$1 metros').replace(/(\d)\s*s\b(?![\p{L}])/gu,'$1 segundos');
+ t=t.replace(/(\d)\s*%/g,'$1 por cento');
+ /* números soltos (com gênero quando o substantivo é feminino conhecido) */
+ const FEM=/^(horas?|pessoas?|vezes|semanas?|mulheres|crianças|coisas?|cidades?|casas?|palavras?|páginas?|toneladas?|libras?|milhas?|garrafas?|mensagens?|notificações|regras?|formas?|maneiras?|dicas?|etapas?|fases?|perguntas?|respostas?|ideias?|histórias?|gerações?|décadas?|noites?|tardes?|manhãs?|línguas?|espécies?|células?|bactérias?|calorias?|gramas?)$/i;
+ t=t.replace(/\b(\d{1,3})\s+mil\s+([\p{L}]+)/gu,(m,n,w)=>FEM.test(w)?extenso(+n,true)+' mil '+w:m);
+ t=t.replace(/\b(\d{1,3}(?:\.\d{3})+|\d+)(,\d+)?\b(\s+([\p{L}]+))?/gu,(m,i,d,sp,w)=>{if(d)return numFala(i+d)+(sp||'');const v=+String(i).replace(/\./g,'');if(!isFinite(v)||v>999999999999)return m;const f=!!(w&&FEM.test(w));
+  /* "mil e novecentos" de anos lê como cardinal normal */return extenso(v,f)+(sp||'')});
+ /* palavras longas em caixa alta são ditas como palavra, não soletradas */
+ t=t.replace(/\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{7,}\b/g,w=>w.toLowerCase()).replace(/(^|[^\p{L}])([A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}(?:\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,})+)(?![\p{L}])/gu,(m,a,w)=>a+w.toLowerCase());
+ t=t.replace(/\.{3,}/g,'…').replace(/\s+([,.;:!?…])/g,'$1').replace(/([,;:])\1+/g,'$1').replace(/[,;:]\s*([.!?…])/g,'$1').replace(/^[\s,;:]+/,'').replace(/\s{2,}/g,' ').trim();
+ return t}
+
+function pronuncia(t,V){if(!/^pt/i.test((V&&V.lang)||'pt'))return t;  try{const D=JSON.parse(localStorage.getItem('ev-pron')||'{}');for(const k of Object.keys(D).sort((a,b)=>b.length-a.length)){if(!k||!D[k])continue;const re=new RegExp('(^|[^\\p{L}])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','giu');t=String(t).replace(re,(m,a)=>a+D[k])}}catch(e){}t=normFala(t);
  return String(t).replace(/(\d)\s*%/g,'$1 por cento').replace(/(\d)\s*km\b/gi,'$1 quilômetros').replace(/(\d)\s*kg\b/gi,'$1 quilos').replace(/(\d)\s*cm\b/gi,'$1 centímetros').replace(/(\d)\s*m²/g,'$1 metros quadrados').replace(/(\d)\s*ºC\b/g,'$1 graus').replace(/R\$\s*(\d[\d.,]*)/g,'$1 reais')
   .replace(/\b([A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,6})\b/g,(m)=>{if(SIGLA[m])return SIGLA[m];const l=m.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
    /* sigla que dá para ler como palavra (vogal no lugar certo) fica como palavra; as outras são soletradas */
@@ -4492,6 +4543,64 @@ function radioFx(d,sr){const o=new Float32Array(d.length),aH=Math.exp(-2*Math.PI
  for(let i=0;i<d.length;i++){let x=d[i];let y=aH*(h1+x-x1);x1=x;h1=y;let z=aH*(h2+y-x2);x2=y;h2=z;l1=(1-aL)*z+aL*l1;l2=(1-aL)*l1+aL*l2;let v=Math.tanh(l2*1.6)/Math.tanh(1.6);o[i]=v*.9+(Math.random()*2-1)*.008}return o}
 function chiado(z,sr){let l=0;for(let i=0;i<z.length;i++){l=.6*l+.4*(Math.random()*2-1);z[i]=l*.06*(0.6+0.4*Math.sin(i/sr*9))}}
 const textoDe=c=>{if(c.apr)return'';const t=limpa(c.nar);return t||(cfg.leg?limpa(c.tx):'')};
+/* ---------- narração de nível profissional: entonação por frase, pausas naturais, voz de estúdio, ambiente sonoro e tensão nas revelações ---------- */
+const NRM=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const REVELA=/^(mas|so que|ate que|de repente|e entao|foi ai|foi entao|naquele instante|so que ninguem|ninguem|nunca|e nao havia|o problema|a verdade|e o pior|porem|entretanto)\b/;
+const PESO=/\b(ninguem|nunca|desaparec|sumiram|morre|morte|sem deixar|jamais|para sempre|misterio|ate hoje|segredo)\b/;
+const CTA=/\b(comente|comentarios|inscreva|siga|seguir|curta|compartilhe|escreva aqui|deixe aqui)\b/;
+/* velocidade de cada frase: gancho um pouco mais ágil, pergunta e revelação mais lentas, chamada final natural */
+function ritmoFrase(t,i){if(cfg.ent===false)return 1;const n=NRM(t);let f=1;
+ if(i===0)f*=1.03;if(/\?\s*$/.test(t))f*=.96;if(REVELA.test(n))f*=.95;else if(PESO.test(n))f*=.96;if(CTA.test(n))f*=1.02;
+ const w=n.split(/\s+/).filter(Boolean).length;if(w&&w<=4)f*=.97;return Math.max(.88,Math.min(1.06,f))}
+/* pausa depois de cada fala: pela pontuação, antes de uma revelação e na troca de parágrafo */
+function pausaApos(i,L){if(cfg.ent===false)return .35;const t=String(L[i]||'').trim(),nx=L.slice(i+1).find(Boolean)||'';let p=.3;
+ if(/\?\s*$/.test(t))p=.55;else if(/!\s*$/.test(t))p=.42;else if(/(\.\.\.|…)\s*$/.test(t))p=.7;else if(/[,;:]\s*$/.test(t))p=.16;else if(/\.\s*$/.test(t))p=.36;
+ if(nx&&REVELA.test(NRM(nx)))p+=.28;else if(nx&&PESO.test(NRM(nx))&&/\.\s*$/.test(t))p+=.12;
+ const c=clips[i],d=clips.slice(i+1).find(x=>x&&x.im&&L[clips.indexOf(x)]);if(c&&d&&c.sc!=null&&d.sc!=null&&c.sc!==d.sc)p+=.18;
+ if(i===0)p=Math.min(p,.3);if(!nx)p=.6;else{const j=Math.abs(Math.sin((i+1)*12.9898)*43758.5453)%1;p*=.9+.2*j}return Math.min(1.05,p)}
+/* respiração discreta: ar filtrado com subida e descida suaves (fica uns 30 dB abaixo da voz) */
+function respira(sr,seed){let x=(seed>>>0)||1;const nz=()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296)*2-1;const dur=.3+((seed%7)/7)*.12,N=Math.round(sr*dur),o=new Float32Array(N);
+ let l1=0,l2=0,h=0,hp=0,b1=0,b2=0;const aL=1-Math.exp(-2*Math.PI*2300/sr),aH=Math.exp(-2*Math.PI*280/sr),w0=2*Math.PI*1100/sr,r=.97;
+ for(let k=0;k<N;k++){const v=nz();l1+=aL*(v-l1);l2+=aL*(l1-l2);const y=aH*(h+l2-hp);hp=l2;h=y;const bp=y+2*r*Math.cos(w0)*b1-r*r*b2;b2=b1;b1=bp;
+  const p=k/N,env=p<.62?Math.pow(Math.sin(Math.PI/2*p/.62),2):Math.pow(Math.cos(Math.PI/2*(p-.62)/.38),1.5);o[k]=(y*.8+bp*.02)*env}
+ let pk=0;for(let k=0;k<N;k++)pk=Math.max(pk,Math.abs(o[k]));const g=pk?.014/pk:0;for(let k=0;k<N;k++)o[k]*=g;return o}
+/* voz de estúdio: tira o grave embolado, dá presença e brilho, controla o "s", comprime como locutor, ambiência curta e volume padronizado */
+async function estudioBuf(buf){try{const sr=buf.sampleRate,N=buf.length,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC)return buf;
+ const oc=new OC(1,N,sr),s=oc.createBufferSource();s.buffer=buf;let nd=s;const bq=(ty,f,q,g)=>{const b=oc.createBiquadFilter();b.type=ty;b.frequency.value=f;if(q)b.Q.value=q;if(g!=null)b.gain.value=g;nd.connect(b);nd=b};
+ bq('highpass',80,.7);bq('peaking',260,1,-2.5);bq('peaking',3200,.8,2.6);bq('peaking',6800,3,-3.5);bq('highshelf',10000,0,1.8);
+ const cp=oc.createDynamicsCompressor();cp.threshold.value=-24;cp.knee.value=8;cp.ratio.value=3.2;cp.attack.value=.005;cp.release.value=.14;nd.connect(cp);nd=cp;
+ /* sala pequena: resposta de impulso curta e discreta, só para a voz não soar "colada" */
+ const ir=oc.createBuffer(2,Math.round(sr*.42),sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let x=12345+c*999;for(let k=0;k<d.length;k++){x=(Math.imul(x,1664525)+1013904223)>>>0;d[k]=((x/4294967296)*2-1)*Math.pow(1-k/d.length,3.2)*(k<sr*.012?0:1)}}
+ const cv=oc.createConvolver();cv.buffer=ir;const wet=oc.createGain(),dry=oc.createGain();wet.gain.value=.055;dry.gain.value=1;nd.connect(dry);nd.connect(cv);cv.connect(wet);dry.connect(oc.destination);wet.connect(oc.destination);
+ s.start();const out=await oc.startRendering(),d=out.getChannelData(0);
+ /* volume: a fala fica sempre no mesmo nível (cerca de -18 dB RMS), com limitador suave nos picos */
+ let ss=0,nn=0;for(let k=0;k<d.length;k++){const a=Math.abs(d[k]);if(a>.01){ss+=a*a;nn++}}if(!nn)return buf;const g=Math.min(6,.126/Math.sqrt(ss/nn));
+ for(let k=0;k<d.length;k++){let v=d[k]*g;const a=Math.abs(v);if(a>.85)v=Math.sign(v)*(.85+.13*Math.tanh((a-.85)/.13));d[k]=v}
+ const o=ac.createBuffer(1,N,sr);o.getChannelData(0).set(d);return o}catch(e){return buf}}
+/* ambiente sonoro pelo tema do roteiro (sintetizado aqui, sem direitos autorais) */
+function temaSom(L){const t=NRM(L.filter(Boolean).join(' ')),n=L.filter(Boolean).length||1,cnt=re=>L.filter(x=>x&&re.test(NRM(x))).length;
+ const mar=cnt(/\b(mar|oceano|navio|barco|bote|veleiro|escuna|mastro|velas|ancora|naufrag|farol|marinheir|tripula|pirata|onda|praia|porto|cais|costa)/);
+ const chuva=cnt(/\b(chuva|chovia|tempestade|temporal|trovao|trovoada)/),cid=cnt(/\b(cidade|rua|transito|avenida|predio|metro|onibus)/),noi=cnt(/\b(floresta|mata|selva|acampamento|grilos|madrugada|noite)/);
+ if(mar/n>=.2)return chuva/n>=.15?'mar-tempestade':'mar';if(chuva/n>=.2)return'chuva';if(cid/n>=.25)return'cidade';if(noi/n>=.25)return'noite';return null}
+function ambienteBuf(tipo,N,sr){const o=new Float32Array(N);let x=987654321;const nz=()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296)*2-1;
+ const lp=(a)=>{let y=0;return v=>y+=a*(v-y)};const hp=(a)=>{let y=0,px=0;return v=>{y=a*(y+v-px);px=v;return y}};
+ const sw=(t,per,ph)=>.5+.5*Math.sin(2*Math.PI*t/per+ph);
+ if(tipo&&tipo.startsWith('mar')){const l1=lp(.02),l2=lp(.006),h1=hp(.92),lw=lp(.05),lw2=lp(.05);const ond=[7.3,9.1,11.7];
+  for(let k=0;k<N;k++){const t=k/sr,w=nz();let env=0;for(let q=0;q<3;q++){const ph=(t/ond[q]+q*.37)%1;env+=Math.pow(Math.sin(Math.PI*Math.min(1,ph*1.3)),3)*(q?.6:.9)}
+   const ronco=l2(l1(w))*7,espuma=h1(w)*.12*Math.pow(env/2.1,2),vento=lw2(lw(nz()))*1.6*(.4+.6*sw(t,13,1.1));o[k]=(ronco*(.35+.65*env/2.1)+espuma+vento)*.55}
+  if(tipo=='mar-tempestade'){const hc=hp(.97);for(let k=0;k<N;k++){o[k]+=hc(nz())*.05;if(k%Math.round(sr*17)==Math.round(sr*6)){for(let j=0;j<sr*2.5&&k+j<N;j++)o[k+j]+=nz()*.5*Math.exp(-j/(sr*.6))*Math.min(1,j/(sr*.05))}}}}
+ else if(tipo=='chuva'){const h=hp(.9),l=lp(.03);for(let k=0;k<N;k++){o[k]=h(nz())*.09+l(nz())*.5;if(Math.random()<.0009)o[k]+=nz()*.4}}
+ else if(tipo=='cidade'){const l=lp(.01),l2=lp(.004);for(let k=0;k<N;k++){const t=k/sr;o[k]=l2(l(nz()))*9*(.6+.4*sw(t,8,0))}}
+ else if(tipo=='noite'){const l=lp(.02);for(let k=0;k<N;k++){const t=k/sr,ch=(t%0.9)<.18&&((Math.floor(t/.9))%3!=2)?Math.sin(2*Math.PI*4300*t)*(.5+.5*Math.sin(2*Math.PI*30*t))*.05:0;o[k]=l(nz())*.8+ch}}
+ /* nível baixo, entrada e saída suaves */
+ let ss=0;for(let k=0;k<N;k+=7)ss+=o[k]*o[k];const rms=Math.sqrt(ss/(N/7))||1,g=.016/rms,fi=Math.min(N/2,sr*1.5);
+ for(let k=0;k<N;k++){o[k]*=g*Math.min(1,k/fi,(N-k)/fi)}return o}
+const AMBN={'mar':'mar e vento','mar-tempestade':'mar agitado e trovões','chuva':'chuva','cidade':'cidade ao fundo','noite':'noite e grilos'};
+/* tensão nas revelações: subida antes e impacto na hora; impacto no gancho */
+function sfxRevela(L){if(cfg.sfx===false)return 0;if(!clips.some(c=>c.pro||c.mg))return 0;let n=0,hi=0;const ok=c=>!c.sx||c.sx==='whoosh';
+ const f=clips.findIndex((c,i)=>L[i]);if(f>=0&&ok(clips[f])){clips[f].sx='hit';n++}
+ for(let i=1;i<clips.length&&hi<3;i++){const c=clips[i];if(!L[i]||!REVELA.test(NRM(L[i]))||clips[i-1].fg===c.fg&&c.fg)continue;if(ok(c)){c.sx='hit';hi++;n++}const p=clips[i-1];if(p&&ok(p)&&len(p)>=1.4&&i-1!==f){p.sx='riser';n++}}
+ return n}
 async function narrar(op){op=op||{};if(RUN)throw'A voz já está sendo gerada.';if(!clips.length)throw'Crie ou abra um vídeo primeiro.';if(exporting)throw'O editor está exportando.';
  const L=clips.map(textoDe);if(!L.some(Boolean))throw cfg.leg?'Nenhuma cena tem fala nem legenda.':'As cenas não têm texto de fala. Ligue “usar o texto da legenda” ou escreva a fala das cenas.';
  const V=voz(),ctl=RUN=new AbortController(),sg=ctl.signal;ui();
@@ -4509,19 +4618,28 @@ async function narrar(op){op=op||{};if(RUN)throw'A voz já está sendo gerada.';
     if(!L[i]||A[i])continue;
     /* frase repartida em vários cortes: gera a frase inteira e divide o áudio nos silêncios entre as palavras */
     {const g=[i];const fg=clips[i].fg;if(fg&&clips[i].im)for(let k=i+1;k<clips.length&&clips[k].fg===fg&&clips[k].im&&L[k]&&VZ[k].V.id===id;k++)g.push(k);
-     if(g.length>1){const a=await fala(Vx,g.map(k=>L[k]).join(' '),cfg.vel*(VZ[i].vel||1),sg);let d=reamostra(a.d,a.sr,sr);if(VZ[i].radio)d=radioFx(d,sr);
-      const pd=fraseDivide(d,sr,g.map(k=>L[k]));g.forEach((k,q)=>{A[k]={d:pd[q],sr,meio:q<g.length-1}});continue}}
-    const a=await fala(Vx,L[i],cfg.vel*(VZ[i].vel||1),sg);let d=reamostra(a.d,a.sr,sr);if(VZ[i].radio)d=radioFx(d,sr);
-    const pz=VZ[i].pausa;if(pz>0){const z=new Float32Array(Math.round(pz*sr));if(VZ[i].radio)chiado(z,sr);const n=new Float32Array(z.length+d.length);n.set(z);n.set(d,z.length);d=n}A[i]={d,sr}}}
+     window.__vozCtx={p:L.slice(0,g[0]).filter(Boolean).slice(-1)[0]||'',n:L.slice(g[g.length-1]+1).find(Boolean)||''};
+     if(g.length>1){const a=await fala(Vx,g.map(k=>L[k]).join(' '),cfg.vel*(VZ[i].vel||1)*ritmoFrase(g.map(k=>L[k]).join(' '),i),sg);let d=reamostra(a.d,a.sr,sr);if(VZ[i].radio)d=radioFx(d,sr);
+      const pd=fraseDivide(d,sr,g.map(k=>L[k]));g.forEach((k,q)=>{A[k]={d:pd[q],sr,meio:q<g.length-1,cont:q>0,pz:q<g.length-1?0:pausaApos(k,L)}});continue}}
+    window.__vozCtx={p:L.slice(0,i).filter(Boolean).slice(-1)[0]||'',n:L.slice(i+1).find(Boolean)||''};const a=await fala(Vx,L[i],cfg.vel*(VZ[i].vel||1)*ritmoFrase(L[i],i),sg);let d=reamostra(a.d,a.sr,sr);if(VZ[i].radio)d=radioFx(d,sr);
+    const pz=VZ[i].pausa;if(pz>0){const z=new Float32Array(Math.round(pz*sr));if(VZ[i].radio)chiado(z,sr);const n=new Float32Array(z.length+d.length);n.set(z);n.set(d,z.length);d=n}A[i]={d,sr,pz:pausaApos(i,L)}}}
   const nomes=[...new Set(VZ.filter((x,i)=>L[i]).map(x=>(TROCA[x.V.id]||x.V).n))];
   /* cenas de imagem crescem ou encolhem para caber a fala; vídeos mantêm a duração */
-  clips.forEach((c,i)=>{const a=A[i];if(!a||!c.im)return;const d=a.meio?Math.max(.25,a.d.length/sr):Math.max(1.2,a.d.length/sr+.35);c.e=c.s+d*c.sp;c.b=len(c)});
+  clips.forEach((c,i)=>{const a=A[i];if(!a||!c.im)return;const d=a.meio?Math.max(.25,a.d.length/sr):Math.max(1.2,a.d.length/sr+(a.pz!=null?a.pz:.35));c.e=c.s+d*c.sp;c.b=len(c)});
   /* mede a voz de cada cena: volume a 30 quadros por segundo (boca) e trechos falados (legenda e animações no tempo exato) */
   clips.forEach((c,i)=>{const a=A[i];if(!a){delete c.ve;if(c.kvA)delete c.kv;return}try{const v=vozEnv(a.d,sr);c.ve=v.ve;c.kv=v.kv;c.kvA=1}catch(e){}});
   const T=total(),buf=ac.createBuffer(1,Math.max(1,Math.ceil(T*sr)+sr),sr),ch=buf.getChannelData(0);let t=0;
-  clips.forEach((c,i)=>{const a=A[i],l=len(c);if(a){const st=Math.round(t*sr),max=c.im?a.d.length:Math.min(a.d.length,Math.round(l*sr));ch.set(a.d.subarray(0,Math.min(max,ch.length-st)),st)}t+=l});
-  voSet({buf,name:(nomes.length>1?'Vozes de IA: '+nomes.join(', '):'Voz de IA: '+(nomes[0]||V.n))+' ('+V.l+')',parts:1,vol:1,nm:1,src:null,t0:0,duck:true,sp:0,pausas:0,ia:V.id});
-  render();upd();draw();try{voUi()}catch(e){}msg((nomes.length>1?'Narração pronta com '+nomes.length+' vozes ('+Object.entries(EL).map(([k,v])=>k+': '+v.V.n).join(', ')+', narrador: '+V.n+')':'Narração pronta com a voz '+(nomes[0]||V.n))+'. Ela entra no arquivo exportado.',1);return nomes.length>1?'Narração gerada com '+nomes.length+' vozes.':'Narração gerada com a voz '+(nomes[0]||V.n)+'.'}
+  let nResp=0;const fd=Math.round(sr*.006);
+  clips.forEach((c,i)=>{const a=A[i],l=len(c);if(a){const st=Math.round(t*sr),max=c.im?a.d.length:Math.min(a.d.length,Math.round(l*sr)),seg=a.d.subarray(0,Math.min(max,ch.length-st));
+   /* respiração curta antes de uma frase nova e longa, depois de uma pausa (como um narrador de verdade) */
+   if(cfg.resp!==false&&!a.cont&&i>0){const p=A[i-1],gap=p&&!p.meio?(p.pz||0):0;if(gap>=.34&&String(L[i]||'').length>28&&nResp<40){const b=respira(sr,i*7919+13),bs=st-b.length-Math.round(sr*.04);if(bs>0){for(let k=0;k<b.length&&bs+k<ch.length;k++)ch[bs+k]+=b[k];nResp++}}}
+   ch.set(seg,st);/* sem estalo nas emendas */if(!a.cont)for(let k=0;k<fd&&st+k<ch.length;k++)ch[st+k]*=k/fd;if(!a.meio){const e=st+seg.length;for(let k=0;k<fd;k++){const j=e-1-k;if(j>st)ch[j]*=k/fd}}}t+=l});
+  let bufF=buf,extra=[];if(nResp)extra.push('respiração natural');if(cfg.est!==false){msg('Tratando a voz como em estúdio…',.97);bufF=await estudioBuf(buf);extra.push('voz de estúdio')}
+  if(cfg.amb!==false){const tp=temaSom(L);if(tp){const am=ambienteBuf(tp,bufF.length,sr),dd=bufF.getChannelData(0);for(let k=0;k<dd.length;k++)dd[k]+=am[k];extra.push('ambiente: '+AMBN[tp])}}
+  {const n=sfxRevela(L);if(n)extra.push(n+' efeito(s) de tensão')}
+  const buf2=bufF;
+  voSet({buf:buf2,name:(nomes.length>1?'Vozes de IA: '+nomes.join(', '):'Voz de IA: '+(nomes[0]||V.n))+' ('+V.l+')',parts:1,vol:1,nm:1,src:null,t0:0,duck:true,sp:0,pausas:0,ia:V.id,pro:extra});
+  render();upd();draw();try{voUi()}catch(e){}msg((nomes.length>1?'Narração pronta com '+nomes.length+' vozes ('+Object.entries(EL).map(([k,v])=>k+': '+v.V.n).join(', ')+', narrador: '+V.n+')':'Narração pronta com a voz '+(nomes[0]||V.n))+(extra.length?' ('+extra.join(', ')+')':'')+'. Ela entra no arquivo exportado.',1);return nomes.length>1?'Narração gerada com '+nomes.length+' vozes.':'Narração gerada com a voz '+(nomes[0]||V.n)+'.'}
  catch(e){msg(e==='parado'?'Parado.':typeof e=='string'&&e!=='arquivo'&&e!=='fonemas'?e:'Não consegui gerar a voz neste aparelho. '+(e==='arquivo'?'Os arquivos da voz não carregaram.':'Tente outra voz ou um computador.'),null);throw e}
  finally{RUN=null;ui()}}
 /* divide o áudio de uma frase entre os cortes: alvo proporcional às letras de cada trecho, ajustado para o ponto mais silencioso por perto (entre palavras) */
@@ -4570,6 +4688,7 @@ box.append(css,E('div',{className:'lb hd',textContent:'Voz de IA (vai para o arq
  lista,E('label',{htmlFor:'vi-vel'},'Velocidade da fala ',vv),vel,
  E('label',{className:'sw'},lg,E('span',{textContent:'Usar o texto da legenda quando a cena não tiver fala (vídeos da galeria)'})),
  E('label',{className:'sw'},au,E('span',{textContent:'Automático: a voz entra sozinha assim que o vídeo tem falas e se refaz quando você muda uma fala, a voz ou a velocidade (assim você ouve e corrige antes de exportar)'})),
+ ...[['est','Voz de estúdio: equalização, compressão, controle do “s” e volume padronizado, como locutor profissional'],['ent','Entonação natural: pausas pela pontuação, pausa dramática antes de revelações, gancho mais ágil e perguntas mais lentas'],['resp','Respiração natural: um respiro discreto antes das frases longas, como um narrador de verdade'],['amb','Ambiente sonoro pelo tema (mar, chuva, cidade, noite), bem baixinho por baixo da voz'],['sfx','Tensão nas revelações: subida antes e impacto na hora (vídeos com edição profissional)']].map(([k,t])=>{const i=E('input',{type:'checkbox',checked:cfg[k]!==false});i.onchange=()=>{cfg[k]=i.checked;salva()};return E('label',{className:'sw'},i,E('span',{textContent:t}))}),
  E('label',{className:'sw'},pe,E('span',{textContent:'Uma voz para cada personagem quando o roteiro tem diálogo (falas por rádio ou telefone ganham efeito de rádio)'})),
  E('div',{className:'row'},go,pa,bx),pg,st,E('div',{className:'lb',textContent:'Texto para fala'}),tt,E('div',{className:'row'},tb,td),E('hr',{style:'border:0;border-top:1px solid var(--ln);margin:14px 0'}));
 const pv=$('#p-voz');if(pv)pv.prepend(box);ui();
@@ -7721,6 +7840,63 @@ window.__ytAbrir=abrir;window.__yt={buscar,emAlta,detalhes,idDe,aprender,ideias,
 /* atalho na tela inicial e em Extras */
 setInterval(()=>{try{const hb=document.querySelector('.hm-b');if(hb&&!document.getElementById('hm-yt')){const p=hb.parentElement,b=mk('button',{type:'button',className:'hm-b',id:'hm-yt',onclick:()=>abrir()},mk('i',{textContent:'📺'}),mk('span',{textContent:'YouTube'}));p.append(b)}
  const rb=document.getElementById('ref-box');if(rb&&!document.getElementById('yt-x')){const b=mk('button',{id:'yt-x',textContent:'📺 YouTube: ideias de vídeos que viralizaram e aprender a edição deles'});b.style.cssText='width:100%;margin:6px 0';b.onclick=()=>abrir();rb.prepend(b)}}catch(e){}},1500);
+})();
+</script>
+
+<script>
+/* ---------- acabamento profissional automático: transição pelo sentido da fala, cor de cinema pelo clima, local e data na tela e checagem final antes de exportar ---------- */
+(()=>{
+const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const NN=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const ON=()=>lsG('ev-acab','1')!=='0';
+const TEMPO=/^(e\s+)?((\S+\s+){0,3})?(dias|semanas|meses|anos|horas|minutos|decadas|seculos)\s+(depois|antes|mais tarde)\b|^(e\s+)?(no dia seguinte|na manha seguinte|naquela noite|naquele dia|mais tarde|tempos depois|anos mais tarde)\b/;
+const REV=/^(mas|so que|ate que|de repente|e entao|foi ai|foi entao|porem|e nao havia|e o pior|a verdade|ninguem)\b/;
+const lista=()=>typeof clips!='undefined'?clips:[];
+const inicio=i=>{const L=lista(),c=L[i],p=L[i-1];return !p||!c.fg||p.fg!==c.fg};
+/* clima do roteiro -> cor */
+const CLIMAS=[['misterio',/(misterio|fantasma|desaparec|assombr|sombr|medo|terror|estranh|enigma|segredo|inexplic|sumiu|sumiram|ninguem sabe|lenda)/g],['triste',/(morte|morreu|luto|tristeza|perda|saudade|depress|solidao|sozinh)/g],['alegre',/(feliz|alegria|divert|sorriso|festa|incrivel|conquist|sucesso|motiva|sonho)/g],['epico',/(guerra|batalha|imperio|heroi|exercito|\brei\b|rainha|dinastia|vitoria)/g],['ciencia',/(cerebro|ciencia|estudo|pesquisa|dopamina|neuro|celula|universo|fisica|quimica|hormonio)/g]];
+const LOOK={misterio:{c:'#1c6b85',a:.24,g:.05},triste:{c:'#44577c',a:.2,g:.045},alegre:{c:'#f2a541',a:.16,g:.03},epico:{c:'#e0873a',a:.17,g:.04},ciencia:{c:'#3a7bd5',a:.1,g:.03}};
+function clima(){const t=NN(lista().map(c=>c.nar||'').join(' '));let best=null,bn=1;for(const[k,re]of CLIMAS){const n=(t.match(re)||[]).length;if(n>bn){bn=n;best=k}}return best}
+/* local e data citados na fala: aparecem numa tarja discreta na primeira vez */
+const PISTA=/^(Rio|Cabo|Ilha|Ilhas|Estados|Brasil|São|Santa|Santo|Mar|Oceano|Triângulo|Golfo|Baía|Serra|Monte|Lago|Porto|Nova|Novo|Vale|Costa|Península|Deserto|Floresta|Amazônia|Japão|China|Europa|África|América|Ásia|Antártida|Portugal|Espanha|França|Itália|Inglaterra|Alemanha|Rússia|Egito|Índia|México|Argentina|Chile|Peru|Canadá|Austrália|Londres|Paris|Roma|Nova York|Tóquio|Lisboa|Salvador|Recife|Fortaleza|Manaus|Bahia|Minas|Paraná|Pernambuco|Ceará|Amazonas|Atlântico|Pacífico|Bermudas|Caribe|Hatteras|Alasca|Groenlândia|Islândia|Sibéria|Himalaia|Everest|Andes|Saara|Nilo|Tâmisa)$/;
+const ENT=/(?:^|\s)(em|no|na|nos|nas|do|da|dos|das|ao|à|pelo|pela|para o|para a)\s+((?:[A-ZÁÉÍÓÚÂÊÔÃÕ][\p{L}’'-]+)(?:\s+(?:de|do|da|dos|das)\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][\p{L}-]+|\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][\p{L}-]+){0,3})/gu;
+const ANO=/\b(1[0-9]{3}|20[0-9]{2})\b/;
+function rotulos(){const vis=new Set(),L=lista();let n=0;L.forEach(c=>delete c.__lt);
+ for(let i=0;i<L.length;i++){if(!inicio(i))continue;const g=[i];for(let k=i+1;k<L.length&&!inicio(k);k++)g.push(k);const t=g.map(k=>String(L[k].nar||'')).join(' ');if(!t||L[i].cta)continue;
+  const achou=[];for(const m of t.matchAll(ENT)){const e=m[2].trim().replace(/[.,;:!?]+$/,''),pri=e.split(/\s+/)[0];if(!PISTA.test(pri)&&!/^(em|no|na|nos|nas)$/.test(m[1]))continue;if(/^(Eu|Ele|Ela|Deus|Jesus|Senhor|Dona|Seu)$/.test(pri))continue;achou.push({t:e,i:'📍',w:pri})}
+  {const a=t.match(ANO);if(a&&/\b(em|de|no ano de|desde|até)\s+\d{4}\b/i.test(t))achou.push({t:a[1],i:'📅',w:a[1]})}
+  for(const e of achou){const k=NN(e.t);if(vis.has(k)||n>=8)continue;vis.add(k);const alvo=g.find(q=>String(L[q].nar||'').includes(e.w)&&!L[q].__lt);if(alvo==null)continue;L[alvo].__lt={t:e.i=='📅'?e.t:e.t.toUpperCase(),i:e.i};n++}}
+ return n}
+/* transição pelo sentido: passagem de tempo escurece, revelação ganha flash, troca de cena ganha zoom ou fusão; dentro da mesma cena, corte seco */
+function transicoes(){let n=0,alt=0;const L=lista();L.forEach((c,i)=>{if(i==0)return;if(c.tr&&!c.__trA)return;delete c.tr;delete c.td;c.__trA=1;if(!inicio(i)||c.cta)return;const t=NN(c.nar),p=L[i-1];
+ if(TEMPO.test(t)){c.tr='preto';c.td=.8;n++;return}if(REV.test(t)){c.tr='flash';c.td=.3;n++;return}
+ if(p&&c.sc!=null&&p.sc!=null&&c.sc!==p.sc){c.tr=(alt++%2)?'zoom':'fade';c.td=c.tr=='zoom'?.35:.45;n++}});return n}
+let K='',CL=null,ST={tr:0,lt:0};
+const chave=()=>{const L=lista();return L.length+':'+L.map(c=>String(c.nar||'').length+(c.sc==null?'':c.sc)).join(',')};
+function acabar(force){if(!ON())return null;const L=lista();if(!L.some(c=>c.pro||c.mg))return null;const k=chave();if(k===K&&!force)return ST;K=k;CL=clima();ST={tr:transicoes(),lt:rotulos(),cl:CL};return ST}
+/* checagem final: cena parada ganha movimento; imagem repetida em seguida ganha outro enquadramento */
+function checagem(){const L=lista();let mov=0,rep=0,semImg=0;const MO=['zi','pl','zo','pr'];
+ L.forEach((c,i)=>{if(!c.im)return;const l=len(c);if(l>4.2&&!c.mg&&!c.ans&&(!c.mo||c.mo=='no')){c.mo=MO[i%4];c.mz=Math.max(c.mz||0,.16);mov++}
+  const p=L[i-1];if(p&&p.im&&p.im===c.im&&!c.mg&&p.mo===c.mo){c.mo=MO[(MO.indexOf(p.mo)+1)%4]||'zo';rep++}
+  if(c.pro&&!c.mg&&!c.photo&&!c.ai&&!c.ans&&!c.v&&!c.cta&&!c.svg)semImg++});
+ return{mov,rep,semImg}}
+/* desenho: cor de cinema, grão de filme e tarja de local/data */
+let GR=null;function grao(){if(GR)return GR;GR=document.createElement('canvas');GR.width=GR.height=160;const g=GR.getContext('2d'),d=g.createImageData(160,160);for(let k=0;k<d.data.length;k+=4){const v=Math.random()*255|0;d.data[k]=d.data[k+1]=d.data[k+2]=v;d.data[k+3]=255}g.putImageData(d,0,0);return GR}
+function rr(g,a,b,w,h,r){g.beginPath();g.moveTo(a+r,b);g.arcTo(a+w,b,a+w,b+h,r);g.arcTo(a+w,b+h,a,b+h,r);g.arcTo(a,b+h,a,b,r);g.arcTo(a,b,a+w,b,r);g.closePath()}
+const ef0=window.__efA;
+window.__efA=function(c,W,H){try{if(ef0)ef0(c,W,H)}catch(e){}if(!ON()||!(c.pro||c.mg))return;
+ try{const lk=CL&&LOOK[CL];if(lk){x.save();x.globalCompositeOperation='soft-light';x.globalAlpha=lk.a;x.fillStyle=lk.c;x.fillRect(0,0,W,H);x.globalCompositeOperation='overlay';x.globalAlpha=lk.g;const pt=x.createPattern(grao(),'repeat');const o=(Math.random()*160)|0;x.translate(-o,-o);x.fillStyle=pt;x.fillRect(0,0,W+o,H+o);x.restore()}}catch(e){}
+ try{const lt=c.__lt;if(!lt)return;const t=typeof ct=='function'?ct(c):0,L=len(c),u=W/720;const fim=Math.min(L,2.6);if(t>fim)return;
+  const ap=Math.min(1,t/.35),sai=t>fim-.35?Math.max(0,(fim-t)/.35):1,e=1-Math.pow(1-ap,3);x.save();x.globalAlpha=sai;
+  const fs=Math.round(34*u);x.textAlign='left';x.font='800 '+fs+'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';const tx=lt.i+'  '+lt.t,tw=Math.min(W*.8,x.measureText(tx).width),px=W*.07-(1-e)*40*u,py=H*.8,bh=fs*1.9;
+  x.fillStyle='rgba(8,10,16,.62)';rr(x,px,py,tw+fs*1.4,bh,10*u);x.fill();x.fillStyle='#ffcc33';x.fillRect(px,py,6*u,bh);
+  x.fillStyle='#fff';x.textBaseline='middle';x.fillText(tx,px+fs*.8,py+bh/2,W*.8);x.restore()}catch(e){}};
+/* roda sozinho quando o vídeo muda (para aparecer na prévia) e de novo antes de exportar */
+setInterval(()=>{try{if(typeof exporting!='undefined'&&exporting)return;acabar()}catch(e){}},2000);
+if(typeof exportGo=='function'){const eg=exportGo;exportGo=async function(){try{const s=acabar(true),q=checagem();if(s){const p=[];if(s.tr)p.push(s.tr+' transições pelo sentido da fala');if(s.lt)p.push(s.lt+' tarja(s) de local/data');if(q.mov)p.push(q.mov+' cena(s) parada(s) ganharam movimento');if(q.rep)p.push(q.rep+' imagem(ns) repetida(s) reenquadrada(s)');if(s.cl)p.push('cor de cinema: '+({misterio:'mistério',triste:'drama',alegre:'alegre',epico:'épico',ciencia:'ciência'})[s.cl]);if(p.length)try{toast('Acabamento: '+p.join(', ')+'.')}catch(e){}}}catch(e){}return eg.apply(this,arguments)}}
+window.__acab={acabar,checagem,clima,rotulos,transicoes,estado:()=>ST};
+/* opção em Estilo viral */
+setInterval(()=>{try{const rb=document.getElementById('ref-box');if(!rb||document.getElementById('acab-x'))return;const l=document.createElement('label');l.style.cssText='display:flex;gap:8px;align-items:flex-start;margin:6px 0';const i=document.createElement('input');i.type='checkbox';i.id='acab-x';i.checked=ON();i.onchange=()=>{lsS('ev-acab',i.checked?'1':'0');K='';if(!i.checked)lista().forEach(c=>{if(c.__trA){delete c.tr;delete c.td;delete c.__trA}delete c.__lt});else acabar(true)};const s=document.createElement('span');s.textContent='✨ Acabamento automático: transição pelo sentido da fala, cor de cinema pelo clima, local e data na tela e checagem antes de exportar';l.append(i,s);rb.append(l)}catch(e){}},1700);
 })();
 </script>
 

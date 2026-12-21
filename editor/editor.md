@@ -636,3 +636,24 @@ Liga sozinho na edição profissional e no 1 clique. Fica em Extras → “🔥 
 
 - Quando o roteiro se passa no mar (navio, naufrágio, farol, piratas, tripulação), o Estilo viral troca os personagens do quarto por cenas de cinema desenhadas na hora: escuna de cinco mastros com velas rasgadas, lua e reflexo no mar, neblina que passa, tempestade com raios, farol com facho varrendo a neblina e o navio sumindo como fantasma. A cena muda no ritmo do estilo aprendido, e as fotos reais entram por cima quando a busca encontra.
 - Dicionário de pronúncia: a voz lê nomes estrangeiros do jeito certo (ex.: “Carroll Deering” → “Kérol Díring”), sem mudar a legenda.
+
+## Narração humana
+
+A voz agora fala como uma pessoa, não como um leitor de texto:
+
+- **Normalizador de fala**: números, datas, horas, valores em reais, porcentagens, unidades e ordinais são lidos por extenso e com o gênero certo ("21 pessoas" → "vinte e uma pessoas", "R$ 2 milhões" → "dois milhões de reais", "31/01/1921" → "trinta e um de janeiro de mil novecentos e vinte e um"). Emojis, hashtags e links são removidos da fala; siglas e frases em CAIXA ALTA não são soletradas. A legenda continua com o texto original.
+- **Entonação por frase**: perguntas sobem o tom, revelações ("mas", "de repente", "ninguém"…) descem e desaceleram, chamadas para ação ficam mais animadas. Na voz Google do Android o tom muda de verdade; nas vozes ElevenLabs e OpenAI a direção vai junto com a frase.
+- **Continuidade**: ElevenLabs recebe a frase anterior e a seguinte (previous/next text) e a OpenAI recebe a frase anterior, então a entonação não reinicia a cada frase.
+- **Pausas humanas**: as pausas variam um pouco, e as emendas têm fade de 6 ms (sem estalos).
+- **Respiração natural** (opção nas Opções de voz): um respiro discreto antes das frases longas.
+
+## Acabamento automático
+
+Ativado em "✨ Acabamento automático" (painel de referência). Antes de exportar (e enquanto você edita), o editor:
+
+- **Transições inteligentes**: escurece em saltos de tempo ("dias depois", "anos mais tarde"), flash nas revelações, fade/zoom alternados nas trocas de cena — só no começo das frases.
+- **Look de cor** pelo clima do roteiro (mistério, triste, alegre, épico, ciência), com grão de filme.
+- **Tarjas de local e data** (📍 / 📅) na primeira menção de lugares e anos.
+- **Checagem final**: clipes parados recebem movimento, e imagens repetidas em sequência ganham outro enquadramento.
+
+Suas transições manuais nunca são substituídas.
