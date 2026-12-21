@@ -675,3 +675,9 @@ Em **🔁 Remodelar vídeo viral (sem plágio)**, toque em **📤 Enviar o víde
 4. Cria um vídeo NOVO no grau **"Mesmo assunto, cenário e capa · tudo reescrito"**: mesma premissa, mesmo tipo de cenário, mesma sequência de momentos que prendem, mesmo tipo de gancho e a mesma composição de capa. Falas, imagens, personagem e capa são feitos do zero, e cada roteiro passa pelo medidor de originalidade.
 
 Nada do vídeo original (imagens, voz, trechos, música ou a capa em si) é reaproveitado. Isso protege o seu canal: o YouTube identifica reenvios com pequenas mudanças e pode tirar a monetização ou dar strike.
+
+## Objetos e personagens nas cenas desenhadas
+
+- **Dona Cida** (avó própria: coque grisalho, óculos meia-lua, cardigã lilás, saia verde, colar de pérolas) entra ao lado do protagonista quando a fala cita avó ou vovó.
+- **Objetos citados na fala aparecem na cena**: garrafão de água (erguido quando a frase fala em levantar), dominó, moedas, cronômetro, caderno, escada e nascer do sol. Nessas frases a câmera não fecha no rosto, para o objeto ficar visível.
+- Histórias de avó acontecem na cozinha e na fachada da casa, alternando.
