@@ -4143,6 +4143,8 @@ if(!clips.length||clips.some(c=>!c.im)){toast('A voz só se encaixa sozinha quan
 stop();
 const fin=()=>{const l=clips[clips.length-1];l.e+=.5;l.b=len(l);render();upd();draw();voUi()};
 if(clips.length==1){const c=clips[0];c.e=c.s+vo.buf.duration;c.b=len(c);fin();toast('Cena ajustada à voz.');return true}
+/* voz de IA feita cena a cena já está no tempo certo de cada cena: não redistribui (isso tiraria a fala de sincronia); só estica o final se a voz passar do vídeo */
+if(vo.ia&&!vo.src){const l=clips[clips.length-1],d=vo.buf.duration-total();if(d>0){l.e+=d/(l.sp||1);l.b=len(l)}fin();toast('A voz já está sincronizada com as cenas.');return true}
 let r=null,er='';
 try{r=await auGo('sincronizar',{},{ui:true})}catch(e){er=typeof e=='string'?e:String(e&&e.message||'')}
 if(!r&&!/Parado|trabalhando|exportando|Espere/.test(er)){try{r=await auGo('sincronizar',{prop:1},{ui:true});er=''}catch(e){er=typeof e=='string'?e:String(e&&e.message||'')}}
@@ -7566,11 +7568,18 @@ function paginas(ws,PG){const N=ws.length;if(N<=PG)return[[0,N]];const out=[];le
  while(a<N){if(N-a<=PG){out.push([a,N]);break}let best=-1;for(let k=Math.min(N,a+PG);k>=a+2;k--)if(/[.,;:!?…]$/.test(ws[k-1])){best=k;break}
   if(best<0){best=Math.min(N,a+alvo);while(best>a+2&&FR.test(ws[best-1].replace(/[^\p{L}]/gu,'')))best--}if(N-best<2)best=N;out.push([a,best]);a=best}return out}
 function legenda(x,txt,W,H,t,L,y,o){o=o||{};const ws=String(txt||'').trim().split(/\s+/).filter(Boolean),N=ws.length;if(!N)return;const u=W/720;
- const per=cl((L*.9)/N,.12,.7),cur=Math.min(N-1,Math.floor(Math.max(0,t)/per)),pgs=paginas(ws,o.pg||5),pg=pgs.find(q=>cur>=q[0]&&cur<q[1])||pgs[pgs.length-1];
+ const per=cl((L*.9)/N,.12,.7),kv=o.kv&&o.kv.length?o.kv:null;let cur,tW=null;
+ if(kv){/* palavra acesa pelo tempo da voz: só os trechos falados contam, cada palavra pesa pelo tamanho */let tot=0;for(const[a,b]of kv)tot+=b-a;
+  const pe=ws.map(w=>w.replace(/[^\p{L}\p{N}]/gu,'').length+1),S=pe.reduce((a,b)=>a+b,0),cum=[];let ac=0;for(const v of pe){cum.push(ac/S);ac+=v}
+  const fT=t=>{let a2=0;for(const[a,b]of kv){if(t>=b){a2+=b-a;continue}if(t>a)a2+=t-a;break}return tot>0?a2/tot:0};
+  tW=k=>{let r=cum[k]*tot;for(const[a,b]of kv){if(r<=b-a)return a+r;r-=b-a}return kv[kv.length-1][1]};
+  const f=fT(t);cur=0;for(let k=0;k<N;k++)if(cum[k]<=f+1e-6)cur=k}
+ else cur=Math.min(N-1,Math.floor(Math.max(0,t)/per));
+ const pgs=paginas(ws,o.pg||5),pg=pgs.find(q=>cur>=q[0]&&cur<q[1])||pgs[pgs.length-1];
  const pw=ws.slice(pg[0],pg[1]);let fs=Math.round((o.fs||50)*u);const mw=W*.86;
  const lin=()=>{x.font='900 '+fs+'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';const ls=[];let ln=[];for(let i=0;i<pw.length;i++){const tt=[...ln.map(j=>pw[j]),pw[i]].join(' ');if(ln.length&&x.measureText(tt).width>mw){ls.push(ln);ln=[i]}else ln.push(i)}ls.push(ln);return ls};
  let ls=lin();while(ls.length>2&&fs>26){fs=Math.round(fs*.9);ls=lin()}
- const t0=pg[0]*per,pp=ease((t-t0)/.12),sc=.88+.12*back((t-t0)/.18),lh=fs*1.16;x.save();x.translate(W/2,y);x.scale(sc,sc);x.translate(-W/2,-y);x.globalAlpha=cl(pp*1.4,0,1);
+ const t0=tW?tW(pg[0]):pg[0]*per,pp=ease((t-t0)/.12),sc=.88+.12*back((t-t0)/.18),lh=fs*1.16;x.save();x.translate(W/2,y);x.scale(sc,sc);x.translate(-W/2,-y);x.globalAlpha=cl(pp*1.4,0,1);
  x.textAlign='left';x.textBaseline='middle';x.lineJoin='round';x.miterLimit=2;const top=y-(ls.length-1)*lh/2,kw=o.kwN||'';
  ls.forEach((ln,li)=>{const tx=ln.map(j=>pw[j]).join(' '),tw=x.measureText(tx).width;let cx=W/2-tw/2;const yy=top+li*lh;
   for(const j of ln){const w=pw[j],ww=x.measureText(w).width,gi=pg[0]+j,on=gi==cur,isK=kw&&NN(w.replace(/[^\p{L}\p{N}]/gu,''))===kw;
@@ -7782,7 +7791,7 @@ function sobre(){const c=clips[cur];if(!c||!c.pro||!REF.on())return;const[W,H]=a
   const sp=split(),ehCena=c.mg&&!c.mgc&&usaCena(c),nl=numLista(c.nar||''),T0=typeof pos=='function'?pos():9,pri=T0<2.9,gh=pri?gancho():'';
   let fala=String(c.nar||'').trim();if(nl)fala=fala.replace(/^\s*(n[uú]mero\s*)?\d{1,2}\s*[.)ºo°-]\s*/i,'');
   const y=sp?H*.5:W>H?H*.86:ehCena?(gh&&T0<2.7?H*.29:H*.2):H*.7;const kwN=c.mg&&c.mg.kw?NN(c.mg.kw):'';
-  if(fala&&!(c.mg&&!c.mgc&&!ehCena))legenda(x,(nl?nl+'. ':'')+fala,W,H,t,L,y,{fs:W>H?40:sp?46:ehCena?50:58,kwN});
+  if(fala&&!(c.mg&&!c.mgc&&!ehCena))legenda(x,(nl?nl+'. ':'')+fala,W,H,t,L,y,{fs:W>H?40:sp?46:ehCena?50:58,kwN,kv:nl?null:c.kv});
   if(REF.med())medidor(x,c,t,W,H);if(nl)selo(x,nl,t,W,H);if(gh)caixaGancho(x,gh,typeof pos=='function'?pos():t,W,H)}catch(e){}
  x.restore()}
 const dz=draw;draw=function(){const r=dz.apply(this,arguments);try{sobre()}catch(e){}
