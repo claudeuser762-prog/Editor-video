@@ -719,6 +719,7 @@ No editor, o **🎬 Padrão do canal** é o primeiro estilo da aba 🎨 Estilos 
 
 - **Boca que acompanha a voz:** o personagem abre e fecha a boca no ritmo da narração (pelo volume da voz a cada 1/50 s) e mexe levemente a cabeça enquanto fala. Ele fala quando a frase é dele (balão de fala; a avó quando é ela que diz). Nos vídeos em lista do Padrão do canal, o protagonista vira o apresentador e fala a narração inteira olhando para você, como no vídeo comentado de referência.
 - **Mais lugares que seguem a fala:** além de quarto, sala, cozinha, rua colorida, cidade, academia e escritório, agora há **escola** (lousa com giz, carteiras, relógio andando), **mercado** (corredor de prateleiras, placas de preço, faixa de ofertas), **ônibus** (janelas com a paisagem passando, bancos, barras) e **parque/praça** (árvores, banco, nuvens andando, pipa). Basta a fala citar o lugar (“na escola”, “no mercado”, “no ônibus”, “na praça”).
+- **Cada item da lista num lugar próprio:** item sem lugar citado ganha um cenário diferente do item anterior e alterna com um segundo cenário ao longo do item. Palavras soltas como “mundo” ou “sair” não levam mais a cena para a rua, e “no trabalho” vai para o escritório. Num vídeo de 5 minutos, o trecho parado mais longo caiu de 76 s para 16 s.
 - **Cada item da lista começa num corte novo:** “Número dois.” nunca fica grudado no fim do item anterior, então o cenário e o selo mudam juntos com a fala.
 - **Frases curtinhas sem erro de pronúncia:** frases de até 3 palavras (“Sempre!”, “E o pior?”) são lidas pela voz junto com a frase vizinha, porque sozinhas a voz erra a entonação (“Sempre!” saía “sem emprego”). Os cortes de imagem continuam separados.
 - **O número abre o item:** quando o trecho é só “Número quatro.”, ele já mostra o lugar do item que começa, não o do anterior.
@@ -737,6 +738,20 @@ Todo vídeo que eu (Claude) faço passa por uma conferência antes de ser entreg
 6. **Quadros do vídeo final:** imagens tiradas do arquivo exportado.
 
 Quando algo falha, corrijo o editor e refaço o vídeo em vez de entregar assim.
+
+### Sem limites artificiais
+
+- **A duração do estilo vale sempre:** com a duração em “automático”, o ⚡ 1 clique usa a do estilo ativo (8 min no Padrão do canal) e o formato dele (16:9), em vez de 60 s na vertical. Vale também no modo sem créditos.
+- **Vídeos longos com cenas de sobra:**
+  - O roteiro de um vídeo longo pode ter até 400 cenas (antes: 26); um roteiro colado, até 400 trechos (antes: 40).
+  - Documentários e curiosidades crescem com a duração, com até 400 fatos (antes: 40).
+  - Na Agência, o roteiro longo é escrito em até 60 partes (antes: 12), e a duração vai até 180 min (antes: 60).
+- **Quantidade:**
+  - Remodelar cria até 50 vídeos de uma vez (antes: 5).
+  - A Agência tira até 30 Shorts de um vídeo longo (antes: 5).
+- **Estudo de vídeos de referência mais fundo:** até 240 pontos para contar os cortes (antes: 40 ou 48) e até 16 quadros para entender o visual (antes: 8).
+- **IA própria escreve mesmo no modo sem créditos:** se houver uma IA própria configurada (OpenAI, Gemini, Groq, que tem plano grátis, ou Claude por API), ela escreve o roteiro de qualquer tema sem gastar créditos do Claude. O Claude por API usa o modelo mais novo.
+- **Sem vídeo fora do tema:** se não há IA e o gerador do aparelho não conhece o tema, o editor avisa e mostra as saídas: IA própria grátis, abrir pelo claude.ai ou colar o roteiro. Antes, ele entregava um vídeo sobre outro assunto.
 
 ## Estilos de vídeo e edição
 
