@@ -658,3 +658,9 @@ Ativado em "✨ Acabamento automático" (painel de referência). Antes de export
 - **Checagem final**: clipes parados recebem movimento, e imagens repetidas em sequência ganham outro enquadramento.
 
 Suas transições manuais nunca são substituídas.
+
+## Mascote Nino (canais "E se…")
+
+Nos vídeos "E se…" (modelo de canal **E se… (cenários)** ou roteiro que começa com "E se"), o protagonista desenhado passa a ser o **Nino**: mascote próprio, de corpo laranja em forma de feijão, boné verde-água virado para trás, óculos redondos enormes e camiseta amarela com "?". Ele tem as mesmas emoções e gestos do Zé (medo, pensando, celular, feliz, na cama) e não gasta créditos. Em "🔥 Estilo viral profissional" dá para escolher o protagonista: automático, Nino ou Zé.
+
+Para remodelar um canal de sucesso: use a mesma estrutura que funciona (pergunta "E se…" forte, regra do cenário, consequências crescentes, reviravolta), mas com premissas, roteiros, personagem e visual próprios.
