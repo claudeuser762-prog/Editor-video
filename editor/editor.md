@@ -694,3 +694,26 @@ Nada do vídeo original (imagens, voz, trechos, música ou a capa em si) é reap
 - O silêncio que a voz de IA deixa no começo e no fim de cada frase é cortado antes da montagem, então as pausas não se somam: a pausa média entre frases caiu de 1,2 s para cerca de 0,6 s, e o ritmo fica em torno de 155 palavras por minuto, como um narrador falando normalmente.
 - **Sincronia da voz com o vídeo:** a narração de IA é feita cena a cena, já no tempo exato de cada cena. O botão de ajustar voz e vídeo não redistribui mais as cenas por detecção de pausas nesse caso (isso atrasava as legendas em 1 a 1,5 s); só estende a última cena se a voz passar do fim.
 - **Legenda karaokê pela voz:** a palavra destacada segue os trechos em que a voz realmente fala em cada cena, com tempo proporcional ao tamanho de cada palavra, em vez de ser espalhada por igual pela duração da cena.
+
+## Estilos de vídeo e edição
+
+Na seção **Criar**, a aba **🎨 Estilos** mostra uma galeria de estilos prontos, cada um com uma prévia desenhada. Toque num estilo para ver o que ele faz e escolha **Usar este estilo**. O editor ajusta tudo junto: formato, tipo de imagem (desenho 2D, fotos e vídeos reais ou texto animado), protagonista, legenda, cor, movimento, ritmo dos cortes, voz, duração e o jeito de escrever o roteiro.
+
+| Estilo | Formato | Imagens | Voz |
+|---|---|---|---|
+| 🏠 História animada 2D (como o vídeo de exemplo) | 16:9, ~8 min | Desenho 2D com Beto, personagens como a avó, cenários de rua colorida, sala e cozinha | Alex |
+| 🤔 “E se…” animado | 16:9, ~8 min | Desenho 2D com o mascote Nino e medidor na tela | Alex |
+| 🎭 Curiosidades com personagem | 9:16, 1 min | Zé ilustrado + fotos reais | Alex |
+| ⚡ Shorts viral dinâmico | 9:16, 45 s | Fotos e vídeos reais, cortes rápidos | Alex |
+| 🎞️ Documentário | 16:9, 10 min | Fotos e vídeos reais, cor natural | Santa |
+| 🕵️ Mistério e terror | 16:9, 8 min | Cinematográfico, cor fria | Santa |
+| 🔥 Motivacional | 9:16, 45 s | Cores quentes, palavras grandes | Santa |
+| 📰 Notícia explicada | 16:9, 3 min | Visual de telejornal | Dora |
+| 🛠️ Tutorial didático | 16:9, 5 min | Texto animado e ícones | Dora |
+| ✨ Motion design | 9:16, 1 min | Só texto animado | Alex |
+| 🌙 Calmo e relaxante | 16:9, 10 min | Imagens suaves, dissolve | Dora |
+
+- O estilo vale para **⚡ 1 clique**, **Criar do zero com IA** e a **Central**. Os painéis de criação mostram uma faixa com o estilo em uso e o botão **🎨 Trocar estilo**.
+- **⚡ Criar vídeo com 1 clique** e **✍️ Criar do zero com IA** escolhem o estilo e já abrem o painel de criação.
+- **🎞️ Aplicar ao vídeo aberto** muda formato, cor, movimento e tamanho da legenda do projeto atual. Para trocar fotos por desenhos (ou o contrário), crie o vídeo de novo no estilo.
+- **🎛️ Sem estilo fixo** volta às opções manuais.
