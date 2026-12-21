@@ -697,23 +697,21 @@ Nada do vídeo original (imagens, voz, trechos, música ou a capa em si) é reap
 
 ## Estilos de vídeo e edição
 
-Na seção **Criar**, a aba **🎨 Estilos** mostra uma galeria de estilos prontos, cada um com uma prévia desenhada. Toque num estilo para ver o que ele faz e escolha **Usar este estilo**. O editor ajusta tudo junto: formato, tipo de imagem (desenho 2D, fotos e vídeos reais ou texto animado), protagonista, legenda, cor, movimento, ritmo dos cortes, voz, duração e o jeito de escrever o roteiro.
+Na seção **Criar**, a aba **🎨 Estilos** traz 23 estilos prontos em quatro grupos, cada um com uma prévia desenhada. Toque num estilo para ver tudo o que ele faz e escolha **Usar este estilo**. Cada estilo controla junto: formato, duração, tipo de imagem (desenho 2D, fotos e vídeos reais ou texto animado), protagonista, legenda (e quantas palavras por vez), cor de cinema, transições e a duração delas, efeitos sonoros, música, ritmo da troca de enquadramento, voz, velocidade da voz, o tipo de roteiro e as instruções de escrita do roteiro.
 
-| Estilo | Formato | Imagens | Voz |
-|---|---|---|---|
-| 🏠 História animada 2D (como o vídeo de exemplo) | 16:9, ~8 min | Desenho 2D com Beto, personagens como a avó, cenários de rua colorida, sala e cozinha | Alex |
-| 🤔 “E se…” animado | 16:9, ~8 min | Desenho 2D com o mascote Nino e medidor na tela | Alex |
-| 🎭 Curiosidades com personagem | 9:16, 1 min | Zé ilustrado + fotos reais | Alex |
-| ⚡ Shorts viral dinâmico | 9:16, 45 s | Fotos e vídeos reais, cortes rápidos | Alex |
-| 🎞️ Documentário | 16:9, 10 min | Fotos e vídeos reais, cor natural | Santa |
-| 🕵️ Mistério e terror | 16:9, 8 min | Cinematográfico, cor fria | Santa |
-| 🔥 Motivacional | 9:16, 45 s | Cores quentes, palavras grandes | Santa |
-| 📰 Notícia explicada | 16:9, 3 min | Visual de telejornal | Dora |
-| 🛠️ Tutorial didático | 16:9, 5 min | Texto animado e ícones | Dora |
-| ✨ Motion design | 9:16, 1 min | Só texto animado | Alex |
-| 🌙 Calmo e relaxante | 16:9, 10 min | Imagens suaves, dissolve | Dora |
+| Grupo | Estilos |
+|---|---|
+| 🖍️ Animação 2D desenhada | 🏠 História animada 2D (como o vídeo de exemplo) · 🤔 “E se…” animado · 👻 Terror animado 2D · 🧸 Infantil animado · 😂 Comédia com personagens (Zé e Max) · 🌊 Histórias do mar · 🎭 Curiosidades com personagem · 🧠 Corpo e mente |
+| 📱 Shorts e virais | ⚡ Shorts viral dinâmico · 🏆 Top 5 / ranking · 🔥 Motivacional · 🎮 Games e cultura pop · 🍳 Receita rápida · ✨ Motion design · 🙏 Reflexão e fé |
+| 🎬 Longos e narrativos | 🎞️ Documentário · 🕵️ Mistério e casos reais · 📜 Biografia e história · ✈️ Viagem e lugares · 🌙 Calmo e relaxante |
+| 📚 Educativos | 📰 Notícia explicada · 🛠️ Tutorial didático · 💰 Dinheiro e finanças |
 
+- **Cor por estilo:** noite azulada, fria de mistério, quente e dourada, fria e limpa, envelhecida de época, neon, épica, azul de ciência ou natural. Com “pelo clima da história”, a cor segue o assunto.
+- **Transições por estilo:** por exemplo, escurecer e fusão no terror, flash e zoom no Top 5, glitch e giro em games, círculo no infantil, fusões longas no calmo. Passagem de tempo e revelações continuam ganhando escurecer e flash.
+- **Música por estilo:** animada, documental, cinematográfica, calma, informativa, motivacional, de notícia, de terror, de mistério, épica, de sono ou de tensão. Estilos serenos (fé, calmo) saem sem efeitos sonoros.
+- **Noite de verdade:** no Terror animado 2D, rua, sala e cozinha ficam escuras, com lua e estrelas na rua, e o protagonista aparece preocupado ou com medo quando a fala não pede outra emoção.
+- **Tipo de roteiro:** no ⚡ 1 clique com o tipo “Automático”, o estilo escolhe o tipo certo (terror, receita, top 5, biografia…) e a duração.
+- **⚙️ Ajustar este estilo:** mude formato, duração, voz, velocidade da voz, música, cor, ritmo dos cortes e protagonista de qualquer estilo. O ajuste fica salvo e a prévia muda junto; **↺ Voltar ao padrão do estilo** desfaz.
 - O estilo vale para **⚡ 1 clique**, **Criar do zero com IA** e a **Central**. Os painéis de criação mostram uma faixa com o estilo em uso e o botão **🎨 Trocar estilo**.
-- **⚡ Criar vídeo com 1 clique** e **✍️ Criar do zero com IA** escolhem o estilo e já abrem o painel de criação.
-- **🎞️ Aplicar ao vídeo aberto** muda formato, cor, movimento e tamanho da legenda do projeto atual. Para trocar fotos por desenhos (ou o contrário), crie o vídeo de novo no estilo.
-- **🎛️ Sem estilo fixo** volta às opções manuais.
+- **🎞️ Aplicar ao vídeo aberto** muda formato, cor, movimento, transições, sons e legenda do projeto atual e refaz a música automática. Para trocar fotos por desenhos (ou o contrário), crie o vídeo de novo no estilo.
+- **🎛️ Sem estilo fixo** volta às opções manuais. Um estilo aprendido de um vídeo do YouTube continua tendo prioridade no ritmo dos cortes.

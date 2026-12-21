@@ -4810,7 +4810,7 @@ Responda SOMENTE com JSON: {"tipo":"um dos ids","formato":"9:16|16:9|1:1","durac
 
 /* ---------- criar ---------- */
 let RUN=false;
-async function cria(id,tema,n,op){op=op||{};let t=T(id);
+async function cria(id,tema,n,op){op=op||{};let t=T(id);const EVc=window.__estV&&window.__estV();if(EVc&&EVc.tipo&&(!id||id=='auto')){t=T(EVc.tipo);if(!op.du||op.du=='auto')op={...op,durS:EVc.dur}}
  if(RUN)throw'Já estou preparando outra criação. Espere um instante.';
  if(CR.run)throw'O Criar do zero está produzindo agora. Espere terminar.';
  if(smpS=='wait')await Promise.race([smpP,cwait(4000)]);
@@ -4824,7 +4824,7 @@ async function cria(id,tema,n,op){op=op||{};let t=T(id);
  if(t.id=='auto'){if(tema){say('A IA está escolhendo o melhor tipo de vídeo…');D=await decide(tema,rot)}
   else{const L=TIPOS.filter(x=>x.id!='auto'&&x.id!='livre');D={t:L[Math.floor(Math.random()*L.length)]}}
   t=D.t}
- const as=op.fo&&op.fo!='auto'?op.fo:(D&&D.as)||t.as,dur=op.du&&DUR[op.du]?DUR[op.du]:(D&&D.dur)||t.dur,voz=op.voz&&op.voz!='auto'?op.voz:(D&&D.voz)||t.voz;
+ const as=op.fo&&op.fo!='auto'?op.fo:(D&&D.as)||t.as,dur=op.du&&DUR[op.du]?DUR[op.du]:op.durS||(D&&D.dur)||t.dur,voz=op.voz&&op.voz!='auto'?op.voz:(D&&D.voz)||t.voz;
  autoTudo(voz);
  if(rot){const ti=(D&&D.ti)||tema.split('\n').map(x=>x.trim().replace(/^[—–-]\s*/,'')).find(x=>x.length>3&&!/^[A-ZÀ-Ý][A-ZÀ-Ý0-9 .'’()-]{0,30}:\s*$/.test(x)&&!/^\(.*\)$/.test(x))||t.n;
   const pr=await cenEnq({ti:(t.e+' '+ti).slice(0,70),tx:tema,m:'roteiro',dur:Math.max(10,Math.round(Wn(tema)/2.6)),es:t.ed,im:'ai',q:'default',as,re:{otim:1,ritmo:1,ret:1},cx:'Tipo de vídeo: '+t.n+'.'},tema);
@@ -4876,7 +4876,7 @@ window.__umClique=cria;
 /* música de fundo sozinha: todo vídeo sem áudio próprio ganha trilha no estilo dele antes de exportar */
 const musOn=()=>{try{return localStorage.getItem('ev-musauto')!=='0'}catch(e){return true}};
 window.__musAuto=async sty=>{if(!musOn()||trk||!clips.length)return;if(clips.some(c=>!c.im))return;
- const k=sty&&AUM[sty]?sty:(CR.st&&AUM[CR.st]?CR.st:'dyn');try{await auGo('musica',{estilo:k,ok:1})}catch(e){}};
+ const k=sty&&(AUM[sty]||(typeof AUMD!='undefined'&&AUMD[sty]))?sty:(CR.st&&AUM[CR.st]?CR.st:'dyn');try{await auGo('musica',{estilo:k,ok:1})}catch(e){}};
 
 /* ---------- interface ---------- */
 const P=$('#p-um');
@@ -7280,14 +7280,14 @@ function emoDe(n){if(/(medo|panico|assust|terror|fantasma|escuro|perigo|susto)/.
 const CAC=new WeakMap();
 function plano(c){let p=CAC.get(c);if(p&&p.nar===c.nar&&p.dir===((c.mg||{}).dir||null))return p;const m=c.mg||{},t=String(c.nar||''),n=NN(t),grp=String(c.fg||c.uid||''),tag=String(m.tema||window.__proTag||'');
  const c0=cenaDe(t),avoV=(window.__temAvo&&window.__temAvo())||((window.__estV&&window.__estV())||{}).id=='his2d',cena=(avoV&&/academia|escritorio|quarto|cidade/.test(c0||'')?null:c0)||(CAC.get(grp)||null)||(avoV?['ruabr','sala','cozinha','ruabr'][hs(grp)%4]:null)||cenaDe(tag)||['quarto','cidade','escritorio','quarto','cozinha'][hs(tag||'x')%5];
- const emo=emoDe(n),neg=NEG.test(n),pos=POS.test(n)&&!neg,duo=DUO.test(n),fone=FONE.test(n),h=hs(t+grp);let quem=[];
+ const emo=(()=>{const e0=emoDe(n);return e0=='neutro'&&((window.__estV&&window.__estV())||{}).noite?(hs(t)%3?'preocupado':'medo'):e0})(),neg=NEG.test(n),pos=POS.test(n)&&!neg,duo=DUO.test(n),fone=FONE.test(n),h=hs(t+grp);let quem=[];
  const ehMax=/(\bo segundo\b|\ba segunda\b|\bo outro\b|\ba outra\b)/.test(n)&&!/(\bo primeiro\b|\ba primeira\b|\bum\b.*\bo outro\b)/.test(n),ehZe=/(\bo primeiro\b|\ba primeira\b)/.test(n)&&!/(\bo segundo\b|\bo outro\b)/.test(n);
  if(duo||/\bo primeiro\b.*\bo segundo\b|\bum\b.*\bo outro\b/.test(n))quem=[{q:'ze',emo:neg?emo:(emo=='feliz'?'neutro':emo),pose:fone?'celular':'baixo'},{q:'max',emo:'feliz',pose:/(trein|forca|muscul|forte)/.test(n)?'flex':'cruzado'}];
  else if(pos&&!ehZe||ehMax)quem=[{q:'max',emo:emo=='pensando'?'pensando':'feliz',pose:/(trein|forca|muscul|forte|academia)/.test(n)?'flex':(fone?'celular':'cruzado')}];
  else{const pose=fone?'celular':(emo=='medo'||emo=='raiva'||(emo=='preocupado'&&h%2))?'cabeca':emo=='pensando'?'queixo':'baixo';quem=[{q:'ze',emo,pose}];if(cena=='quarto'&&(emo=='cansado'||emo=='medo'||/(cama|deit|dorm|cobert|madrugada|a noite)/.test(n)))quem[0].cama=1}
  if(/\b(avo|vovo|avozinha)\b/.test(n)||(/\b(ela|dela)\b/.test(n)&&window.__temAvo&&window.__temAvo())){const prot=quem.find(P=>P.q!='max')||{q:'ze',emo,pose:'baixo'};delete prot.cama;quem=[prot,{q:'vovo',emo:/(segredo|escond|plano|sorri)/.test(n)?'pensando':/(medo|assust|chor)/.test(n)?'preocupado':'feliz',pose:/(segredo|cronometr|escond)/.test(n)?'queixo':'cruzado'}]}
- const dr=m.dir;if(dr&&dr.cena)return CAC.set(c,p={nar:c.nar,dir:dr,cena:dr.cena,quem:dr.quem,gato:!!dr.gato,quad:(m.i||0)%3,i0:m.i||0,noite:dr.cena=='quarto'||dr.cena=='cidade'||/(noite|madrugada|escuro)/.test(n),h}),p;
- p={nar:c.nar,dir:null,cena,quem,gato:(cena=='quarto'||cena=='cidade')&&h%4==0,quad:(m.i||0)%3,i0:m.i||0,noite:cena=='quarto'||cena=='cidade'||/(noite|madrugada|escuro)/.test(n),h};CAC.set(c,p);return p}
+ const dr=m.dir;if(dr&&dr.cena)return CAC.set(c,p={nar:c.nar,dir:dr,cena:dr.cena,quem:dr.quem,gato:!!dr.gato,quad:(m.i||0)%3,i0:m.i||0,noite:dr.cena=='quarto'||dr.cena=='cidade'||(/(noite|madrugada|escuro)/.test(n)||!!((window.__estV&&window.__estV())||{}).noite),h}),p;
+ p={nar:c.nar,dir:null,cena,quem,gato:(cena=='quarto'||cena=='cidade')&&h%4==0,quad:(m.i||0)%3,i0:m.i||0,noite:cena=='quarto'||cena=='cidade'||(/(noite|madrugada|escuro)/.test(n)||!!((window.__estV&&window.__estV())||{}).noite),h};CAC.set(c,p);return p}
 /* ---------- personagens (desenho próprio, traço de quadrinho) ---------- */
 const OL='#141414';
 function membro(x,pts,w,cor){x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)x.lineTo(pts[i],pts[i+1]);x.strokeStyle=OL;x.lineWidth=w+7;x.stroke();x.strokeStyle=cor;x.lineWidth=w;x.stroke()}
@@ -7408,7 +7408,7 @@ function vovo(x,P,t){const emo=P.emo,pele='#f1c9a5',car='#9b7fd1',sai='#2f8f7a',
  x.strokeStyle='#c9b39a';x.lineWidth=1.4;for(const s of[-1,1]){x.beginPath();x.moveTo(s*24,0);x.lineTo(s*30,-2);x.moveTo(s*24,4);x.lineTo(s*30,6);x.stroke()}
  x.restore()}
 let avoK='',avoV=false;window.__temAvo=()=>{try{const L=(typeof clips!='undefined'?clips:[]).filter(c=>c&&c.nar);const k=L.length+':'+(L[0]&&L[0].nar||'').slice(0,20);if(k!==avoK){avoK=k;avoV=L.filter(c=>/\b(avo|vovo|avozinha)\b/.test(NN(c.nar))).length>=2}return avoV}catch(e){return false}};
-window.__desenhos={cenario:(...a)=>cenario(...a),redondo:(...a)=>redondo(...a),nino:(...a)=>nino(...a),vovo:(...a)=>vovo(...a),ze:(...a)=>ze(...a),max:(...a)=>max(...a),OL};
+window.__desenhos={navio:(...a)=>navioFantasma(...a),cenario:(...a)=>cenario(...a),redondo:(...a)=>redondo(...a),nino:(...a)=>nino(...a),vovo:(...a)=>vovo(...a),ze:(...a)=>ze(...a),max:(...a)=>max(...a),OL};
 /* Beto: protagonista de cabeça redonda (traço simples de desenho animado: cabeça grande cor de pele, topete castanho, moletom verde, tênis vermelhos) */
 function redondo(x,P,t){const emo=P.emo,pele='#ffdcbf',mol='#3fae5a',mol2='#2f8a45',cal='#3b3f52';const br=1+.014*Math.sin(t*2.6),tr=emo=='medo'?Math.sin(t*40)*1.6:0,pulo=emo=='feliz'?-Math.abs(Math.sin(t*5))*6:0;x.translate(tr,pulo);
  for(const s of[-1,1]){rr(x,s*20-11,-96,22,84,9);x.fillStyle=cal;x.fill();x.lineWidth=3.5;x.strokeStyle=OL;x.stroke();
@@ -7466,7 +7466,13 @@ function janela(x,a,b,w,h,noite,t){const g=x.createLinearGradient(0,b,0,b+h);if(
  else{x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.ellipse(a+w*.3+((t*6)%w)*.2,b+h*.35,w*.16,h*.06,0,0,7);x.fill()}
  x.lineWidth=Math.max(8,w*.05);x.strokeStyle='#e8e1d0';x.strokeRect(a,b,w,h);x.lineWidth=Math.max(5,w*.03);x.beginPath();x.moveTo(a+w/2,b);x.lineTo(a+w/2,b+h);x.moveTo(a,b+h/2);x.lineTo(a+w,b+h/2);x.stroke()}
 function tijolos(x,a,b,w,h,R){x.save();x.beginPath();x.ellipse(a+w/2,b+h/2,w/2,h/2,0,0,7);x.clip();x.fillStyle='#a4533b';x.fillRect(a,b,w,h);x.strokeStyle='#d8cbb0';x.lineWidth=2;const bh=h/5;for(let r=0;r<6;r++){x.beginPath();x.moveTo(a,b+r*bh);x.lineTo(a+w,b+r*bh);x.stroke();for(let c=0;c<5;c++){const xx=a+(c+(r%2)*.5)*w/4;x.beginPath();x.moveTo(xx,b+r*bh);x.lineTo(xx,b+(r+1)*bh);x.stroke()}}x.restore()}
-function cenario(x,nome,W,H,fy,t,noite,seed){const R=rnd(seed),u=W/720;x.save();
+function cenario(x,nome,W,H,fy,t,noite,seed){cenario0(x,nome,W,H,fy,t,noite,seed);
+ /* à noite, os cenários de dia escurecem; na rua aparecem lua e estrelas */
+ if(noite&&!['quarto','cidade','rua','academia','escritorio'].includes(nome)){x.save();x.globalCompositeOperation='multiply';x.fillStyle='#38457f';x.fillRect(0,0,W,fy+2);x.globalCompositeOperation='source-over';
+  if(nome=='ruabr'){const R=rnd((seed||1)+77);x.fillStyle='rgba(255,255,230,.85)';for(let k=0;k<26;k++){const a=R()*W,b=R()*fy*.42,r=.8+R()*1.6;x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+   const mx=W*.8,my=fy*.16,mr=Math.min(W,H)*.05;const g=x.createRadialGradient(mx,my,mr*.6,mx,my,mr*3);g.addColorStop(0,'rgba(255,245,200,.35)');g.addColorStop(1,'rgba(255,245,200,0)');x.fillStyle=g;x.fillRect(mx-mr*3,my-mr*3,mr*6,mr*6);x.fillStyle='#f3efd6';x.beginPath();x.arc(mx,my,mr,0,7);x.fill()}
+  x.restore()}}
+function cenario0(x,nome,W,H,fy,t,noite,seed){const R=rnd(seed),u=W/720;x.save();
  if(nome=='quarto'){let g=x.createLinearGradient(0,0,0,fy);g.addColorStop(0,noite?'#3c4178':'#7d86b8');g.addColorStop(1,noite?'#272a55':'#5c6597');x.fillStyle=g;x.fillRect(0,0,W,fy);
   x.globalAlpha=.06;x.fillStyle='#fff';for(let xx=0;xx<W;xx+=36*u)x.fillRect(xx,0,12*u,fy);x.globalAlpha=1;
   x.fillStyle='#6d3448';x.fillRect(W*.04,fy*.2,W*.06,fy*.5);x.fillRect(W*.38,fy*.2,W*.06,fy*.5);janela(x,W*.09,fy*.24,W*.29,fy*.32,noite,t);
@@ -8049,7 +8055,7 @@ const lista=()=>typeof clips!='undefined'?clips:[];
 const inicio=i=>{const L=lista(),c=L[i],p=L[i-1];return !p||!c.fg||p.fg!==c.fg};
 /* clima do roteiro -> cor */
 const CLIMAS=[['misterio',/(misterio|fantasma|desaparec|assombr|sombr|medo|terror|estranh|enigma|segredo|inexplic|sumiu|sumiram|ninguem sabe|lenda)/g],['triste',/(morte|morreu|luto|tristeza|perda|saudade|depress|solidao|sozinh)/g],['alegre',/(feliz|alegria|divert|sorriso|festa|incrivel|conquist|sucesso|motiva|sonho)/g],['epico',/(guerra|batalha|imperio|heroi|exercito|\brei\b|rainha|dinastia|vitoria)/g],['ciencia',/(cerebro|ciencia|estudo|pesquisa|dopamina|neuro|celula|universo|fisica|quimica|hormonio)/g]];
-const LOOK={misterio:{c:'#1c6b85',a:.24,g:.05},triste:{c:'#44577c',a:.2,g:.045},alegre:{c:'#f2a541',a:.16,g:.03},epico:{c:'#e0873a',a:.17,g:.04},ciencia:{c:'#3a7bd5',a:.1,g:.03}};
+const LOOK={noite:{c:'#0a1638',a:.5,g:.06},quente:{c:'#ff9a3c',a:.16,g:.03},frio:{c:'#3a6fa8',a:.16,g:.025},vintage:{c:'#c08a45',a:.3,g:.09},neon:{c:'#b14cff',a:.2,g:.02},misterio:{c:'#1c6b85',a:.24,g:.05},triste:{c:'#44577c',a:.2,g:.045},alegre:{c:'#f2a541',a:.16,g:.03},epico:{c:'#e0873a',a:.17,g:.04},ciencia:{c:'#3a7bd5',a:.1,g:.03}};
 function clima(){const t=NN(lista().map(c=>c.nar||'').join(' '));let best=null,bn=1;for(const[k,re]of CLIMAS){const n=(t.match(re)||[]).length;if(n>bn){bn=n;best=k}}return best}
 /* local e data citados na fala: aparecem numa tarja discreta na primeira vez */
 const PISTA=/^(Rio|Cabo|Ilha|Ilhas|Estados|Brasil|São|Santa|Santo|Mar|Oceano|Triângulo|Golfo|Baía|Serra|Monte|Lago|Porto|Nova|Novo|Vale|Costa|Península|Deserto|Floresta|Amazônia|Japão|China|Europa|África|América|Ásia|Antártida|Portugal|Espanha|França|Itália|Inglaterra|Alemanha|Rússia|Egito|Índia|México|Argentina|Chile|Peru|Canadá|Austrália|Londres|Paris|Roma|Nova York|Tóquio|Lisboa|Salvador|Recife|Fortaleza|Manaus|Bahia|Minas|Paraná|Pernambuco|Ceará|Amazonas|Atlântico|Pacífico|Bermudas|Caribe|Hatteras|Alasca|Groenlândia|Islândia|Sibéria|Himalaia|Everest|Andes|Saara|Nilo|Tâmisa)$/;
@@ -8064,7 +8070,7 @@ function rotulos(){const vis=new Set(),L=lista();let n=0;L.forEach(c=>delete c._
 /* transição pelo sentido: passagem de tempo escurece, revelação ganha flash, troca de cena ganha zoom ou fusão; dentro da mesma cena, corte seco */
 function transicoes(){let n=0,alt=0;const L=lista();L.forEach((c,i)=>{if(i==0)return;if(c.tr&&!c.__trA)return;delete c.tr;delete c.td;c.__trA=1;if(!inicio(i)||c.cta)return;const t=NN(c.nar),p=L[i-1];
  if(TEMPO.test(t)){c.tr='preto';c.td=.8;n++;return}if(REV.test(t)){c.tr='flash';c.td=.3;n++;return}
- if(p&&c.sc!=null&&p.sc!=null&&c.sc!==p.sc){c.tr=(alt++%2)?'zoom':'fade';c.td=c.tr=='zoom'?.35:.45;n++}});return n}
+ if(p&&c.sc!=null&&p.sc!=null&&c.sc!==p.sc){const ES=window.__estV&&window.__estV(),TL=ES&&ES.tr;if(TL&&!TL.length)return;c.tr=TL?TL[alt++%TL.length]:((alt++%2)?'zoom':'fade');c.td=ES&&ES.td?ES.td:(c.tr=='zoom'?.35:.45);n++}});return n}
 /* som pelo sentido: passagem de tempo e troca de cena ganham whoosh, revelação ganha impacto, medo ganha batida de coração, pergunta no mistério ganha subida, local/data na tela ganha estalo; nunca dois sons a menos de 2,5 s */
 const MEDO=/\b(medo|pavor|terror|panico|coracao|grito|gritou|morte|morreu|corpo|sangue|desaparec\w*|sumiu|sumiram)\b/;
 function sons(){const L=lista();let n=0,t=0,ult=-9;const cnt={};L.forEach(c=>{if(c.sx&&!c.__sxA)cnt[c.sx]=(cnt[c.sx]||0)+1});const cob=Object.keys(cnt).filter(k=>cnt[k]>Math.max(3,L.length*.5));
@@ -8076,7 +8082,7 @@ function sons(){const L=lista();let n=0,t=0,ult=-9;const cnt={};L.forEach(c=>{if
  if(k){c.sx=k;c.__sxA=1;ult=ini;n++}});return n}
 let K='',CL=null,ST={tr:0,lt:0};
 const chave=()=>{const L=lista();return L.length+':'+L.map(c=>String(c.nar||'').length+(c.sc==null?'':c.sc)).join(',')};
-function acabar(force){if(!ON())return null;const L=lista();if(!L.some(c=>c.pro||c.mg))return null;const k=chave();if(k===K&&!force)return ST;K=k;CL=clima();ST={tr:transicoes(),lt:rotulos(),cl:CL};if(lsG('ev-acab-sx','1')!=='0')ST.sx=sons();return ST}
+function acabar(force){if(!ON())return null;const L=lista();if(!L.some(c=>c.pro||c.mg))return null;const k=chave();if(k===K&&!force)return ST;K=k;CL=(()=>{const e=window.__estV&&window.__estV();if(e&&e.look&&e.look!='auto')return e.look=='nenhum'?null:e.look;return clima()})();ST={tr:transicoes(),lt:rotulos(),cl:CL};if(lsG('ev-acab-sx','1')!=='0')ST.sx=sons();return ST}
 /* checagem final: cena parada ganha movimento; imagem repetida em seguida ganha outro enquadramento */
 function checagem(){const L=lista();let mov=0,rep=0,semImg=0;const MO=['zi','pl','zo','pr'];
  L.forEach((c,i)=>{if(!c.im)return;const l=len(c);if(l>4.2&&!c.mg&&!c.ans&&(!c.mo||c.mo=='no')){c.mo=MO[i%4];c.mz=Math.max(c.mz||0,.16);mov++}
@@ -8104,142 +8110,227 @@ setInterval(()=>{try{const rb=document.getElementById('ref-box');if(!rb||documen
 </script>
 
 <script>
-/* ---------- 🎨 Estilos de vídeo e edição: escolha um estilo pronto e o editor ajusta formato, visual, personagens, legenda, voz, ritmo e roteiro ---------- */
+/* ---------- 🎨 Estilos de vídeo e edição: cada estilo controla formato, imagem, personagem, legenda, cor, transições, sons, música, ritmo dos cortes, voz e o jeito de escrever o roteiro ---------- */
 (()=>{
 const lg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 const mk=(t,p,...k)=>{const e=Object.assign(document.createElement(t),p||{});k.forEach(c=>c!=null&&e.append(c));return e};
-const DES='Desenho 2D',FOT='Fotos e vídeos reais',MOT='Texto animado';
+const DES='Desenho 2D',FOT='Fotos e vídeos reais',MOT='Texto animado',MIX='Desenho 2D + fotos reais';
+/* base de cada grupo; cada estilo só diz o que muda */
+const B2D={vis:DES,fotos:0,ref:1,ia:0,mg:1,bv:0,med:0,src:'card',as:'1280x720',dur:480,sx:1};
+const BFO={vis:FOT,fotos:1,ref:0,ia:1,mg:1,bv:1,med:0,src:'ai',sx:1,masc:'auto'};
+const BSH={vis:FOT,fotos:1,ref:1,ia:1,mg:1,bv:1,med:0,src:'ai',as:'720x1280',dur:50,sx:1,masc:'auto'};
+const G=[['2d','🖍️ Animação 2D desenhada'],['sh','📱 Shorts e virais'],['lg','🎬 Longos e narrativos'],['ed','📚 Educativos']];
 const EV=[
-{id:'his2d',cap:['A CASA DA ','VOVÓ'],e:'🏠',n:'História animada 2D',tag:'Como o exemplo do link',vis:DES,ed:'dyn',as:'1280x720',dur:480,voz:'k:pm_alex',masc:'redondo',fotos:0,ref:1,ia:0,mg:1,bv:0,med:0,src:'card',
- d:'Desenho 2D de traço grosso com um protagonista e personagens do dia a dia (avó, amigos, vizinhos), cenários de casa, rua e cozinha, objetos citados na fala aparecendo na cena, legenda branca com contorno e palavra em destaque. Narração em 2ª pessoa (“você…”), voz calma e natural, vídeo horizontal de cerca de 8 minutos.',
+/* ---- animação 2D ---- */
+{...B2D,g:'2d',id:'his2d',e:'🏠',n:'História animada 2D',tag:'Como o vídeo de exemplo',cap:['A CASA DA ','VOVÓ'],ed:'dyn',voz:'k:pm_alex',vel:1,masc:'redondo',mus:'cal',look:'nenhum',tr:['fade','slide'],td:.45,corte:2.6,pal:8,tipo:'historia',
+ d:'Desenho 2D de traço grosso com o Beto e personagens do dia a dia (avó, amigos, vizinhos), cenários de rua colorida, sala e cozinha, objetos citados na fala aparecendo na cena, câmera que alterna plano aberto e close, legenda branca com contorno e a palavra falada em amarelo, trilha calma por baixo da voz.',
  ctx:'Estilo do vídeo: história animada em 2D narrada em segunda pessoa ("você"), com um protagonista e personagens do dia a dia (família, avó, amigos, vizinhos). Cada frase mostra uma ação, um lugar ou um objeto concreto que dá para desenhar (portão, garrafão, mesa, caderno, rua). Gancho de curiosidade na primeira frase, regras ou mistérios que vão se revelando, tensão crescendo, uma virada emocionante e um final que amarra a história. Frases curtas, linguagem simples e humana.'},
-{id:'ese',cap:['E SE ','VOCÊ…'],e:'🤔',n:'“E se…” animado',tag:'Hipótese com mascote',vis:DES,ed:'dyn',as:'1280x720',dur:480,voz:'k:pm_alex',masc:'nino',fotos:0,ref:1,ia:0,mg:1,bv:0,med:1,src:'card',
- d:'Pergunta hipotética (“E se você…”) contada em desenho 2D com o mascote Nino, consequências do primeiro dia ao fim, medidor na tela quando algo sobe ou cai, humor leve e fatos verdadeiros. Horizontal, cerca de 8 minutos.',
+{...B2D,g:'2d',id:'ese',e:'🤔',n:'“E se…” animado',tag:'Hipótese com mascote',cap:['E SE ','VOCÊ…'],ed:'dyn',voz:'k:pm_alex',vel:1.02,masc:'nino',med:1,mus:'inf',look:'nenhum',tr:['zoom','fade'],td:.4,corte:2.4,pal:7,tipo:'ciencia',
+ d:'Pergunta hipotética (“E se você…”) contada em desenho 2D com o mascote Nino, consequências do primeiro minuto até anos depois, medidor na tela quando algo sobe ou cai, humor leve e fatos verdadeiros.',
  ctx:'Estilo do vídeo: "E se…". O título e a primeira frase fazem uma pergunta hipotética ("E se você..."). Conte as consequências em ordem (primeiro minuto, primeiro dia, primeira semana, um ano depois), em segunda pessoa, com humor leve, fatos científicos verdadeiros explicados de forma simples e cenas concretas que dá para desenhar. Feche com uma conclusão surpreendente.'},
-{id:'person',cap:['SEU ','CÉREBRO'],e:'🎭',n:'Curiosidades com personagem',tag:'Shorts com o Zé',vis:DES+' + fotos',ed:'dyn',as:'720x1280',dur:60,voz:'k:pm_alex',masc:'ze',fotos:1,ref:1,ia:1,mg:1,bv:1,med:1,src:'ai',
- d:'Personagem ilustrado reagindo com emoção e gestos, misturado com fotos reais, medidor de hormônios e níveis na tela, legenda viral grande e “Seguir” animado no fim. Vertical, 1 minuto.',
+{...B2D,g:'2d',id:'ter2d',e:'👻',n:'Terror animado 2D',tag:'Noite e suspense',cap:['NÃO ','OLHE'],ed:'cin',voz:'k:pm_santa',vel:.94,masc:'redondo',noite:1,mus:'ter',look:'noite',tr:['preto','fade'],td:.7,corte:3,pal:6,tipo:'terror',
+ d:'Desenho 2D à noite: ruas e quartos escuros, luz fria, grão de filme, transições que escurecem, batida de coração e subida de tensão nas revelações, voz grave e pausada. Sem sangue, o medo vem do clima.',
+ ctx:'Estilo do vídeo: história de terror animada, narrada em segunda pessoa, à noite. O medo vem do clima e do que não se vê (barulhos, sombras, regras estranhas), sem violência explícita. Pausas dramáticas, frases curtas na tensão, revelação no fim e uma última frase que dá arrepio.'},
+{...B2D,g:'2d',id:'inf2d',e:'🧸',n:'Infantil animado',tag:'Para crianças',cap:['ERA UMA ','VEZ'],ed:'cal',voz:'k:pf_dora',vel:.95,masc:'nino',dur:300,mus:'cal',look:'quente',tr:['iris','slide'],td:.6,corte:3,pal:5,tipo:'infantil',sx:1,
+ d:'Desenho 2D colorido com o Nino, cores quentes, transição em círculo, voz feminina doce e devagar, legenda com poucas palavras por vez, lição positiva no fim.',
+ ctx:'Estilo do vídeo: história infantil animada para crianças de 4 a 9 anos. Linguagem muito simples, frases curtas, repetição gostosa de ouvir, personagens gentis, um pequeno problema resolvido com amizade ou curiosidade, e uma lição positiva no final. Nada assustador.'},
+{...B2D,g:'2d',id:'esq',e:'😂',n:'Comédia com personagens',tag:'Esquete do Zé e do Max',cap:['MANO, ','OLHA ISSO'],ed:'dyn',voz:'k:pm_alex',vel:1.05,masc:'ze',as:'720x1280',dur:60,mus:'dyn',look:'alegre',tr:['slide','zoom'],td:.3,corte:1.8,pal:5,tipo:'drama',
+ d:'Esquete curta em desenho 2D com o Zé e o Max conversando, cada um com sua voz, expressões exageradas, cortes rápidos, sons de impacto na piada e legenda grande. Vertical.',
+ ctx:'Estilo do vídeo: esquete de comédia curta com dois personagens, Zé (o atrapalhado) e Max (o confiante), em diálogo. Escreva como roteiro com falas ("Zé: ...", "Max: ..."), situações do dia a dia, piada a cada 2 ou 3 falas e uma virada engraçada no final.'},
+{...B2D,g:'2d',id:'mar2d',e:'🌊',n:'Histórias do mar',tag:'Navios e lendas',cap:['O NAVIO ','SUMIU'],ed:'cin',voz:'k:pm_santa',vel:.95,masc:'redondo',mus:'mis',look:'misterio',tr:['fade','preto'],td:.7,corte:3,pal:7,tipo:'historia',
+ d:'Mar, navios e faróis desenhados, neblina e cor de mistério, ondas e sons de tensão, voz grave contando lendas e casos de navegação.',
+ ctx:'Estilo do vídeo: história de mar e navios (lendas, navios fantasmas, naufrágios, faróis). Narração envolvente, detalhes concretos de mar, vento, neblina, convés e tripulação, mistério crescente e um final que deixa a pergunta no ar.'},
+{...B2D,g:'2d',id:'person',e:'🎭',n:'Curiosidades com personagem',tag:'Shorts com o Zé',vis:MIX,cap:['SEU ','CÉREBRO'],ed:'dyn',as:'720x1280',dur:60,voz:'k:pm_alex',vel:1.04,masc:'ze',fotos:1,ia:1,bv:1,med:1,src:'ai',mus:'dyn',look:'auto',tr:['zoom','slide'],td:.3,corte:2,pal:5,tipo:'curiosidades',
+ d:'O Zé vive a situação com emoção e gestos, misturado com fotos reais, medidor de hormônios e níveis na tela, legenda viral grande e “Seguir” animado no fim.',
  ctx:'Estilo do vídeo: curiosidades rápidas com um personagem que vive a situação. Gancho forte no primeiro segundo, fatos verdadeiros um atrás do outro, frases curtas, e uma revelação no fim.'},
-{id:'short',cap:['ISSO É ','INSANO'],e:'⚡',n:'Shorts viral dinâmico',tag:'Cortes rápidos',vis:FOT,ed:'dyn',as:'720x1280',dur:45,voz:'k:pm_alex',masc:'auto',fotos:1,ref:1,ia:1,mg:1,bv:1,med:1,src:'ai',
- d:'Cortes a cada 2–3 segundos, fotos e vídeos reais de fundo, zoom e movimento, cores vivas, legenda viral, efeitos sonoros nos cortes e música animada. Vertical, 45 segundos.',
+{...B2D,g:'2d',id:'corpo',e:'🧠',n:'Corpo e mente',tag:'Dopamina, sono, hábitos',vis:MIX,cap:['DOPAMINA ','↑'],ed:'dyn',as:'720x1280',dur:75,voz:'k:pm_alex',vel:1.02,masc:'ze',fotos:1,ia:1,bv:1,med:1,src:'ai',mus:'inf',look:'ciencia',tr:['zoom','fade'],td:.35,corte:2.2,pal:6,tipo:'ciencia',
+ d:'Psicologia e ciência do corpo: o personagem mostra o efeito no dia a dia e o medidor na tela sobe e desce (DOPAMINA, CORTISOL, FOCO), com cor azulada de ciência.',
+ ctx:'Estilo do vídeo: ciência do corpo e da mente (cérebro, hormônios, sono, hábitos). Explique o que acontece no corpo com nomes concretos (dopamina, cortisol, melatonina) e diga quando sobem ou caem, mostre o efeito no dia a dia e termine com uma dica prática. Só fatos com base científica.'},
+/* ---- shorts e virais ---- */
+{...BSH,g:'sh',id:'short',e:'⚡',n:'Shorts viral dinâmico',tag:'Cortes rápidos',cap:['ISSO É ','INSANO'],ed:'dyn',dur:45,voz:'k:pm_alex',vel:1.06,med:1,mus:'dyn',look:'auto',tr:['zoom','glitch','slide'],td:.28,corte:1.8,pal:5,tipo:'curiosidades',
+ d:'Cortes a cada 2 segundos, fotos e vídeos reais de fundo, zoom e glitch nas trocas, cores vivas, legenda viral, efeitos sonoros nos cortes e batida animada.',
  ctx:'Estilo do vídeo: short viral. Gancho forte nos primeiros 2 segundos, frases curtíssimas, ritmo acelerado, um fato por frase e um fechamento que dá vontade de ver de novo.'},
-{id:'doc',cap:['Paris, ','1889'],e:'🎞️',n:'Documentário',tag:'Sóbrio e informativo',vis:FOT,ed:'doc',as:'1280x720',dur:600,voz:'k:pm_santa',masc:'auto',fotos:1,ref:0,ia:1,mg:1,bv:1,med:0,src:'ai',
- d:'Fotos e vídeos reais com movimento lento, cor natural, local e data na tela, voz grave e pausada, trilha discreta. Horizontal, 10 minutos.',
- ctx:'Estilo do vídeo: documentário. Narrador informativo e claro, contexto histórico, datas e lugares concretos, fatos verificáveis, frases bem encadeadas.'},
-{id:'mist',cap:['Ninguém ','voltou'],e:'🕵️',n:'Mistério e terror',tag:'Cinematográfico',vis:FOT,ed:'cin',as:'1280x720',dur:480,voz:'k:pm_santa',masc:'auto',fotos:1,ref:0,ia:1,mg:1,bv:1,med:0,src:'ai',
- d:'Luz dramática, contraste forte e cor fria, transições lentas, sons de suspense e trilha tensa, voz grave com pausas. Horizontal, 8 minutos.',
- ctx:'Estilo do vídeo: mistério e suspense cinematográfico. Abertura com uma pergunta inquietante, pistas reveladas aos poucos, pausas dramáticas e um final que deixa a pergunta no ar. Só fatos conhecidos quando for um caso real.'},
-{id:'mot',cap:['NÃO ','DESISTA'],e:'🔥',n:'Motivacional',tag:'Frases fortes',vis:FOT,ed:'mot',as:'720x1280',dur:45,voz:'k:pm_santa',masc:'auto',fotos:1,ref:1,ia:1,mg:1,bv:1,med:0,src:'ai',
- d:'Imagens de superação com cores quentes, palavras-chave grandes na tela, música épica crescendo e chamada à ação no fim. Vertical, 45 segundos.',
+{...BSH,g:'sh',id:'top',e:'🏆',n:'Top 5 / ranking',tag:'Do 5º ao 1º',cap:['NÚMERO ','1'],ed:'dyn',dur:60,voz:'k:pm_alex',vel:1.04,mus:'epi',look:'epico',tr:['flash','zoom'],td:.3,corte:2,pal:5,tipo:'top',
+ d:'Contagem do 5º ao 1º com flash e impacto a cada posição, trilha épica crescendo, cor quente e legenda grande.',
+ ctx:'Estilo do vídeo: ranking Top 5. Anuncie o tema no gancho, conte do 5º ao 1º dizendo "Número 5", "Número 4"..., um fato curto e impactante em cada item, e deixe o mais surpreendente para o 1º.'},
+{...BSH,g:'sh',id:'mot',e:'🔥',n:'Motivacional',tag:'Frases fortes',cap:['NÃO ','DESISTA'],ed:'mot',dur:45,voz:'k:pm_santa',vel:.97,mus:'epi',look:'quente',tr:['fade','zoom'],td:.45,corte:2.4,pal:5,tipo:'motivacional',
+ d:'Imagens de superação com luz quente, palavras-chave grandes, trilha épica crescendo até o chamado à ação, voz grave e firme.',
  ctx:'Estilo do vídeo: motivacional. Fala direto com "você", frases curtas e fortes, uma virada no meio e um chamado à ação no final.'},
-{id:'not',cap:['O que ','mudou'],e:'📰',n:'Notícia explicada',tag:'Jornalístico',vis:FOT,ed:'not',as:'1280x720',dur:180,voz:'k:pf_dora',masc:'auto',fotos:1,ref:0,ia:1,mg:1,bv:1,med:0,src:'ai',
- d:'Visual limpo de telejornal, tons frios, títulos e números na tela, voz feminina clara. Horizontal, 3 minutos.',
- ctx:'Estilo do vídeo: notícia explicada. O que aconteceu, quem, quando, onde, por que importa e o que vem depois. Neutro, sem opinião e sem inventar números.'},
-{id:'tut',cap:['Passo ','1'],e:'🛠️',n:'Tutorial didático',tag:'Passo a passo',vis:MOT,ed:'inf',as:'1280x720',dur:300,voz:'k:pf_dora',masc:'auto',fotos:0,ref:0,ia:0,mg:1,bv:0,med:0,src:'card',
- d:'Etapas numeradas com texto animado e ícones no ritmo da fala, fundo limpo, voz didática. Horizontal, 5 minutos.',
- ctx:'Estilo do vídeo: tutorial. Ensine passo a passo, numerando as etapas ("Passo 1", "Passo 2"), com exemplos práticos e os erros mais comuns no final.'},
-{id:'motion',cap:['3x ','MAIS'],e:'✨',n:'Motion design',tag:'Só texto animado',vis:MOT,ed:'dyn',as:'720x1280',dur:60,voz:'k:pm_alex',masc:'auto',fotos:0,ref:0,ia:0,mg:1,bv:0,med:0,src:'card',
- d:'Sem fotos: palavras, números e ícones animados no ritmo da voz, cores vivas e transições rápidas. Vertical, 1 minuto.',
+{...BSH,g:'sh',id:'games',e:'🎮',n:'Games e cultura pop',tag:'Neon e glitch',cap:['GAME ','OVER'],ed:'dyn',dur:60,voz:'k:pm_alex',vel:1.08,mus:'dyn',look:'neon',tr:['glitch','spin','zoom'],td:.28,corte:1.7,pal:5,tipo:'games',
+ d:'Cor neon, transições glitch e giro, ritmo acelerado, efeitos de impacto, linguagem de quem joga.',
+ ctx:'Estilo do vídeo: games e cultura pop. Linguagem de fã, fatos curiosos e verdadeiros, referências que o público reconhece, ritmo acelerado e uma pergunta para os comentários no final.'},
+{...BSH,g:'sh',id:'receita',e:'🍳',n:'Receita rápida',tag:'Passo a passo',cap:['PASSO ','2'],ed:'inf',ref:0,dur:60,voz:'k:pf_dora',vel:1,mus:'inf',look:'quente',tr:['slideup','fade'],td:.35,corte:2.4,pal:6,tipo:'receita',
+ d:'Ingredientes e passos numerados na tela, cor quente de comida, transição subindo, voz feminina clara.',
+ ctx:'Estilo do vídeo: receita rápida. Diga o prato e o tempo no gancho, liste os ingredientes, depois os passos numerados ("Passo 1", "Passo 2") com medidas e tempos, e uma dica de ouro no final.'},
+{...BSH,g:'sh',id:'motion',e:'✨',n:'Motion design',tag:'Só texto animado',vis:MOT,fotos:0,ref:0,ia:0,bv:0,src:'card',cap:['3x ','MAIS'],ed:'dyn',dur:60,voz:'k:pm_alex',vel:1.03,mus:'dyn',look:'nenhum',tr:['slide','wipe','zoom'],td:.3,corte:2,pal:5,tipo:'curiosidades',
+ d:'Sem fotos: palavras, números e ícones animados no ritmo da voz, cores vivas e transições de cortina e deslize.',
  ctx:'Estilo do vídeo: motion design. Frases curtas com uma palavra ou número de impacto em cada uma, para virar texto animado na tela.'},
-{id:'cal',cap:['Respire ','fundo'],e:'🌙',n:'Calmo e relaxante',tag:'Sem pressa',vis:FOT,ed:'cal',as:'1280x720',dur:600,voz:'k:pf_dora',masc:'auto',fotos:1,ref:0,ia:1,mg:0,bv:1,med:0,src:'ai',
- d:'Imagens suaves com movimento lento, transições em dissolve, voz serena e trilha tranquila. Horizontal, 10 minutos.',
- ctx:'Estilo do vídeo: calmo e acolhedor. Frases suaves, ritmo tranquilo, sem pressa, imagens de natureza e conforto.'}];
+{...BSH,g:'sh',id:'fe',e:'🙏',n:'Reflexão e fé',tag:'Mensagem serena',cap:['TUDO ','PASSA'],ed:'cal',ref:0,dur:60,voz:'k:pm_santa',vel:.93,mus:'cal',look:'quente',tr:['fade'],td:.9,corte:3.2,pal:6,tipo:'fe',sx:0,
+ d:'Luz dourada, movimento lento, fusões longas, trilha suave sem efeitos sonoros e voz grave e acolhedora.',
+ ctx:'Estilo do vídeo: reflexão e fé. Tom acolhedor e esperançoso, frases curtas e serenas, uma história ou imagem simples, uma mensagem central e uma frase final para guardar.'},
+/* ---- longos e narrativos ---- */
+{...BFO,g:'lg',id:'doc',e:'🎞️',n:'Documentário',tag:'Sóbrio e informativo',cap:['Paris, ','1889'],ed:'doc',as:'1280x720',dur:600,voz:'k:pm_santa',vel:.96,mus:'doc',look:'auto',tr:['fade'],td:.7,corte:3.2,pal:7,tipo:'documentario',
+ d:'Fotos e vídeos reais com movimento lento, cor natural, local e data em tarja na tela, fusões suaves, voz grave e pausada, trilha discreta.',
+ ctx:'Estilo do vídeo: documentário. Narrador informativo e claro, contexto histórico, datas e lugares concretos, fatos verificáveis, frases bem encadeadas.'},
+{...BFO,g:'lg',id:'mist',e:'🕵️',n:'Mistério e casos reais',tag:'Cinematográfico',cap:['Ninguém ','voltou'],ed:'cin',as:'1280x720',dur:480,voz:'k:pm_santa',vel:.94,mus:'mis',look:'misterio',tr:['preto','fade','flash'],td:.6,corte:3,pal:6,tipo:'misterio',
+ d:'Luz dramática e cor fria com grão de filme, escurecimento na passagem de tempo, flash e impacto nas revelações, trilha de mistério e voz grave com pausas.',
+ ctx:'Estilo do vídeo: mistério e suspense cinematográfico. Abertura com uma pergunta inquietante, pistas reveladas aos poucos, pausas dramáticas e um final que deixa a pergunta no ar. Só fatos conhecidos quando for um caso real.'},
+{...BFO,g:'lg',id:'bio',e:'📜',n:'Biografia e história',tag:'Tom de época',cap:['Em ','1922'],ed:'doc',as:'1280x720',dur:600,voz:'k:pm_santa',vel:.96,mus:'epi',look:'vintage',tr:['fade','preto'],td:.7,corte:3.2,pal:7,tipo:'biografia',
+ d:'Cor envelhecida de época com grão, tarjas de local e ano, fusões e passagens de tempo, trilha épica e voz grave.',
+ ctx:'Estilo do vídeo: biografia e história. Conte em ordem, com anos e lugares, os momentos que mudaram a vida da pessoa ou o rumo do acontecimento, conflitos, viradas e o legado no final. Só fatos conhecidos.'},
+{...BFO,g:'lg',id:'viagem',e:'✈️',n:'Viagem e lugares',tag:'Paisagens',cap:['Bem-vindo a ','Lisboa'],ed:'cin',as:'1280x720',dur:300,voz:'k:pf_dora',vel:1,mus:'mot',look:'quente',tr:['slide','zoom','fade'],td:.45,corte:2.8,pal:7,tipo:'viagem',
+ d:'Paisagens e vídeos aéreos, luz de fim de tarde, deslizes e zoom entre lugares, nome do lugar em tarja, trilha leve e animada.',
+ ctx:'Estilo do vídeo: viagem e lugares. Apresente o lugar com um gancho visual, mostre pontos marcantes, curiosidades, comida típica e dicas práticas (melhor época, quanto custa), com frases que fazem a pessoa querer ir.'},
+{...BFO,g:'lg',id:'cal',e:'🌙',n:'Calmo e relaxante',tag:'Para dormir',cap:['Respire ','fundo'],ed:'cal',as:'1280x720',dur:900,voz:'k:pf_dora',vel:.9,mg:0,mus:'son',look:'nenhum',tr:['fade'],td:1.2,corte:4,pal:7,tipo:null,sx:0,
+ d:'Imagens suaves de natureza com movimento bem lento, fusões longas, sem efeitos sonoros, trilha de sono e voz serena e devagar.',
+ ctx:'Estilo do vídeo: calmo e relaxante. Frases suaves e longas, ritmo tranquilo, sem pressa, imagens de natureza e conforto, nada de surpresa ou tensão.'},
+/* ---- educativos ---- */
+{...BFO,g:'ed',id:'not',e:'📰',n:'Notícia explicada',tag:'Jornalístico',cap:['O que ','mudou'],ed:'not',as:'1280x720',dur:180,voz:'k:pf_dora',vel:1.02,mus:'not',look:'frio',tr:['wipe','slide'],td:.35,corte:2.6,pal:7,tipo:'noticia',
+ d:'Visual limpo de telejornal, tons frios, títulos e números na tela, transição de cortina, trilha de notícia e voz feminina clara.',
+ ctx:'Estilo do vídeo: notícia explicada. O que aconteceu, quem, quando, onde, por que importa e o que vem depois. Neutro, sem opinião e sem inventar números.'},
+{...BFO,g:'ed',id:'tut',e:'🛠️',n:'Tutorial didático',tag:'Passo a passo',vis:MOT,fotos:0,ia:0,bv:0,src:'card',cap:['Passo ','1'],ed:'inf',as:'1280x720',dur:300,voz:'k:pf_dora',vel:.98,mus:'inf',look:'nenhum',tr:['slide'],td:.35,corte:2.8,pal:7,tipo:'tutorial',
+ d:'Etapas numeradas com texto animado e ícones no ritmo da fala, fundo limpo, deslize entre etapas e voz didática.',
+ ctx:'Estilo do vídeo: tutorial. Ensine passo a passo, numerando as etapas ("Passo 1", "Passo 2"), com exemplos práticos e os erros mais comuns no final.'},
+{...BSH,g:'ed',id:'fin',e:'💰',n:'Dinheiro e finanças',tag:'Números na tela',cap:['R$ ','1.000'],ed:'inf',dur:60,voz:'k:pm_alex',vel:1.02,med:1,mus:'inf',look:'frio',tr:['slide','zoom'],td:.3,corte:2.2,pal:6,tipo:'financas',
+ d:'Valores e porcentagens animados na tela, medidor quando algo sobe ou cai, cor fria de banco e voz firme.',
+ ctx:'Estilo do vídeo: dinheiro e finanças pessoais. Use exemplos com valores concretos em reais, explique juros, gastos e investimentos de forma simples, sem promessas de ganho fácil, e termine com uma ação prática.'}];
 window.__ESTV=EV;
-const ativo=()=>EV.find(e=>e.id===lg('ev-estv',''))||null;
+
+/* ajustes do usuário por estilo (formato, duração, voz, velocidade, protagonista, música) */
+const AJ=()=>{try{return JSON.parse(lg('ev-estv-aj','{}'))||{}}catch(e){return{}}};
+const comAj=e=>e?{...e,...(AJ()[e.id]||{})}:null;
+const ativo=()=>comAj(EV.find(e=>e.id===lg('ev-estv',''))||null);
 window.__estV=ativo;
 const VN={'k:pm_alex':'Alex','k:pm_santa':'Santa (grave)','k:pf_dora':'Dora (feminina)'},FN={'720x1280':'Vertical 9:16','1280x720':'Horizontal 16:9','720x720':'Quadrado 1:1'};
 const PN={redondo:'Beto',nino:'Nino',ze:'Zé',auto:'automático'};
+const MN={dyn:'animada',doc:'documental',cin:'cinematográfica',cal:'calma',inf:'leve e informativa',mot:'motivacional',not:'de notícia',ter:'de terror',mis:'de mistério',epi:'épica',son:'de sono',cri:'de tensão'};
+const LN={auto:'pelo clima da história',nenhum:'natural',noite:'noite azulada',misterio:'fria de mistério',quente:'quente e dourada',frio:'fria e limpa',vintage:'envelhecida de época',neon:'neon',alegre:'alegre',epico:'épica',ciencia:'azul de ciência',triste:'melancólica'};
+const TN={fade:'fusão',slide:'deslize',slideup:'subida',zoom:'zoom',iris:'círculo',wipe:'cortina',flash:'flash',glitch:'glitch',spin:'giro',preto:'escurecer'};
 const dT=s=>s<60?s+' s':Math.round(s/60)+' min';
-function itens(e){return['📐 '+FN[e.as],'⏱️ cerca de '+dT(e.dur),'🖼️ '+e.vis,e.ref&&e.fotos==0?'🎭 Protagonista: '+PN[e.masc]:e.ref?'🎭 Personagens ilustrados nos trechos sem foto':'',e.ref?'💬 Legenda viral com palavra em destaque':'💬 Legenda limpa',e.med?'📊 Medidor na tela':'','🎙️ Voz '+VN[e.voz],'🎬 Edição '+(typeof ST!='undefined'&&ST[e.ed]?ST[e.ed].n:e.ed)].filter(Boolean)}
+function itens(e){return['📐 '+FN[e.as]+' · cerca de '+dT(e.dur),'🖼️ '+e.vis+(e.ref&&e.fotos==0?' · protagonista '+PN[e.masc]:''),e.ref?'💬 Legenda viral com a palavra falada em destaque, '+e.pal+' palavras por vez':'💬 Legenda limpa, '+e.pal+' palavras por vez',e.med?'📊 Medidor na tela quando algo sobe ou cai':'',
+ '🎨 Cor '+(LN[e.look]||e.look),'🔀 Transições: '+e.tr.map(t=>TN[t]||t).join(', ')+' ('+String(e.td).replace('.',',')+' s)','✂️ Troca de enquadramento a cada '+String(e.corte).replace('.',',')+' s','🎵 Música '+(MN[e.mus]||e.mus)+(e.sx?' + efeitos sonoros pelo sentido':' · sem efeitos sonoros'),
+ '🎙️ Voz '+VN[e.voz]+' · velocidade '+String(e.vel).replace('.',',')+'x'].filter(Boolean)}
 
-/* prévia desenhada de cada estilo */
+/* prévia desenhada */
 const COR={dyn:['#ff7a18','#af002d'],doc:['#3a3a3a','#8a7f6a'],cin:['#0b0f1c','#3b1d4a'],mot:['#ff9a3c','#b8325b'],not:['#0d2b52','#1f6fb2'],inf:['#0f7b6c','#38c6a4'],cal:['#2b3a67','#7f9cc7']};
+const LKC={noite:'rgba(10,20,60,.5)',misterio:'rgba(20,90,120,.3)',quente:'rgba(255,150,60,.18)',frio:'rgba(60,110,170,.2)',vintage:'rgba(190,140,70,.32)',neon:'rgba(170,60,255,.25)',alegre:'rgba(255,190,70,.14)',epico:'rgba(230,130,60,.2)',ciencia:'rgba(60,120,210,.2)'};
+const EMO_G=['🎮','🍳','🙏','📜','✈️','💰'];
 function previa(cv,e){const x=cv.getContext('2d'),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);const D=window.__desenhos;
- try{if(e.fotos==0&&e.ref&&D){const fy=H*.92;x.save();D.cenario(x,e.id=='ese'?'sala':'ruabr',W,H,fy,1,false,3);x.restore();
-   const s=H/560;const quem=e.id=='his2d'?[['redondo',W*.36,{emo:'medo',pose:'baixo'}],['vovo',W*.64,{emo:'feliz',pose:'cruzado'}]]:[[e.masc,W*.5,{emo:'feliz'}]];
+ try{if(e.g=='2d'&&D&&!e.fotos){const fy=H*.92;x.save();
+   if(e.id=='mar2d'&&D.navio){D.navio(x,W,H,1,7,1)}else D.cenario(x,{ese:'sala',ter2d:'cidade',inf2d:'ruabr',esq:'ruabr'}[e.id]||'ruabr',W,H,fy,1,!!e.noite,3);x.restore();
+   const s=H/560;const quem=e.id=='his2d'?[['redondo',W*.36,{emo:'medo',pose:'baixo'}],['vovo',W*.64,{emo:'feliz',pose:'cruzado'}]]:e.id=='esq'?[['ze',W*.42,{emo:'feliz'}],['max',W*.58,{emo:'feliz'}]]:e.id=='mar2d'?[]:[[e.masc,W*.5,{emo:e.noite?'medo':'feliz'}]];
    for(const[f,px,P]of quem){x.save();x.translate(px,fy);x.scale(s,s);try{D[f](x,P,.3)}catch(_){}x.restore()}}
-  else if(e.id=='person'&&D){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a2f45');g.addColorStop(1,'#6b4a8a');x.fillStyle=g;x.fillRect(0,0,W,H);const s=H/400;x.save();x.translate(W*.5,H*.98);x.scale(s,s);try{D.ze(x,{emo:'surpreso'},.3)}catch(_){}x.restore()}
+  else if(e.g=='2d'&&D){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,e.id=='corpo'?'#173a6b':'#2a2f45');g.addColorStop(1,e.id=='corpo'?'#3d7fd1':'#6b4a8a');x.fillStyle=g;x.fillRect(0,0,W,H);
+   if(e.id=='corpo'){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(W*.74,H*.12,W*.07,H*.6);x.fillStyle='#3cf07a';x.fillRect(W*.74,H*.32,W*.07,H*.4)}
+   const s=H/400;x.save();x.translate(W*.5,H*.98);x.scale(s,s);try{D.ze(x,{emo:e.id=='corpo'?'feliz':'surpreso'},.3)}catch(_){}x.restore()}
   else{const c=COR[e.ed]||COR.dyn,g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
    if(e.fotos){x.fillStyle='rgba(255,255,255,.12)';for(let i=0;i<3;i++){x.fillRect(W*(.08+i*.31),H*.14,W*.26,H*.5)}x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.moveTo(W*.08,H*.64);x.lineTo(W*.2,H*.4);x.lineTo(W*.34,H*.64);x.fill()}
-   x.font=Math.round(H*.36)+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e.e,W*.5,H*.42)}}catch(_){}
- /* legenda no estilo */
- const fs=Math.round(H*.13);x.font='900 '+fs+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='alphabetic';
+   x.font=Math.round(H*.36)+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e.e,W*.5,H*.42)}
+  if(LKC[e.look]){x.fillStyle=LKC[e.look];x.fillRect(0,0,W,H)}}catch(_){}
+ const fs=Math.round(H*.13);x.font='900 '+fs+'px system-ui,sans-serif';x.textBaseline='alphabetic';
  const w1=(e.cap||['',''])[0],w2=(e.cap||['',''])[1],ty=H*.9;x.lineJoin='round';
  const tw=x.measureText(w1+w2).width,a=W/2-tw/2;x.textAlign='left';x.lineWidth=fs*.28;x.strokeStyle='#000';x.strokeText(w1,a,ty);x.strokeText(w2,a+x.measureText(w1).width,ty);
  x.fillStyle='#fff';x.fillText(w1,a,ty);x.fillStyle=e.ref?'#ffd23a':'#fff';x.fillText(w2,a+x.measureText(w1).width,ty);
  if(e.as=='720x1280'){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,W*.29,H);x.fillRect(W*.71,0,W*.29,H);x.fillStyle='#fff';x.font='700 '+Math.round(H*.09)+'px system-ui';x.textAlign='center';x.fillText('9:16',W*.145,H*.16)}}
 
-/* aplica o estilo: opções salvas, painel Criar, 1 clique e voz */
-function aplicar(e,quiet){ls('ev-estv',e?e.id:'');
- if(e){ls('ev-fotos',e.fotos?'1':'0');ls('ev-ref',e.ref?'1':'0');ls('ev-ia',e.ia?'1':'0');ls('ev-mg',e.mg?'1':'0');ls('ev-bv',e.bv?'1':'0');ls('ev-med',e.med?'1':'0');ls('ev-masc',e.masc);ls('ev-acab','1');
+/* ritmo: troca de enquadramento e palavras por legenda (um estilo aprendido do YouTube tem prioridade) */
+function ritmo(e){if(lg('ev-estativo',''))return;if(e){window.__estCorte=e.corte;window.__estMax=Math.max(5,Math.min(15,e.pal))}else{delete window.__estCorte;delete window.__estMax}}
+/* aplica o estilo */
+function aplicar(e,quiet){ls('ev-estv',e?e.id:'');e=comAj(e);
+ if(e){ls('ev-fotos',e.fotos?'1':'0');ls('ev-ref',e.ref?'1':'0');ls('ev-ia',e.ia?'1':'0');ls('ev-mg',e.mg?'1':'0');ls('ev-bv',e.bv?'1':'0');ls('ev-med',e.med?'1':'0');ls('ev-masc',e.masc||'auto');ls('ev-acab','1');ls('ev-acab-sx',e.sx?'1':'0');
   try{CR.st=e.ed;CR.src=(e.src=='ai'&&typeof smpS!='undefined'&&smpS=='no')?'card':e.src;CR.ctx=e.ctx}catch(_){}
-  try{{let k=0,b=1e9;DURS.forEach((v,i)=>{const d=Math.abs(v-e.dur);if(d<b){b=d;k=i}});const r=q('#cr-d');if(r){r.value=k;r.dispatchEvent(new Event('input',{bubbles:true}))}CR.dur=DURS[k]}}catch(_){}
+  try{let k=0,b=1e9;DURS.forEach((v,i)=>{const d=Math.abs(v-e.dur);if(d<b){b=d;k=i}});const r=q('#cr-d');if(r){r.value=k;r.dispatchEvent(new Event('input',{bubbles:true}))}CR.dur=DURS[k]}catch(_){}
   try{if(aspect.join('x')!==e.as){const b=q('#p-frame [data-k="asp"][data-v="'+e.as+'"]')||q('[data-k="asp"][data-v="'+e.as+'"]');if(b)b.click()}}catch(_){}
-  try{window.__vozSet&&window.__vozSet({id:e.voz,auto:true})}catch(_){}
-  try{const fo=q('#uc-fo'),k=Object.keys(FO).find(k=>FO[k]===e.as);if(fo&&k&&[...fo.options].some(o=>o.value==k)){fo.value=k;fo.dispatchEvent(new Event('change'))}const vz=q('#uc-vz');if(vz&&[...vz.options].some(o=>o.value==e.voz)){vz.value=e.voz;vz.dispatchEvent(new Event('change'))}}catch(_){}}
+  try{window.__vozSet&&window.__vozSet({id:e.voz,vel:e.vel,auto:true})}catch(_){}
+  try{const fo=q('#uc-fo');if(fo&&[...fo.options].some(o=>o.value==e.as)){fo.value=e.as;fo.dispatchEvent(new Event('change'))}const vz=q('#uc-vz');if(vz&&[...vz.options].some(o=>o.value==e.voz)){vz.value=e.voz;vz.dispatchEvent(new Event('change'))}}catch(_){}}
  else{try{CR.ctx=''}catch(_){}}
- /* caixas de opção que já estão na tela */
- [['ref-on','ev-ref'],['uc-ref','ev-ref'],['ref-med','ev-med'],['ref-bv','ev-bv'],['uc-fotos','ev-fotos'],['xx-pf','ev-fotos'],['uc-mg','ev-mg']].forEach(([id,k])=>{const i=document.getElementById(id);if(i)i.checked=lg(k,'1')!=='0'});
+ ritmo(e);
+ [['ref-on','ev-ref'],['uc-ref','ev-ref'],['ref-med','ev-med'],['ref-bv','ev-bv'],['uc-fotos','ev-fotos'],['xx-pf','ev-fotos'],['uc-mg','ev-mg'],['acab-x','ev-acab']].forEach(([id,k])=>{const i=document.getElementById(id);if(i)i.checked=lg(k,'1')!=='0'});
  const mi=q('#mg-x input');if(mi)mi.checked=lg('ev-mg','1')!=='0';const ms=q('#ref-masc');if(ms)ms.value=lg('ev-masc','auto');
- try{crMark()}catch(_){}try{draw()}catch(_){}sync();
+ try{crMark()}catch(_){}try{window.__acab&&window.__acab.acabar(true)}catch(_){}try{draw()}catch(_){}sync();
  if(!quiet)try{toast(e?'Estilo “'+e.n+'” escolhido: os próximos vídeos saem assim.':'Sem estilo fixo: as opções voltam a ser manuais.')}catch(_){}}
 window.__estVSet=id=>aplicar(EV.find(e=>e.id===id)||null);
 
-/* aplica no vídeo que está aberto: formato, cor, movimento e tamanho da legenda */
-function noProjeto(e){if(!e||typeof clips=='undefined'||!clips.length)return'Abra ou crie um vídeo primeiro.';const S=ST[e.ed]||ST.dyn;
- try{if(aspect.join('x')!==e.as){const b=q('#p-frame [data-k="asp"][data-v="'+e.as+'"]');if(b)b.click()}}catch(_){}
- clips.forEach((c,i)=>{if(c.cta)return;c.fl=S.fl;c.mo=S.mo[i%S.mo.length];c.mz=S.zm;if(c.nar)c.sz=S.sz});
- try{render();draw()}catch(_){}return'Estilo aplicado ao vídeo aberto: formato, cor, movimento e legenda. As cenas desenhadas e os personagens mudam na hora; para trocar fotos por desenhos (ou o contrário), crie o vídeo de novo neste estilo.'}
+/* música do estilo */
+const mus0=window.__musAuto;if(mus0)window.__musAuto=function(sty){const e=ativo();return mus0.call(this,e&&e.mus?e.mus:sty)};
 
-/* ---- galeria ---- */
-const css=mk('style',{textContent:`
-.evg{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;margin:8px 0}
+/* aplica no vídeo aberto */
+function noProjeto(e){e=comAj(e);if(!e||typeof clips=='undefined'||!clips.length)return'Abra ou crie um vídeo primeiro.';const S=ST[e.ed]||ST.dyn;
+ try{if(aspect.join('x')!==e.as){const b=q('#p-frame [data-k="asp"][data-v="'+e.as+'"]');if(b)b.click()}}catch(_){}
+ clips.forEach((c,i)=>{if(c.cta)return;c.fl=S.fl;c.mo=S.mo[i%S.mo.length];c.mz=S.zm;if(c.nar)c.sz=S.sz;if(c.__trA){delete c.tr;delete c.td;delete c.__trA}if(c.__sxA){delete c.sx;delete c.__sxA}});
+ try{window.__acab&&window.__acab.acabar(true)}catch(_){}
+ let mu='';try{if(typeof trk!='undefined'&&trk&&trk.gen&&typeof auGo=='function'){auGo('musica',{estilo:e.mus,ok:1,refazer:1});mu=' A música foi refeita no estilo.'}}catch(_){}
+ try{render();draw()}catch(_){}return'Estilo aplicado ao vídeo aberto: formato, cor, movimento, transições, sons e legenda.'+mu+' Para trocar fotos por desenhos (ou o contrário), crie o vídeo de novo neste estilo.'}
+
+/* ---- interface ---- */
+document.head.append(mk('style',{textContent:`
+.evg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:6px 0 14px}
 .evc{display:flex;flex-direction:column;gap:4px;padding:6px;text-align:left;border-radius:12px;min-height:0}
 .evc canvas{width:100%;aspect-ratio:16/9;border-radius:8px;display:block;background:#222}
 .evc b{font-size:14px}.evc small{color:var(--mu);font-size:12px}
-.evc.on{outline:3px solid var(--ac);outline-offset:-1px}
-.evd{border:1px solid var(--ln);border-radius:12px;padding:10px;margin:8px 0;background:var(--pn)}
+.evc.on{outline:3px solid var(--ac);outline-offset:-1px}.evc.uso b::after{content:' ✓';color:var(--ac)}
+.evh{margin:10px 0 0;font-size:15px}
+.evd{border:1px solid var(--ln);border-radius:12px;padding:10px;margin:8px 0;background:var(--pn);position:sticky;bottom:0;max-height:60vh;overflow:auto;box-shadow:0 -6px 18px rgba(0,0,0,.12)}
 .evd ul{margin:6px 0;padding-left:18px}.evd li{margin:2px 0}
 .evr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.evaj{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}.evaj label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:2px}.evaj select{width:100%}
+.evf{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.evf button{min-height:34px;padding:4px 12px;border-radius:999px;font-size:13px}
 .evbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px dashed color-mix(in srgb,var(--ac) 55%,var(--ln));border-radius:10px;padding:6px 8px;margin:6px 0}
-.evbar span{flex:1;min-width:160px;font-size:13px}`});document.head.append(css);
+.evbar span{flex:1;min-width:160px;font-size:13px}`}));
 
-let SELV=null;
-function galeria(compacta){const g=mk('div',{className:'evg'});
- const cards=[{id:'',e:'🎛️',n:'Sem estilo fixo',tag:'Eu escolho tudo',ref:0,fotos:1,ed:'inf',as:'1280x720'},...EV].map(e=>{const cv=mk('canvas',{width:320,height:180});const b=mk('button',{className:'evc',type:'button'},cv,mk('b',{textContent:e.e+' '+e.n}),mk('small',{textContent:e.tag}));b.dataset.ev=e.id;
-  b.onclick=()=>{SELV=e.id;detalhe();sync();try{DET.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}};
-  requestAnimationFrame(()=>{try{if(e.id)previa(cv,e);else{const x=cv.getContext('2d');x.fillStyle='#55607a';x.fillRect(0,0,320,180);x.font='72px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('🎛️',160,90)}}catch(_){}});return b});
- g.append(...cards);return g}
-let DET=null;
-function detalhe(){if(!DET)return;const e=EV.find(x=>x.id===SELV);DET.replaceChildren();
- if(!e){DET.append(mk('p',{textContent:SELV===''?'Sem estilo fixo: você escolhe formato, imagens, voz e edição em cada vídeo.':'Toque num estilo para ver o que ele faz.'}));if(SELV==='')DET.append(mk('div',{className:'evr'},mk('button',{className:'pri',textContent:'Usar sem estilo fixo',onclick:()=>aplicar(null)})));return}
+let SELV=null,DET=null,FIL='',AJO=false;
+function cartao(e){const cv=mk('canvas',{width:320,height:180});const b=mk('button',{className:'evc',type:'button'},cv,mk('b',{textContent:e.e+' '+e.n}),mk('small',{textContent:e.tag}));b.dataset.ev=e.id;
+ b.onclick=()=>{SELV=e.id;detalhe();sync()};
+ requestAnimationFrame(()=>{try{if(e.id)previa(cv,comAj(e));else{const x=cv.getContext('2d');x.fillStyle='#55607a';x.fillRect(0,0,320,180);x.font='72px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('🎛️',160,90)}}catch(_){}});return b}
+function galeria(){const w=mk('div');
+ for(const[g,t]of G){if(FIL&&FIL!=g)continue;const L=EV.filter(e=>e.g==g);w.append(mk('h4',{className:'evh',textContent:t+' ('+L.length+')'}),mk('div',{className:'evg'},...L.map(cartao)))}
+ if(!FIL)w.append(mk('h4',{className:'evh',textContent:'🎛️ Manual'}),mk('div',{className:'evg'},cartao({id:'',e:'🎛️',n:'Sem estilo fixo',tag:'Eu escolho tudo'})));return w}
+const sel=(lab,opts,v,on)=>{const s=mk('select');opts.forEach(([k,n])=>s.append(mk('option',{value:k,textContent:n})));s.value=String(v);s.onchange=()=>on(s.value);return mk('label',{},lab,s)};
+function ajustes(e){const a=AJ(),me=a[e.id]||{},put=(k,v)=>{const A=AJ();A[e.id]={...(A[e.id]||{}),[k]:v};ls('ev-estv-aj',JSON.stringify(A));if((ativo()||{}).id===e.id)aplicar(EV.find(x=>x.id===e.id),true);detalhe();atualizaPrevia(e.id)};
+ const x=comAj(e),box=mk('div',{className:'evaj'},
+  sel('Formato',[['720x1280','Vertical 9:16'],['1280x720','Horizontal 16:9'],['720x720','Quadrado 1:1']],x.as,v=>put('as',v)),
+  sel('Duração',[[30,'30 s'],[45,'45 s'],[60,'1 min'],[90,'1 min 30'],[180,'3 min'],[300,'5 min'],[480,'8 min'],[600,'10 min'],[900,'15 min'],[1200,'20 min']],[30,45,60,90,180,300,480,600,900,1200].reduce((p,c)=>Math.abs(c-x.dur)<Math.abs(p-x.dur)?c:p),v=>put('dur',+v)),
+  sel('Voz',[['k:pm_alex','Alex'],['k:pm_santa','Santa (grave)'],['k:pf_dora','Dora (feminina)']],x.voz,v=>put('voz',v)),
+  sel('Velocidade da voz',[[.9,'0,9x (devagar)'],[.94,'0,94x'],[.97,'0,97x'],[1,'1x'],[1.03,'1,03x'],[1.06,'1,06x'],[1.1,'1,1x (rápida)']],[.9,.94,.97,1,1.03,1.06,1.1].reduce((p,c)=>Math.abs(c-x.vel)<Math.abs(p-x.vel)?c:p),v=>put('vel',+v)),
+  sel('Música',Object.entries(MN).map(([k,n])=>[k,n[0].toUpperCase()+n.slice(1)]),x.mus,v=>put('mus',v)),
+  sel('Cor',Object.entries(LN).map(([k,n])=>[k,n[0].toUpperCase()+n.slice(1)]),x.look,v=>put('look',v)),
+  sel('Ritmo dos cortes',[[1.7,'Muito rápido'],[2.2,'Rápido'],[2.8,'Médio'],[3.4,'Lento'],[4,'Bem lento']],[1.7,2.2,2.8,3.4,4].reduce((p,c)=>Math.abs(c-x.corte)<Math.abs(p-x.corte)?c:p),v=>put('corte',+v)));
+ if(e.ref)box.append(sel('Protagonista',[['redondo','Beto'],['nino','Nino'],['ze','Zé'],['auto','Automático']],x.masc||'auto',v=>put('masc',v)));
+ const d=mk('details',{open:AJO,ontoggle:()=>{AJO=d.open}},mk('summary',{textContent:'⚙️ Ajustar este estilo'+(Object.keys(me).length?' (ajustado)':'')}),box);
+ if(Object.keys(me).length)d.append(mk('div',{className:'evr'},mk('button',{type:'button',textContent:'↺ Voltar ao padrão do estilo',onclick:()=>{const A=AJ();delete A[e.id];ls('ev-estv-aj',JSON.stringify(A));if((ativo()||{}).id===e.id)aplicar(e,true);detalhe();atualizaPrevia(e.id)}})));
+ return d}
+function atualizaPrevia(id){const e=EV.find(x=>x.id===id);qa('#p-est .evc[data-ev="'+id+'"] canvas').forEach(cv=>{try{previa(cv,comAj(e))}catch(_){}})}
+function detalhe(){if(!DET)return;const e0=EV.find(x=>x.id===SELV),e=comAj(e0);DET.replaceChildren();DET.hidden=SELV==null;
+ if(!e){DET.append(mk('p',{textContent:'Sem estilo fixo: você escolhe formato, imagens, voz e edição em cada vídeo.'}),mk('div',{className:'evr'},mk('button',{className:'pri',textContent:'Usar sem estilo fixo',onclick:()=>{aplicar(null);detalhe()}})));return}
  const on=(ativo()||{}).id===e.id;
- DET.append(mk('h4',{textContent:e.e+' '+e.n+(on?' · em uso':'')}),mk('p',{textContent:e.d}),mk('ul',{},...itens(e).map(t=>mk('li',{textContent:t}))));
+ DET.append(mk('h4',{textContent:e.e+' '+e.n+(on?' · em uso':'')}),mk('p',{textContent:e.d}),mk('ul',{},...itens(e).map(t=>mk('li',{textContent:t}))),ajustes(e0));
  const st=mk('p',{className:'lb'});
  DET.append(mk('div',{className:'evr'},
-  mk('button',{className:'pri',textContent:on?'✓ Estilo em uso':'Usar este estilo',onclick:()=>{aplicar(e);detalhe()}}),
-  mk('button',{textContent:'⚡ Criar vídeo com 1 clique',onclick:()=>{aplicar(e,true);q('#tabs [data-t="um"]').click();setTimeout(()=>{const t=q('#uc-t');if(t)t.focus()},200)}}),
-  mk('button',{textContent:'✍️ Criar do zero com IA',onclick:()=>{aplicar(e,true);const b=q('#crb');if(b)b.click();setTimeout(()=>{try{crMark()}catch(_){}const t=q('#cr-t');if(t)t.focus()},200)}}),
-  mk('button',{textContent:'🎞️ Aplicar ao vídeo aberto',onclick:()=>{aplicar(e,true);st.textContent=noProjeto(e)}})),st)}
+  mk('button',{className:'pri',textContent:on?'✓ Estilo em uso':'Usar este estilo',onclick:()=>{aplicar(e0);detalhe()}}),
+  mk('button',{textContent:'⚡ Criar com 1 clique',onclick:()=>{aplicar(e0,true);q('#tabs [data-t="um"]').click();setTimeout(()=>{const t=q('#uc-t');if(t)t.focus()},200)}}),
+  mk('button',{textContent:'✍️ Criar do zero com IA',onclick:()=>{aplicar(e0,true);const b=q('#crb');if(b)b.click();setTimeout(()=>{try{crMark()}catch(_){}const t=q('#cr-t');if(t)t.focus()},200)}}),
+  mk('button',{textContent:'🎞️ Aplicar ao vídeo aberto',onclick:()=>{aplicar(e0,true);st.textContent=noProjeto(e0)}}),
+  mk('button',{textContent:'Fechar',onclick:()=>{SELV=null;detalhe();sync()}})),st)}
+let GAL=null;
 function painel(){const p=q('#p-est');if(!p||p.dataset.ok)return;p.dataset.ok='1';
- p.append(mk('h3',{textContent:'🎨 Estilos de vídeo e edição'}),mk('p',{className:'lb',textContent:'Escolha o estilo e o editor ajusta tudo junto: formato, tipo de imagem (desenho 2D, fotos reais ou texto animado), personagens, legenda, cor, transições, ritmo dos cortes, voz e o jeito de escrever o roteiro. Vale para “1 clique”, “Criar do zero com IA” e a Central.'}),
-  galeria(false),DET=mk('div',{className:'evd'}));SELV=ativo()?ativo().id:'';detalhe();sync()}
-/* barra curta nos painéis de criação */
-function barra(id){const b=mk('div',{className:'evbar',id},mk('span'),mk('button',{type:'button',textContent:'🎨 Trocar estilo',onclick:()=>{const c=q('#cr-x');if(id=='evb-cr'&&c&&!q('#crs').hidden)c.click();q('#tabs [data-t="est"]').click()}}));return b}
+ const fl=mk('div',{className:'evf'});const fb=(g,t)=>{const b=mk('button',{type:'button',textContent:t});b.dataset.f=g;b.onclick=()=>{FIL=g;qa('.evf button').forEach(o=>o.classList.toggle('on',o===b));const n=galeria();GAL.replaceWith(n);GAL=n;sync()};return b};
+ fl.append(fb('','Todos'),...G.map(([g,t])=>fb(g,t)));fl.firstChild.classList.add('on');
+ p.append(mk('h3',{textContent:'🎨 Estilos de vídeo e edição'}),mk('p',{className:'lb',textContent:EV.length+' estilos prontos. Cada um ajusta tudo junto: formato, tipo de imagem (desenho 2D, fotos reais ou texto animado), personagens, legenda, cor, transições, efeitos sonoros, música, ritmo dos cortes, voz e o jeito de escrever o roteiro. Vale para “1 clique”, “Criar do zero com IA” e a Central. Em ⚙️ Ajustar, você muda formato, duração, voz, música e cor de qualquer estilo.'}),
+  fl,GAL=galeria(),DET=mk('div',{className:'evd',hidden:true}));SELV=null;detalhe();sync()}
+function barra(id){return mk('div',{className:'evbar',id},mk('span'),mk('button',{type:'button',textContent:'🎨 Trocar estilo',onclick:()=>{const c=q('#cr-x');if(id=='evb-cr'&&c&&!q('#crs').hidden)c.click();const g=q('#grp [data-g="criar"]');if(g)g.click();q('#tabs [data-t="est"]').click()}}))}
 function sync(){const a=ativo();
- qa('#p-est .evc').forEach(b=>b.classList.toggle('on',b.dataset.ev===(SELV!=null?SELV:(a?a.id:''))));
- qa('.evbar span').forEach(s=>s.textContent=a?'🎨 Estilo: '+a.e+' '+a.n+' — '+FN[a.as]+', '+a.vis.toLowerCase()+', voz '+VN[a.voz]:'🎨 Estilo: nenhum fixo (opções manuais)')}
+ qa('#p-est .evc').forEach(b=>{b.classList.toggle('on',SELV!=null&&b.dataset.ev===SELV);b.classList.toggle('uso',b.dataset.ev===(a?a.id:''))});
+ qa('.evbar span').forEach(s=>s.textContent=a?'🎨 Estilo: '+a.e+' '+a.n+' — '+FN[a.as]+', '+dT(a.dur)+', '+a.vis.toLowerCase()+', voz '+VN[a.voz]:'🎨 Estilo: nenhum fixo (opções manuais)')}
 function montar(){try{
  if(!q('#tabs [data-t="est"]')){const um=q('#tabs [data-t="um"]');const b=mk('button',{textContent:'🎨 Estilos'});b.dataset.t='est';um.after(b);
   b.onclick=()=>{qa('#tabs button').forEach(o=>o.classList.toggle('on',o===b));qa('.pn').forEach(p=>p.hidden=p.id!=='p-est');q('#panel').classList.add('tall');painel()};
-  const s=mk('section',{className:'pn',id:'p-est',hidden:true});q('#p-um').after(s);
-}
+  q('#p-um').after(mk('section',{className:'pn',id:'p-est',hidden:true}))}
  const ct=q('#cr-t');if(ct&&!q('#evb-cr')){const lb=ct.closest('section')&&ct.closest('section').querySelector('label[for="cr-t"]');(lb||ct).before(barra('evb-cr'))}
  const ut=q('#uc-t');if(ut&&!q('#evb-uc'))ut.before(barra('evb-uc'));
  sync()}catch(_){}}
 montar();setInterval(montar,1500);
-/* reaplica o contexto do roteiro ao abrir (CR é recriado só na carga) */
-setTimeout(()=>{const a=ativo();if(a)try{CR.st=a.ed;CR.ctx=a.ctx;if(!(a.src=='ai'&&typeof smpS!='undefined'&&smpS=='no'))CR.src=a.src;crMark()}catch(_){}},800);
+setTimeout(()=>{const a=ativo();if(a){try{CR.st=a.ed;CR.ctx=a.ctx;if(!(a.src=='ai'&&typeof smpS!='undefined'&&smpS=='no'))CR.src=a.src;crMark()}catch(_){}ritmo(a)}},800);
 })();
 </script>
 </body>
