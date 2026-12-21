@@ -653,6 +653,7 @@ Ativado em "✨ Acabamento automático" (painel de referência). Antes de export
 
 - **Transições inteligentes**: escurece em saltos de tempo ("dias depois", "anos mais tarde"), flash nas revelações, fade/zoom alternados nas trocas de cena — só no começo das frases.
 - **Look de cor** pelo clima do roteiro (mistério, triste, alegre, épico, ciência), com grão de filme.
+- **Sons pelo sentido**: whoosh nos saltos de tempo e trocas de cena, impacto nas revelações, batida de coração em frases de medo, subida nas perguntas de mistério e estalo quando aparece local/data. Nunca dois sons a menos de 2,5 s. Um som repetido em quase todo corte (preenchimento automático) é trocado por esses; os sons que você escolheu ficam.
 - **Tarjas de local e data** (📍 / 📅) na primeira menção de lugares e anos.
 - **Checagem final**: clipes parados recebem movimento, e imagens repetidas em sequência ganham outro enquadramento.
 

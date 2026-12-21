@@ -7871,9 +7871,18 @@ function rotulos(){const vis=new Set(),L=lista();let n=0;L.forEach(c=>delete c._
 function transicoes(){let n=0,alt=0;const L=lista();L.forEach((c,i)=>{if(i==0)return;if(c.tr&&!c.__trA)return;delete c.tr;delete c.td;c.__trA=1;if(!inicio(i)||c.cta)return;const t=NN(c.nar),p=L[i-1];
  if(TEMPO.test(t)){c.tr='preto';c.td=.8;n++;return}if(REV.test(t)){c.tr='flash';c.td=.3;n++;return}
  if(p&&c.sc!=null&&p.sc!=null&&c.sc!==p.sc){c.tr=(alt++%2)?'zoom':'fade';c.td=c.tr=='zoom'?.35:.45;n++}});return n}
+/* som pelo sentido: passagem de tempo e troca de cena ganham whoosh, revelação ganha impacto, medo ganha batida de coração, pergunta no mistério ganha subida, local/data na tela ganha estalo; nunca dois sons a menos de 2,5 s */
+const MEDO=/\b(medo|pavor|terror|panico|coracao|grito|gritou|morte|morreu|corpo|sangue|desaparec\w*|sumiu|sumiram)\b/;
+function sons(){const L=lista();let n=0,t=0,ult=-9;const cnt={};L.forEach(c=>{if(c.sx&&!c.__sxA)cnt[c.sx]=(cnt[c.sx]||0)+1});const cob=Object.keys(cnt).filter(k=>cnt[k]>Math.max(3,L.length*.5));
+ /* um mesmo som em quase todo corte é preenchimento automático, não escolha: vira som pelo sentido */
+ L.forEach(c=>{if(c.sx&&!c.__sxA&&cob.includes(c.sx)){c.__sx0=c.sx;delete c.sx;c.__sxA=1}});
+ L.forEach((c,i)=>{const ini=t;t+=(typeof len=='function'?len(c):(c.d||2));if(c.sx&&!c.__sxA){ult=ini;return}if(c.__sxA){delete c.sx;delete c.__sxA}
+ if(i==0||c.cta||!inicio(i)||ini-ult<2.5)return;const tx=NN(c.nar);let k=null;
+ if(c.tr=='flash')k='hit';else if(c.tr=='preto'||c.tr=='zoom')k='whoosh';else if(MEDO.test(tx))k='batida';else if(/\?\s*$/.test(String(c.nar||''))&&(CL=='misterio'||CL=='ciencia'))k='riser';else if(c.__lt)k='pop';else if(c.tr=='fade'&&n%2==0)k='whoosh';
+ if(k){c.sx=k;c.__sxA=1;ult=ini;n++}});return n}
 let K='',CL=null,ST={tr:0,lt:0};
 const chave=()=>{const L=lista();return L.length+':'+L.map(c=>String(c.nar||'').length+(c.sc==null?'':c.sc)).join(',')};
-function acabar(force){if(!ON())return null;const L=lista();if(!L.some(c=>c.pro||c.mg))return null;const k=chave();if(k===K&&!force)return ST;K=k;CL=clima();ST={tr:transicoes(),lt:rotulos(),cl:CL};return ST}
+function acabar(force){if(!ON())return null;const L=lista();if(!L.some(c=>c.pro||c.mg))return null;const k=chave();if(k===K&&!force)return ST;K=k;CL=clima();ST={tr:transicoes(),lt:rotulos(),cl:CL};if(lsG('ev-acab-sx','1')!=='0')ST.sx=sons();return ST}
 /* checagem final: cena parada ganha movimento; imagem repetida em seguida ganha outro enquadramento */
 function checagem(){const L=lista();let mov=0,rep=0,semImg=0;const MO=['zi','pl','zo','pr'];
  L.forEach((c,i)=>{if(!c.im)return;const l=len(c);if(l>4.2&&!c.mg&&!c.ans&&(!c.mo||c.mo=='no')){c.mo=MO[i%4];c.mz=Math.max(c.mz||0,.16);mov++}
@@ -7893,7 +7902,7 @@ window.__efA=function(c,W,H){try{if(ef0)ef0(c,W,H)}catch(e){}if(!ON()||!(c.pro||
   x.fillStyle='#fff';x.textBaseline='middle';x.fillText(tx,px+fs*.8,py+bh/2,W*.8);x.restore()}catch(e){}};
 /* roda sozinho quando o vídeo muda (para aparecer na prévia) e de novo antes de exportar */
 setInterval(()=>{try{if(typeof exporting!='undefined'&&exporting)return;acabar()}catch(e){}},2000);
-if(typeof exportGo=='function'){const eg=exportGo;exportGo=async function(){try{const s=acabar(true),q=checagem();if(s){const p=[];if(s.tr)p.push(s.tr+' transições pelo sentido da fala');if(s.lt)p.push(s.lt+' tarja(s) de local/data');if(q.mov)p.push(q.mov+' cena(s) parada(s) ganharam movimento');if(q.rep)p.push(q.rep+' imagem(ns) repetida(s) reenquadrada(s)');if(s.cl)p.push('cor de cinema: '+({misterio:'mistério',triste:'drama',alegre:'alegre',epico:'épico',ciencia:'ciência'})[s.cl]);if(p.length)try{toast('Acabamento: '+p.join(', ')+'.')}catch(e){}}}catch(e){}return eg.apply(this,arguments)}}
+if(typeof exportGo=='function'){const eg=exportGo;exportGo=async function(){try{const s=acabar(true),q=checagem();if(s){const p=[];if(s.tr)p.push(s.tr+' transições pelo sentido da fala');if(s.lt)p.push(s.lt+' tarja(s) de local/data');if(s.sx)p.push(s.sx+' efeito(s) sonoro(s) pelo sentido');if(q.mov)p.push(q.mov+' cena(s) parada(s) ganharam movimento');if(q.rep)p.push(q.rep+' imagem(ns) repetida(s) reenquadrada(s)');if(s.cl)p.push('cor de cinema: '+({misterio:'mistério',triste:'drama',alegre:'alegre',epico:'épico',ciencia:'ciência'})[s.cl]);if(p.length)try{toast('Acabamento: '+p.join(', ')+'.')}catch(e){}}}catch(e){}return eg.apply(this,arguments)}}
 window.__acab={acabar,checagem,clima,rotulos,transicoes,estado:()=>ST};
 /* opção em Estilo viral */
 setInterval(()=>{try{const rb=document.getElementById('ref-box');if(!rb||document.getElementById('acab-x'))return;const l=document.createElement('label');l.style.cssText='display:flex;gap:8px;align-items:flex-start;margin:6px 0';const i=document.createElement('input');i.type='checkbox';i.id='acab-x';i.checked=ON();i.onchange=()=>{lsS('ev-acab',i.checked?'1':'0');K='';if(!i.checked)lista().forEach(c=>{if(c.__trA){delete c.tr;delete c.td;delete c.__trA}delete c.__lt});else acabar(true)};const s=document.createElement('span');s.textContent='✨ Acabamento automático: transição pelo sentido da fala, cor de cinema pelo clima, local e data na tela e checagem antes de exportar';l.append(i,s);rb.append(l)}catch(e){}},1700);
