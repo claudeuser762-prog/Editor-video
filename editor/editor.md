@@ -697,21 +697,24 @@ Nada do vídeo original (imagens, voz, trechos, música ou a capa em si) é reap
 
 ## Estilos de vídeo e edição
 
-Na seção **Criar**, a aba **🎨 Estilos** traz 23 estilos prontos em quatro grupos, cada um com uma prévia desenhada. Toque num estilo para ver tudo o que ele faz e escolha **Usar este estilo**. Cada estilo controla junto: formato, duração, tipo de imagem (desenho 2D, fotos e vídeos reais ou texto animado), protagonista, legenda (e quantas palavras por vez), cor de cinema, transições e a duração delas, efeitos sonoros, música, ritmo da troca de enquadramento, voz, velocidade da voz, o tipo de roteiro e as instruções de escrita do roteiro.
+Na seção **Criar**, a aba **🎨 Estilos** traz **33 estilos prontos** em quatro grupos, cada um com uma prévia desenhada na própria legenda e nos efeitos do estilo. Toque num estilo para ver tudo o que ele faz e escolha **Usar este estilo**.
 
 | Grupo | Estilos |
 |---|---|
-| 🖍️ Animação 2D desenhada | 🏠 História animada 2D (como o vídeo de exemplo) · 🤔 “E se…” animado · 👻 Terror animado 2D · 🧸 Infantil animado · 😂 Comédia com personagens (Zé e Max) · 🌊 Histórias do mar · 🎭 Curiosidades com personagem · 🧠 Corpo e mente |
-| 📱 Shorts e virais | ⚡ Shorts viral dinâmico · 🏆 Top 5 / ranking · 🔥 Motivacional · 🎮 Games e cultura pop · 🍳 Receita rápida · ✨ Motion design · 🙏 Reflexão e fé |
-| 🎬 Longos e narrativos | 🎞️ Documentário · 🕵️ Mistério e casos reais · 📜 Biografia e história · ✈️ Viagem e lugares · 🌙 Calmo e relaxante |
-| 📚 Educativos | 📰 Notícia explicada · 🛠️ Tutorial didático · 💰 Dinheiro e finanças |
+| 🖍️ Animação 2D desenhada (9) | 🏠 História animada 2D (como o vídeo de exemplo) · 🤔 “E se…” animado · 👻 Terror animado 2D · 🧸 Infantil animado · 😂 Comédia com personagens · 🌊 Histórias do mar · 🎭 Curiosidades com personagem · 🧠 Corpo e mente · 💡 “Você sabia?” rápido |
+| 📱 Shorts e virais (8) | ⚡ Shorts viral dinâmico · 🏆 Top 5 / ranking · 🔥 Motivacional · 🎮 Games e cultura pop · 🍳 Receita rápida · ✨ Motion design · 🙏 Reflexão e fé · 🏋️ Saúde e treino |
+| 🎬 Longos e narrativos (11) | 🎞️ Documentário · 🕵️ Mistério e casos reais · 🏚️ Lugares abandonados · 📜 Biografia e história · 🏛️ Mitologia e lendas · 🚀 Espaço e universo · 🦁 Animais e natureza · 🕰️ Linha do tempo · ✈️ Viagem e lugares · 📖 Conto narrado · 🌙 Calmo e relaxante |
+| 📚 Educativos (5) | 📰 Notícia explicada · 🛠️ Tutorial didático · 💰 Dinheiro e finanças · ✅ Produtividade e hábitos · ⚖️ Prós e contras |
 
-- **Cor por estilo:** noite azulada, fria de mistério, quente e dourada, fria e limpa, envelhecida de época, neon, épica, azul de ciência ou natural. Com “pelo clima da história”, a cor segue o assunto.
-- **Transições por estilo:** por exemplo, escurecer e fusão no terror, flash e zoom no Top 5, glitch e giro em games, círculo no infantil, fusões longas no calmo. Passagem de tempo e revelações continuam ganhando escurecer e flash.
-- **Música por estilo:** animada, documental, cinematográfica, calma, informativa, motivacional, de notícia, de terror, de mistério, épica, de sono ou de tensão. Estilos serenos (fé, calmo) saem sem efeitos sonoros.
-- **Noite de verdade:** no Terror animado 2D, rua, sala e cozinha ficam escuras, com lua e estrelas na rua, e o protagonista aparece preocupado ou com medo quando a fala não pede outra emoção.
-- **Tipo de roteiro:** no ⚡ 1 clique com o tipo “Automático”, o estilo escolhe o tipo certo (terror, receita, top 5, biografia…) e a duração.
-- **⚙️ Ajustar este estilo:** mude formato, duração, voz, velocidade da voz, música, cor, ritmo dos cortes e protagonista de qualquer estilo. O ajuste fica salvo e a prévia muda junto; **↺ Voltar ao padrão do estilo** desfaz.
-- O estilo vale para **⚡ 1 clique**, **Criar do zero com IA** e a **Central**. Os painéis de criação mostram uma faixa com o estilo em uso e o botão **🎨 Trocar estilo**.
-- **🎞️ Aplicar ao vídeo aberto** muda formato, cor, movimento, transições, sons e legenda do projeto atual e refaz a música automática. Para trocar fotos por desenhos (ou o contrário), crie o vídeo de novo no estilo.
-- **🎛️ Sem estilo fixo** volta às opções manuais. Um estilo aprendido de um vídeo do YouTube continua tendo prioridade no ritmo dos cortes.
+### O que cada estilo controla (para não ficar genérico)
+
+- **Roteiro com personalidade:** cada estilo tem um narrador definido (por exemplo, “alguém que viveu aquilo e ainda sente medo ao lembrar” no terror, “um velho marinheiro numa noite de tempestade” nas histórias do mar), uma estrutura em etapas, uma marca registrada e uma lista do que evitar. Todos seguem regras contra texto robótico: frases de tamanhos variados, detalhes concretos (som, cor, número, nome, horário), cada frase com informação nova, sem “neste vídeo”, “prepare-se” ou “você não vai acreditar”, sem moral óbvia no fim, e pontuação que guia a voz. O jeito de falar muda por estilo: coloquial (“pra”, “tá”, “a gente”), narrador profissional ou linguagem infantil.
+- **Voz com ritmo próprio:** cada estilo define as pausas (longas no terror, no conto e no calmo; curtas nos shorts) e a expressividade da entonação (perguntas e revelações mais lentas, gancho mais ágil), além da voz e da velocidade.
+- **Legenda própria:** fonte de impacto em caixa-alta nos shorts e games, serifada com destaque vermelho no terror, arredondada e colorida no infantil, serifada dourada nos estilos de época, em caixa azul de telejornal na notícia, em caixa escura no tutorial, verde em finanças.
+- **Assinatura visual animada:** névoa passando e luz que falha no terror e no mistério, chuva no mar, estrelinhas no infantil, partículas e raios de luz na fé, linhas de tela antiga em games, grão e riscos de filme nos estilos de época, faixas de cinema nos documentários, estrelas no espaço, vinheta nos estilos dramáticos.
+- **Selos ligados à fala:** o Top 5 mostra “#5”, “#4”… quando a fala diz “Número cinco”; receita e tutorial mostram “PASSO 2”; biografia e linha do tempo mostram o ano grande na tela; notícia e prós e contras têm selo de telejornal.
+- **Cor, transições, música e sons:** cada estilo tem cor de cinema, transições e duração delas, música e efeitos sonoros próprios. Fé, conto e calmo saem sem efeitos sonoros.
+- **Cenários:** no Terror animado 2D tudo fica à noite e o protagonista reage com medo; na História animada 2D, rua, sala e cozinha seguem a história.
+- **Tipo de roteiro:** no ⚡ 1 clique com tipo “Automático”, o estilo escolhe o tipo certo e a duração.
+- **⚙️ Ajustar este estilo:** formato, duração, voz, velocidade, música, cor, ritmo dos cortes e protagonista. O ajuste fica salvo e **↺ Voltar ao padrão do estilo** desfaz.
+- O estilo vale para **⚡ 1 clique**, **Criar do zero com IA** e a **Central**; os painéis de criação mostram o estilo em uso e o botão **🎨 Trocar estilo**. **🎞️ Aplicar ao vídeo aberto** refaz formato, cor, movimento, transições, sons, legenda e música do projeto atual. **🎛️ Sem estilo fixo** volta às opções manuais.
