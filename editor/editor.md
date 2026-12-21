@@ -687,3 +687,8 @@ Nada do vídeo original (imagens, voz, trechos, música ou a capa em si) é reap
 - **Beto**: protagonista de cabeça redonda, topete castanho, moletom verde e tênis vermelhos (escolha "Beto" em Protagonista).
 - **Cenários novos**: rua brasileira de dia (casas coloridas, telhados de barro, morro com o Cristo, calçada de pedras) e sala da avó (papel de parede, sofá, quadro, planta, tapete). Histórias com avó alternam rua, sala e cozinha.
 - **Vídeo horizontal (16:9)**: personagens maiores e mais próximos, legenda embaixo, objetos atrás dos personagens.
+
+## Voz padrão e ritmo de fala
+
+- As vozes gratuitas padrão agora são as **Kokoro** (Alex, Santa e Dora): numa transcrição de teste, elas erraram de 0% a 1,6% das palavras, contra cerca de 13% das vozes Piper (Faber e Cadu), que trocam palavras comuns ("portão" vira "puratão", "regra" vira "regrama"). Faber e Cadu continuam disponíveis, marcadas como "pronúncia menos precisa".
+- O silêncio que a voz de IA deixa no começo e no fim de cada frase é cortado antes da montagem, então as pausas não se somam: a pausa média entre frases caiu de 1,2 s para cerca de 0,6 s, e o ritmo fica em torno de 155 palavras por minuto, como um narrador falando normalmente.
