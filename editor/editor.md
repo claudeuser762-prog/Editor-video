@@ -631,3 +631,8 @@ Liga sozinho na edição profissional e no 1 clique. Fica em Extras → “🔥 
 - **💡 Ideias originais**: 6 ideias novas inspiradas no vídeo, sem copiar; **Criar este vídeo** leva direto ao Vídeo em 1 clique.
 - **🎓 Aprender a edição**: usa a transcrição (do navegador, da legenda automática ou colada) e, opcionalmente, uma gravação de tela para medir os cortes. Guarda o estilo: ritmo de cortes, palavras por segundo, gancho, estrutura e recursos. Com o estilo ligado, os próximos vídeos seguem esse ritmo (legendas, cortes e reenquadramentos).
 - Nada é baixado do YouTube nem copiado: só estrutura e técnica.
+
+## Histórias no mar e pronúncia de nomes
+
+- Quando o roteiro se passa no mar (navio, naufrágio, farol, piratas, tripulação), o Estilo viral troca os personagens do quarto por cenas de cinema desenhadas na hora: escuna de cinco mastros com velas rasgadas, lua e reflexo no mar, neblina que passa, tempestade com raios, farol com facho varrendo a neblina e o navio sumindo como fantasma. A cena muda no ritmo do estilo aprendido, e as fotos reais entram por cima quando a busca encontra.
+- Dicionário de pronúncia: a voz lê nomes estrangeiros do jeito certo (ex.: “Carroll Deering” → “Kérol Díring”), sem mudar a legenda.
