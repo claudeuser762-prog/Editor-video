@@ -715,6 +715,29 @@ Nada do vídeo original (imagens, voz, trechos, música ou a capa em si) é reap
 
 No editor, o **🎬 Padrão do canal** é o primeiro estilo da aba 🎨 Estilos e já vem aplicado sozinho a quem nunca escolheu outro. Escolher outro estilo troca o padrão, e **🎛️ Sem estilo fixo** volta às opções manuais (as duas escolhas ficam salvas). Como a Agência abre o próprio editor, os vídeos produzidos por ela saem no mesmo padrão.
 
+### Nível de animação e revisão profissional
+
+- **Boca que acompanha a voz:** o personagem abre e fecha a boca no ritmo da narração (pelo volume da voz a cada 1/50 s) e mexe levemente a cabeça enquanto fala. Ele fala quando a frase é dele (balão de fala; a avó quando é ela que diz). Nos vídeos em lista do Padrão do canal, o protagonista vira o apresentador e fala a narração inteira olhando para você, como no vídeo comentado de referência.
+- **Mais lugares que seguem a fala:** além de quarto, sala, cozinha, rua colorida, cidade, academia e escritório, agora há **escola** (lousa com giz, carteiras, relógio andando), **mercado** (corredor de prateleiras, placas de preço, faixa de ofertas), **ônibus** (janelas com a paisagem passando, bancos, barras) e **parque/praça** (árvores, banco, nuvens andando, pipa). Basta a fala citar o lugar (“na escola”, “no mercado”, “no ônibus”, “na praça”).
+- **Cada item da lista começa num corte novo:** “Número dois.” nunca fica grudado no fim do item anterior, então o cenário e o selo mudam juntos com a fala.
+- **Frases curtinhas sem erro de pronúncia:** frases de até 3 palavras (“Sempre!”, “E o pior?”) são lidas pela voz junto com a frase vizinha, porque sozinhas a voz erra a entonação (“Sempre!” saía “sem emprego”). Os cortes de imagem continuam separados.
+- **O número abre o item:** quando o trecho é só “Número quatro.”, ele já mostra o lugar do item que começa, não o do anterior.
+- **Conferência antes de exportar mais exigente:** além de legenda, duração e ritmo, o editor avisa quando a narração usa voz sintética (com botão para escolher uma voz humana), quando há silêncio longo no meio da fala e quando um trecho fica mais de 14 s com o mesmo cenário e nada novo na tela.
+- **Volume:** os vídeos saem perto de −15 LUFS com limitador no fim, no padrão de volume do YouTube (−14 LUFS).
+
+### Como o Claude confere cada vídeo antes de entregar
+
+Todo vídeo que eu (Claude) faço passa por uma conferência antes de ser entregue:
+
+1. **Folha de cenas:** um quadro por trecho com a frase falada, para ver se a imagem mostra o que a narração diz.
+2. **Registro de cada cena:** lugar, personagens, objetos e cama de cada trecho.
+3. **Volume:** mínimo de 2,2× de folga entre picos e volume médio, e medição em LUFS.
+4. **Silêncios:** procura pausas longas no meio da narração.
+5. **Voz × roteiro:** reconhecimento de fala (Whisper) para medir erro de pronúncia, palavras por minuto e pausas no meio da frase.
+6. **Quadros do vídeo final:** imagens tiradas do arquivo exportado.
+
+Quando algo falha, corrijo o editor e refaço o vídeo em vez de entregar assim.
+
 ## Estilos de vídeo e edição
 
 Na seção **Criar**, a aba **🎨 Estilos** traz **34 estilos prontos** (o primeiro é o ⭐ Padrão do canal) em quatro grupos, cada um com uma prévia desenhada na própria legenda e nos efeitos do estilo. Toque num estilo para ver tudo o que ele faz e escolha **Usar este estilo**.
