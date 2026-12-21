@@ -695,13 +695,33 @@ Nada do vídeo original (imagens, voz, trechos, música ou a capa em si) é reap
 - **Sincronia da voz com o vídeo:** a narração de IA é feita cena a cena, já no tempo exato de cada cena. O botão de ajustar voz e vídeo não redistribui mais as cenas por detecção de pausas nesse caso (isso atrasava as legendas em 1 a 1,5 s); só estende a última cena se a voz passar do fim.
 - **Legenda karaokê pela voz:** a palavra destacada segue os trechos em que a voz realmente fala em cada cena, com tempo proporcional ao tamanho de cada palavra, em vez de ser espalhada por igual pela duração da cena.
 
+## ⭐ Padrão de edição de todos os vídeos (Padrão do canal)
+
+**Regra fixa:** todo vídeo feito com o editor, com a Agência de Edição ou por mim (Claude) sem o editor e sem a Agência segue este padrão, a menos que o pedido escolha outro estilo. Ele junta o tipo de edição dos dois vídeos de referência: a história animada do canal TOI (https://youtu.be/Pzto4sN0fkM) e a lista comentada do canal Nathan M.B.C (https://youtu.be/znXnTQXBCwM). Copia-se o jeito de editar, não o conteúdo, os personagens nem a arte deles.
+
+- **Imagem:** personagem próprio de desenho 2D de traço grosso (o protagonista de moletom verde e os personagens do dia a dia, como a avó) sobre cenários coloridos e bem iluminados: rua de casas coloridas, sala, cozinha e quarto. A cena mostra o que a frase diz (encenação): objetos citados, sons escritos, balões de fala, relógio na hora dita, cama quando se fala em deitar. O lugar só muda quando a fala muda de lugar.
+- **Roteiro:** narração conversada que fala com “você”, como um amigo direto, bem-humorado e com opinião.
+  - **Lista** (coisas, sinais, hábitos, erros, motivos): gancho que provoca → “Número um.”, “Número dois.”… Cada item tem nome curto, uma cena concreta em que “você” faz aquilo, o que as pessoas pensam e um comentário com ironia leve. O último item é o mais forte, e o fecho vira a chave sem moral.
+  - **História:** gancho estranho e concreto → lugar e personagem com detalhes visíveis → acontecimentos cada vez mais estranhos → “você” erra → virada → final que volta ao primeiro detalhe.
+- **Edição:**
+  - Formato 16:9 (1280×720).
+  - Cortes secos no ritmo da fala, cerca de um corte a cada 2,2 s, com plano aberto alternando com close.
+  - **Zoom de impacto** que salta para perto nas frases fortes (exclamação, pergunta, “nunca”, “sempre”, “ninguém”, “de verdade”…).
+  - Selo grande **#1, #2…** que acompanha “Número um.”, “Número dois.”.
+  - Transição suave só entre blocos. Legenda branca com contorno e a palavra falada em destaque.
+- **Som:** trilha calma por baixo da voz. Troca de cena sem barulho. Poucos efeitos, só onde a história pede.
+- **Voz:** narração com pausas naturais e entonação mais viva nas perguntas e revelações. Para soar como gente, use voz humana (Google do aparelho, ElevenLabs ou OpenAI) ou grave a própria narração.
+- **Capa:** fundo claro e limpo, o personagem com a expressão do tema e a palavra-chave em letras grandes, grossas e coloridas.
+
+No editor, o **🎬 Padrão do canal** é o primeiro estilo da aba 🎨 Estilos e já vem aplicado sozinho a quem nunca escolheu outro. Escolher outro estilo troca o padrão, e **🎛️ Sem estilo fixo** volta às opções manuais (as duas escolhas ficam salvas). Como a Agência abre o próprio editor, os vídeos produzidos por ela saem no mesmo padrão.
+
 ## Estilos de vídeo e edição
 
-Na seção **Criar**, a aba **🎨 Estilos** traz **33 estilos prontos** em quatro grupos, cada um com uma prévia desenhada na própria legenda e nos efeitos do estilo. Toque num estilo para ver tudo o que ele faz e escolha **Usar este estilo**.
+Na seção **Criar**, a aba **🎨 Estilos** traz **34 estilos prontos** (o primeiro é o ⭐ Padrão do canal) em quatro grupos, cada um com uma prévia desenhada na própria legenda e nos efeitos do estilo. Toque num estilo para ver tudo o que ele faz e escolha **Usar este estilo**.
 
 | Grupo | Estilos |
 |---|---|
-| 🖍️ Animação 2D desenhada (9) | 🏠 História animada 2D (como o vídeo de exemplo) · 🤔 “E se…” animado · 👻 Terror animado 2D · 🧸 Infantil animado · 😂 Comédia com personagens · 🌊 Histórias do mar · 🎭 Curiosidades com personagem · 🧠 Corpo e mente · 💡 “Você sabia?” rápido |
+| 🖍️ Animação 2D desenhada (10) | 🎬 Padrão do canal (padrão de todos os vídeos) · 🏠 História animada 2D (como o vídeo de exemplo) · 🤔 “E se…” animado · 👻 Terror animado 2D · 🧸 Infantil animado · 😂 Comédia com personagens · 🌊 Histórias do mar · 🎭 Curiosidades com personagem · 🧠 Corpo e mente · 💡 “Você sabia?” rápido |
 | 📱 Shorts e virais (8) | ⚡ Shorts viral dinâmico · 🏆 Top 5 / ranking · 🔥 Motivacional · 🎮 Games e cultura pop · 🍳 Receita rápida · ✨ Motion design · 🙏 Reflexão e fé · 🏋️ Saúde e treino |
 | 🎬 Longos e narrativos (11) | 🎞️ Documentário · 🕵️ Mistério e casos reais · 🏚️ Lugares abandonados · 📜 Biografia e história · 🏛️ Mitologia e lendas · 🚀 Espaço e universo · 🦁 Animais e natureza · 🕰️ Linha do tempo · ✈️ Viagem e lugares · 📖 Conto narrado · 🌙 Calmo e relaxante |
 | 📚 Educativos (5) | 📰 Notícia explicada · 🛠️ Tutorial didático · 💰 Dinheiro e finanças · ✅ Produtividade e hábitos · ⚖️ Prós e contras |

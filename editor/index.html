@@ -7279,7 +7279,7 @@ const FONE=/(celular|tela|redes|rede social|tiktok|reels|shorts|video|rolar|scro
 function emoDe(n){if(/(medo|panico|assust|terror|fantasma|escuro|perigo|susto)/.test(n))return'medo';if(/(raiva|irrit|odio|briga|nervos|explod)/.test(n))return'raiva';if(/(cansa|exaust|sono|insoni|acord|madrugada|tedio|vazio|pregui|esgot)/.test(n))return'cansado';if(/(triste|depress|sozinh|solid|chor|perd|culpa|sofr|\bdor\b|arrepend)/.test(n))return'triste';if(/(pens|imagin|perceb|lembr|duvid|pergunt|sera que|\?|por que|porque sera)/.test(n))return'pensando';if(POS.test(n))return'feliz';if(NEG.test(n))return'preocupado';return'neutro'}
 const CAC=new WeakMap();
 function plano(c){let p=CAC.get(c);if(p&&p.nar===c.nar&&p.dir===((c.mg||{}).dir||null)&&p.pk===palco(c).k&&p.ck===ckDe(c))return p;const m=c.mg||{},t=String(c.nar||''),n=NN(t),grp=String(c.fg||c.uid||''),tag=String(m.tema||window.__proTag||'');
- const PL=palco(c),c0=(()=>{const k=cenaDe(t),ant=cenaAnt(c);/* "o cachorro do vizinho" não tira a história de dentro de casa */if(k=='ruabr'&&ant&&/quarto|sala|cozinha/.test(ant)&&/pela janela/.test(NN(PL.k)))return ant;if(k=='ruabr'&&ant&&/quarto|sala|cozinha/.test(ant)&&!/(rua|calcada|portao|bairro|ladeira|quintal|casas coloridas)/.test(n))return ant;return k})(),avoV=(window.__temAvo&&window.__temAvo())||((window.__estV&&window.__estV())||{}).id=='his2d',cena=PL.cena||(avoV&&c0=='cidade'?'ruabr':avoV&&/academia|escritorio|quarto/.test(c0||'')?null:c0)||cenaAnt(c)||(avoV?['ruabr','sala','cozinha','ruabr'][hs(grp)%4]:null)||cenaDe(tag)||['quarto','cidade','escritorio','quarto','cozinha'][hs(tag||'x')%5];
+ const PL=palco(c),c0=(()=>{const k=cenaDe(t),ant=cenaAnt(c);/* "o cachorro do vizinho" não tira a história de dentro de casa */if(k=='ruabr'&&ant&&/quarto|sala|cozinha/.test(ant)&&/pela janela/.test(NN(PL.k)))return ant;if(k=='ruabr'&&ant&&!/(rua|calcada|portao|bairro|ladeira|quintal|casas coloridas)/.test(n))return ant;return k})(),avoV=(window.__temAvo&&window.__temAvo())||/^(his2d|canal)$/.test(((window.__estV&&window.__estV())||{}).id||''),cena=PL.cena||(avoV&&c0=='cidade'?'ruabr':avoV&&/academia|escritorio|quarto/.test(c0||'')?null:c0)||cenaAnt(c)||(avoV?['ruabr','sala','cozinha','ruabr'][hs(grp)%4]:null)||cenaDe(tag)||['quarto','cidade','escritorio','quarto','cozinha'][hs(tag||'x')%5];
  const emo=(()=>{const e0=emoDe(n),ev=(window.__estV&&window.__estV())||{};if(e0=='feliz'&&ev.noite&&!PL.emo)return'preocupado';return e0=='neutro'&&((window.__estV&&window.__estV())||{}).noite?(hs(t)%3?'preocupado':'medo'):e0})(),neg=NEG.test(n),pos=POS.test(n)&&!neg,duo=DUO.test(n),fone=FONE.test(n),h=hs(t+grp);let quem=[];
  const ehMax=/(\bo segundo\b|\ba segunda\b|\bo outro\b|\ba outra\b)/.test(n)&&!/(\bo primeiro\b|\ba primeira\b|\bum\b.*\bo outro\b)/.test(n),ehZe=/(\bo primeiro\b|\ba primeira\b)/.test(n)&&!/(\bo segundo\b|\bo outro\b)/.test(n);
  if(duo||/\bo primeiro\b.*\bo segundo\b|\bum\b.*\bo outro\b/.test(n))quem=[{q:'ze',emo:neg?emo:(emo=='feliz'?'neutro':emo),pose:fone?'celular':'baixo'},{q:'max',emo:'feliz',pose:/(trein|forca|muscul|forte)/.test(n)?'flex':'cruzado'}];
@@ -7563,9 +7563,9 @@ function palco(c){const g0=PALCO.get(c);const own=String(c.nar||''),grp=txtGrupo
  const n=NN(grp),o=NN(own),P={k:own+'|'+grp,props:[],som:null,fala:null,cena:null,cama:0,emo:null,dia:0,escuro:0,hora:null};
  const tem=re=>re.test(n);
  /* lugar dito com todas as letras vale mais que qualquer objeto */
- const lug=/\bna cozinha\b/.test(o)?'cozinha':/\b(da sala|na sala|sofa)\b/.test(o)?'sala':/\b(pro|para o|no|do) quarto\b/.test(o)?'quarto':/\b(na rua|no portao|na calcada)\b/.test(o)?'ruabr':null;
+ const lug=/\b(na cozinha|geladeira|fogao|pia)\b/.test(o)?'cozinha':/\b(da sala|na sala|sofa)\b/.test(o)?'sala':/\b(pro|para o|no|do) quarto\b/.test(o)?'quarto':/\b(na rua|no portao|na calcada)\b/.test(o)?'ruabr':null;
  if(tem(/\b(cama|deit|cobertor|travesseiro|dormir|dormiu|teto|acord)/))P.cama=1,P.cena='quarto';
- if(tem(/\bporta\b|fresta|corredor|batidas|bateram|bateu na/))P.props.push('porta'),P.cena=P.cena||'sala';
+ if(tem(/\bporta\b|fresta|corredor|batidas|bateram|bateu na/)&&!tem(/porta (da|do) (geladeira|armario|carro|forno)|geladeira/))P.props.push('porta'),P.cena=P.cena||'sala';
  if(tem(/\bjanela/))P.props.push('janela');
  if(tem(/\b(sombra|vulto|silhueta)/))P.props.push('sombra');
  if(tem(/\bportao\b/)&&!tem(/pela janela/))P.props.push('portao'),P.cena=P.cena||'ruabr';
@@ -7626,10 +7626,12 @@ function adereco2(x,P,W,H,t,quem){const u=Math.min(W,H)/720,lw=W>H;
   const tx=f.q=='fora'?bx+bw-fs:bx+bw/2;x.fillStyle='rgba(255,255,255,.96)';x.beginPath();x.moveTo(tx-14*u,by+bh-2*u);x.lineTo(tx+(f.q=='fora'?24:0)*u,by+bh+34*u);x.lineTo(tx+14*u,by+bh-2*u);x.closePath();x.fill();x.stroke();x.fillRect(tx-12*u,by+bh-6*u,24*u,6*u);
   x.fillStyle='#1a1a1a';x.textAlign='center';x.textBaseline='middle';lines.forEach((l,i)=>x.fillText(l,bx+bw/2,by+fs*.4+fs*1.25*(i+.5)));x.restore()}}
 /* ---------- uma cena ilustrada inteira ---------- */
+/* frases fortes ganham o salto de zoom (jump zoom) do estilo de comentário */
+const ENF=/(!|\?\s*$|\b(nunca|sempre|ninguem|todo mundo|pior|serio|verdade|errado|exatamente|ridiculo|vergonha|imaturo|absurdo|jamais|de verdade|na real)\b)/;
 function cena(x,c,t,L,W,H){const p=plano(c),sp=split(),u=W/720;
  const lw=W>H,fy=sp?H*.71:lw?H*.93:H*.84,alt=sp?H*.34:lw?H*.66:H*.54;
  /* câmera: plano aberto / médio (rosto e peito) / aberto deslocado, com aproximação lenta e "punch" na entrada */
- const tc=window.__estCorte?Math.max(1.2,Math.min(3.5,window.__estCorte)):2.4,ci=Math.floor(t/tc),tl=t-ci*tc,qd=(p.i0+ci)%3,med=qd==1&&p.quem.length==1&&!p.quem[0].cama&&!/garraf|domino|moeda|escada|andares|caderno|anotac|cronometr|tempo de cada|nascer do sol|sol nascer/.test(NN(c.nar||''))&&!temPalco(c),pin=tl<.16?1.05-.05*ease(tl/.16):1,z=pin*(med?1.6:1)*(1+.05*t/Math.max(L,1));
+ const tc=window.__estCorte?Math.max(1.2,Math.min(3.5,window.__estCorte)):2.4,ci=Math.floor(t/tc),tl=t-ci*tc,qd=(p.i0+ci)%3,med=qd==1&&p.quem.length==1&&!p.quem[0].cama&&!/garraf|domino|moeda|escada|andares|caderno|anotac|cronometr|tempo de cada|nascer do sol|sol nascer/.test(NN(c.nar||''))&&!temPalco(c),pin=tl<.16?1.05-.05*ease(tl/.16):1,ev0=(window.__estV&&window.__estV())||{},pch=ev0.punch&&!med&&!p.quem.some(P=>P.cama)&&ENF.test(NN(c.nar||''))?1.14:1,z=pin*pch*(med?1.6:1)*(1+.05*t/Math.max(L,1));
  const foco=med?fy-alt*(sp?(p.quem[0].q=='max'?.98:.84):(p.quem[0].q=='max'?.86:.8)):H*.55;
  x.save();x.translate(W/2,sp?H*.5:H*.55);x.scale(z,z);x.translate(-W/2,-foco);
  cenario(x,p.cena,W,H,fy,t,p.noite,hs(p.cena+(c.fg||''))%9973);
@@ -8203,6 +8205,9 @@ const BSH={vis:FOT,fotos:1,ref:1,ia:1,mg:1,bv:1,med:0,src:'ai',as:'720x1280',dur
 const G=[['2d','🖍️ Animação 2D desenhada'],['sh','📱 Shorts e virais'],['lg','🎬 Longos e narrativos'],['ed','📚 Educativos']];
 const EV=[
 /* ---- animação 2D ---- */
+{...B2D,g:'2d',id:'canal',e:'🎬',n:'Padrão do canal',tag:'⭐ Padrão de todos os vídeos',cap:['5 COISAS QUE ','NINGUÉM TE CONTA'],ed:'dyn',voz:'k:pm_alex',vel:1,masc:'redondo',mus:'cal',look:'nenhum',tr:['fade'],td:.3,corte:2.2,pal:8,tipo:'',fala:'col',leg:'viral',fx:['numero','luz'],pz:1,exp:1.25,punch:1,
+ d:'O padrão de edição dos seus vídeos, juntando as duas referências: personagem de desenho 2D de traço grosso sobre cenários coloridos e bem iluminados que mostram exatamente o que a fala diz (a porta, o relógio, a xícara, a cama, balões de fala e sons escritos), narração conversada que fala com “você”, e o formato de lista comentada com o número grande na tela a cada item (“Número um.”), zoom de impacto que salta para perto nas frases fortes, cortes secos no ritmo da fala, legenda com a palavra falada em destaque e trilha calma por baixo da voz.',
+ R:{v:'um amigo direto, bem-humorado e com opinião, que conversa com “você” como se estivesse sentado na sua frente e dá exemplos do dia a dia',e:'Se o tema for uma lista (coisas, sinais, hábitos, erros, motivos): 1) gancho em uma ou duas frases que provocam e prometem o que vem (“Tem coisas que você faz sem perceber… e todo mundo nota.”); 2) cada item começa com “Número um.” (depois “Número dois.” e assim por diante) e traz o nome curto do item, uma cena concreta em que “você” faz aquilo, o que as pessoas pensam na hora e um comentário rápido com humor ou ironia; 3) o último item é o mais forte e pessoal; 4) fecho em uma frase que vira a chave, sem moral. Se o tema for uma história: 1) gancho com uma situação estranha e concreta; 2) lugar e personagem com 2 ou 3 detalhes que dá para ver; 3) os acontecimentos um por um, cada um mais estranho; 4) “você” tenta entender e erra; 5) virada que revela o motivo; 6) final que volta ao primeiro detalhe',a:'falar com “você” o tempo todo, exemplos que dá para ver (o celular na mesa, a fila do mercado, a mensagem visualizada), frase curta de impacto seguida de pausa, ironia leve, falas entre aspas',x:'listar sem exemplo, tom de palestra ou de professor, moral no final, “neste vídeo”, “prepare-se”, termos técnicos sem explicar'}},
 {...B2D,g:'2d',id:'his2d',e:'🏠',n:'História animada 2D',tag:'Como o vídeo de exemplo',cap:['A CASA DA ','VOVÓ'],ed:'dyn',voz:'k:pm_alex',vel:1,masc:'redondo',mus:'cal',look:'nenhum',tr:['fade','slide'],td:.45,corte:2.6,pal:8,tipo:'historia',fala:'col',leg:'viral',fx:['luz'],pz:1.05,exp:1.2,
  d:'Desenho 2D de traço grosso com o Beto e personagens do dia a dia (avó, amigos, vizinhos), cenários de rua colorida, sala e cozinha, objetos citados na fala aparecendo na cena, câmera que alterna plano aberto e close, legenda branca com contorno e a palavra falada em amarelo, trilha calma por baixo da voz.',
  R:{v:'um amigo contando, com carinho e um pouco de suspense, uma história que aconteceu com "você"',e:'1) gancho com uma situação estranha e concreta (uma regra, um pedido, um objeto); 2) apresentação do lugar e da personagem com 2 ou 3 detalhes que dá para ver; 3) as regras ou mistérios aparecem um por um, cada um mais estranho; 4) "você" tenta entender e erra; 5) virada que revela o motivo de tudo; 6) final emocionante que volta ao primeiro detalhe',a:'objetos do dia a dia que ganham significado no fim (o garrafão, o caderno, a xícara), falas curtas da personagem entre aspas, humor leve no meio da tensão',x:'explicar a moral no final, adjetivos em sequência, personagens sem nome ou sem jeito próprio'}},
@@ -8359,8 +8364,10 @@ window.__efA=function(c,W,H){try{if(ef1)ef1.apply(this,arguments)}catch(_){}cons
 /* ajustes do usuário por estilo (formato, duração, voz, velocidade, protagonista, música) */
 const AJ=()=>{try{return JSON.parse(lg('ev-estv-aj','{}'))||{}}catch(e){return{}}};
 const comAj=e=>e?{...e,...(AJ()[e.id]||{})}:null;
-const ativo=()=>comAj(EV.find(e=>e.id===lg('ev-estv',''))||null);
+const ativo=()=>comAj(EV.find(e=>e.id===(lg('ev-estv','')||'canal'))||null);
 window.__estV=ativo;
+/* primeira vez (ou nunca escolheu): o Padrão do canal já vem aplicado em tudo, inclusive nos vídeos pedidos pela Agência */
+try{if(!lg('ev-estv','')){const pc=EV.find(e=>e.id==='canal');setTimeout(()=>{try{if(!lg('ev-estv',''))aplicar(pc,true)}catch(_){}},1200)}}catch(_){}
 const VN={'k:pm_alex':'Alex','k:pm_santa':'Santa (grave)','k:pf_dora':'Dora (feminina)'},FN={'720x1280':'Vertical 9:16','1280x720':'Horizontal 16:9','720x720':'Quadrado 1:1'};
 const PN={redondo:'Beto',nino:'Nino',ze:'Zé',auto:'automático'};
 const MN={dyn:'animada',doc:'documental',cin:'cinematográfica',cal:'calma',inf:'leve e informativa',mot:'motivacional',not:'de notícia',ter:'de terror',mis:'de mistério',epi:'épica',son:'de sono',cri:'de tensão'};
@@ -8378,7 +8385,7 @@ const LKC={noite:'rgba(10,20,60,.5)',misterio:'rgba(20,90,120,.3)',quente:'rgba(
 const EMO_G=['🎮','🍳','🙏','📜','✈️','💰'];
 function previa(cv,e){const x=cv.getContext('2d'),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);const D=window.__desenhos;
  try{if(e.g=='2d'&&D&&!e.fotos){const fy=H*.92;x.save();
-   if(e.id=='mar2d'&&D.navio){D.navio(x,W,H,1,7,1)}else D.cenario(x,{ese:'sala',ter2d:'cidade',inf2d:'ruabr',esq:'ruabr',sabia:'sala'}[e.id]||'ruabr',W,H,fy,1,!!e.noite,3);x.restore();
+   if(e.id=='mar2d'&&D.navio){D.navio(x,W,H,1,7,1)}else D.cenario(x,{canal:'ruabr',ese:'sala',ter2d:'cidade',inf2d:'ruabr',esq:'ruabr',sabia:'sala'}[e.id]||'ruabr',W,H,fy,1,!!e.noite,3);x.restore();
    const s=H/560;const quem=e.id=='his2d'?[['redondo',W*.36,{emo:'medo',pose:'baixo'}],['vovo',W*.64,{emo:'feliz',pose:'cruzado'}]]:e.id=='esq'?[['ze',W*.42,{emo:'feliz'}],['max',W*.58,{emo:'feliz'}]]:e.id=='mar2d'?[]:[[e.masc,W*.5,{emo:e.noite?'medo':'feliz'}]];
    for(const[f,px,P]of quem){x.save();x.translate(px,fy);x.scale(s,s);try{D[f](x,P,.3)}catch(_){}x.restore()}}
   else if(e.g=='2d'&&D){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,e.id=='corpo'?'#173a6b':'#2a2f45');g.addColorStop(1,e.id=='corpo'?'#3d7fd1':'#6b4a8a');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -8398,7 +8405,7 @@ function previa(cv,e){const x=cv.getContext('2d'),W=cv.width,H=cv.height;x.clear
 /* ritmo: troca de enquadramento e palavras por legenda (um estilo aprendido do YouTube tem prioridade) */
 function ritmo(e){if(lg('ev-estativo',''))return;if(e){window.__estCorte=e.corte;window.__estMax=Math.max(5,Math.min(15,e.pal))}else{delete window.__estCorte;delete window.__estMax}}
 /* aplica o estilo */
-function aplicar(e,quiet){ls('ev-estv',e?e.id:'');e=comAj(e);
+function aplicar(e,quiet){ls('ev-estv',e?e.id:'nenhum');e=comAj(e);
  if(e){ls('ev-fotos',e.fotos?'1':'0');ls('ev-ref',e.ref?'1':'0');ls('ev-ia',e.ia?'1':'0');ls('ev-mg',e.mg?'1':'0');ls('ev-bv',e.bv?'1':'0');ls('ev-med',e.med?'1':'0');ls('ev-masc',e.masc||'auto');ls('ev-acab','1');ls('ev-acab-sx',e.sx?'1':'0');
   try{CR.st=e.ed;CR.src=(e.src=='ai'&&typeof smpS!='undefined'&&smpS=='no')?'card':e.src;CR.ctx=e.ctx}catch(_){}
   try{let k=0,b=1e9;DURS.forEach((v,i)=>{const d=Math.abs(v-e.dur);if(d<b){b=d;k=i}});const r=q('#cr-d');if(r){r.value=k;r.dispatchEvent(new Event('input',{bubbles:true}))}CR.dur=DURS[k]}catch(_){}
