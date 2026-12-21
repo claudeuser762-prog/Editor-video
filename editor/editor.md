@@ -681,3 +681,9 @@ Nada do vídeo original (imagens, voz, trechos, música ou a capa em si) é reap
 - **Dona Cida** (avó própria: coque grisalho, óculos meia-lua, cardigã lilás, saia verde, colar de pérolas) entra ao lado do protagonista quando a fala cita avó ou vovó.
 - **Objetos citados na fala aparecem na cena**: garrafão de água (erguido quando a frase fala em levantar), dominó, moedas, cronômetro, caderno, escada e nascer do sol. Nessas frases a câmera não fecha no rosto, para o objeto ficar visível.
 - Histórias de avó acontecem na cozinha e na fachada da casa, alternando.
+
+## Estilo "E se" horizontal (rua brasileira)
+
+- **Beto**: protagonista de cabeça redonda, topete castanho, moletom verde e tênis vermelhos (escolha "Beto" em Protagonista).
+- **Cenários novos**: rua brasileira de dia (casas coloridas, telhados de barro, morro com o Cristo, calçada de pedras) e sala da avó (papel de parede, sofá, quadro, planta, tapete). Histórias com avó alternam rua, sala e cozinha.
+- **Vídeo horizontal (16:9)**: personagens maiores e mais próximos, legenda embaixo, objetos atrás dos personagens.
