@@ -4951,12 +4951,12 @@ const rmD=E('details',{className:'ucd',id:'uc-rm'});document.head.append(E('styl
  const rT=E('textarea',{id:'rm-t',rows:5,maxLength:60000,placeholder:'Cole aqui a transcrição ou o roteiro do vídeo viral. No YouTube: abra o vídeo, toque em “…mais” na descrição → “Mostrar transcrição”, copie e cole.'});rT.value=S0.txt||'';
  const rTi=E('input',{id:'rm-ti',placeholder:'Título do vídeo viral (opcional, para não repetir)',value:S0.ti||''});
  const rN=E('input',{id:'rm-n',placeholder:'Novo tema (vazio: a IA sugere temas que combinam)',value:S0.tema||''});
- const rG=sel('rm-g',[['leve','Leve · mesmo assunto, ângulo novo'],['medio','Médio · assunto vizinho'],['forte','Forte · só a fórmula']],S0.g||'medio');
+ const rG=sel('rm-g',[['mesmo','Mesmo assunto, cenário e capa · tudo reescrito'],['leve','Leve · mesmo assunto, ângulo novo'],['medio','Médio · assunto vizinho'],['forte','Forte · só a fórmula']],S0.g||'medio');
  const rQ=sel('rm-q',[1,2,3,4,5].map(n=>[n,n+(n>1?' vídeos':' vídeo')]),S0.n||1);
  const rDu=sel('rm-du',[['auto','Duração do original'],['curto','Curto (até 1 min)'],['medio','Médio (~3 min)'],['longo','Longo (~10 min)']],S0.du||'auto');
  const rGo=E('button',{id:'rm-go',className:'pri big',textContent:'🔁 Remodelar e criar'}),rSo=E('button',{id:'rm-so',textContent:'Só estudar a fórmula'});
  const rM=E('p',{className:'lb',id:'rm-m'}),rO=E('div',{id:'rm-o'});
- const rSv=()=>{try{localStorage.setItem(RMK,JSON.stringify({txt:rT.value.slice(0,60000),ti:rTi.value,tema:rN.value,g:rG.value,n:+rQ.value,du:rDu.value,dna:S0.dna||null,rel:S0.rel||[]}))}catch(e){}};
+ const rSv=()=>{try{localStorage.setItem(RMK,JSON.stringify({txt:rT.value.slice(0,60000),ti:rTi.value,tema:rN.value,g:rG.value,n:+rQ.value,du:rDu.value,dna:S0.dna||null,rel:S0.rel||[],vis:S0.vis||null,capa:S0.capa||null}))}catch(e){}};
  [rT,rTi,rN,rG,rQ,rDu].forEach(x=>x.addEventListener('change',rSv));
  const rTit=(a,b)=>{const w=x=>new Set(String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(v=>v.length>3));const A=w(a),B=w(b);if(!A.size||!B.size)return 0;let i=0;A.forEach(v=>{if(B.has(v))i++});return i/Math.min(A.size,B.size)};
  const show=()=>{const R=window.__RM,d=S0.dna;rO.replaceChildren();if(!d||!R)return;rO.append(E('div',{className:'lb',textContent:'🧬 Fórmula do viral'+(d.origem=='aparelho'?' (medida no aparelho)':'')}),...R.texto(d).map(t=>E('p',{textContent:t,style:'margin:3px 0;font-size:14px'})));
@@ -4970,25 +4970,74 @@ const rmD=E('details',{className:'ucd',id:'uc-rm'});document.head.append(E('styl
    if(so){rM.textContent='Fórmula pronta. Toque em “Remodelar e criar” quando quiser.';return}
    const n=Math.max(1,Math.min(5,+rQ.value||1)),g=rG.value,tid=TIPOS.some(t=>t.id==d.tipo)?d.tipo:(window.__gerTipo?window.__gerTipo(rN.value||d.tema||''):'curiosidades'),tt=T(TIPOS.some(t=>t.id==tid)?tid:'curiosidades');
    const segO=Math.max(30,Math.round(Wn(txt)/2.5)),seg=rDu.value!='auto'&&DUR[rDu.value]?DUR[rDu.value]:Math.min(1200,segO),tema=rN.value.trim();
-   if(FRm){const base=Date.now()%1e6,tl=tema||(g=='leve'?(d.kw||[])[0]||'':''),out=[];
-    for(let k=0;k<n;k++){let best=null;for(let a=0;a<4;a++){const v=window.__gerLocal(tt.id,tl,seg,base,k+a*7),o=R.orig(v.roteiro,txt);const sc=(o.score==null?100:o.score)-(rTit(v.titulo,meta.titulo)>=.5?30:0)-(out.some(x=>x.v.titulo==v.titulo)?20:0);if(!best||sc>best.sc)best={v,o,sc};if(sc>=85)break}
+   /* sem créditos e mesmo assunto: um roteiro "E se…" próprio que mantém a premissa do original */
+   const premissa=(()=>{const m=String(txt).match(/\b[Ee]\s+se\s+([^?]{8,160})\?/);return m?m[1].trim().replace(/\s+/g,' '):''})();
+   const eseLocal=(P,sd)=>{let z=(sd>>>0)||7;const r=a=>{z=(z*1103515245+12345)>>>0;return a[z%a.length]};
+    const L=[r(['E se '+P+'? Parece impossível, mas hoje a gente vai levar isso a sério, passo a passo.','E se '+P+'? Vamos descobrir o que aconteceria, minuto a minuto.']),
+     r(['Nos primeiros minutos, você nem acredita. Acha que é sonho, belisca o braço, e nada muda.','No começo, você ri de nervoso. Esfrega os olhos, olha de novo, e continua tudo igual.']),
+     r(['Na primeira hora, a ficha cai. Você testa uma, duas, três vezes. É real.','Uma hora depois, não tem mais dúvida. Isso está mesmo acontecendo.']),
+     r(['Em casa, a sua família percebe que tem algo diferente. Uns ficam curiosos, outros ficam com medo.','A primeira pessoa a notar é alguém da sua casa. E a reação dela não é a que você esperava.']),
+     r(['No dia seguinte, na escola ou no trabalho, a história começa a se espalhar. Alguém grava um vídeo.','No outro dia, todo mundo ao seu redor já está comentando. E um vídeo seu vai parar na internet.']),
+     r(['Em uma semana, o vídeo passa de um milhão de visualizações. A cidade inteira quer saber quem é você.','Uma semana depois, o seu nome está nos assuntos do momento. Tem gente acampada na frente da sua casa.']),
+     r(['Os jornais chamam especialistas. Uns dizem que é truque, outros dizem que é o começo de algo muito maior.','Cientistas pedem para te estudar. E o governo começa a fazer perguntas.']),
+     'Mas então acontece o que ninguém esperava. '+r(['Você descobre que não é a única pessoa nessa situação.','Tudo isso começa a ter um preço, e o preço aumenta a cada dia.','Alguém muito poderoso quer usar isso a favor dele.']),
+     r(['Depois de um mês, você precisa escolher: contar tudo para o mundo, ou guardar esse segredo para sempre.','Um mês depois, você entende que a sua vida nunca mais vai ser a mesma. E precisa decidir o que fazer com isso.']),
+     r(['Na vida real, isso é impossível. Mas imaginar mostra o quanto a nossa rotina depende de coisas que a gente nem percebe.','Na vida real, isso não aconteceria. Mas pensar nisso mostra como um detalhe muda tudo.']),
+     'E você? Se '+P+', qual seria a primeira coisa que você faria? Escreve aqui nos comentários.'];
+    return{titulo:r(['O que aconteceria se '+P+'?','E se '+P+'? (o que ninguém te contou)']).replace(/^./,c=>c.toUpperCase()).slice(0,90),roteiro:L.join('\n'),tipo:'curiosidades'}};
+   if(FRm){const base=Date.now()%1e6,tl=tema||(g=='mesmo'?d.tema||(d.kw||[])[0]||'':g=='leve'?(d.kw||[])[0]||'':''),out=[];
+    for(let k=0;k<n;k++){let best=null;for(let a=0;a<4;a++){const v=g=='mesmo'&&premissa?eseLocal(premissa,base+k*31+a*7):window.__gerLocal(tt.id,tl,seg,base,k+a*7),o=R.orig(v.roteiro,txt);const sc=(o.score==null?100:o.score)-(rTit(v.titulo,meta.titulo)>=.5?30:0)-(out.some(x=>x.v.titulo==v.titulo)?20:0);if(!best||sc>best.sc)best={v,o,sc};if(sc>=85)break}
      out.push(best);S0.rel.push({titulo:best.v.titulo,score:best.o.score})}
     rSv();show();rM.textContent='Escrevendo no aparelho, sem créditos…';
     await criaLivre(tt,out.map(x=>x.v.titulo.replace(/[.!?…:,;]+$/,'').slice(0,70)+'\n'+x.v.roteiro).join('\n---\n'),{rot:true},out.length);
     rM.textContent=out.length+(out.length>1?' vídeos remodelados entraram':' vídeo remodelado entrou')+' na produção sem créditos: cenas → clipes animados → vozes → música → vídeo → capa. Mantenha o app aberto.';return}
    let L=[];if(n==1&&tema)L=[tema];else{rM.textContent='Escolhendo temas novos para a fórmula…';const j=await smp.json(R.angulosPrompt(d,g,n,tema),{modelTier:IAQ('pauta'),cache:false});L=(Array.isArray(j&&j.temas)?j.temas:[]).map(x=>String(x||'').trim().slice(0,200)).filter(Boolean).slice(0,n);if(!L.length)L=[tema||d.tema]}
-   const voz=tt.voz,regra=R.regras(d,g);autoTudo(voz);
+   const voz=tt.voz,regra=R.regras(d,g)+(S0.vis&&S0.vis.tx?'\n'+S0.vis.tx:'');autoTudo(voz);
    for(const x of L){const ideia=x+'\n\nTipo de vídeo: '+tt.n+'.\n'+regra;
-    const pr=await cenEnq({ti:('🔁 '+x.split('\n')[0]).slice(0,70),tx:ideia,m:'ideia',dur:seg,es:tt.ed,im:'ai',q:'default',as:tt.as,re:{otim:1,ritmo:1,ret:1},cx:'Tipo de vídeo: '+tt.n+'. '+REF_REGRAS+'\n'+regra,rf:{res:d.por_que||'',per:0,dur:segO,og:1}},ideia);
+    const VS=S0.vis||null,pr=await cenEnq({ti:('🔁 '+x.split('\n')[0]).slice(0,70),tx:ideia,m:'ideia',dur:seg,es:tt.ed,im:'ai',q:'default',as:tt.as,vi:VS?VS.vi:'',pa:VS&&VS.pal||null,re:{otim:1,ritmo:1,ret:1},cx:'Tipo de vídeo: '+tt.n+'. '+REF_REGRAS+'\n'+regra,rf:{res:d.por_que||'',per:0,dur:segO,og:1}},ideia);
     await DS.putB(pr.id,'reftx',txt.slice(0,40000));pr.uc=tt.id;pr.vz=voz;await cenSave(pr);S0.rel.push({titulo:x,score:null})}
    try{cenPrune()}catch(e){}cenKick();cenPump();rSv();show();lista();
    rM.textContent=L.length+(L.length>1?' vídeos remodelados entraram':' vídeo remodelado entrou')+' na linha de produção com a fórmula do viral. Quando cada roteiro fica pronto, ele é comparado com o original e o que ficar parecido é reescrito. Mantenha o app aberto.'}
   catch(e){rM.textContent=typeof e=='string'?e:(e&&e.code=='rate_limited'?'Limite de uso do Claude atingido. Ligue o Modo sem créditos ou tente mais tarde.':'Não deu certo agora. Tente de novo ou ligue o Modo sem créditos.')}
   finally{rGo.disabled=rSo.disabled=false}}
  rGo.onclick=()=>rmGo(false);rSo.onclick=()=>rmGo(true);
+ /* enviar o vídeo viral: transcreve no aparelho, lê o visual (cenário, cores, ritmo de cortes) e a capa, e já remodela */
+ const hx=(r,g,b)=>'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+ function lerQuadro(cv){const g=cv.getContext('2d',{willReadFrequently:true}),d=g.getImageData(0,0,cv.width,cv.height).data;let r=0,gg=0,b=0,n=0,lum=0,sat=0,best=[0,0,0,-1],dark=[0,0,0,0];
+  for(let i=0;i<d.length;i+=16){const R=d[i],G=d[i+1],B=d[i+2],mx=Math.max(R,G,B),mn=Math.min(R,G,B),l=(R+G+B)/3,s=mx?(mx-mn)/mx:0;r+=R;gg+=G;b+=B;n++;lum+=l;sat+=s;if(s*mx>best[3]){best=[R,G,B,s*mx]}if(l<90){dark[0]+=R;dark[1]+=G;dark[2]+=B;dark[3]++}}
+  return{avg:[r/n,gg/n,b/n],lum:lum/n,sat:sat/n,viva:best.slice(0,3),esc:dark[3]?dark.slice(0,3).map(v=>v/dark[3]):[20,20,30]}}
+ async function lerVisual(f,say){const u=URL.createObjectURL(f),v=document.createElement('video');v.muted=true;v.playsInline=true;v.src=u;
+  try{await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no('Não consegui abrir esse vídeo.');setTimeout(()=>no('O vídeo demorou para abrir.'),20000)});
+   const D=v.duration||0,W=48,H=Math.max(27,Math.round(48*(v.videoHeight||9)/(v.videoWidth||16))),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d',{willReadFrequently:true});
+   const N=Math.min(48,Math.max(8,Math.round(D*1.5))),Q=[];let prev=null,cortes=0;
+   for(let k=0;k<N;k++){const t=Math.min(D-.05,(k+.5)*D/N);await new Promise(r=>{v.onseeked=r;v.currentTime=t;setTimeout(r,1500)});g.drawImage(v,0,0,W,H);const q=lerQuadro(cv);const px=g.getImageData(0,0,W,H).data;
+    if(prev){let df=0;for(let i=0;i<px.length;i+=4)df+=Math.abs(px[i]-prev[i])+Math.abs(px[i+1]-prev[i+1])+Math.abs(px[i+2]-prev[i+2]);if(df/(px.length/4)>90)cortes++}prev=px;Q.push(q);if(k%6==0)say&&say('Olhando as cenas do vídeo… '+Math.round(k/N*100)+'%')}
+   const m=a=>a.reduce((s,x)=>s+x,0)/a.length,lum=m(Q.map(q=>q.lum)),sat=m(Q.map(q=>q.sat)),viva=Q.slice().sort((a,b)=>b.sat-a.sat)[0].viva,esc=[0,1,2].map(i=>m(Q.map(q=>q.esc[i])));
+   const cpm=D?cortes/(N-1)*(N/D)*60:0,noite=lum<85,desenho=sat>.42;
+   return{dur:D,lum,sat,noite,desenho,pal:[hx(...esc),hx(...viva)],cpm:Math.round(cpm)}}finally{URL.revokeObjectURL(u)}}
+ async function lerCapa(f){const im=await createImageBitmap(f),cv=document.createElement('canvas');cv.width=64;cv.height=36;cv.getContext('2d').drawImage(im,0,0,64,36);const q=lerQuadro(cv);
+  const g=cv.getContext('2d').getImageData(0,0,64,36).data;let topo=0,base=0;for(let y=0;y<36;y++)for(let x=0;x<64;x++){const i=(y*64+x)*4,l=(g[i]+g[i+1]+g[i+2])/3;if(l>235||l<20){if(y<12)topo++;else if(y>24)base++}}
+  return{pal:[hx(...q.esc),hx(...q.viva)],viva:q.sat>.42,txt:topo>base*1.3?'texto grande no topo':base>topo*1.3?'texto grande embaixo':'texto grande ao lado'}}
+ const vIn=E('input',{type:'file',accept:'video/*'}),cIn=E('input',{type:'file',accept:'image/*'});vIn.style.display=cIn.style.display='none';
+ const vBt=E('button',{className:'pri big',textContent:'📤 Enviar o vídeo viral e remodelar'}),cBt=E('button',{textContent:'🖼️ Capa do vídeo (opcional)'});vBt.style.cssText='width:100%;margin:6px 0 4px';cBt.style.cssText='width:100%;margin:0 0 6px';
+ cBt.onclick=()=>cIn.click();vBt.onclick=()=>vIn.click();
+ cIn.onchange=async()=>{const f=cIn.files&&cIn.files[0];cIn.value='';if(!f)return;try{S0.capa=await lerCapa(f);rSv();rM.textContent='Capa lida: cores '+S0.capa.pal.join(' e ')+', '+S0.capa.txt+'. A capa nova segue a mesma composição, com arte própria.'}catch(e){rM.textContent='Não consegui ler essa imagem.'}};
+ vIn.onchange=async()=>{const f=vIn.files&&vIn.files[0];vIn.value='';if(!f)return;if(RUN||CR.run){rM.textContent='Já tem uma produção rodando. Espere terminar.';return}vBt.disabled=true;const say=m=>rM.textContent=m;
+  try{if(!window.__refTrans||!window.__refPcm)throw'A transcrição no aparelho não está disponível.';
+   const vis=await lerVisual(f,say).catch(()=>null);
+   say('Ouvindo o vídeo no aparelho (Whisper)… na primeira vez baixa o modelo.');const pcm=await window.__refPcm({f});
+   const r=await window.__refTrans(pcm,'auto',null,p=>say('Ouvindo o vídeo… '+Math.round(p*100)+'%'));const txt=(r&&r.segs||[]).map(s=>String(s[2]||'').trim()).filter(Boolean).join(' ');
+   if(Wn(txt)<20)throw'Não entendi fala suficiente nesse vídeo. Cole a transcrição no campo abaixo.';
+   rT.value=txt;
+   const cn=typeof cenaDe=='function'?cenaDe(txt):null,cp=S0.capa;
+   if(vis){const cen=(vis.desenho?'desenho animado em cores vivas':'imagens realistas')+(vis.noite?', cenas noturnas e escuras':', cenas claras')+(cn?', cenário principal: '+cn:'');
+    S0.vis={pal:(cp&&cp.pal)||vis.pal,vi:cen+'. Mesmo tipo de cenário e de clima do vídeo original, com arte, personagens e enquadramentos próprios (nada copiado do original).',
+     tx:'Visual que fez o original funcionar (manter o tipo, não copiar): '+cen+'; cerca de '+vis.cpm+' cortes por minuto'+(cp?'; capa com '+cp.txt+(cp.viva?' e cores saturadas':'')+', personagem reagindo com exagero':'')+'. A capa nova usa a mesma composição com arte e texto próprios.'}}
+   rG.value='mesmo';rSv();say('Transcrição e visual prontos. Remodelando…');await rmGo(false)}
+  catch(e){rM.textContent=typeof e=='string'?e:'Não deu para ler esse vídeo. Tente outro arquivo ou cole a transcrição.'}finally{vBt.disabled=false}};
  rmD.append(E('summary',{textContent:'🔁 Remodelar vídeo viral (sem plágio)'}),
-  E('p',{className:'lb',textContent:'Cole a transcrição de um vídeo que viralizou. A IA tira só a fórmula (tipo de gancho, ordem das partes, ritmo, técnicas que prendem) e cria vídeos NOVOS com ela, com outro conteúdo. Nada do texto, dos nomes ou das imagens do original é reaproveitado, e cada roteiro passa pelo medidor de originalidade. Para buscar os virais de um canal, use a Caçada da Agência.'}),
-  rT,rTi,rN,E('div',{className:'ucop'},fld('Grau',rG),fld('Quantidade',rQ),fld('Duração',rDu)),E('div',{className:'row ucgo'},rGo,rSo),rM,rO);
+  E('p',{className:'lb',textContent:'Envie o vídeo que viralizou (ou cole a transcrição). O editor transcreve no aparelho, lê o cenário, as cores, o ritmo de cortes e a capa, e cria um vídeo NOVO no mesmo assunto, com o mesmo tipo de cenário, de gancho e de capa. A IA tira só a fórmula (tipo de gancho, ordem das partes, ritmo, técnicas que prendem) e cria vídeos NOVOS com ela, com outro conteúdo. Nada do texto, dos nomes ou das imagens do original é reaproveitado, e cada roteiro passa pelo medidor de originalidade. Para buscar os virais de um canal, use a Caçada da Agência.'}),
+  vBt,cBt,vIn,cIn,E('p',{className:'lb',textContent:'Ou cole a transcrição:'}),rT,rTi,rN,E('div',{className:'ucop'},fld('Grau',rG),fld('Quantidade',rQ),fld('Duração',rDu)),E('div',{className:'row ucgo'},rGo,rSo),rM,rO);
  show()}
 P.append(E('div',{className:'uh',textContent:'Criar vídeo com 1 clique'}),
  E('div',{className:'ucs','aria-label':'O que o clique faz'},...['Roteiro','Direção de arte','Clipes animados','Vozes','Efeitos e música','Vídeo','Capa e texto'].map(x=>E('span',{textContent:x}))),
@@ -5787,7 +5836,7 @@ function norm(j){if(!j||typeof j!='object')return null;const L=(a,n,m)=>(Array.i
  const est=(Array.isArray(j.estrutura)?j.estrutura:[]).map(x=>x&&typeof x=='object'?{parte:S(x.parte,40),funcao:S(x.funcao,160),pct:Math.max(0,Math.min(100,+x.pct||0))}:null).filter(x=>x&&x.parte).slice(0,10);
  if(!est.length&&!j.gancho)return null;const tp=S(j.tipo,20).toLowerCase();
  return{origem:'claude',tema:S(j.tema,120),nicho:S(j.nicho,120),tipo:TIPOS.includes(tp)?tp:'',gancho:{tipo:S(j.gancho&&j.gancho.tipo,40),como:S(j.gancho&&j.gancho.como,200)},estrutura:est,gatilhos:L(j.gatilhos,6),ritmo:S(j.ritmo,200),tom:S(j.tom,160),titulo_formula:S(j.titulo_formula,160),capa_formula:S(j.capa_formula,160),cta:S(j.cta,160),protegido:L(j.protegido,15,80),por_que:S(j.por_que,300)}}
-const GRAU={leve:'mesmo assunto geral, mas com ângulo, fatos, exemplos e história totalmente novos',medio:'assunto vizinho do mesmo nicho (não o mesmo assunto)',forte:'qualquer assunto; só a fórmula se repete'};
+const GRAU={mesmo:'O MESMO assunto e a mesma premissa do original, no mesmo tipo de cenário, com a mesma sequência de momentos que prendem e o mesmo tipo de gancho; mas cada frase, piada, exemplo, nome, número e acontecimento escrito do zero com palavras próprias (nenhuma frase parecida com o original)',leve:'mesmo assunto geral, mas com ângulo, fatos, exemplos e história totalmente novos',medio:'assunto vizinho do mesmo nicho (não o mesmo assunto)',forte:'qualquer assunto; só a fórmula se repete'};
 function regras(d,grau){if(!d)return'';const e=d.estrutura.map(x=>'- '+x.parte+(x.pct?' ('+x.pct+'%)':'')+': '+x.funcao).join('\n');
  return`REMODELAGEM DE VÍDEO VIRAL (não é cópia). Use SOMENTE a fórmula da referência:
 - Gancho do tipo "${d.gancho.tipo}": ${d.gancho.como} Escreva um gancho novo, com palavras próprias.

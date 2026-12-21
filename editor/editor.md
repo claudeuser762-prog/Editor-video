@@ -664,3 +664,14 @@ Suas transições manuais nunca são substituídas.
 Nos vídeos "E se…" (modelo de canal **E se… (cenários)** ou roteiro que começa com "E se"), o protagonista desenhado passa a ser o **Nino**: mascote próprio, de corpo laranja em forma de feijão, boné verde-água virado para trás, óculos redondos enormes e camiseta amarela com "?". Ele tem as mesmas emoções e gestos do Zé (medo, pensando, celular, feliz, na cama) e não gasta créditos. Em "🔥 Estilo viral profissional" dá para escolher o protagonista: automático, Nino ou Zé.
 
 Para remodelar um canal de sucesso: use a mesma estrutura que funciona (pergunta "E se…" forte, regra do cenário, consequências crescentes, reviravolta), mas com premissas, roteiros, personagem e visual próprios.
+
+## Remodelar enviando o vídeo
+
+Em **🔁 Remodelar vídeo viral (sem plágio)**, toque em **📤 Enviar o vídeo viral e remodelar**. O editor:
+
+1. Transcreve a fala no aparelho (Whisper, sem créditos).
+2. Lê o visual: se é desenho ou imagem real, se as cenas são claras ou noturnas, as cores principais e o ritmo de cortes por minuto.
+3. Lê a capa, se você enviar em **🖼️ Capa do vídeo**: cores e onde fica o texto grande.
+4. Cria um vídeo NOVO no grau **"Mesmo assunto, cenário e capa · tudo reescrito"**: mesma premissa, mesmo tipo de cenário, mesma sequência de momentos que prendem, mesmo tipo de gancho e a mesma composição de capa. Falas, imagens, personagem e capa são feitos do zero, e cada roteiro passa pelo medidor de originalidade.
+
+Nada do vídeo original (imagens, voz, trechos, música ou a capa em si) é reaproveitado. Isso protege o seu canal: o YouTube identifica reenvios com pequenas mudanças e pode tirar a monetização ou dar strike.
