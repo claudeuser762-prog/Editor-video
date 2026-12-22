@@ -915,6 +915,7 @@ if(fit=='cover'&&c.rq){const f=auFocus(c,v.currentTime);ox=Math.min(0,Math.max(W
 x.filter=filt(c);x.drawImage(v,ox,oy,w,h);if(c.mk&&window.__mkV)window.__mkV(c,v,ox,oy,w,h);x.filter='none'}
 if(tfo)x.restore();try{window.__efA&&window.__efA(c,W,H)}catch(e){}
 if(pz!=1)x.restore();
+try{window.__carimbo&&window.__carimbo(c,W,H)}catch(e){}
 auTrans(c,W,H);cap(c,W,H);if(c.pro&&window.__mgBarra)try{const T=total();if(T>0)window.__mgBarra(x,W,H,pos()/T,(c.mg&&c.mg.es)||(typeof CR!='undefined'&&CR.st)||'dyn')}catch(e){}}
 function upd(){const T=total(),p=Math.min(pos(),T),s=$('#seek');$('#tc').textContent=tf(p)+' / '+tf(T);s.max=Math.round(T*100);s.value=Math.round(p*100)}
 function lab(){const c=C();if(!c)return;if(!c.im){$('#vs').textContent=c.s.toFixed(1)+'s';$('#ve').textContent=c.e.toFixed(1)+'s'}else $('#dv').textContent=len(c).toFixed(1)+'s';const s=$$('.clip span')[sel];if(s)s.textContent=len(c).toFixed(1)+'s'}
@@ -1215,7 +1216,7 @@ res[k]=sc;done++;if(sc&&X.onPart)X.onPart(k,sc);pg.value=done/K;xSay(X,'Escreven
 const miss=res.filter(r=>!r).length;
 if(miss>K/2)throw'O Claude não respondeu direito na maior parte do roteiro. Tente de novo em instantes ou escolha uma duração menor.';
 if(X.miss)X.miss(miss);
-const P=[];res.forEach((r,k)=>{if(r)P.push(...r);else P.push(...localPlan(O.partes[k].titulo+(O.partes[k].resumo?'. '+O.partes[k].resumo:'')))});
+const P=[];res.forEach((r,k)=>{if(r&&r[0]&&O.partes[k]&&O.partes[k].titulo)r[0].capT=String(O.partes[k].titulo).slice(0,60);if(r)P.push(...r);else P.push(...localPlan(O.partes[k].titulo+(O.partes[k].resumo?'. '+O.partes[k].resumo:'')))});
 xLog(X,'Roteiro com '+P.length+' cenas'+(miss?'. '+miss+' parte(s) ficaram só com o resumo porque o Claude não respondeu.':'.'));return P}
 async function planRoteiro(txt,sg,X){X=X||CR;const pg=xPg(X);pg.hidden=false;pg.max=1;pg.value=0;
 const cs=chunkScript(txt,2600),K=cs.length,res=Array(K).fill(null);let done=0;
@@ -1403,7 +1404,7 @@ if(c.ai&&c.svg&&o.svg!==false){const k=seen.get(c.svg);if(k==null){seen.set(c.sv
 cenas.push(q)});
 const mu=dD?(trk&&trk.gen&&trk.seed!=null&&(own(AUM,trk.sty)||own(AUMD,trk.sty))?{sty:trk.sty,seed:trk.seed,vol:+(+trk.vol||0).toFixed(2)}:null):(D.musica||null);
 return{app:'editor-de-video',v:PJV,salvo:new Date().toISOString(),
-proj:{txt:D.proj.txt,m:D.proj.m,lang:D.proj.lang,scenes:D.proj.scenes.map(s=>({fala:s.fala,legenda:s.legenda,imagem:s.imagem,emoji:s.emoji,cores:s.cores||null,dur:s.dur,...(s.quem?{quem:s.quem,genero:s.genero}:{}),...(s.radio?{radio:true}:{}),...(s.pausa?{pausa:s.pausa}:{})}))},
+proj:{txt:D.proj.txt,m:D.proj.m,lang:D.proj.lang,scenes:D.proj.scenes.map(s=>({fala:s.fala,legenda:s.legenda,imagem:s.imagem,emoji:s.emoji,cores:s.cores||null,dur:s.dur,...(s.quem?{quem:s.quem,genero:s.genero}:{}),...(s.radio?{radio:true}:{}),...(s.pausa?{pausa:s.pausa}:{}),...(s.capT?{capT:s.capT}:{})}))},
 formato:D.aspect.join('x'),encaixe:D.fit,...(dD&&window.__LY&&window.__LY().length?{camadas:window.__LY()}:{}),estilo:D.st,
 voz:{vc:D.vz.vc,ro:D.vz.ro,pi:D.vz.pi,ton:D.vz.ton,on:D.vz.on},efeito:{k:D.fx.k,a:D.fx.a,t:D.fx.t},cenas,videos,fotosFora:sem,...(mu?{musica:mu}:{}),...(cenas.some(q=>q.sx)?{sfx:{v:+CAN.sv.toFixed(2)}}:{})}}
 const ghSnap=()=>{if(!clips.some(c=>c.im))return null;let t=JSON.stringify(pjData({fotos:false}));if(t.length>9e5)t=JSON.stringify(pjData({fotos:false,svg:false}));return{name:pjName(),text:t}};
@@ -3613,7 +3614,9 @@ return{pal,fr:fr.length,mf:+(pal/n).toFixed(1),perg,num:num_,voce:+(100*voce/pal
 /* ---------- capítulos e pacote de publicação ---------- */
 function canTempo(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return(h?h+':'+String(m).padStart(2,'0'):''+m)+':'+String(r).padStart(2,'0')}
 /* it: [{t: início em segundos, n: texto da cena}] -> até 12 capítulos de pelo menos 10 s (o YouTube exige 3 ou mais, com o primeiro em 0:00) */
-function canCapitulos(it,total){if(!it.length||total<30)return[];const alvo=Math.max(3,Math.min(12,Math.round(total/45))),passo=Math.max(10,total/alvo),out=[];let prox=0;
+function canCapitulos(it,total){if(!it.length||total<30)return[];
+/* roteiro feito em partes: cada parte vira um capítulo com o título que o roteirista deu (como nos canais de documentário) */
+{const cp=it.filter(x=>x.cap);if(cp.length>=3){const o=[];for(const x of cp){const t0=o.length?x.t:0;if(o.length&&(t0-o[o.length-1].t<10||total-t0<10))continue;o.push({t:+t0.toFixed(2),n:canUp(String(x.cap).replace(/[.!?…:;]+$/,'').slice(0,60))})}if(o.length>=3)return o}}const alvo=Math.max(3,Math.min(12,Math.round(total/45))),passo=Math.max(10,total/alvo),out=[];let prox=0;
 for(const x of it){if(!out.length){out.push({t:0,n:canNomeCap(x.n)||'Abertura'});prox=passo;continue}
 if(x.t>=prox-1e-6&&total-x.t>=10){out.push({t:+x.t.toFixed(2),n:canNomeCap(x.n)||'Parte '+(out.length+1)});prox=x.t+passo}}
 return out.length>=3?out:[]}
@@ -3860,7 +3863,7 @@ L.push(on.kr!==false&&r.kr?'Legendas '+KAR[r.kr].toLowerCase():'Sem legenda anim
 L.push(on.sx!==false&&(sx.ab||sx.ce)?'Efeitos sonoros: '+[sx.ab&&SFXN[sx.ab].toLowerCase()+' na abertura',sx.ce&&SFXN[sx.ce].toLowerCase()+' '+(sx.ev>1?'a cada '+sx.ev+' cenas':'em toda cena')].filter(Boolean).join(', '):'Sem efeitos sonoros');
 L.push('Cor '+(on.fl!==false&&r.fl&&r.fl!='none'?CAN_FLN[r.fl]:'natural')+' · voz '+TON[r.ton].n.toLowerCase());return L}
 /* ---------- pacote de publicação a partir do projeto aberto ---------- */
-function canCenas(){let t=0;const it=clips.map(c=>{const o={t:+t.toFixed(2),n:c.tx||c.nar||''};t+=len(c);return o});return{it,total:+t.toFixed(1)}}
+function canCenas(){let t=0,ult=null;const SC=(typeof proj!='undefined'&&proj&&proj.scenes)||[];const it=clips.map(c=>{const o={t:+t.toFixed(2),n:c.tx||c.nar||''};const s=c.sc!=null?SC[c.sc]:null;if(s&&s.capT&&c.sc!==ult){o.cap=s.capT;ult=c.sc}t+=len(c);return o});return{it,total:+t.toFixed(1)}}
 function canPacoteEditor(o){o=o||{};const{it,total:T}=canCenas(),hook=((clips.find(c=>c.nar)||{}).nar||'').replace(/\s+/g,' ').trim();
 const tema=String(o.tema||CAN.tema||(proj&&proj.scenes&&proj.scenes[0]&&proj.scenes[0].fala)||'').trim();
 const pk=canPacote({ni:CAN.ni,tema,tit:o.tit||[],scenes:it,total:T,vert:aspect[1]>aspect[0],ia:clips.some(c=>c.ai||c.nar),hook:hook.split(/(?<=[.!?…])\s/)[0].slice(0,200),fontes:String(o.fontes||'').trim()});
@@ -4642,7 +4645,9 @@ function pausaApos(i,L){if(cfg.ent===false)return .35;const t=String(L[i]||'').t
  if(/\?\s*$/.test(t))p=.5;else if(/!\s*$/.test(t))p=.4;else if(/(\.\.\.|…)\s*$/.test(t))p=.62;else if(/[,;:]\s*$/.test(t))p=.14;else if(/\.\s*$/.test(t))p=.34;
  if(nx&&REVELA.test(NRM(nx)))p+=.28;else if(nx&&PESO.test(NRM(nx))&&/\.\s*$/.test(t))p+=.12;
  const c=clips[i],d=clips.slice(i+1).find(x=>x&&x.im&&L[clips.indexOf(x)]);if(c&&d&&c.sc!=null&&d.sc!=null&&c.sc!==d.sc)p+=.18;
- if(i===0)p=Math.min(p,.3);if(!nx)p=.6;else{const j=Math.abs(Math.sin((i+1)*12.9898)*43758.5453)%1;p*=.9+.2*j}{const ES=window.__estV&&window.__estV();if(ES&&ES.pz)return Math.min(1.05*Math.max(1,ES.pz),p*ES.pz)}return Math.min(1.05,p)}
+ /* descompressão (como os editores fazem): depois de uma revelação no clímax, a imagem segura um instante para a pessoa sentir; antes da chamada final, um respiro com a música resolvendo */
+ {const u=clips.length?i/clips.length:0,nt=NRM(t);if(u>.55&&u<.85&&(REVELA.test(nt)||PESO.test(nt))&&/[.!…]\s*$/.test(t))p+=.35;if(nx&&CTA.test(NRM(nx))&&!CTA.test(nt))p=Math.max(p,1.05)}
+ if(i===0)p=Math.min(p,.3);if(!nx)p=.6;else{const j=Math.abs(Math.sin((i+1)*12.9898)*43758.5453)%1;p*=.9+.2*j}{const ES=window.__estV&&window.__estV();if(ES&&ES.pz)return Math.min(1.4*Math.max(1,ES.pz),p*ES.pz)}return Math.min(1.4,p)}
 /* respiração discreta: ar filtrado com subida e descida suaves (fica uns 30 dB abaixo da voz) */
 function respira(sr,seed){let x=(seed>>>0)||1;const nz=()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296)*2-1;const dur=.3+((seed%7)/7)*.12,N=Math.round(sr*dur),o=new Float32Array(N);
  let l1=0,l2=0,h=0,hp=0,b1=0,b2=0;const aL=1-Math.exp(-2*Math.PI*2300/sr),aH=Math.exp(-2*Math.PI*280/sr),w0=2*Math.PI*1100/sr,r=.97;
@@ -7018,7 +7023,7 @@ const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e
 const PRO={on:()=>lsG('ev-pro','1')!=='0',fotos:()=>lsG('ev-fotos','1')!=='0',cta:()=>lsG('ev-cta','1')!=='0',canal:()=>lsG('ev-canal','')};
 const NN=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 /* divide a fala em trechos de 4 a 9 palavras, de preferência na pontuação: cada trecho vira um corte */
-function partes(f){{const sp=String(f||'').split(/(?<=[.!?…])\s+(?=n[uú]mero\s)/i);if(sp.length>1)return sp.flatMap(partes)}const MX=Math.max(5,Math.min(15,+window.__estMax||15)),MN=Math.max(3,Math.round(MX/3));const w=String(f||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);if(w.length<=MX-1)return w.length?[w.join(' ')]:[];
+function partes(f){{const sp=String(f||'').split(/(?<=[.!?…])\s+(?=n[uú]mero\s)/i);if(sp.length>1)return sp.flatMap(partes)}const MX=Math.max(5,Math.min(15,Math.round((+window.__estMax||15)*(window.__ritmoArc||1)))),MN=Math.max(3,Math.round(MX/3));const w=String(f||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);if(w.length<=MX-1)return w.length?[w.join(' ')]:[];
  /* trechos de 6 a 15 palavras (cerca de 3 a 5 s de fala), sempre numa pausa natural: ritmo calmo, sem cortar a ideia no meio */
  const out=[];let cur=[];for(let i=0;i<w.length;i++){cur.push(w[i]);const n=cur.length,resto=w.length-i-1,p=/[.!?…;:]$/.test(w[i]),v=/,$/.test(w[i]);
   /* novo item da lista ("Número dois.") sempre começa num corte novo, com a sua própria cena */
@@ -7126,6 +7131,31 @@ function cartaoSeguir(W,H,nome,cor){const k=document.createElement('canvas');k.w
  g.fillStyle='#fff';g.font=`900 ${Math.round(bh*.5)}px system-ui,sans-serif`;g.fillText('+ Seguir',cx,by+bh/2+2);g.font=`${Math.round(m*.14)}px system-ui,sans-serif`;g.fillText('👆',cx+bw*.32,by+bh*1.25);return k}
 /* ---------- o corte profissional ----------
    cl: clipes de imagem com fala; P: cenas; op: {W,H,es,tema,sg,say,cta,fotos} */
+/* ---------- acabamento de editor de documentário ---------- */
+/* ano por extenso → número ("mil novecentos e setenta e sete" → 1977) */
+function anoExt(t){const U={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,quatorze:14,catorze:14,quinze:15,dezesseis:16,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,setenta:70,oitenta:80,noventa:90,cem:100,cento:100,duzentos:200,trezentos:300,quatrocentos:400,quinhentos:500,seiscentos:600,setecentos:700,oitocentos:800,novecentos:900};
+ const w=NN(t).replace(/[^a-z ]/g,' ').split(/\s+/).filter(x=>x&&x!=='e');let tot=0,cur=0,ok=false;for(const x of w){if(x==='mil'){tot+=(cur||1)*1000;cur=0;ok=true;continue}if(U[x]==null)break;cur+=U[x]}const v=tot+cur;return ok&&v>=1000&&v<=2100?v:null}
+const MESES='janeiro|fevereiro|marco|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro';
+function carimboDe(t,tag){const s0=String(t||'');let mes='',ano=null,lug='';
+ const m=new RegExp('\\b('+MESES+')\\s+de\\s+(\\d{4}|(?:mil|dois mil)[a-zà-ú\\s]{0,60})','i').exec(s0);if(m){mes=m[1];ano=/^\d{4}$/.test(m[2])?+m[2]:anoExt(m[2])}
+ if(!ano){const y=/(?:^|[.!?]\s+|\bem\s+)(\d{4})\b/i.exec(s0);if(y&&+y[1]>=1000&&+y[1]<=2100)ano=+y[1];else{const y2=/(?:^|[.!?]\s+)em\s+((?:mil|dois mil)[a-zà-ú\s]{4,60})/i.exec(s0);if(y2)ano=anoExt(y2[1])}}
+ const l=/\b(?:na|no|nas|nos|em|da)\s+((?:[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+)(?:\s+(?:do|da|de)?\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+)?)/.exec(s0);
+ if(l&&!(tag&&NN(tag).includes(NN(l[1].split(' ')[0])))&&!/^(Terra|Sol|Lua|Deus|Copa|Natal)$/.test(l[1]))lug=l[1];
+ if(!ano&&!lug)return null;const d=(mes?mes.toUpperCase().replace('MARCO','MARÇO')+' DE ':'')+(ano||'');return{l:lug?lug.toUpperCase():'',d:String(d).trim()}}
+window.__carimboDe=carimboDe;
+window.__carimbo=(c,W,H)=>desenhaCarimbo(c,W,H);
+function proAcabamento(out){const T=c=>Math.max(.5,c.b||len(c)||2);let t=0;const tm=out.map(c=>{const a=t;t+=T(c);return a}),TT=t;if(TT<25)return;
+ /* carimbo de data e lugar na primeira vez que aparecem (no máximo um a cada 15 s), como nos documentários */
+ const vistos=new Set();let ult=-99;out.forEach((c,i)=>{if(c.cta||!c.nar)return;if(c.fg&&i>0&&out[i-1].fg===c.fg)return;let fr=c.nar;if(c.fg){fr=out.filter(o=>o.fg===c.fg).map(o=>o.nar).join(' ')}const k=carimboDe(fr,window.__proTag);if(!k)return;const id=k.l+'|'+k.d;if(vistos.has(id)||tm[i]-ult<15)return;vistos.add(id);ult=tm[i];c.stamp=k});
+ /* prévia do clímax no gancho: cartões de texto dos primeiros 12 s viram imagens reais do clímax (aguça a curiosidade sem entregar a resposta) */
+ const fonte=out.filter((c,i)=>tm[i]/TT>.58&&tm[i]/TT<.8&&c.pf&&c.im&&!c.cta).slice(0,6);let f=0;
+ out.forEach((c,i)=>{if(f>=2||tm[i]>12||i===0||!c.mg||c.mgc||c.cta||c.pf)return;const s2=fonte[f*2]||fonte[f];if(!s2)return;f++;c.im=s2.im;c.th=s2.th;c.photo=true;c.pf=1;c.mgc=1;c.ai=false;c.cred=s2.cred;c.teaser=1;if(s2.bv){c.bv=s2.bv;c.bvOff=(s2.bvOff||0)+1.5}delete c.svg;delete c.ans});
+ window.__acabDoc={carimbos:out.filter(c=>c.stamp).length,teaser:f}}
+function desenhaCarimbo(c,W,H){if(!c.stamp||window.__semCap)return;const L=Math.max(.6,len(c)),t=ip;if(t>Math.min(L,4.2))return;const u=Math.min(W,H)/720;
+ const l1=c.stamp.l,l2=c.stamp.d,tx=[l1,l2].filter(Boolean),all=tx.join(' · ');const vis=Math.floor(Math.min(1,t/.9)*all.length);let a=Math.min(1,t/.15)*(t>3.6?Math.max(0,1-(t-3.6)/.6):1);if(a<=0)return;
+ x.save();x.globalAlpha=a;const fs=Math.round(22*u),pad=12*u;x.font='700 '+fs+'px "Courier New",ui-monospace,monospace';x.textBaseline='middle';
+ const wFull=x.measureText(all).width,X=Math.round(W*.05),Y=Math.round(H*.08);x.fillStyle='rgba(8,10,14,.62)';x.fillRect(X,Y-fs*.9,wFull+pad*2+6*u,fs*1.8);x.fillStyle='#e8c27a';x.fillRect(X,Y-fs*.9,5*u,fs*1.8);
+ x.fillStyle='#f2efe8';x.fillText(all.slice(0,vis)+(vis<all.length&&Math.floor(t*6)%2?'▌':''),X+pad+5*u,Y+1);x.restore()}
 async function proCortar(cl,P,op){op=op||{};const W=op.W||720,H=op.H||1280,es=op.es||'dyn',tema=op.tema||'',sg=op.sg,say=op.say||(()=>{}),creds=[];
  const usadas=new Set(),usM=new Set();await bLoad();const fotosOn=op.fotos!==false&&PRO.fotos();
  const TAG=(()=>{const f=new Map();for(const c of cl)for(const w0 of String(c.nar||'').split(/\s+/)){const w=w0.replace(/[^\p{L}\p{N}]/gu,'');if(w.length<5)continue;const k=NN(w);if(/^(quando|porque|ainda|sobre|entre|muito|muita|todos|todas|depois|antes|agora|tambem|nossa|nosso|outra|outro|sempre|nunca|tempo|forma|parte|coisa|pessoas|existe|fazer|vezes)$/.test(k))continue;f.set(k,[(f.get(k)||[0])[0]+1,w])}let b=null;for(const v of f.values())if(!b||v[0]>b[0])b=v;if(!(b&&b[0]>=3))return'';/* par de palavras quando o assunto tem duas ("vídeos curtos") */
@@ -7133,15 +7163,22 @@ async function proCortar(cl,P,op){op=op||{};const W=op.W||720,H=op.H||1280,es=op
   for(let q=0;q<txt.length-1;q++)if(NN(txt[q])===k0){const w=txt[q+1];if(w.length>=4)nx.set(NN(w),[(nx.get(NN(w))||[0])[0]+1,w])}
   let bn=null;for(const v of nx.values())if(!bn||v[0]>bn[0])bn=v;return bn&&bn[0]>=2?b[1]+' '+bn[1]:b[1]})();
  window.__proTag=TAG;
- const MOS=['zi','zo','pl','pr','zi','zo'],out=[];let gi=0,nF=0,nB=0,nI=0;const total=cl.reduce((a,c)=>a+(c.im&&c.nar?partes(c.nar).length:1),0);
+ const MOS=['zi','zo','pl','pr','zi','zo'],out=[];
+ /* câmera a serviço da emoção (regra de Walter Murch: emoção > história > ritmo > olhar): aproxima na tensão e na revelação, afasta para mostrar escala e no desfecho; nos trechos descritivos, o pan segue na mesma direção dentro da cena (o olho não pula) e vira na troca de cena */
+ const MN_=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),M_TEN=/^(mas|so que|ate que|de repente|e entao|foi ai|foi entao|ninguem|nunca|e nao havia|o problema|a verdade|e o pior|porem)\b|\b(morre|morte|desaparec|sumiu|sumiram|sem deixar|jamais|para sempre|misterio|segredo|medo|grito|sangue|queimou|perdid|falhou|silencio)\w*|\?\s*$|!\s*$/,M_ESC=/\b(bilho\w*|milho\w*|milhares|enorme|imens\w*|gigante\w*|universo|planeta|mundo inteiro|o mundo|a terra|distancia|longe|quilometros|anos-luz|oceano|horizonte|cidade inteira|todo o|toda a|infinit\w*)\b/;
+ let moPan='pl',moSc=null,moUlt=[];const moEmo=(t,u,sc)=>{const n=MN_(t);let m;if(sc!==moSc){moSc=sc;moPan=moPan==='pl'?'pr':'pl'}
+  if(u>.92)m='zo';else if(M_TEN.test(n))m='zi';else if(M_ESC.test(n))m='zo';else m=moPan;
+  if(moUlt.length>=2&&moUlt[moUlt.length-1]===m&&moUlt[moUlt.length-2]===m&&(m==='zi'||m==='zo'))m=moPan;moUlt.push(m);if(moUlt.length>4)moUlt.shift();return m};let gi=0,nF=0,nB=0,nI=0;const total=cl.reduce((a,c)=>a+(c.im&&c.nar?partes(c.nar).length:1),0);
  for(let i=0;i<cl.length;i++){const c=cl[i];if(sg&&sg.aborted)throw'parado';
+  /* ritmo de montagem pelo arco da história: cortes mais curtos no gancho e no clímax, planos mais longos no desfecho (o corte serve à emoção) */
+  {const u=i/Math.max(1,cl.length);window.__ritmoArc=cl.length<6?1:u<.08?.85:(u>.6&&u<.78)?.88:u>.9?1.2:1}
   if(!c.im||!String(c.nar||'').trim()){out.push(c);gi++;continue}
   const ps=partes(c.nar),sc=(P&&c.sc!=null&&P[c.sc])||{fala:c.nar};let fgN=0;
   for(let j=0;j<ps.length;j++){const t=ps[j],n={...c,uid:++UID,nar:t,e:c.s+estS(t),b:estS(t)};n.b=n.e-n.s;
    /* trechos da mesma frase: a voz lê a frase inteira de uma vez (entonação natural) e o áudio é repartido entre os cortes */
    /* frase curtinha ("Sempre!", "E o pior?", "Número um.") é lida junto com a vizinha: sozinha, a voz erra a entonação */
    {const curto=t.trim().split(/\s+/).length<=3&&!/^n[uú]mero\s/i.test(t.trim());n.fg=c.uid+'.'+((curto&&j==ps.length-1&&j>0&&fgN>0)?fgN-1:fgN);if(/[.!?…]$/.test(t.trim())&&!(curto&&j<ps.length-1))fgN++}
-   if(c.tx&&ps.length>1)n.tx=t;n.mo=MOS[gi%MOS.length];n.mz=gi==0?.2:.1+((gi*37)%7)/70;delete n.ve;delete n.kv;delete n.kvA;
+   if(c.tx&&ps.length>1)n.tx=t;{const u_=gi/Math.max(1,total);n.mo=moEmo(t,u_,c.sc!=null?c.sc:i);const ten=M_TEN.test(MN_(t));n.mz=gi==0?.2:(ten?.13:.08)+((gi*37)%5)/100}delete n.ve;delete n.kv;delete n.kvA;
    n.pro=1;delete n.tr;delete n.td;if(j>0)n.sx='whoosh';else if(i>0&&!c.sx)n.sx='whoosh';
    say('Cortes profissionais: trecho '+(gi+1)+' de '+total+'…');
    let feito=false;const m=bMatch(t,usM);
@@ -7158,6 +7195,8 @@ async function proCortar(cl,P,op){op=op||{};const W=op.W||720,H=op.H||1280,es=op
    if(!feito&&(j>0||(!c.photo&&!(c.ai&&!c.loc)))&&window.__ilLocal){try{const s2={...sc,fala:t,imagem:''},svg=window.__ilLocal(s2,W,H,es,gi,tema);n.im=await svgCanvas(svg,W,H);n.th=thumb(n.im);n.svg=svg;n.ai=true;n.loc=1;n.photo=false;n.ans={...(c.ans||{}),sc:{...((c.ans&&c.ans.sc)||{}),fala:t.slice(0,600),imagem:''},st:es,i:gi,tema,loc:1};nI++}catch(e){}}
    else if(!feito&&j==0&&c.ans)n.ans={...c.ans,sc:{...c.ans.sc,fala:t.slice(0,600)}};
    out.push(n);gi++;if(gi%3==0)await new Promise(r=>setTimeout(r,0))}}
+ window.__ritmoArc=1;
+ try{proAcabamento(out)}catch(e){}
  if(op.cta!==false&&PRO.cta()&&out.length){const nome=PRO.canal()||'',im=cartaoSeguir(W,H,nome?(nome.startsWith('@')?nome:'@'+nome):'',({dyn:'#ffcf3a',cin:'#e8c27a',doc:'#d9b85a',not:'#4aa3ff',inf:'#38c6a4',cal:'#ff9fb3',mot:'#ff7a3a'})[es]||'#ffcc33');
   out.push({uid:++UID,im,th:thumb(im),d:30,s:0,e:2.6,b:2.6,sp:1,vol:1,fl:'none',tx:'segue pra mais 👆',pos:'b',sz:7,col:'#ffffff',mo:'zi',mz:.08,nar:'',sc:null,seed:0,photo:false,ai:false,sx:'pop',cta:1,pro:1})}
  return{clips:out,fotos:nF,banco:nB,ilu:nI,cortes:out.length,creds:[...new Set(creds)]}}
@@ -7798,6 +7837,9 @@ window.__checaMais=()=>{const out=[];try{
   let t1=0;for(let i=0;i<clips.length;i++){if(i>0&&(clips[i].im!==clips[i-1].im||clips[i].bv!==clips[i-1].bv))break;t1+=len(clips[i])}if(clips.length>3&&t1>6)out.push(['!','A primeira troca de imagem só acontece aos '+Math.round(t1)+' s. Na abertura, troque algo na tela a cada 2 a 4 s.']);
   const TT=total(),min=Math.max(1,TT/60),hits=clips.filter(c=>c.sx==='hit'||c.sx==='batida').length,fl=clips.filter(c=>c.tr==='flash'||c.tr==='zoom').length;
   if(TT>40&&(hits/min>2.5||fl/min>3))out.push(['!','Efeitos demais: '+hits+' impactos e '+fl+' transições fortes em '+Math.round(TT/60*10)/10+' min. Efeito sem motivo cansa; guarde para as viradas da história.']);else if(TT>40)out.push(['ok','Efeitos na medida: impactos e transições fortes só nas viradas.']);
+  {const Ls=clips.filter(c=>c.pro&&c.im&&!c.cta).map(c=>len(c));if(Ls.length>15){const md=Ls.reduce((a,b)=>a+b,0)/Ls.length,dp=Math.sqrt(Ls.reduce((a,b)=>a+(b-md)*(b-md),0)/Ls.length),cv=dp/md;
+   if(cv<.22)out.push(['!','Os cortes têm quase sempre a mesma duração (perto de '+md.toFixed(1).replace('.',',')+' s). Montagem com metrônomo soa automática: encurte na tensão e deixe respirar nos momentos fortes.']);else out.push(['ok','Duração dos cortes variada, acompanhando a emoção (média '+md.toFixed(1).replace('.',',')+' s).'])}
+   const mv=clips.filter(c=>c.pro&&c.im&&!c.cta&&c.mo);let iguais=0,mx=0;for(let k=1;k<mv.length;k++){if(mv[k].mo===mv[k-1].mo&&!mv[k].bv){iguais++;mx=Math.max(mx,iguais)}else iguais=0}if(mx>=5)out.push(['!','O mesmo movimento de câmera se repete '+(mx+1)+' vezes seguidas. Varie: aproxime na tensão, afaste para mostrar escala.'])}
   const vis=new Map();let rep=0,last=null;for(const c of clips){const k=(c.bv&&c.bv.src)||(c.pf&&c.cred&&c.im&&(c.th||''))||'';if(!k){last=null;continue}if(k!==last&&vis.has(k))rep++;if(k!==last)vis.set(k,1);last=k}if(rep>2)out.push(['!',rep+' imagens ou vídeos reais aparecem de novo mais adiante. Editores evitam repetir plano: busque outro vídeo para esses trechos.'])}
  if(maxP>14)out.push(['!','Há um trecho de '+Math.round(maxP)+' s com o mesmo cenário, os mesmos personagens e nada novo na tela. Divida a fala ou cite um objeto, lugar ou ação para a cena mudar.']);else if(clips.some(c=>c.mg))out.push(['ok','As cenas mudam junto com a fala (nenhum trecho parado).']);
 }catch(e){}return out};

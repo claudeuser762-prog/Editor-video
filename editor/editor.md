@@ -806,6 +806,17 @@ Referências usadas: guias de narração de documentário (Typecast, Fiveable, B
 
 ### Padrão dos melhores editores (vale para o editor, a Agência e o Claude)
 
+**A regra de seis de Walter Murch (editor de Apocalypse Now e O Paciente Inglês), usada em cada corte:** um bom corte respeita, nesta ordem de peso: emoção (51%), história (23%), ritmo (10%), caminho do olhar (7%), plano da tela (5%) e espaço 3D (4%). Quando não dá para ter tudo, abre-se mão de baixo para cima: a emoção nunca é sacrificada.
+
+- **Câmera a serviço da emoção:** a câmera aproxima devagar na tensão, na revelação e nas perguntas. Afasta para mostrar escala (bilhões, universo, distância) e no desfecho. Nos trechos descritivos, o pan segue na mesma direção dentro da cena, para o olho não pular, e vira só na troca de cena. Antes, o movimento seguia um ciclo fixo, sem olhar o que estava sendo dito. Na tensão, a aproximação é mais forte; na calma, mais suave.
+- **Descompressão (o "respiro"):** depois de uma revelação no clímax, a imagem segura mais um instante para a pessoa sentir. Antes da chamada final, há cerca de 1 s de respiro, com a música resolvendo.
+- **Duração dos cortes variada:** a revisão avisa quando os cortes têm quase sempre a mesma duração, porque montagem com metrônomo soa automática, e quando o mesmo movimento de câmera se repete 6 vezes seguidas.
+- **Capítulos com títulos de verdade:** quando o roteiro é feito em partes, cada parte vira um capítulo do YouTube com o título que o roteirista deu (no mínimo 3 capítulos de 10 s, o primeiro em 0:00).
+- **O que já existia e segue valendo:** a trilha cai um instante antes da revelação e volta devagar, cresce no clímax e termina em fade; os cortes ficam mais curtos no gancho e no clímax e mais longos no desfecho; J-cut; contenção de efeitos.
+
+**Como o Claude edita (também sem o editor):** decide cada corte pela regra de seis, com a emoção primeiro. Escolhe o movimento pela emoção da frase, deixa respirar depois dos momentos fortes, varia a duração dos planos e usa as partes do roteiro como capítulos.
+
+
 Regras tiradas de guias de edição para retenção e documentário, usadas em todo vídeo:
 
 **Roteiro (o que o Claude e a IA escrevem)**
@@ -833,6 +844,15 @@ Regras tiradas de guias de edição para retenção e documentário, usadas em t
 3. Os efeitos estão na medida (no máximo cerca de 2,5 impactos e 3 transições fortes por minuto)?
 4. Algum vídeo ou foto real se repete mais adiante?
 5. Há silêncio longo no meio, trecho parado, voz sintética, volume fora de cerca de -14 a -16 LUFS ou erro de leitura acima de 8% na transcrição?
+
+
+**Acabamento de documentário (nível dos melhores editores)**
+Referências: Walter Murch (a "regra dos seis": a emoção vale 51% de um corte, a história 23% e o ritmo 10%), guias de terceiro inferior para documentários (Soundstripe), análises do estilo de Johnny Harris, artigos sobre silêncio no som (Frame.io, LA Film School, International Documentary Association) e a métrica de introdução do YouTube (quantos ainda assistem aos 30 s).
+- **O corte serve à emoção (Murch):** o tamanho dos planos acompanha o arco da história. Cortes mais curtos no gancho (cerca de 30% menores) e no clímax (60% a 78% do vídeo), planos mais longos no desfecho (25% maiores), quando a ideia precisa ecoar.
+- **Carimbo de data e lugar:** na primeira vez que a narração cita uma data ou um lugar ("Setembro de mil novecentos e setenta e sete… da Flórida"), aparece no canto de cima um carimbo datilografado ("FLÓRIDA · SETEMBRO DE 1977"). Anos por extenso viram números. No máximo um a cada 15 s, e some sozinho em 4 s.
+- **Prévia do clímax no gancho:** nos primeiros 12 s, até dois cartões de texto viram imagens reais do clímax. Isso desperta curiosidade sem entregar a resposta, como a abertura fria dos documentários.
+- **Silêncio antes da revelação** (já existia): a música some um instante antes do impacto, ficando só o ambiente, volta devagar, cresce um pouco no clímax e termina em fade.
+- **O Claude, ao montar qualquer vídeo,** confere estes quatro pontos além da lista de revisão: ritmo de cortes pelo arco, contexto de tempo e lugar na tela, prévia na abertura e silêncio antes da virada.
 
 ### Montagem de editor profissional
 
