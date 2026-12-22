@@ -739,6 +739,19 @@ Todo vídeo que eu (Claude) faço passa por uma conferência antes de ser entreg
 
 Quando algo falha, corrijo o editor e refaço o vídeo em vez de entregar assim.
 
+### Vídeos reais com edição de verdade (fora do app Android também)
+
+- **Vídeo real em cada corte:** no site, no PC e no app instalado, o editor busca vídeos de verdade para cada trecho da fala, como um editor humano monta o B-roll. Antes, isso só funcionava no app Android.
+  - **Pexels e Pixabay**, com chave grátis em Extras → Estilo viral: a busca é feita em português (e em inglês quando há tradução) e escolhe o arquivo no formato do vídeo, horizontal ou vertical, perto de 1280 px.
+  - **Wikimedia Commons**, sem chave: entra quando faltam resultados.
+  - Os vídeos dessas três fontes podem ser usados no vídeo exportado.
+- **Toda fala com assunto procura vídeo:** com a chave, uma palavra de assunto basta (“barraca”, “pinheiro”, “neve”). O assunto do vídeo entra junto na busca.
+- **Ordem quando não há vídeo:** foto real, depois imagem gerada por IA, depois cartão de texto, só em último caso.
+- **Mistura:** no navegador, há vídeo em todo corte que encontrar um. No app Android, que busca mais devagar, há vídeo em um a cada dois cortes.
+- **Legenda também sobre o vídeo:** antes, os cortes com vídeo real saíam sem legenda.
+- **Teste:** com vídeos da Pexels simulados, 56 de 56 cortes do caso Dyatlov receberam vídeo real. Exportado, o vídeo anda dentro do corte e leva legenda.
+- **Dentro do claude.ai,** a página não pode abrir vídeos da internet. Os vídeos reais vêm dos seus vídeos de fundo, em “🎞️ Meus vídeos de fundo (B-roll)”, que você envia.
+
 ### Canais dark (vídeos sem rosto)
 
 - **Estilos prontos para canais dark:**

@@ -887,7 +887,7 @@ if(cg)cg.gain.value=c.vol;else v.volume=Math.min(1,c.vol);
 const go=()=>{v.playbackRate=c.sp;const same=Math.abs(v.currentTime-t)<.02;v.onseeked=()=>{v.onseeked=null;ok()};v.currentTime=t;if(same)setTimeout(ok,150)};
 if(v.dataset.u===c.u&&v.readyState>0)go();else{v.dataset.u=c.u;v.onloadedmetadata=()=>{v.onloadedmetadata=null;go()};v.src=c.u}setTimeout(ok,3000)})}
 const filt=c=>[F[c.fl]=='none'?'':F[c.fl],c.bx?'brightness('+c.bx+')':'',c.ctr?'contrast('+c.ctr+')':'',c.sat?'saturate('+c.sat+')':''].join(' ').trim()||'none';
-function drawIm(c,W,H){if(c.bv&&window.__refBv){try{if(window.__refBv(x,c,ip,W,H))return}catch(e){}}if(c.mg&&!c.mgc&&window.__mgDraw){x.filter='none';x.globalAlpha=1;try{window.__mgDraw(x,c,ip,Math.max(.1,len(c)),W,H);x.globalAlpha=1;return}catch(e){}}
+function drawIm(c,W,H){if(c.bv&&window.__refBv){try{if(window.__refBv(x,c,ip,W,H)){/* vídeo real também leva a legenda */if(c.mgc&&window.__mgCap)try{window.__mgCap(x,c,ip,Math.max(.1,len(c)),W,H)}catch(e){}return}}catch(e){}}if(c.mg&&!c.mgc&&window.__mgDraw){x.filter='none';x.globalAlpha=1;try{window.__mgDraw(x,c,ip,Math.max(.1,len(c)),W,H);x.globalAlpha=1;return}catch(e){}}
 if(c.ans&&window.__anGet){const A=window.__anGet(c,W,H);if(A){x.filter=filt(c);x.globalAlpha=playing&&!c.pro?Math.min(1,.15+ip/.2):1;try{window.__anDraw(x,A,c,ip,Math.max(.1,len(c)),W,H,A.loc?null:rim(c.im),fit)}catch(e){}x.globalAlpha=1;x.filter='none';return}}
 const im=rim(c.im),iw=im.width,ih=im.height;if(!iw||!ih)return;
 const L=Math.max(.1,len(c)),p=Math.min(1,ip/L),e=p*p*(3-2*p),r=Math[fit=='cover'?'max':'min'](W/iw,H/ih),mz=c.mz==null?.16:c.mz,m=c.mo||'zi';let z=1,dx=0;
@@ -6985,7 +6985,7 @@ function qNat(chunk,tema){chunk=semOrd(chunk);const tag=String(window.__proTag||
  if(out.length<2&&tema){const t=String(tema).toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(w=>w.length>3&&!NSTOP.test(NN(w))&&!out.includes(w));if(t[0])out.push(t[0])}
  if(out.length)return out.join(' ');const b=busca(chunk,tema);return b?b.q:null}
 window.__natBusca=natBusca;window.__natOn=NAT;window.__natQ=qNat;
-async function redeOk(){if(PRO.fotos()&&NAT())return true;if(NET!=null)return NET;if(!PRO.fotos()){return false}try{const r=await tFetch('https://api.openverse.org/v1/rate_limit/',4000).catch(()=>null)||await tFetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&meta=siteinfo',4000);NET=!!r}catch(e){NET=false}return NET}
+async function redeOk(){if(PRO.fotos()&&(NAT()||lsG('ev-pexels','')||lsG('ev-pixabay','')))return true;if(NET!=null)return NET;if(!PRO.fotos()){return false}try{const r=await tFetch('https://api.openverse.org/v1/rate_limit/',4000).catch(()=>null)||await tFetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&meta=siteinfo',4000);NET=!!r}catch(e){NET=false}return NET}
 /* foto encaixada no formato do vídeo: a própria foto no centro e uma cópia desfocada preenchendo o fundo (como nos Shorts profissionais) */
 function enquadra(img,W,H){const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,k=document.createElement('canvas');k.width=W;k.height=H;const g=k.getContext('2d');
  const ar=iw/ih,ta=W/H;if(Math.abs(ar-ta)/ta<.22){const s=Math.max(W/iw,H/ih);g.drawImage(img,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s);return k}
@@ -6996,8 +6996,14 @@ async function fotoPara(chunk,tema,W,H,usadas){if(window.__refVid&&window.__refV
  if(NAT()){/* só pesquisa quando a fala tem um assunto concreto (nome próprio ou objeto); frase sem assunto fica com a ilustração, para não entrar foto aleatória */
   const b0=busca(semOrd(chunk),tema);let nome=null;try{const k=window.__pKw?window.__pKw(chunk):null;if(k&&!/\d/.test(k))nome=k}catch(e){}
   const FRACO=/^(camera|food|research|chart|people|man|woman|men|women|money|screen|light|time|night|bed)$/;/* traduções fracas: trazem foto fora do assunto */
+  const pkA=window.__refVid&&window.__refVid.ok()&&(lsG('ev-pexels','')||lsG('ev-pixabay',''));if(pkA&&!(nome||(b0&&!b0.tema&&!FRACO.test(b0.q)))){const pt=qNat(chunk,tema);if(pt){try{const rv=await window.__refVid.busca(pt,W,H,usadas);if(rv){rv.q=pt;return rv}}catch(e){}}}
   if(nome||(b0&&!b0.tema&&!FRACO.test(b0.q))){const pt=qNat(chunk,tema),en=b0&&!b0.nome&&!FRACO.test(b0.q)?b0.q:'';const q=pt+(en?'||'+en:'');if(window.__refVid&&window.__refVid.ok()){try{const rv=await window.__refVid.busca(q,W,H,usadas);if(rv){rv.q=pt;return rv}}catch(e){}}const L=await natBusca(q,3,H>W);for(const x of L){if(!x||!x.d||usadas.has(x.u))continue;try{const img=await carrega(x.d);usadas.add(x.u);return{im:enquadra(img,W,H),cred:x.cred||'imagem da internet',q:pt,nat:1}}catch(e){}}}
   return null}
+ if(window.__refVid&&window.__refVid.ok()){const b0=busca(semOrd(chunk),tema);let nome=null;try{const k=window.__pKw?window.__pKw(chunk):null;if(k&&!/\d/.test(k))nome=k}catch(e){}
+  const FRACO=/^(camera|food|research|chart|people|man|woman|men|women|money|screen|light|time|night|bed)$/;
+  /* Pexels e Pixabay entendem português: com a chave, toda fala com uma palavra de assunto já procura vídeo */
+  const pkey=lsG('ev-pexels','')||lsG('ev-pixabay','');
+  if(nome||(b0&&!b0.tema&&!FRACO.test(b0.q))||(pkey&&qNat(chunk,tema))){const pt=qNat(chunk,tema)||'',en=b0&&!FRACO.test(b0.q)?b0.q:'';if(pt||en)try{const rv=await window.__refVid.busca(pt+(en?'||'+en:''),W,H,usadas);if(rv){rv.q=pt;return rv}}catch(e){}}}
  const b=busca(chunk,tema);if(!b)return null;
  const L=await lista(b.q);for(const x of L){if(usadas.has(x.u))continue;try{const img=await carrega(x.u);usadas.add(x.u);return{im:enquadra(img,W,H),cred:x.cred,q:b.q}}catch(e){}}return null}
 /* ---------- banco de mídia: as fotos do próprio usuário, encaixadas pela palavra do nome do arquivo ou pelas etiquetas do Claude ---------- */
@@ -7785,10 +7791,26 @@ window.__refBv=bvDraw;
 const NATV=()=>!!(window.EVAndroid&&typeof window.EVAndroid.buscarVideos=='function');const VR=new Map();let vSeq=0,vCont=0;
 window.__evVidR=(id,js)=>{const f=VR.get(id);if(!f)return;VR.delete(id);let r=[];try{r=typeof js=='string'?JSON.parse(js):js}catch(e){}f(Array.isArray(r)?r:[])};
 function natVideos(q,vert){return new Promise(ok=>{if(!NATV())return ok([]);const id='v'+(++vSeq);VR.set(id,ok);setTimeout(()=>{if(VR.has(id)){VR.delete(id);ok([])}},70000);try{window.EVAndroid.buscarVideos(id,q,2,!!vert,lsG('ev-pexels',''))}catch(e){VR.delete(id);ok([])}})}
+/* vídeos reais pelo navegador (site, app instalado, PC): Pexels e Pixabay com chave grátis e Wikimedia Commons sem chave. Os três liberam o uso no vídeo exportado. */
+const wF=(u,o,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||12000);return fetch(u,{...(o||{}),signal:c.signal,mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'}).finally(()=>clearTimeout(t))};
+const WEBV=()=>!/(claude|anthropic|claudeusercontent)/i.test(location.hostname);
+const WVC=new Map();let wvWm=0;
+async function webVideos(qpt,qen,vert){const key=qpt+'|'+qen+'|'+(vert?1:0);if(WVC.has(key))return WVC.get(key);
+ const pr=(async()=>{const out=[],ori=vert?'portrait':'landscape',alvo=vert?1280:1280;const px=String(lsG('ev-pexels','')||'').trim(),pb=String(lsG('ev-pixabay','')||'').trim();
+  if(px)for(const[q,loc]of[[qpt,'pt-BR'],[qen,'en-US']]){if(!q||out.length>=4)continue;try{const j=await(await wF('https://api.pexels.com/videos/search?per_page=8&orientation='+ori+'&locale='+loc+'&query='+encodeURIComponent(q),{headers:{Authorization:px}})).json();
+   for(const v of j.videos||[]){const fs=(v.video_files||[]).filter(f=>/mp4/.test(f.file_type||'')&&f.width&&f.height).sort((a,b)=>Math.abs((vert?a.height:a.width)-alvo)-Math.abs((vert?b.height:b.width)-alvo));if(fs[0]&&v.duration>=3)out.push({u:fs[0].link,d:v.duration,cred:'Vídeo: '+((v.user&&v.user.name)||'Pexels')+' · Pexels'})}}catch(e){}}
+  if(pb&&out.length<4)for(const[q,lg]of[[qpt,'pt'],[qen,'en']]){if(!q||out.length>=4)continue;try{const j=await(await wF('https://pixabay.com/api/videos/?key='+encodeURIComponent(pb)+'&per_page=8&safesearch=true&lang='+lg+'&q='+encodeURIComponent(q))).json();
+   for(const h of j.hits||[]){const V=h.videos||{},f=(V.medium&&V.medium.url)?V.medium:(V.small&&V.small.url)?V.small:V.large;if(f&&f.url&&h.duration>=3)out.push({u:f.url,d:h.duration,cred:'Vídeo: '+(h.user||'Pixabay')+' · Pixabay'})}}catch(e){}}
+  if(out.length<2&&qen&&Date.now()>wvWm){try{const r=await wF('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch='+encodeURIComponent(qen+' filetype:video')+'&prop=videoinfo&viprop=url|size|derivatives');if(!r.ok)throw r.status;const j=await r.json();
+   for(const p of Object.values((j.query&&j.query.pages)||{})){const vi=(p.videoinfo||[])[0]||{};const dv=(vi.derivatives||[]).filter(d=>/webm|mp4/.test(d.type||'')&&(d.height||0)>=360&&(d.height||0)<=720).sort((a,b)=>(b.height||0)-(a.height||0));const u=(dv[0]&&dv[0].src)||'',du=+vi.duration||0;if(u&&du>=3&&du<=180)out.push({u,d:du,cred:'Vídeo: Wikimedia Commons'})}}catch(e){wvWm=Date.now()+120000}}
+  return out})();
+ WVC.set(key,pr);pr.then(a=>{if(!a.length)WVC.delete(key)});return pr}
+window.__webVideos=webVideos;
 async function abreVideo(u){const b=await(await fetch(u)).blob();const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.loop=true;v.src=URL.createObjectURL(b);
  await new Promise(ok=>{v.onloadeddata=ok;v.onerror=ok;setTimeout(ok,15000)});if(!v.videoWidth)throw'video';return v}
 function poster(v,W,H){const k=document.createElement('canvas');k.width=W;k.height=H;const g=k.getContext('2d'),iw=v.videoWidth,ih=v.videoHeight,s=Math.max(W/iw,H/ih);g.drawImage(v,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s);return k}
-window.__refVid={ok:()=>REF.bv()&&NATV(),busca:async(q,W,H,usadas)=>{vCont++;if(vCont%2==0)return null;const L=await natVideos(q,H>W);
+window.__refVid={ok:()=>REF.bv()&&(NATV()||WEBV()),busca:async(q,W,H,usadas)=>{vCont++;/* no app Android, vídeo em 1 de cada 2 cortes (a busca nativa é lenta); no navegador, vídeo em todo corte que tiver um */if(NATV()&&vCont%2==0)return null;
+ const[qp,qe]=String(q||'').split('||');const L=NATV()?await natVideos(q,H>W):await webVideos((qp||'').trim(),(qe||'').trim(),H>W);
  for(const r of L){if(!r||!r.u||usadas.has(r.u))continue;try{const v=await abreVideo(r.u);usadas.add(r.u);return{im:poster(v,W,H),v,cred:r.cred||'vídeo da internet',nat:1}}catch(e){}}return null}};
 
 /* ---------- meus vídeos de fundo (B-roll do usuário): guardados no aparelho (IndexedDB) e, dentro do Claude, também nos arquivos do artefato; encaixados pelo nome do arquivo ---------- */
@@ -7993,16 +8015,17 @@ function chave(id,k,txt,def){const l=mk('label',{className:'sw'}),i=mk('input',{
 function caixa(){const d=mk('div',{className:'pro-box',id:'ref-box'});d.append(mk('h4',{textContent:'🔥 Estilo viral profissional'}),
  chave('ref-on','ev-ref','🎭 Personagens ilustrados (história com cenário, emoção e gestos) nos trechos sem foto, legenda viral branca com contorno, gancho no início e “Seguir” animado no final','1'),
  chave('ref-med','ev-med','📊 Medidor na tela quando a fala cita hormônio ou nível (CORTISOL, DOPAMINA, FOCO…) subindo ou caindo','1'),
- chave('ref-bv','ev-bv','🎞️ Vídeos reais de fundo (B-roll) da internet nos trechos com assunto concreto — no app Android','1'));
+ chave('ref-bv','ev-bv','🎞️ Vídeos reais (B-roll) da internet nos trechos com assunto concreto: no site, no PC e no app. Pexels e Pixabay com chave grátis; Wikimedia sem chave','1'));
  const ms=mk('select',{id:'ref-masc'});[['auto','🎭 Protagonista: automático (Nino nos vídeos “E se…”, Zé nos demais)'],['redondo','🎭 Protagonista: Beto (cabeça redonda, moletom verde)'],['nino','🎭 Protagonista: Nino (mascote laranja de óculos e boné)'],['ze','🎭 Protagonista: Zé (gorro e moletom)']].forEach(([v,t])=>ms.append(mk('option',{value:v,textContent:t})));ms.value=lsG('ev-masc','auto');ms.style.cssText='width:100%;box-sizing:border-box;margin:6px 0 0';ms.onchange=()=>{lsS('ev-masc',ms.value);try{draw()}catch(e){}};d.append(ms);
  const pk=mk('input',{type:'password',placeholder:'Chave grátis da Pexels (opcional, melhora os vídeos)',value:lsG('ev-pexels','')});pk.style.cssText='width:100%;box-sizing:border-box;margin:6px 0';pk.onchange=()=>lsS('ev-pexels',pk.value.trim());
+ const pxb=mk('input',{type:'password',placeholder:'Chave grátis da Pixabay (opcional, mais vídeos reais)',value:lsG('ev-pixabay','')});pxb.style.cssText='width:100%;box-sizing:border-box;margin:0 0 6px';pxb.onchange=()=>lsS('ev-pixabay',pxb.value.trim());
  const cn=mk('input',{type:'text',placeholder:'Nome do canal para o “Seguir” (ex.: @meucanal)',value:lsG('ev-canal','')});cn.style.cssText='width:100%;box-sizing:border-box;margin:0 0 6px';cn.onchange=()=>lsS('ev-canal',cn.value.trim());
  const fi=mk('input',{type:'file',accept:'video/*'});fi.style.display='none';const st=mk('p',{className:'es-m'});
  const bt=mk('button',{textContent:'🎙️ Vídeo com apresentador (tela dividida): escolher o vídeo em que eu falo'});bt.style.cssText='width:100%;margin-top:4px';bt.onclick=()=>fi.click();
  fi.onchange=async()=>{const f=fi.files&&fi.files[0];fi.value='';if(!f)return;bt.disabled=true;try{st.textContent=await apresentador(f,m=>st.textContent=m)}catch(e){st.textContent=String(e&&e.message||e)}bt.disabled=false};
  const fb=mk('input',{type:'file',accept:'video/*',multiple:true});fb.style.display='none';const bb=mk('button',{textContent:'🎞️ Meus vídeos de fundo (B-roll): adicionar'});bb.style.cssText='width:100%;margin-top:4px';bb.onclick=()=>fb.click();
  fb.onchange=async()=>{const fs=[...(fb.files||[])];fb.value='';if(!fs.length)return;bb.disabled=true;try{const n=await brAdd(fs,m=>st.textContent=m);st.textContent=n+' vídeo(s) guardado(s). Dê nomes que dizem o assunto (ex.: “academia treino.mp4”, “cidade noite.mp4”): a IA encaixa cada vídeo no trecho que fala disso.'}catch(e){st.textContent='Não consegui guardar os vídeos.'}bb.disabled=false};
- d.append(pk,cn,bt,fi,bb,fb,st);
+ d.append(pk,pxb,cn,bt,fi,bb,fb,st);
  /* ilustração por IA */
  const h2=mk('h4',{textContent:'🖼️ Ilustrações geradas por IA'});h2.style.marginTop='12px';
  const es=mk('select');[['meme','Quadrinho de meme (como os vídeos virais)'],['real','Foto realista de cinema'],['3d','Animação 3D'],['dark','Documentário sombrio']].forEach(([v,t])=>es.append(mk('option',{value:v,textContent:t})));es.value=IA.est();es.onchange=()=>lsS('ev-iaest',es.value);es.style.cssText='width:100%;margin:4px 0';
