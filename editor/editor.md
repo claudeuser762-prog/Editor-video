@@ -739,6 +739,69 @@ Todo vídeo que eu (Claude) faço passa por uma conferência antes de ser entreg
 
 Quando algo falha, corrijo o editor e refaço o vídeo em vez de entregar assim.
 
+### Padrão dos melhores narradores e dubladores (vale para o editor, a Agência e o Claude)
+
+Referências usadas: guias de narração de documentário (Typecast, Fiveable, Berkeley Journalism), guias oficiais de direção de voz da ElevenLabs (v3), da OpenAI e do Google Gemini, e estudos de dublagem brasileira (UnB, UFU, UFPel).
+
+**1. O texto é escrito para o ouvido**
+- Uma ideia por frase, até cerca de 20 palavras, em ordem direta.
+- Nada de parênteses, barras ou siglas sem explicação. Números redondos, fáceis de dizer.
+- Falar com uma pessoa só: "você", "a gente".
+- Conectores falados ("só que", "e foi aí que", "agora pensa") no lugar de "entretanto" ou "ademais".
+- Reticências só onde a voz deve segurar o suspense.
+- O roteiro da IA já sai assim, e o editor ainda converte números, unidades, dinheiro e siglas para a forma falada.
+
+**2. Cada gênero tem um narrador (direção de voz)**
+
+| Direção | Como soa | Ritmo |
+|---|---|---|
+| Documentário | Grave, calorosa, autoridade tranquila, final de frase descendente | ~145 palavras/min |
+| Mistério e suspense | Baixa, íntima, perto do microfone, pausas tensas, sem voz de terror | ~135 |
+| Contador de histórias | Calorosa, conversa com uma pessoa, melodia variada | ~150 |
+| Curiosidades | Energia e sorriso, destaca números, sem tom de propaganda | ~170 |
+| Notícia | Clara, firme, sem opinião na voz | ~165 |
+| Calmo e reflexivo | Serena, acolhedora, pausas longas | ~130 |
+| Motivacional | Começa contida e cresce nas viradas | ~155 |
+| Infantil | Alegre, bem articulada, com carinho | ~135 |
+| Tutorial | Clara, simpática, pausa entre passos | ~155 |
+
+- A direção é escolhida pelo estilo do vídeo (ou à mão, em Extras → Voz humana → "Direção da voz").
+- Gemini, OpenAI e ElevenLabs recebem a direção por escrito. Na ElevenLabs, ela também muda a estabilidade e o estilo da voz. Na voz do Google do aparelho, muda o tom.
+
+**3. A narração tem arco, como num filme**
+- **Gancho (3 primeiras falas):** voz presente e intrigante, sem pressa e sem gritar.
+- **Meio:** conduz com naturalidade, variando a melodia para nunca ficar monótono.
+- **Clímax (60 a 78% do vídeo):** mais intensidade e foco, pausa antes da revelação.
+- **Final:** desacelera (3% mais lento nos últimos 8% do vídeo), voz mais baixa e calorosa.
+- **Chamada para comentar:** próxima e simpática, nunca de propaganda.
+
+**4. Cada frase tem emoção, ênfase e pausa própria**
+- Pergunta sobe no fim. Revelação começa com micro pausa e voz mais baixa. Frase de peso fica mais lenta.
+- A palavra principal de cada frase recebe um leve destaque, como o narrador faz com volume, tom e espaço em volta da palavra.
+- Pausas não são mecânicas: mais longas antes de revelações e na troca de cena, curtas nas vírgulas, com pequena variação natural.
+- Respiração discreta antes de frases longas depois de uma pausa.
+- A frase anterior é enviada junto, para a entonação continuar de uma frase para a outra.
+
+**5. Voz tratada como em estúdio**
+- Corte de graves embolados, presença na região da fala, controle do "s", compressão de locutor, sala curta e discreta, volume padronizado. A música abaixa sozinha quando a voz fala.
+
+**6. Dublagem (isocronia)**
+- Na tradução, cada fala precisa caber no mesmo tempo da original: número de sílabas parecido (no máximo 10% a mais), adaptando a frase em vez de traduzir palavra por palavra, mantendo emoção, perguntas e pausas.
+- Em trechos de vídeo, se a fala dublada passar do tempo da cena, ela é refeita até 22% mais rápida, em vez de ser cortada.
+- Sincronia labial exata entre português e inglês raramente é possível: o que importa é caber no tempo, no tom e na emoção da cena.
+
+**7. Vozes**
+- **Google Gemini (voz dirigida):** a mais fácil de dirigir. Usa a chave do Gemini e escolhe a voz pelo estilo (Charon no documentário, Algenib no mistério, Puck nas curiosidades…).
+- **ElevenLabs:** a v3, mais expressiva, com marcações de interpretação ([curious] em perguntas, [whispers] em revelações curtas de mistério, [excited] em curiosidades). Se a conta não tiver a v3, volta sozinha para a v2.
+- **OpenAI:** a OpenAI desliga esta voz em 6/1/2027. Com a chave do Gemini, a narração passa para ele sozinha, com a mesma direção.
+- **Voz do Google do aparelho (app Android):** grátis, com o tom ajustado pela direção.
+
+**8. Revisão antes de exportar**
+- Mede as palavras por minuto e compara com o ritmo ideal do gênero (aviso acima de +18% ou abaixo de −22%).
+- Avisa quando a voz é offline (sintética) e quando a voz escolhida vai deixar de existir.
+
+**Como o Claude narra (também sem o editor):** escreve o roteiro para o ouvido; escolhe a direção do gênero; marca o arco (gancho, meio, clímax, final); define em cada frase a emoção, a palavra de ênfase e a pausa; confere o ritmo em palavras por minuto; e, ao dublar, faz cada fala caber no tempo da original.
+
 ### Padrão dos melhores editores (vale para o editor, a Agência e o Claude)
 
 Regras tiradas de guias de edição para retenção e documentário, usadas em todo vídeo:
