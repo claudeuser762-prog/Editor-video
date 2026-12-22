@@ -739,6 +739,36 @@ Todo vídeo que eu (Claude) faço passa por uma conferência antes de ser entreg
 
 Quando algo falha, corrijo o editor e refaço o vídeo em vez de entregar assim.
 
+### Canais dark (vídeos sem rosto)
+
+- **Estilos prontos para canais dark:**
+  - 🕵️ Mistério e casos reais
+  - 🎞️ Documentário
+  - 🏚️ Lugares abandonados
+  - 🏛️ Mitologia e lendas
+  - 📜 Biografia e história
+  - 🚀 Espaço e universo
+  - 🦁 Animais e natureza
+  - 🕰️ Linha do tempo
+  - 🏆 Top 5
+  - 🤯 Curiosidades
+  - 👻 Terror
+  - 💰 Finanças
+  - 🙏 Reflexão e fé
+  - 🔥 Motivacional
+- **Cada corte com imagem da própria fala:** primeiro, o editor procura uma foto real. A ordem é:
+  1. o seu banco de mídia;
+  2. o Openverse;
+  3. a Wikimedia Commons;
+  4. o navegador do app Android;
+  5. os conectores Unsplash e Parallel Search dentro do Claude.
+- **Sem foto real:** nos estilos de fotos, fora do Claude, a IA de imagem gera a cena daquela frase, em vez de deixar um cartão de texto. Ela usa a Pollinations (grátis) ou a sua OpenAI ou Gemini.
+  - O pedido leva o começo da história (lugar e época), a frase anterior e a frase do corte. Assim, “Ela estava rasgada.” vira a barraca rasgada na neve.
+  - O visual muda com o estilo: escuro e frio em mistério e terror, pintura histórica em mitologia e biografia, arte espacial em espaço, foto realista nos demais.
+- **Uma imagem por frase:** os cortes da mesma frase usam enquadramentos diferentes da mesma imagem, com aproximação, troca de enquadramento e “punch” no corte. No grátis da Pollinations (1 imagem a cada 45 s), isso deixa a produção 3 a 4 vezes mais rápida. Com a chave da Pollinations, não há espera.
+- **Formato certo:** a IA desenha a imagem no formato do vídeo, horizontal 16:9 ou vertical 9:16. Antes, ela sempre desenhava na vertical.
+- **Wikimedia:** o editor e o app pedem as fotos nos tamanhos que a Wikimedia aceita (960 e 1280 px). Antes, ele pedia 900 e 1200 px, e a Wikimedia recusava com o erro 429.
+
 ### Sem limites artificiais
 
 - **A duração do estilo vale sempre:** com a duração em “automático”, o ⚡ 1 clique usa a do estilo ativo (8 min no Padrão do canal) e o formato dele (16:9), em vez de 60 s na vertical. Vale também no modo sem créditos.

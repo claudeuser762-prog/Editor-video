@@ -6958,7 +6958,7 @@ let NET=null,FALHA=0;const FCACHE=new Map();
 const tFetch=(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||7000);return fetch(u,{signal:c.signal,mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'}).finally(()=>clearTimeout(t))};
 async function lista(q){if(FCACHE.has(q))return FCACHE.get(q);let r=[];
  try{const j=await(await tFetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&page_size=12&mature=false')).json();r=(j.results||[]).filter(x=>x.thumbnail&&(x.width||600)>=400).map(x=>({u:x.thumbnail,w:x.width,h:x.height,cred:(x.creator?x.creator+' · ':'')+(x.license?('CC '+String(x.license).toUpperCase()+' '+(x.license_version||'')).trim():'')+' · Openverse'}))}catch(e){}
- if(!r.length){try{const j=await(await tFetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=900&iiextmetadatafilter=LicenseShortName|Artist')).json();
+ if(!r.length){try{const j=await(await tFetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=960&iiextmetadatafilter=LicenseShortName|Artist')).json();
   r=Object.values((j.query&&j.query.pages)||{}).map(p=>{const ii=(p.imageinfo||[])[0]||{},em=ii.extmetadata||{};return{u:ii.thumburl,w:ii.thumbwidth,h:ii.thumbheight,cred:String((em.Artist&&em.Artist.value)||'').replace(/<[^>]*>/g,'').trim().slice(0,60)+' · '+((em.LicenseShortName&&em.LicenseShortName.value)||'')+' · Wikimedia Commons'}}).filter(x=>x.u&&(x.w||0)>=400)}catch(e){}}
  FCACHE.set(q,r);if(r.length)FALHA=0;else if(++FALHA>=4)NET=false;return r}
 const carrega=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';const t=setTimeout(()=>no('tempo'),9000);i.onload=()=>{clearTimeout(t);ok(i)};i.onerror=()=>{clearTimeout(t);no('erro')};i.src=u});
@@ -7821,7 +7821,18 @@ const POSE_EN={baixo:'standing',celular:'staring at a glowing smartphone, screen
 const CENA_EN={quarto:'small messy bedroom at night, moonlight through the window, posters on the wall',rua:'old city street, worn building facade with exposed bricks',academia:'gritty gym with weights and barbells',escritorio:'office with a desk and a computer monitor',cozinha:'small home kitchen',cidade:'city street at night with neon lights and buildings'};
 function iaPrompt(c){const p=plano(c),dr=(c.mg||{}).dir||{};const est=ESTILO[IA.est()]||ESTILO.meme;let en='';try{const b=window.__proBusca&&window.__proBusca(String(c.nar||''),'');if(b&&b.q)en=b.q}catch(e){}
  const quem=p.quem.map(P=>PERS[P.q]+', '+(EMO_EN[P.emo]||'')+', '+(P.cama?'sitting in bed under a striped blanket':POSE_EN[P.pose]||'')).join('; and ');
- return(est+'. '+(dr.img?dr.img+'. ':'')+(IA.est()=='meme'||IA.est()=='3d'?'Scene: '+quem+'. ':'')+'Setting: '+(CENA_EN[p.cena]||'')+(p.noite?', night':'')+'. '+(en?'Theme: '+en+'. ':'')+'Vertical 9:16 composition, subject centered, no text, no letters, no captions, no watermark.').replace(/\s+/g,' ').slice(0,900)}
+ return(est+'. '+(dr.img?dr.img+'. ':'')+(IA.est()=='meme'||IA.est()=='3d'?'Scene: '+quem+'. ':'')+'Setting: '+(CENA_EN[p.cena]||'')+(p.noite?', night':'')+'. '+(en?'Theme: '+en+'. ':'')+(aspect[0]>aspect[1]?'Wide 16:9 cinematic composition':'Vertical 9:16 composition')+', subject centered, no text, no letters, no captions, no watermark.').replace(/\s+/g,' ').slice(0,900)}
+/* estilos de fotos (canais dark, documentário, mistério…): quando não acha foto real, a IA desenha a cena da própria fala */
+function estFoto(){try{const e=window.__estV&&window.__estV();return !!(e&&e.fotos)}catch(x){return false}}
+function estLookEn(){let e={};try{e=(window.__estV&&window.__estV())||{}}catch(x){}const l=String(e.look||'')+' '+String(e.id||'');
+ if(/terror|aband|misterio|mist|crime|nevoa/.test(l))return ESTILO.dark+', eerie atmosphere, cold desaturated colors';if(/espaco/.test(l))return 'epic cinematic space art, nebulas and stars, photorealistic, dramatic lighting';
+ if(/mito|lenda|bio|tempo|hist/.test(l))return 'cinematic historical documentary still, painterly realism, dramatic lighting, film grain';return ESTILO.real}
+function iaPromptFoto(c){let en='';try{const b=window.__proBusca&&window.__proBusca(String(c.nar||''),'');if(b&&b.q)en=b.q}catch(e){}
+ const i=clips.indexOf(c),fr=q=>clips.filter(z=>z.fg&&z.fg===q.fg).map(z=>String(z.nar||'')).join(' ')||String(q.nar||''),ctx=fr(c).slice(0,260),tag=String(window.__proTag||'');
+ /* contexto: o começo da história (lugar e época) e a frase anterior, para "Ela estava rasgada." virar a barraca rasgada na neve */
+ const tudo=clips.filter(z=>!z.cta).map(z=>String(z.nar||'')).join(' '),ini=tudo.slice(0,240);let ant='';for(let k=i-1;k>=0;k--){if(clips[k].fg!==c.fg&&String(clips[k].nar||'').trim()){ant=fr(clips[k]).slice(-200);break}}
+ return(estLookEn()+'. Story setting (Portuguese): "'+ini+'".'+(ant&&!ini.includes(ant)?' Previous line: "'+ant+'".':'')+' THIS SHOT must show (Portuguese narration): "'+ctx+'".'+(en?' Main subject: '+en+'.':'')+(tag?' Video topic: '+tag+'.':'')+' Realistic, believable, no people looking at the camera. '+(aspect[0]>aspect[1]?'Wide 16:9 cinematic composition':'Vertical 9:16 composition')+', no text, no letters, no captions, no watermark.').replace(/\s+/g,' ').slice(0,1400)}
+function iaPendFoto(){if(!estFoto())return[];return clips.filter(c=>c.pro&&c.mg&&!c.cta&&!c.photo&&!c.mgc&&!c.mg.ia&&!c.mg.iaX&&String(c.nar||'').trim())}
 function iaProv(){let c={};try{c=JSON.parse(localStorage.getItem('ia-prov')||'{}')}catch(e){}if(c.p==='openai'&&c.key)return{t:'openai',key:c.key,url:(c.url||'https://api.openai.com/v1').replace(/\/+$/,'')};if(c.p==='gemini'&&c.key)return{t:'gemini',key:c.key};return{t:'poll',key:lsG('ev-pollkey','')}}
 const IAR=new Map();let iaSeq=0,iaUlt=0;window.__evIaR=(id,d)=>{const f=IAR.get(id);if(f){IAR.delete(id);f(d)}};
 const carregaIm=src=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=src});
@@ -7835,13 +7846,15 @@ async function iaGera(prompt,W,H,seed){const pv=iaProv();let src='';
  const im=await carregaIm(src);const en=window.__proEnquadra;return en?en(im,W,H):(()=>{const k=document.createElement('canvas');k.width=W;k.height=H;const g=k.getContext('2d'),sc=Math.max(W/im.width,H/im.height);g.drawImage(im,(W-im.width*sc)/2,(H-im.height*sc)/2,im.width*sc,im.height*sc);return k})()}
 let IARUN=false,iaFalhas=0,iaPausa=0;const iaEst={feitas:0,erro:''};
 function iaPend(){return clips.filter(c=>c.pro&&c.mg&&!c.mgc&&!c.mg.ia&&!c.mg.iaX&&usaCena(c)&&String(c.nar||'').trim())}
-async function iaFila(){if(IARUN||!REF.on()||!IA.on()||!NOCLAUDE()||Date.now()<iaPausa)return;if(typeof exporting!='undefined'&&exporting)return;try{if(typeof CR!='undefined'&&CR.run&&!clips.some(c=>c.cta))return}catch(e){}
- const c=iaPend()[0];if(!c)return;IARUN=true;const[W,H]=aspect;
+async function iaFila(){if(IARUN||!(REF.on()||estFoto())||!IA.on()||!NOCLAUDE()||Date.now()<iaPausa)return;if(typeof exporting!='undefined'&&exporting)return;try{if(typeof CR!='undefined'&&CR.run&&!clips.some(c=>c.cta))return}catch(e){}
+ let c=iaPend()[0],fot=false;if(!c){c=iaPendFoto()[0];fot=!!c}if(!c)return;IARUN=true;const[W,H]=aspect;
  try{/* espera o diretor de cena (se houver Claude) para usar a descrição dele */if(!c.mg.dir&&!c.mg.dirT&&window.claude){await new Promise(r=>setTimeout(r,2500))}
-  const seed=hs(String(window.__proTag||'')+IA.est())%99999;const k=await iaGera(iaPrompt(c),W,H,seed);if(clips.includes(c)){c.im=k;c.th=thumb(k);c.mg.ia=1;iaEst.feitas++;iaFalhas=0;try{render();draw()}catch(e){}}}
+  const seed=hs(String(window.__proTag||'')+IA.est())%99999;
+  if(fot){const k=await iaGera(iaPromptFoto(c),W,H,(seed+hs(String(c.nar||'')))%99999);const irm=clips.filter(q=>q===c||(q.fg&&q.fg===c.fg&&iaPendFoto().includes(q)));for(const q of irm){if(!clips.includes(q))continue;q.im=k;q.th=thumb(k);q.photo=true;q.pf=1;q.mgc=1;q.mg.ia=1;q.cred='Imagem gerada por IA';q.tx=''}iaEst.feitas++;iaFalhas=0;try{render();draw()}catch(e){}}
+  else{const k=await iaGera(iaPrompt(c),W,H,seed);if(clips.includes(c)){c.im=k;c.th=thumb(k);c.mg.ia=1;iaEst.feitas++;iaFalhas=0;try{render();draw()}catch(e){}}}}
  catch(e){iaFalhas++;iaEst.erro=String(e);if(iaFalhas>=3){iaPausa=Date.now()+180000;iaFalhas=0;c.mg.iaX=1}}finally{IARUN=false}}
 setInterval(()=>{iaFila().catch(()=>{})},1500);
-window.__refIA={pend:()=>iaPend().length,est:iaEst,prompt:iaPrompt,gera:iaGera};
+window.__refIA={pend:()=>iaPend().length+iaPendFoto().length,promptFoto:iaPromptFoto,est:iaEst,prompt:iaPrompt,gera:iaGera};
 /* imagem da IA com câmera viva: aproximação lenta, troca de enquadramento a cada 2,4 s e "punch" no corte */
 function iaDraw(x,c,t,L,W,H){const im=c.im;if(!im||!im.width)return false;const tc=window.__estCorte?Math.max(1.2,Math.min(3.5,window.__estCorte)):2.4,ci=Math.floor(t/tc),tl=t-ci*tc,q=((c.mg.i||0)+ci)%3;
  const pin=tl<.16?1.05-.05*ease(tl/.16):1,z=pin*(q==1?1.28:q==2?1.12:1.04)*(1+.045*tl/tc),fy=q==1?.42:.5,fx=q==2?.46:.5;
