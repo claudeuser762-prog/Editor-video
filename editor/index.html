@@ -4419,20 +4419,20 @@ const VOZES=[
  {id:'k:am_michael',n:'Michael',g:'Masculina',l:'Inglês (EUA)',e:'k',lang:'en-us',f:'am_michael',mb:92},
  {id:'k:ef_dora',n:'Dora',g:'Feminina',l:'Espanhol',e:'k',lang:'es',f:'ef_dora',mb:92},
  {id:'k:em_alex',n:'Alex',g:'Masculina',l:'Espanhol',e:'k',lang:'es',f:'em_alex',mb:92}];
-VOZES.unshift({id:'x:android',n:'Google neural (do aparelho)',g:'Humana, sem custo — app Android',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'android',mb:0},
+VOZES.unshift({id:'x:auto',n:'Automática: a melhor voz humana disponível',g:'Escolhe sozinha: Google do aparelho, ElevenLabs, Gemini ou OpenAI (com as chaves que você já tiver); sem nenhuma, usa a offline do estilo',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'auto',mb:0},{id:'x:android',n:'Google neural (do aparelho)',g:'Humana, sem custo — app Android',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'android',mb:0},
  {id:'x:eleven',n:'ElevenLabs',g:'A mais humana — precisa da sua chave',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'eleven',mb:0},
  {id:'x:gemini',n:'Google Gemini (voz dirigida)',g:'Humana e dirigível — usa a sua chave do Gemini',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'gemini',mb:0},
  {id:'x:openai',n:'OpenAI natural',g:'Humana — usa a sua chave da OpenAI (a OpenAI desliga esta voz em 6/1/2027)',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'openai',mb:0});
-let cfg={v:'k:pf_dora',vel:.92,auto:true,leg:false,am:1,pers:true,vm:1};try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(VOZES.some(x=>x.id===s.v))cfg.v=s.v;if(+s.vel>=.6&&+s.vel<=1.6)cfg.vel=+s.vel;/* narração mais calma por padrão: quem estava na velocidade normal (1) passa para 0,92 uma única vez */if(!s.vm&&(s.vel==null||+s.vel===1))cfg.vel=.92;cfg.auto=s.am?!!s.auto:true;cfg.leg=!!s.leg;if(typeof s.pers=='boolean')cfg.pers=s.pers;cfg.est=s.est!==false;cfg.amb=s.amb!==false;cfg.ent=s.ent!==false;cfg.sfx=s.sfx!==false}catch(e){}
+let cfg={v:'x:auto',vel:.92,auto:true,leg:false,am:1,pers:true,vm:1};try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(VOZES.some(x=>x.id===s.v))cfg.v=s.v;if(VOZES.some(x=>x.id===s.vOff))cfg.vOff=s.vOff;/* ativação automática da voz humana (uma vez): quem estava numa voz offline passa para a automática; a offline fica de reserva */if(!s.va){if(!s.v||/^(k|p):/.test(s.v)){if(s.v)cfg.vOff=s.v;cfg.v='x:auto'}cfg.va=1}else cfg.va=1;if(+s.vel>=.6&&+s.vel<=1.6)cfg.vel=+s.vel;/* narração mais calma por padrão: quem estava na velocidade normal (1) passa para 0,92 uma única vez */if(!s.vm&&(s.vel==null||+s.vel===1))cfg.vel=.92;cfg.auto=s.am?!!s.auto:true;cfg.leg=!!s.leg;if(typeof s.pers=='boolean')cfg.pers=s.pers;cfg.est=s.est!==false;cfg.amb=s.amb!==false;cfg.ent=s.ent!==false;cfg.sfx=s.sfx!==false}catch(e){}
 const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
-const voz=()=>VOZES.find(x=>x.id===cfg.v)||VOZES[0];
+const voz=()=>{const v=VOZES.find(x=>x.id===cfg.v)||VOZES[0];return v.x==='auto'?autoVoz():v};
 /* ---------- vozes humanas: voz neural do Google no aparelho (app Android), ElevenLabs e OpenAI (com a sua chave) ---------- */
 
 const xG=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
 const XC=new Map(),XR=new Map();let xSeq=0;
 window.__evVozR=(id,d)=>{const f=XR.get(id);if(f){XR.delete(id);f(d||'')}};
 function xOaKey(){try{const c=JSON.parse(localStorage.getItem('ia-prov')||'{}');if(c.p==='openai'&&c.key)return c.key}catch(e){}return xG('ev-oakey','')}
-function xPronto(V){if(V.x==='android')return!!(window.EVAndroid&&typeof window.EVAndroid.vozFalar=='function')||'A voz neural do Google só existe no app Android.';
+function xPronto(V){if(V.x==='auto'){const a=autoVoz();return a.e==='x'?true:'Nenhuma voz humana disponível ainda: a automática usa a voz offline '+a.n+'. Para soar humano, cole uma chave (ElevenLabs, Gemini ou OpenAI) ou use o app Android.'}if(V.x==='android')return!!(window.EVAndroid&&typeof window.EVAndroid.vozFalar=='function')||'A voz neural do Google só existe no app Android.';
 if(V.x==='gemini')return!!gemKey()||'Configure o Gemini em “IA própria” ou cole a chave do Gemini em Extras → Voz humana.';
  if(V.x==='eleven')return!!xG('ev-11key','')||'Cole a sua chave da ElevenLabs em Extras → Voz humana.';if(V.x==='openai')return!!xOaKey()||'Configure a OpenAI em “IA própria” ou cole a chave em Extras → Voz humana.';return'voz'}
 async function xDecod(ab){const t=new(window.AudioContext||window.webkitAudioContext)();try{const b=await t.decodeAudioData(ab);return{d:b.getChannelData(0).slice(),sr:b.sampleRate}}finally{try{t.close()}catch(e){}}}
@@ -4488,6 +4488,12 @@ const GEMX={};let v3off=false;
 function tag3(texto,EM,P,id){const n=NRM(texto),w=n.split(/\s+/).length;if(/\?\s*$/.test(texto))return'[curious] '+texto;
  if(id==='mist'&&REVELA.test(n)&&w<=9)return'[whispers] '+texto;if(/!\s*$/.test(texto)&&(id==='cur'||id==='inf'||id==='motiv'))return'[excited] '+texto;return texto}
 const OAFIM=Date.UTC(2027,0,6);
+/* ---------- ativação automática da voz humana ---------- */
+const AUTOC=['x:android','x:eleven','x:gemini','x:openai'],FALHOU=new Map();
+function vozOff(){const o=VOZES.find(x=>x.id===cfg.vOff&&x.e!=='x');if(o)return o;let d='hist';try{d=dirVozId()}catch(e){}return VOZES.find(x=>x.id===(/doc|mist|not/.test(d)?'k:pm_santa':'k:pf_dora'))||VOZES.find(x=>x.e==='k')}
+function autoVoz(){for(const id of AUTOC){const t=FALHOU.get(id);if(t&&Date.now()-t<10*60e3)continue;if(id==='x:openai'&&Date.now()>=OAFIM&&!gemKey())continue;const V=VOZES.find(x=>x.id===id);try{if(V&&xPronto(V)===true)return V}catch(e){}}return vozOff()}
+function proxVoz(V){FALHOU.set(V.id,Date.now());return autoVoz()}
+window.__vozReal=()=>{try{return voz().id}catch(e){return cfg.v}};window.__vozAuto=()=>cfg.v==='x:auto';
 async function falaX(V,texto,vel,sg){const EM=emoFrase(texto),CX=window.__vozCtx||{},PI=dirVozId(),P=DIRV[PI],arc=arcoVoz(CX,texto),kw=enfVoz(texto);const k=V.id+'|'+PI+'|'+(+vel).toFixed(2)+'|'+arc.slice(0,12)+'|'+texto;if(XC.has(k))return XC.get(k);
  /* a OpenAI desliga a voz em 6/1/2027: com a chave do Gemini, a narração passa para ele sem perder a direção */
  if(V.x==='openai'&&gemKey()&&(Date.now()>=OAFIM||!xOaKey()))V=VOZES.find(x=>x.x==='gemini')||V;
@@ -4502,7 +4508,7 @@ async function falaX(V,texto,vel,sg){const EM=emoFrase(texto),CX=window.__vozCtx
   if(!r.ok&&(r.status==404||r.status==410||r.status==400)&&gemKey()){a0=await gemTTS(texto,P,arc,EM,kw,CX,sg)}
   else{if(!r.ok)throw'A OpenAI recusou a voz ('+r.status+'): confira a chave.';ab=await r.arrayBuffer()}}
  const a=xApara(a0||await xDecod(ab));if(XC.size>300)XC.clear();XC.set(k,a);return a}
-window.__xFala=(id,t,vel)=>{const V=VOZES.find(x=>x.id===id);if(!V)throw'voz';return falaX(V,t,vel||cfg.vel)};window.__xPronto=id=>{const V=VOZES.find(x=>x.id===id);return V?xPronto(V):false};
+window.__xFala=(id,t,vel)=>{let V=VOZES.find(x=>x.id===id);if(V&&V.x==='auto'){V=autoVoz();if(V.e!=='x')throw'Nenhuma voz humana disponível: cole uma chave (ElevenLabs, Gemini ou OpenAI) ou use o app Android.'}if(!V)throw'voz';return falaX(V,t,vel||cfg.vel)};window.__xPronto=id=>{const V=VOZES.find(x=>x.id===id);return V?xPronto(V):false};
 /* no app Android, quem nunca escolheu voz começa com a voz neural do Google (mais humana que as vozes offline) */
 try{if(window.EVAndroid&&typeof window.EVAndroid.vozFalar=='function'&&!xG('ev-xmig','')){localStorage.setItem('ev-xmig','1');let s0={};try{s0=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}if(!s0.v||/^k:p[fm]_|^p:/.test(s0.v))cfg.v='x:android'}}catch(e){}
 /* ---------- carregamento: arquivos do próprio app, guardados no aparelho depois do 1º uso ---------- */
@@ -4689,25 +4695,28 @@ async function narrar(op){op=op||{};if(RUN)throw'A voz já está sendo gerada.';
  try{stop();audio();msg('Preparando…',0);await base(prog);
   const EL=elenco(V),VZ=clips.map(c=>vozCena(c,V,EL)),sr=24000,A=clips.map(()=>null);let feito=0;
   const ids=[...new Set(VZ.map(x=>x.V.id))].sort((a,b)=>(a[0]=='k'?0:1)-(b[0]=='k'?0:1));
-  const TROCA={};for(const id of ids){let Vx=VZ.find(x=>x.V.id==id).V;
+  const TROCA={},USD=new Set();for(const id of ids){let Vx=VZ.find(x=>x.V.id==id).V;
    /* a voz escolhida não carregou (arquivo grande no pacote de modelos, rede, memória): troca por outra voz do aparelho em vez de sair sem narração */
    try{await sessao(Vx,prog)}catch(e0){if(e0==='parado'||sg.aborted)throw e0;let ok=null;
-    const alts=VOZES.filter(x=>x.id!==Vx.id&&(x.e=='p'?Vx.lang=='pt-br':x.lang==Vx.lang)).sort((a,b)=>(a.e==Vx.e?1:0)-(b.e==Vx.e?1:0)||(a.g==Vx.g?-1:1));
+    const alts=VOZES.filter(x=>x.id!==Vx.id&&x.x!=='auto'&&(x.e=='p'?Vx.lang=='pt-br':x.lang==Vx.lang)).sort((a,b)=>(a.e==Vx.e?1:0)-(b.e==Vx.e?1:0)||(a.g==Vx.g?-1:1));
     if(!alts.some(x=>x.e=='p'))alts.push(...VOZES.filter(x=>x.e=='p'));
     for(const a of alts){if(Vx.e=='k'&&a.e=='k')continue;if(sg.aborted)throw'parado';msg('A voz '+Vx.n+' não carregou. Usando a voz '+a.n+'…',0);try{await sessao(a,prog);ok=a;break}catch(e1){}}
     if(!ok)throw e0;TROCA[id]=ok;Vx=ok}
+   /* se a voz humana falhar no meio (chave recusada, cota, rede), a narração segue com a próxima voz disponível em vez de parar */
+   const falaS=async(t,v,s2)=>{for(let n=0;;n++){try{const r=await fala(Vx,t,v,s2);USD.add(Vx.n);return r}catch(e){if(e==='parado'||sg.aborted||Vx.e!=='x'||n>4)throw e;const nx=proxVoz(Vx);if(!nx||nx.id===Vx.id)throw e;
+     msg('A voz '+Vx.n+' falhou ('+String(e&&e.message||e).slice(0,90)+'). Seguindo com '+nx.n+'…',0);if(nx.e!=='x')await sessao(nx,prog);TROCA[id]=nx;Vx=nx;if(nx.e=='k')v*=.92}}};
    for(let i=0;i<clips.length;i++){if(VZ[i].V.id!==id)continue;if(sg.aborted)throw'parado';feito++;msg(`Gerando a voz: cena ${feito} de ${clips.length}…`,feito/clips.length);
     if(!L[i]||A[i])continue;
     /* frase repartida em vários cortes: gera a frase inteira e divide o áudio nos silêncios entre as palavras */
     {const g=[i];const fg=clips[i].fg;if(fg&&clips[i].im)for(let k=i+1;k<clips.length&&clips[k].fg===fg&&clips[k].im&&L[k]&&VZ[k].V.id===id;k++)g.push(k);
      window.__vozCtx={ix:i,tot:clips.length,p:L.slice(0,g[0]).filter(Boolean).slice(-1)[0]||'',n:L.slice(g[g.length-1]+1).find(Boolean)||''};
-     if(g.length>1){const a=await fala(Vx,g.map(k=>L[k]).join(' '),cfg.vel*(VZ[i].vel||1)*(Vx.e=='k'?.92:1)*ritmoFrase(g.map(k=>L[k]).join(' '),i),sg);let d=aparaSil(reamostra(a.d,a.sr,sr),sr);if(VZ[i].radio)d=radioFx(d,sr);
+     if(g.length>1){const a=await falaS(g.map(k=>L[k]).join(' '),cfg.vel*(VZ[i].vel||1)*(Vx.e=='k'?.92:1)*ritmoFrase(g.map(k=>L[k]).join(' '),i),sg);let d=aparaSil(reamostra(a.d,a.sr,sr),sr);if(VZ[i].radio)d=radioFx(d,sr);
       const pd=fraseDivide(d,sr,g.map(k=>L[k]));g.forEach((k,q)=>{A[k]={d:pd[q],sr,meio:q<g.length-1,cont:q>0,pz:q<g.length-1?0:pausaApos(k,L)}});continue}}
-    window.__vozCtx={ix:i,tot:clips.length,p:L.slice(0,i).filter(Boolean).slice(-1)[0]||'',n:L.slice(i+1).find(Boolean)||''};const v0=cfg.vel*(VZ[i].vel||1)*(Vx.e=='k'?.92:1)*ritmoFrase(L[i],i);let a=await fala(Vx,L[i],v0,sg);let d=aparaSil(reamostra(a.d,a.sr,sr),sr);
+    window.__vozCtx={ix:i,tot:clips.length,p:L.slice(0,i).filter(Boolean).slice(-1)[0]||'',n:L.slice(i+1).find(Boolean)||''};const v0=cfg.vel*(VZ[i].vel||1)*(Vx.e=='k'?.92:1)*ritmoFrase(L[i],i);let a=await falaS(L[i],v0,sg);let d=aparaSil(reamostra(a.d,a.sr,sr),sr);
     /* dublagem (isocronia): em trecho de vídeo, a fala precisa caber no tempo da cena; se passar, é refeita um pouco mais rápida (até 22%) em vez de ser cortada */
-    if(!clips[i].im&&clips[i].pro!==1){const lim=len(clips[i])*.98,du=d.length/sr;if(du>lim&&lim>.5){const f=Math.min(1.22,du/lim*1.02);try{a=await fala(Vx,L[i],v0*f,sg);d=aparaSil(reamostra(a.d,a.sr,sr),sr)}catch(e){}}}if(VZ[i].radio)d=radioFx(d,sr);
+    if(!clips[i].im&&clips[i].pro!==1){const lim=len(clips[i])*.98,du=d.length/sr;if(du>lim&&lim>.5){const f=Math.min(1.22,du/lim*1.02);try{a=await falaS(L[i],v0*f,sg);d=aparaSil(reamostra(a.d,a.sr,sr),sr)}catch(e){}}}if(VZ[i].radio)d=radioFx(d,sr);
     const pz=VZ[i].pausa;if(pz>0){const z=new Float32Array(Math.round(pz*sr));if(VZ[i].radio)chiado(z,sr);const n=new Float32Array(z.length+d.length);n.set(z);n.set(d,z.length);d=n}A[i]={d,sr,pz:pausaApos(i,L)}}}
-  const nomes=[...new Set(VZ.filter((x,i)=>L[i]).map(x=>(TROCA[x.V.id]||x.V).n))];
+  const nomes=USD.size?[...USD]:[...new Set(VZ.filter((x,i)=>L[i]).map(x=>(TROCA[x.V.id]||x.V).n))];
   /* cenas de imagem crescem ou encolhem para caber a fala; vídeos mantêm a duração */
   clips.forEach((c,i)=>{const a=A[i];if(!a||!c.im)return;const d=a.meio?Math.max(.25,a.d.length/sr):Math.max(1.2,a.d.length/sr+(a.pz!=null?a.pz:.35));c.e=c.s+d*c.sp;c.b=len(c)});
   /* mede a voz de cada cena: volume a 30 quadros por segundo (boca) e trechos falados (legenda e animações no tempo exato) */
@@ -4793,7 +4802,7 @@ async function vozVigia(){if(!cfg.auto||RUN||WARM)return;if(typeof exporting!='u
  if(vsPend!==s){vsPend=s;return}vsPend=null;
  const tinha=!!vo;try{if(vo){vsNosso=true;voSet(null)}vsOff=null;await narrar({auto:1});vsNosso=false;if(vo){vo.sig=vSig();vsLast=vo}toast(tinha?'Narração atualizada com a fala nova. Toque em ▶ para conferir.':'Narração pronta: toque em ▶ para ouvir e conferir antes de exportar.')}catch(e){vsNosso=false;vsLast=vo;vsFalha=Date.now()}}
 setInterval(()=>{vozVigia().catch(()=>{})},2000);window.__vozVigia=vozVigia;
-window.__vozAtual=()=>cfg.v;window.__vozSet=o=>{if(!o||typeof o!='object')return;if(VOZES.some(x=>x.id===o.id))cfg.v=o.id;if(+o.vel>=.7&&+o.vel<=1.4)cfg.vel=+o.vel;if(typeof o.auto=='boolean')cfg.auto=o.auto;if(typeof o.pers=='boolean')cfg.pers=o.pers;salva();vel.value=cfg.vel;au.checked=cfg.auto;ui()};
+window.__vozAtual=()=>cfg.v;window.__vozSet=o=>{if(!o||typeof o!='object')return;if(VOZES.some(x=>x.id===o.id)){if(cfg.v==='x:auto'&&!o.usr&&!/^x:/.test(o.id))cfg.vOff=o.id;else cfg.v=o.id}if(+o.vel>=.7&&+o.vel<=1.4)cfg.vel=+o.vel;if(typeof o.auto=='boolean')cfg.auto=o.auto;if(typeof o.pers=='boolean')cfg.pers=o.pers;salva();vel.value=cfg.vel;au.checked=cfg.auto;ui()};
 if(window.__vozPend){window.__vozSet(window.__vozPend);window.__vozPend=null}
 setInterval(ui,1500);
 try{iaA('voz_ia','Narração com voz de IA que vai para o arquivo (gerada no aparelho). valor: nome da voz (Dora, Alex, Santa, Faber, Cadu, Heart, Michael; para espanhol diga "Dora espanhol" ou "Alex espanhol"). opcoes: velocidade (0.7 a 1.4), gerar (true gera a narração agora), automatico (true|false), legenda (true usa o texto da legenda quando a cena não tem fala).',async a=>{const o=a.opcoes&&typeof a.opcoes=='object'?a.opcoes:{},q=iaN(a.valor||'').trim();
@@ -7773,7 +7782,7 @@ function adereco2(x,P,W,H,t,quem){const u=Math.min(W,H)/720,lw=W>H;
 let ENV=null,ENVb=null;function vozAmp(T){try{if(typeof vo=='undefined'||!vo||!vo.buf)return 0;if(ENVb!==vo.buf){ENVb=vo.buf;const d=vo.buf.getChannelData(0),sr=vo.buf.sampleRate,hop=Math.round(sr/50),n=Math.floor(d.length/hop),e=new Float32Array(n);for(let i=0;i<n;i++){let a=0;for(let j=i*hop,f=j+hop;j<f;j+=4)a+=d[j]*d[j];e[i]=Math.sqrt(a/(hop/4))}const so=Array.from(e).filter(v=>v>.005).sort((a,b)=>a-b),ref=so.length?so[Math.floor(so.length*.92)]:1;for(let i=0;i<n;i++)e[i]=Math.min(1,e[i]/ref);ENV=e}const i=Math.floor(T*50);if(!ENV||i<0||i>=ENV.length)return 0;const v=(ENV[i]+(ENV[i+1]||0)+(ENV[Math.max(0,i-1)]||0))/3;return v<.12?0:Math.min(1,v)}catch(e){return 0}}
 /* conferência profissional antes de exportar: voz, silêncios e tela parada */
 window.__checaMais=()=>{const out=[];try{
- const va=window.__vozAtual&&window.__vozAtual(),temV=typeof vo!='undefined'&&vo&&vo.buf;
+ const va=window.__vozReal?window.__vozReal():window.__vozAtual&&window.__vozAtual(),temV=typeof vo!='undefined'&&vo&&vo.buf;
  if(temV&&va&&!/^x:/.test(va))out.push(['!','A narração usa uma voz offline, que soa sintética. Para soar como gente, escolha a voz do Google do aparelho, a ElevenLabs, o Gemini ou a OpenAI (aba 🎨 Estilos → Voz da narração) ou grave a sua voz.','🗣️ Escolher voz humana',()=>{const b=document.querySelector('#tabs button[data-t="est"]');if(b)b.click()}]);
  if(temV){vozAmp(0);if(ENV){let run=0,maxR=0,at=0;const n=ENV.length;let a=0,z=n-1;while(a<n&&ENV[a]<.03)a++;while(z>a&&ENV[z]<.03)z--;for(let i=a;i<z;i++){if(ENV[i]<.03){run++;if(run>maxR){maxR=run;at=i}}else run=0}const sec=maxR/50;if(sec>1.6)out.push(['!','Silêncio de '+sec.toFixed(1).replace('.',',')+' s no meio da narração (perto de '+Math.floor(at/50/60)+':'+String(Math.floor(at/50%60)).padStart(2,'0')+'). Pausas longas assim fazem a pessoa sair do vídeo.']);else out.push(['ok','Narração sem silêncios longos no meio.'])}}
  let par=0,maxP=0,ult='';for(const c of clips){if(!(c.mg&&!c.mgc&&!c.cta)){par=0;ult='';continue}const p=plano(c),k=p.cena+'|'+p.quem.map(q=>q.q).join(',')+'|'+(temPalco(c)?palco(c).props.join(','):'');if(k===ult)par+=len(c);else{par=len(c);ult=k}maxP=Math.max(maxP,par)}
@@ -8149,9 +8158,9 @@ function caixa(){const d=mk('div',{className:'pro-box',id:'ref-box'});d.append(m
  d.append(h2,chave('ref-ia','ev-ia','Cada cena sem foto vira uma ilustração feita por IA (no estilo escolhido, com os mesmos personagens). Usa a OpenAI ou o Gemini se estiverem em “IA própria”; senão, o Pollinations grátis','1'),es,pl,ist);
  /* voz humana */
  const h3=mk('h4',{textContent:'🗣️ Voz humana'});h3.style.marginTop='12px';const vs=mk('select');vs.style.cssText='width:100%;margin:4px 0';
- [['x:android','Google neural do aparelho (grátis, app Android)'],['x:eleven','ElevenLabs (a mais humana, com a sua chave)'],['x:gemini','Google Gemini: voz dirigida como um dublador (com a sua chave)'],['x:openai','OpenAI natural (com a sua chave; a OpenAI desliga em 6/1/2027)'],['k:pf_dora','Dora (offline, mais robótica)'],['p:faber','Faber (offline, mais robótica)']].forEach(([v,t])=>vs.append(mk('option',{value:v,textContent:t})));
+ [['x:auto','⚡ Automática: a melhor voz humana disponível (recomendada)'],['x:android','Google neural do aparelho (grátis, app Android)'],['x:eleven','ElevenLabs (a mais humana, com a sua chave)'],['x:gemini','Google Gemini: voz dirigida como um dublador (com a sua chave)'],['x:openai','OpenAI natural (com a sua chave; a OpenAI desliga em 6/1/2027)'],['k:pf_dora','Dora (offline, mais robótica)'],['p:faber','Faber (offline, mais robótica)']].forEach(([v,t])=>vs.append(mk('option',{value:v,textContent:t})));
  try{const c0=JSON.parse(localStorage.getItem('ev-vozia')||'{}');if(c0.v)vs.value=c0.v}catch(e){}
- vs.onchange=()=>{try{window.__vozSet&&window.__vozSet({id:vs.value})}catch(e){}};
+ vs.onchange=()=>{try{window.__vozSet&&window.__vozSet({id:vs.value,usr:true})}catch(e){}};
  const av=mk('select');av.style.cssText='width:100%;margin:4px 0';av.append(mk('option',{value:'',textContent:'Voz do Google: a melhor automática'}));av.onchange=()=>lsS('ev-andvoz',av.value);
  const enchAv=()=>{try{if(!(window.EVAndroid&&window.EVAndroid.vozesLista))return false;const js=window.EVAndroid.vozesLista();if(!js)return false;const L=JSON.parse(js);L.sort((a,b)=>(b.pais=='BR')-(a.pais=='BR')||b.q-a.q).forEach(o=>av.append(mk('option',{value:o.n,textContent:o.n+(o.net?' (internet)':'')+' · qualidade '+o.q})));av.value=lsG('ev-andvoz','');return true}catch(e){return false}};
  if(window.EVAndroid&&window.EVAndroid.vozesLista){let tr=0;const ti=setInterval(()=>{if(enchAv()||++tr>20)clearInterval(ti)},1000)}else av.style.display='none';
@@ -8703,7 +8712,7 @@ function vozBox(){const d=mk('div',{className:'lb'});d.style.cssText='margin:6px
  const s=mk('select');s.style.cssText='width:100%;margin:4px 0';[['','Voz do próprio estilo (offline, grátis: soa sintética)'],['x:android','Google neural do aparelho (grátis no app Android, bem mais natural)'],['x:eleven','ElevenLabs (a mais humana; precisa da sua chave)'],['x:openai','OpenAI natural (precisa da sua chave)']].forEach(([v,t])=>s.append(mk('option',{value:v,textContent:t})));
  try{const va=window.__vozAtual&&window.__vozAtual();if(/^x:/.test(va||''))s.value=va}catch(_){}
  const dica=mk('p');dica.style.cssText='margin:2px 0 0;font-size:12px;opacity:.8';const msg=()=>{dica.textContent=s.value=='x:eleven'?'Cole a chave em Extras → Voz humana. O estilo continua mandando no ritmo e nas pausas.':s.value=='x:openai'?'Use a chave da OpenAI em “IA própria” ou em Extras → Voz humana.':s.value=='x:android'?'Funciona no app Android: usa a voz do Google instalada no aparelho.':'As vozes offline são sintéticas; para soar como gente, escolha uma voz humana acima ou grave a sua própria narração (Gravar voz).'};msg();
- s.onchange=()=>{try{const e=ativo();window.__vozSet&&window.__vozSet({id:s.value||(e&&e.voz)||undefined})}catch(_){}msg()};
+ s.onchange=()=>{try{const e=ativo();window.__vozSet&&window.__vozSet({id:s.value||(e&&e.voz)||undefined,usr:!!s.value})}catch(_){}msg()};
  d.append(mk('b',{textContent:'🗣️ Voz da narração'}),s,dica);return d}
 function barra(id){return mk('div',{className:'evbar',id},mk('span'),mk('button',{type:'button',textContent:'🎨 Trocar estilo',onclick:()=>{const c=q('#cr-x');if(id=='evb-cr'&&c&&!q('#crs').hidden)c.click();const g=q('#grp [data-g="criar"]');if(g)g.click();q('#tabs [data-t="est"]').click()}}))}
 function sync(){const a=ativo();

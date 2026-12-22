@@ -791,6 +791,8 @@ Referências usadas: guias de narração de documentário (Typecast, Fiveable, B
 - Sincronia labial exata entre português e inglês raramente é possível: o que importa é caber no tempo, no tom e na emoção da cena.
 
 **7. Vozes**
+- **Ativação automática (padrão):** a voz "⚡ Automática" escolhe sozinha a melhor voz humana disponível, nesta ordem: Google do aparelho (app Android, grátis), ElevenLabs, Gemini e OpenAI. Ela usa as chaves que você já tiver, inclusive a do Gemini ou da OpenAI em "IA própria". Sem nenhuma, usa a voz offline do estilo (a grave no documentário e no mistério). Quem estava numa voz offline passou para a automática uma vez, e a voz antiga ficou de reserva. Estilos e a Agência não tiram a automática: a voz offline que mandam vira a reserva.
+- **Troca sozinha no meio do vídeo:** se uma voz humana falhar (chave recusada, cota, rede), a narração segue com a próxima disponível, em vez de parar, e o nome das vozes usadas aparece no fim.
 - **Google Gemini (voz dirigida):** a mais fácil de dirigir. Usa a chave do Gemini e escolhe a voz pelo estilo (Charon no documentário, Algenib no mistério, Puck nas curiosidades…).
 - **ElevenLabs:** a v3, mais expressiva, com marcações de interpretação ([curious] em perguntas, [whispers] em revelações curtas de mistério, [excited] em curiosidades). Se a conta não tiver a v3, volta sozinha para a v2.
 - **OpenAI:** a OpenAI desliga esta voz em 6/1/2027. Com a chave do Gemini, a narração passa para ele sozinha, com a mesma direção.
