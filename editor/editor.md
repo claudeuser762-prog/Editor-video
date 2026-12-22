@@ -739,6 +739,36 @@ Todo vídeo que eu (Claude) faço passa por uma conferência antes de ser entreg
 
 Quando algo falha, corrijo o editor e refaço o vídeo em vez de entregar assim.
 
+### Padrão dos melhores editores (vale para o editor, a Agência e o Claude)
+
+Regras tiradas de guias de edição para retenção e documentário, usadas em todo vídeo:
+
+**Roteiro (o que o Claude e a IA escrevem)**
+- **Gancho:** no máximo 3 frases, com o momento mais tenso adiantado, um fato que contraria o senso comum ou a pergunta central. Logo depois, uma frase diz o que a pessoa vai descobrir se ficar, sem entregar a resposta.
+- **Loop aberto:** a pergunta central só é respondida no fim. Cada parte do meio responde uma pergunta menor e abre outra.
+- **Virada:** a maior virada ou revelação fica por volta de 60 a 70% do vídeo. A última parte paga a pergunta do começo, e a chamada para comentar vem só depois.
+- **Ponte:** cada parte termina com uma frase que puxa a próxima (uma pergunta, um “mas” ou um detalhe ainda não explicado).
+- **Proibido:** introdução do tipo “neste vídeo vamos falar sobre”, frase genérica e repetição.
+- **Ritmo de narrador:** frases curtas de impacto alternadas com médias, detalhes concretos que dão para mostrar (nomes, datas, lugares, objetos, números) e uma pausa de 0,6 a 1,2 s antes de cada revelação.
+
+**Montagem**
+- **Na abertura,** algo muda na tela a cada 2 a 4 s. Depois, uma mudança visual com sentido pelo menos a cada 15 a 30 s.
+- **Corte seco é a regra:**
+  - flash no máximo a cada 40 s;
+  - zoom de transição no máximo a cada 30 s;
+  - tela preta (passagem de tempo) no máximo a cada 25 s;
+  - batida de tensão no máximo a cada 45 s.
+  - Efeito sem motivo cansa e fica guardado para as viradas.
+- **Som:** a música abaixa sob a voz, some um instante antes da revelação, volta devagar com o impacto, cresce um pouco no clímax e termina em fade. Há ambiente sonoro por clima (mar, chuva, cidade, noite, vento).
+- **Imagem:** J-cut, plano contínuo, vídeo real com câmera lenta nas frases dramáticas, cor única em todas as fontes e nenhum plano repetido.
+
+**Revisão antes de entregar** (o editor mostra, e o Claude confere sempre):
+1. Há gancho nos primeiros 15 s?
+2. A primeira troca de imagem acontece antes de 6 s?
+3. Os efeitos estão na medida (no máximo cerca de 2,5 impactos e 3 transições fortes por minuto)?
+4. Algum vídeo ou foto real se repete mais adiante?
+5. Há silêncio longo no meio, trecho parado, voz sintética, volume fora de cerca de -14 a -16 LUFS ou erro de leitura acima de 8% na transcrição?
+
 ### Montagem de editor profissional
 
 Técnicas dos guias de edição profissional (documentário e YouTube), aplicadas automaticamente:
