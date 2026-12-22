@@ -798,6 +798,7 @@ Técnicas dos guias de edição profissional (documentário e YouTube), aplicada
 - **Legenda também sobre o vídeo:** antes, os cortes com vídeo real saíam sem legenda.
 - **Teste:** com vídeos da Pexels simulados, 56 de 56 cortes do caso Dyatlov receberam vídeo real. Exportado, o vídeo anda dentro do corte e leva legenda.
 - **Dentro do claude.ai,** a página não pode abrir vídeos da internet. Os vídeos reais vêm dos seus vídeos de fundo, em “🎞️ Meus vídeos de fundo (B-roll)”, que você envia.
+- **Acervo da NASA (sem chave, domínio público):** quando o vídeo é sobre espaço (5 ou mais termos como planeta, sonda, estrela, Voyager, Marte…), o editor busca fotos e vídeos reais da NASA para cada frase. Um glossário traduz as palavras da narração para a busca em inglês (ex.: "antena" → Deep Space Network, "disco de ouro" → Golden Record, "pontinho azul" → Pale Blue Dot). Frases sem um assunto concreto recebem uma imagem do tema do vídeo, como o B-roll de apoio de um editor. Vídeo e foto se alternam, e o mesmo material não se repete.
 
 ### Canais dark (vídeos sem rosto)
 
