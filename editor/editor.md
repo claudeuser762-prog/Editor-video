@@ -739,6 +739,23 @@ Todo vídeo que eu (Claude) faço passa por uma conferência antes de ser entreg
 
 Quando algo falha, corrijo o editor e refaço o vídeo em vez de entregar assim.
 
+### Montagem de editor profissional
+
+Técnicas dos guias de edição profissional (documentário e YouTube), aplicadas automaticamente:
+- **J-cut:**
+  - A fala nova começa e a imagem troca um instante depois: de 0,10 a 0,22 s, variando, e 0,32 s na troca de cena.
+  - Com música importada, a troca cai na batida mais próxima.
+  - A legenda segue a fala.
+  - Não vale em cartões de texto, em cortes com transição nem dentro do mesmo plano contínuo.
+  - Para desligar: `ev-jcut` = 0.
+- **Plano contínuo:** os cortes da mesma frase continuam o mesmo vídeo de onde ele parou (até 7,5 s), com a aproximação seguindo. Um assunto novo na fala troca o vídeo.
+- **Vídeo de arquivo tratado como um editor faria:**
+  - entra no clipe depois do começo, que costuma ser parado;
+  - fica em câmera lenta (0,62x) nas frases dramáticas: “morreu”, “ninguém”, “desapareceu”, exclamações e reticências;
+  - quando o clipe é curto, é esticado (até 0,5x) em vez de voltar ao começo à vista.
+- **Uma cor de cinema para tudo:** fotos e vídeos reais de fontes diferentes recebem a mesma correção de cor do clima do estilo (mistério, noite, frio, quente, vintage, triste, épico, ciência, neon, alegre).
+- **Ambiente sonoro:** histórias de neve, montanha ou vento ganham vento frio em rajadas, com estalos de fogueira quando a fala cita fogo.
+
 ### Vídeos reais com edição de verdade (fora do app Android também)
 
 - **Vídeo real em cada corte:** no site, no PC e no app instalado, o editor busca vídeos de verdade para cada trecho da fala, como um editor humano monta o B-roll. Antes, isso só funcionava no app Android.
