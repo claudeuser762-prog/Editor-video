@@ -938,7 +938,21 @@ Técnicas dos guias de edição profissional (documentário e YouTube), aplicada
 
 ## Estilos de vídeo e edição
 
-Na seção **Criar**, a aba **🎨 Estilos** traz **34 estilos prontos** (o primeiro é o ⭐ Padrão do canal, a animação) em quatro grupos, cada um com uma prévia desenhada na própria legenda e nos efeitos do estilo. Toque num estilo para ver tudo o que ele faz e escolha **Usar este estilo**. **O estilo padrão é o 🎞️ Documentário:** vídeos e fotos reais com edição de documentário em todos os vídeos, inclusive nos pedidos pela Agência. A animação do Padrão do canal entra só quando você a escolhe; depois de escolhida, ela fica.
+Na seção **Criar**, a aba **🎨 Estilos** traz **34 estilos prontos** (o primeiro é o ⭐ Padrão do canal, a animação) em quatro grupos, cada um com uma prévia desenhada na própria legenda e nos efeitos do estilo. Toque num estilo para ver tudo o que ele faz e escolha **Usar este estilo**. **O estilo padrão é o 🧭 Automático pelo tema:** o editor lê o tema (ou o roteiro) e escolhe o estilo que mais funciona para aquele assunto, inclusive nos vídeos pedidos pela Agência. Se você fixar um estilo, ele fica.
+
+**Por que automático, e não um estilo fixo (o que a pesquisa mostrou):**
+- **Nenhum formato vence sempre.** Estudos que comparam documentário e animação dão resultado misto: o documentário provoca mais emoção, a animação às vezes segura a atenção por mais tempo, e a memória do conteúdo quase não muda com o estilo.
+- **O que segura o público é a história, não o efeito.** A maior queda de audiência acontece no primeiro minuto (no memorando de produção do MrBeast, um vídeo perdeu 21 milhões de pessoas só nele). Funciona: a primeira frase cumprir o que o título promete, uma pergunta em aberto (lacuna de curiosidade) e novos ganchos ao longo do vídeo (por volta de 1/3 e 2/3). A densidade de informação pesa mais que a velocidade dos cortes: um estudo com 72 Shorts não achou diferença de cortes por segundo entre os que estouraram e os que fracassaram.
+- **Emoção forte espalha.** Berger e Milkman (cerca de 7 mil matérias e experimentos) mostraram que o conteúdo mais compartilhado desperta emoção de alta ativação: espanto, raiva, ansiedade. Tristeza e calma espalham menos.
+- **O formato segue o assunto.** Entre canais sem rosto que estouraram em 2026, 16 de 40 eram documentários (casos reais, história, ciência). Animais e natureza estão entre os nichos com mais canais novos crescendo. Já nos canais de animação, o que faz sucesso é o personagem ou a voz reconhecível, não o desenho mais detalhado.
+- **Conteúdo repetitivo e em massa não monetiza** (política de "conteúdo inautêntico" do YouTube, julho de 2025). Por isso cada tema recebe o formato e a pesquisa de imagem certos, em vez de um molde igual para tudo.
+
+**Como o Automático decide:**
+- **Material real de documentário:** fatos reais. Casos reais e mistérios → 🕵️ Mistério e casos reais; biografia → Biografia e história; história, guerras e impérios → 🎞️ Documentário; espaço → Espaço e universo; animais → Animais e natureza; dinheiro → Dinheiro e finanças; corpo e mente, notícia, viagem, linha do tempo.
+- **Animação:** o que não tem imagem real. Terror e assombração → Terror animado 2D; "E se…" → "E se…" animado; histórias de personagens ("minha avó…") → História animada 2D; lendas do mar → Histórias do mar; infantil e comédia.
+- **Formatos de lista** ("os 5 lugares mais…") → Top 5 / ranking.
+
+Cada estilo soma os sinais que aparecem no texto, e o título e o começo valem o triplo. Assim, num caso real que diz "não foi sobrenatural", o mistério vence o terror.
 
 | Grupo | Estilos |
 |---|---|

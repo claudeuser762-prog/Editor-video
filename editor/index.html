@@ -1315,6 +1315,7 @@ async function gerar(){
 if(CR.run)return;if(CEN.run){crSay('A Central de automação está produzindo agora. Pause a fila para criar um vídeo por aqui.');return}
 const txt=$('#cr-t').value.trim();
 if(txt.length<8){crSay('Escreva uma ideia ou um roteiro com pelo menos uma frase.');return}
+try{window.__estAutoTema&&window.__estAutoTema(txt)}catch(e){}
 if(smpS=='wait')await Promise.race([smpP,new Promise(r=>setTimeout(r,4000))]);
 if(CR.m=='ideia'&&!smp){crSay('Para escrever o roteiro a partir de uma ideia preciso do Claude, que não está disponível aqui. Escreva o roteiro e escolha É um roteiro pronto.');return}
 const ctl=CR.ctl=new AbortController(),sg=ctl.signal;crBusy(true);stop();$('#cr-l').replaceChildren();$('#cr-un').hidden=true;
@@ -4901,7 +4902,7 @@ Responda SOMENTE com JSON: {"tipo":"um dos ids","formato":"9:16|16:9|1:1","durac
 
 /* ---------- criar ---------- */
 let RUN=false;
-async function cria(id,tema,n,op){op=op||{};let t=T(id);const EVc=window.__estV&&window.__estV();if(EVc&&EVc.tipo&&(!id||id=='auto'))t=T(EVc.tipo);/* o estilo escolhido (ou o Padrão do canal) manda na duração quando ela está em automático */if(EVc&&EVc.dur&&(!op.du||op.du=='auto')&&!op.durS)op={...op,durS:EVc.dur};if(EVc&&EVc.as&&(!op.fo||op.fo=='auto'))op={...op,fo:EVc.as}
+async function cria(id,tema,n,op){op=op||{};try{window.__estAutoTema&&window.__estAutoTema(tema)}catch(_){}let t=T(id);const EVc=window.__estV&&window.__estV();if(EVc&&EVc.tipo&&(!id||id=='auto'))t=T(EVc.tipo);/* o estilo escolhido (ou o Padrão do canal) manda na duração quando ela está em automático */if(EVc&&EVc.dur&&(!op.du||op.du=='auto')&&!op.durS)op={...op,durS:EVc.dur};if(EVc&&EVc.as&&(!op.fo||op.fo=='auto'))op={...op,fo:EVc.as}
  if(RUN)throw'Já estou preparando outra criação. Espere um instante.';
  if(CR.run)throw'O Criar do zero está produzindo agora. Espere terminar.';
  if(smpS=='wait')await Promise.race([smpP,cwait(4000)]);
@@ -8525,7 +8526,7 @@ const BSH={vis:FOT,fotos:1,ref:1,ia:1,mg:1,bv:1,med:0,src:'ai',as:'720x1280',dur
 const G=[['2d','🖍️ Animação 2D desenhada'],['sh','📱 Shorts e virais'],['lg','🎬 Longos e narrativos'],['ed','📚 Educativos']];
 const EV=[
 /* ---- animação 2D ---- */
-{...B2D,g:'2d',id:'canal',e:'🎬',n:'Padrão do canal',tag:'⭐ Padrão de todos os vídeos',cap:['5 COISAS QUE ','NINGUÉM TE CONTA'],ed:'dyn',voz:'k:pm_alex',vel:1,masc:'redondo',mus:'cal',look:'nenhum',tr:['fade'],td:.3,corte:2.2,pal:8,tipo:'',fala:'col',leg:'viral',fx:['numero','luz'],pz:1,exp:1.25,punch:1,
+{...B2D,g:'2d',id:'canal',e:'🎬',n:'Padrão do canal',tag:'Animação do canal',cap:['5 COISAS QUE ','NINGUÉM TE CONTA'],ed:'dyn',voz:'k:pm_alex',vel:1,masc:'redondo',mus:'cal',look:'nenhum',tr:['fade'],td:.3,corte:2.2,pal:8,tipo:'',fala:'col',leg:'viral',fx:['numero','luz'],pz:1,exp:1.25,punch:1,
  d:'O padrão de edição dos seus vídeos, juntando as duas referências: personagem de desenho 2D de traço grosso sobre cenários coloridos e bem iluminados que mostram exatamente o que a fala diz (a porta, o relógio, a xícara, a cama, balões de fala e sons escritos), narração conversada que fala com “você”, e o formato de lista comentada com o número grande na tela a cada item (“Número um.”), zoom de impacto que salta para perto nas frases fortes, cortes secos no ritmo da fala, legenda com a palavra falada em destaque e trilha calma por baixo da voz.',
  R:{v:'um amigo direto, bem-humorado e com opinião, que conversa com “você” como se estivesse sentado na sua frente e dá exemplos do dia a dia',e:'Se o tema for uma lista (coisas, sinais, hábitos, erros, motivos): 1) gancho em uma ou duas frases que provocam e prometem o que vem (“Tem coisas que você faz sem perceber… e todo mundo nota.”); 2) cada item começa com “Número um.” (depois “Número dois.” e assim por diante) e traz o nome curto do item, uma cena concreta em que “você” faz aquilo, o que as pessoas pensam na hora e um comentário rápido com humor ou ironia; 3) o último item é o mais forte e pessoal; 4) fecho em uma frase que vira a chave, sem moral. Se o tema for uma história: 1) gancho com uma situação estranha e concreta; 2) lugar e personagem com 2 ou 3 detalhes que dá para ver; 3) os acontecimentos um por um, cada um mais estranho; 4) “você” tenta entender e erra; 5) virada que revela o motivo; 6) final que volta ao primeiro detalhe',a:'falar com “você” o tempo todo, exemplos que dá para ver (o celular na mesa, a fila do mercado, a mensagem visualizada), frase curta de impacto seguida de pausa, ironia leve, falas entre aspas',x:'listar sem exemplo, tom de palestra ou de professor, moral no final, “neste vídeo”, “prepare-se”, termos técnicos sem explicar'}},
 {...B2D,g:'2d',id:'his2d',e:'🏠',n:'História animada 2D',tag:'Como o vídeo de exemplo',cap:['A CASA DA ','VOVÓ'],ed:'dyn',voz:'k:pm_alex',vel:1,masc:'redondo',mus:'cal',look:'nenhum',tr:['fade','slide'],td:.45,corte:2.6,pal:8,tipo:'historia',fala:'col',leg:'viral',fx:['luz'],pz:1.05,exp:1.2,
@@ -8630,6 +8631,9 @@ const EV=[
 {...BFO,g:'ed',id:'debate',e:'⚖️',n:'Prós e contras',tag:'Os dois lados',vis:MOT,fotos:1,cap:['PRÓS ','× CONTRAS'],ed:'not',as:'1280x720',dur:240,voz:'k:pm_alex',vel:1,mus:'not',look:'frio',tr:['wipe','slide'],td:.35,corte:2.6,pal:7,tipo:'noticia',fala:'neu',leg:'news',fx:['tarja'],pz:1,exp:1.05,
  d:'Um tema polêmico explicado pelos dois lados, com selo na tela, legenda em caixa, cortinas entre argumentos e voz neutra.',
  R:{v:'um mediador justo que apresenta cada lado do jeito mais forte',e:'1) a pergunta; 2) por que as pessoas discordam; 3) os melhores argumentos a favor, com dados; 4) os melhores contra, com dados; 5) o que os dois lados concordam; 6) pergunta para o público',a:'dados com fonte conhecida, mesmo espaço para os dois lados',x:'tomar partido, espantalho, dados inventados'}}];
+/* 🧭 Automático pelo tema: o padrão; cada vídeo recebe o estilo que mais funciona para o assunto (veja estPorTema) */
+EV.unshift({...EV.find(e=>e.id==='doc'),g:EV[0].g,id:'auto',e:'🧭',n:'Automático pelo tema',tag:'⭐ Padrão: o melhor formato para cada assunto',
+ d:'O editor lê o tema e escolhe o estilo que mais prende para aquele tipo de conteúdo. Fatos reais (história, biografia, casos reais, ciência, animais, espaço) saem como documentário, com vídeos, fotos de época e mapas reais. O que não tem imagem real (terror, hipóteses “e se…”, histórias de personagens, infantil, comédia) sai em animação. Você ainda pode fixar qualquer estilo.'});
 window.__ESTV=EV;
 
 /* roteiro de cada estilo: narrador, estrutura, marca registrada, o que evitar e regras para não soar genérico */
@@ -8684,12 +8688,36 @@ window.__efA=function(c,W,H){try{if(ef1)ef1.apply(this,arguments)}catch(_){}cons
 /* ajustes do usuário por estilo (formato, duração, voz, velocidade, protagonista, música) */
 const AJ=()=>{try{return JSON.parse(lg('ev-estv-aj','{}'))||{}}catch(e){return{}}};
 const comAj=e=>e?{...e,...(AJ()[e.id]||{})}:null;
-const ativo=()=>comAj(EV.find(e=>e.id===(lg('ev-estv','')||'doc'))||null);
+/* 🧭 Automático pelo tema (padrão): a pesquisa mostra que não existe um formato que vence sempre; o que segura o público é a história (gancho, curiosidade, emoção forte)
+   e a imagem casar com o assunto. Então cada tema recebe o formato que funciona para ele: fatos reais (história, ciência, animais, casos reais, espaço) com material real de documentário;
+   o que não tem imagem real (terror, hipóteses "e se", histórias de personagens, infantil, comédia) com animação. */
+const EAUTO=[[/\b(infantil|para criancas|criancinhas|desenho para crianca|historinha)\b/,'inf2d'],[/\b(receita|cozinhar|como fazer (um|uma) (bolo|pao|torta|doce))\b/,'receita'],
+ [/\b(shorts?|tiktok|reels)\b/,'short'],[/\b(top \d+|ranking|(os|as) \d+ (\w+ )?(mais|maiores|melhores|piores))\b/,'top'],[/^\s*(e se|o que aconteceria se)\b/,'ese'],
+ [/\b(navio fantasma|lendas? do mar|holandes voador)\b/,'mar2d'],[/\b(terror|assombrad\w*|fantasmas?|demonio\w*|possess\w*|maldicao|amaldicoad\w*|creepypasta|lenda urbana|sobrenatural|exorcis\w*)\b/,'ter2d'],
+[/\b(abandonad\w*|cidade fantasma|ruinas?)\b/,'aband'],
+ [/\b(mitologia|mitos?|deuses|zeus|odin|thor|hercules|olimpo|nordic\w*|greg[ao]s antig\w*|egipcios antigos|lendas?)\b/,'mito'],
+ [/\b(sonda|foguete|astronauta|galaxia|nebulosa|buraco negro|planetas?|universo|espaco sideral|nasa|voyager|apollo|marte|jupiter|saturno|via lactea)\b/,'espaco'],
+ [/\b(animal|animais|especie|polvo|tubarao|baleia|golfinho|leao|tigre|elefante|cobra|serpente|aranha|inseto|passaro|aves?|formiga|abelha|lobo|urso|crocodilo|natureza selvagem|oceano profundo|dinossauro\w*)\b/,'animais'],
+ [/\b(misterio\w*|misterios[ao]|caso real|casos reais|desaparec\w*|sumiu|sumiram|crime|assassin\w*|serial killer|investigac\w*|enigma|inexplica\w*|true crime|conspirac\w*)\b/,'mist'],
+ [/\b(biografia|quem foi|a vida de|historia de vida|nasceu em)\b/,'bio'],[/\b(linha do tempo|evolucao d[oa]s?|como (o|a) .{2,20} evoluiu)\b/,'tempo'],
+ [/\b(dinheiro|inflacao|juros|financ\w*|investi\w*|bolsa de valores|economia|ficar rico|milionari\w*|renda|divida\w*)\b/,'fin'],[/\b(noticia|entenda o caso|o que se sabe)\b/,'not'],
+ [/\b(motivac\w*|superac\w*|disciplina|nunca desista|sucesso)\b/,'mot'],[/\b(deus|biblia|jesus|oracao|fe crista|salmo|versiculo)\b/,'fe'],[/\b(dormir|relaxar|meditac\w*|sono profundo)\b/,'cal'],
+ [/\b(habitos?|produtividade|rotina|procrastina\w*)\b/,'prod'],[/\b(cerebro|psicologia|dopamina|ansiedade|corpo humano|saude mental|mente)\b/,'corpo'],[/\b(treino|academia|emagrecer|musculo\w*)\b/,'fit'],
+ [/\b(games?|videogame|minecraft|fortnite|anime|pokemon)\b/,'games'],[/\b(viagem|viajar|paises|turismo|lugares mais)\b/,'viagem'],[/\b(comedia|engracad\w*|piada|humor)\b/,'esq'],
+ [/\b(conto|fabula|era uma vez)\b/,'conto'],[/\b(guerra|imperio|seculo|antig[ao]|revoluc\w*|historia d[oa]|naufragio|titanic|faraos?|medieval|mil (oitocentos|novecentos))\b/,'doc'],
+ [/\b(minha|meu (avo|pai|irmao|vizinho)|uma menina|um menino|historia de um|historia de uma)\b/,'his2d']];
+/* pontuação: cada estilo soma os sinais do texto; o título e o começo (gancho) valem o triplo; empate fica com o que vem primeiro na lista (o mais específico) */
+const estPorTema=t=>{const n=String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),ini=n.slice(0,280);let best='doc',bs=0;
+ EAUTO.forEach(([re,id],k)=>{if(!EV.some(e=>e.id===id))return;const g=new RegExp(re.source,'g');const c=((re.source.startsWith('^')?(re.test(n)?1:0):(n.match(g)||[]).length))+2*((ini.match(g)||[]).length);const sc=c-k*.001;if(c>0&&sc>bs){bs=sc;best=id}});return best};
+let autoTema='';
+const ativo=()=>{const v=lg('ev-estv','')||'auto';if(v==='auto'){let t=autoTema;if(!t)try{t=clips.map(c=>c.nar||'').join(' ').slice(0,3000)}catch(_){}return comAj(EV.find(e=>e.id===estPorTema(t))||null)}return comAj(EV.find(e=>e.id===v)||null)};
+window.__estPorTema=estPorTema;
+/* chamado no começo de cada vídeo: no modo automático, aplica o estilo do tema (formato, voz, música, edição) sem trocar a escolha "Automático" */
+window.__estAutoTema=t=>{try{autoTema=String(t||'').slice(0,3000);const v=lg('ev-estv','')||'auto';if(v!=='auto')return null;const e=EV.find(x=>x.id===estPorTema(autoTema));if(e){aplicar(e,true);ls('ev-estv','auto')}return e}catch(_){return null}};
 window.__estV=ativo;
-/* padrão: 🎞️ Documentário (vídeos e fotos reais com edição de documentário), inclusive nos vídeos pedidos pela Agência; a animação "Padrão do canal" só quando você escolher.
-   Migração única: quem estava no Padrão do canal só porque era o padrão antigo passa para o Documentário. */
-try{let mig=false;try{mig=!localStorage.getItem('ev-estdoc');localStorage.setItem('ev-estdoc','1')}catch(_){}
- if(!lg('ev-estv','')||(mig&&lg('ev-estv','')==='canal')){const pc=EV.find(e=>e.id==='doc');setTimeout(()=>{try{const v=lg('ev-estv','');if(!v||v==='canal')aplicar(pc,true)}catch(_){}},1200)}}catch(_){}
+/* migração única para o 🧭 Automático: quem estava no padrão antigo (Padrão do canal ou Documentário vindos do padrão) passa a ter o estilo escolhido pelo tema */
+try{let mig=false;try{mig=!localStorage.getItem('ev-estauto');localStorage.setItem('ev-estauto','1')}catch(_){}
+ const v0=lg('ev-estv','');if(!v0||(mig&&(v0==='canal'||v0==='doc')))ls('ev-estv','auto')}catch(_){}
 const VN={'k:pm_alex':'Alex','k:pm_santa':'Santa (grave)','k:pf_dora':'Dora (feminina)'},FN={'720x1280':'Vertical 9:16','1280x720':'Horizontal 16:9','720x720':'Quadrado 1:1'};
 const PN={redondo:'Beto',nino:'Nino',ze:'Zé',auto:'automático'};
 const MN={dyn:'animada',doc:'documental',cin:'cinematográfica',cal:'calma',inf:'leve e informativa',mot:'motivacional',not:'de notícia',ter:'de terror',mis:'de mistério',epi:'épica',son:'de sono',cri:'de tensão'};
@@ -8727,7 +8755,7 @@ function previa(cv,e){const x=cv.getContext('2d'),W=cv.width,H=cv.height;x.clear
 /* ritmo: troca de enquadramento e palavras por legenda (um estilo aprendido do YouTube tem prioridade) */
 function ritmo(e){if(lg('ev-estativo',''))return;if(e){window.__estCorte=e.corte;window.__estMax=Math.max(5,Math.min(15,e.pal))}else{delete window.__estCorte;delete window.__estMax}}
 /* aplica o estilo */
-function aplicar(e,quiet){ls('ev-estv',e?e.id:'nenhum');e=comAj(e);
+function aplicar(e,quiet){if(e&&e.id==='auto'){ls('ev-estv','auto');if(!quiet&&typeof toast=='function')toast('🧭 Automático: cada vídeo recebe o estilo que combina com o tema.');return}ls('ev-estv',e?e.id:'nenhum');e=comAj(e);
  if(e){ls('ev-fotos',e.fotos?'1':'0');ls('ev-ref',e.ref?'1':'0');ls('ev-ia',e.ia?'1':'0');ls('ev-mg',e.mg?'1':'0');ls('ev-bv',e.bv?'1':'0');ls('ev-med',e.med?'1':'0');ls('ev-masc',e.masc||'auto');ls('ev-acab','1');ls('ev-acab-sx',e.sx?'1':'0');
   try{CR.st=e.ed;CR.src=(e.src=='ai'&&typeof smpS!='undefined'&&smpS=='no')?'card':e.src;CR.ctx=e.ctx}catch(_){}
   try{let k=0,b=1e9;DURS.forEach((v,i)=>{const d=Math.abs(v-e.dur);if(d<b){b=d;k=i}});const r=q('#cr-d');if(r){r.value=k;r.dispatchEvent(new Event('input',{bubbles:true}))}CR.dur=DURS[k]}catch(_){}
@@ -8833,7 +8861,7 @@ setTimeout(()=>{const a=ativo();if(a){try{CR.st=a.ed;CR.ctx=a.ctx;if(!(a.src=='a
 /* ---------- relatório de qualidade para o Claude: cada vídeo exportado gera um diagnóstico (quadros reais, cortes, fontes, revisão) que o Claude lê para achar falhas e melhorar o editor ---------- */
 (()=>{
 const N_=t=>String(t||'').replace(/\s+/g,' ').trim();
-function tipoCorte(c){if(c.cta)return'cta';if(c.bv)return'video';const cr=String(c.cred||'');if(c.mg&&c.mg.ia||/IA/.test(cr))return'ia';if(c.pf||c.photo)return'foto';if(c.mg&&!c.mgc)return'cartao';if(c.ai||c.svg)return'ilustracao';if(!c.im)return'video-proprio';return'imagem'}
+function tipoCorte(c){if(c.cta)return'cta';if(c.bv)return'video';const cr=String(c.cred||'');if(c.mg&&c.mg.ia||/IA/.test(cr))return'ia';if(c.pf||c.photo)return'foto';if(c.ai||c.svg||c.loc)return'ilustracao';if(c.mg&&!c.mgc)return'cartao';if(!c.im)return'video-proprio';return'imagem'}
 async function quadros(max){const out=[];try{const cv=document.getElementById('cv')||document.querySelector('canvas');if(!cv||!clips.length)return out;const T=total(),n=Math.min(max||36,clips.length),p0=(typeof pos=='function')?pos():0;
  const W=aspect[0]>=aspect[1]?240:136,H=Math.round(W*aspect[1]/aspect[0]),tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const g=tmp.getContext('2d');
  const idx=[...new Set(Array.from({length:n},(_,k)=>Math.round(k*(clips.length-1)/Math.max(1,n-1))))];
