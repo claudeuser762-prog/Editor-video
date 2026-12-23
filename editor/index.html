@@ -8684,10 +8684,12 @@ window.__efA=function(c,W,H){try{if(ef1)ef1.apply(this,arguments)}catch(_){}cons
 /* ajustes do usuário por estilo (formato, duração, voz, velocidade, protagonista, música) */
 const AJ=()=>{try{return JSON.parse(lg('ev-estv-aj','{}'))||{}}catch(e){return{}}};
 const comAj=e=>e?{...e,...(AJ()[e.id]||{})}:null;
-const ativo=()=>comAj(EV.find(e=>e.id===(lg('ev-estv','')||'canal'))||null);
+const ativo=()=>comAj(EV.find(e=>e.id===(lg('ev-estv','')||'doc'))||null);
 window.__estV=ativo;
-/* primeira vez (ou nunca escolheu): o Padrão do canal já vem aplicado em tudo, inclusive nos vídeos pedidos pela Agência */
-try{if(!lg('ev-estv','')){const pc=EV.find(e=>e.id==='canal');setTimeout(()=>{try{if(!lg('ev-estv',''))aplicar(pc,true)}catch(_){}},1200)}}catch(_){}
+/* padrão: 🎞️ Documentário (vídeos e fotos reais com edição de documentário), inclusive nos vídeos pedidos pela Agência; a animação "Padrão do canal" só quando você escolher.
+   Migração única: quem estava no Padrão do canal só porque era o padrão antigo passa para o Documentário. */
+try{let mig=false;try{mig=!localStorage.getItem('ev-estdoc');localStorage.setItem('ev-estdoc','1')}catch(_){}
+ if(!lg('ev-estv','')||(mig&&lg('ev-estv','')==='canal')){const pc=EV.find(e=>e.id==='doc');setTimeout(()=>{try{const v=lg('ev-estv','');if(!v||v==='canal')aplicar(pc,true)}catch(_){}},1200)}}catch(_){}
 const VN={'k:pm_alex':'Alex','k:pm_santa':'Santa (grave)','k:pf_dora':'Dora (feminina)'},FN={'720x1280':'Vertical 9:16','1280x720':'Horizontal 16:9','720x720':'Quadrado 1:1'};
 const PN={redondo:'Beto',nino:'Nino',ze:'Zé',auto:'automático'};
 const MN={dyn:'animada',doc:'documental',cin:'cinematográfica',cal:'calma',inf:'leve e informativa',mot:'motivacional',not:'de notícia',ter:'de terror',mis:'de mistério',epi:'épica',son:'de sono',cri:'de tensão'};

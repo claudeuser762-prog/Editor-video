@@ -938,7 +938,7 @@ Técnicas dos guias de edição profissional (documentário e YouTube), aplicada
 
 ## Estilos de vídeo e edição
 
-Na seção **Criar**, a aba **🎨 Estilos** traz **34 estilos prontos** (o primeiro é o ⭐ Padrão do canal) em quatro grupos, cada um com uma prévia desenhada na própria legenda e nos efeitos do estilo. Toque num estilo para ver tudo o que ele faz e escolha **Usar este estilo**.
+Na seção **Criar**, a aba **🎨 Estilos** traz **34 estilos prontos** (o primeiro é o ⭐ Padrão do canal, a animação) em quatro grupos, cada um com uma prévia desenhada na própria legenda e nos efeitos do estilo. Toque num estilo para ver tudo o que ele faz e escolha **Usar este estilo**. **O estilo padrão é o 🎞️ Documentário:** vídeos e fotos reais com edição de documentário em todos os vídeos, inclusive nos pedidos pela Agência. A animação do Padrão do canal entra só quando você a escolhe; depois de escolhida, ela fica.
 
 | Grupo | Estilos |
 |---|---|
