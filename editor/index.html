@@ -42,9 +42,9 @@ if(noFrame&&G.__EV_HAS_EDITOR){
   var h=document.querySelector('#edh>p');if(h&&/não aparece/.test(h.textContent))h.textContent='Abrindo o editor…'})}
 var A=function(){return G.EVAndroid||null};
 /* --- salvar no Android (pasta Downloads) em pedaços, depois oferecer Compartilhar --- */
-if(!G.__evaSave)G.__evaSave=async function(nome,blob){var a=A();var id=a.begin(String(nome),String(blob.type||'').split(';')[0].trim());var T=1<<20;
- for(var o=0;o<blob.size;o+=T){var b=new Uint8Array(await blob.slice(o,o+T).arrayBuffer());var s='';for(var i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));a.part(id,btoa(s))}
- var r=a.end(id);if(r&&r!=='ok')throw{code:'unavailable',message:r};try{barra(nome)}catch(x){}return{ok:true}};
+if(!G.__evaSave)G.__evaSave=async function(nome,blob){var a=A();var mm=String(blob.type||'').split(';')[0].trim();var id=a.begin(String(nome),mm);if(!id||/^ERR:/.test(id))throw{code:'unavailable',message:'o app não criou o arquivo ('+String(id||'').slice(4)+')'};var T=1<<20;
+ for(var o=0;o<blob.size;o+=T){var b=new Uint8Array(await blob.slice(o,o+T).arrayBuffer());var s='';for(var i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));var pr=typeof a.parte=='function'?a.parte(id,btoa(s)):(a.part(id,btoa(s)),'ok');if(pr&&pr!=='ok')throw{code:'unavailable',message:String(pr).replace(/^ERR:/,'erro ao gravar: ')}}
+ var r=typeof a.fim=='function'?a.fim(id,String(nome),mm):a.end(id);if(r&&r!=='ok')throw{code:'unavailable',message:r};try{barra(nome)}catch(x){}return{ok:true}};
 function barra(nome){var top=G;try{if(G.parent!==G&&G.parent.__evBarra){G.parent.__evBarra(nome);return}}catch(x){}G.__evBarra(nome)}
 G.__evBarra=function(nome){var a=A();if(!a||!a.compartilhar)return;G.__evAviso('Salvo em Downloads: '+nome,'📤 Compartilhar',function(){a.compartilhar()})};
 G.__evAviso=function(msg,rot,acao){var b=document.getElementById('evsh');if(!b){b=document.createElement('div');b.id='evsh';document.body.append(b);
