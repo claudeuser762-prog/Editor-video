@@ -42,7 +42,7 @@ if(noFrame&&G.__EV_HAS_EDITOR){
   var h=document.querySelector('#edh>p');if(h&&/não aparece/.test(h.textContent))h.textContent='Abrindo o editor…'})}
 var A=function(){return G.EVAndroid||null};
 /* --- salvar no Android (pasta Downloads) em pedaços, depois oferecer Compartilhar --- */
-if(!G.__evaSave)G.__evaSave=async function(nome,blob){var a=A();var id=a.begin(String(nome),String(blob.type||''));var T=1<<20;
+if(!G.__evaSave)G.__evaSave=async function(nome,blob){var a=A();var id=a.begin(String(nome),String(blob.type||'').split(';')[0].trim());var T=1<<20;
  for(var o=0;o<blob.size;o+=T){var b=new Uint8Array(await blob.slice(o,o+T).arrayBuffer());var s='';for(var i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));a.part(id,btoa(s))}
  var r=a.end(id);if(r&&r!=='ok')throw{code:'unavailable',message:r};try{barra(nome)}catch(x){}return{ok:true}};
 function barra(nome){var top=G;try{if(G.parent!==G&&G.parent.__evBarra){G.parent.__evBarra(nome);return}}catch(x){}G.__evBarra(nome)}
@@ -1005,7 +1005,7 @@ if(cancel){$('#ov').hidden=true;return}
 if(fail||!outs.length){$('#ov').hidden=true;toast(fail||'Não consegui gravar o vídeo. Tente de novo.');return}
 if(window.claude&&!window.claude.__fake&&!window.EVAndroid&&!window.__EV_STANDALONE)setTimeout(()=>{try{window.__relQA&&window.__relQA({exp:true})}catch(e){}},1500);outs.sort((p,q)=>p.a-q.a);burls.forEach(u=>URL.revokeObjectURL(u));burls=outs.map(o=>URL.createObjectURL(o.blob));
 const N=outs.length,sv=$('#sv'),sm=$('#sm'),ul=$('#parts'),pd=$('#pdn'),fname=i=>(window.__expName||'video-editado')+(N>1?'-parte-'+(i+1)+'-de-'+N:'')+'.'+ext;
-const saveOne=async i=>{try{await dl.save({filename:fname(i),data:outs[i].blob});sm.textContent=N>1?'Parte '+(i+1)+' salva.':'Vídeo salvo.'}catch(e){sm.textContent=e&&e.code=='declined'?'Salvamento cancelado.':e&&e.code=='host_unavailable'?'Este app não consegue salvar arquivos. Abra o link no navegador do celular para salvar.':e&&e.code=='too_large'?'Este app não consegue salvar um arquivo desse tamanho.':'Não foi possível salvar o vídeo.'}};
+const saveOne=async i=>{try{await dl.save({filename:fname(i),data:outs[i].blob});sm.textContent=N>1?'Parte '+(i+1)+' salva.':'Vídeo salvo.'}catch(e){sm.textContent=e&&e.code=='declined'?'Salvamento cancelado.':e&&e.code=='host_unavailable'?'Este app não consegue salvar arquivos. Abra o link no navegador do celular para salvar.':e&&e.code=='too_large'?'Este app não consegue salvar um arquivo desse tamanho.':'Não foi possível salvar o vídeo'+(e&&(e.message||typeof e=='string')?': '+String(e.message||e).slice(0,140):'.')}};
 $('#rv').src=burls[0];sm.textContent=dl?'':'Para salvar o arquivo, abra este link no navegador do celular.';
 pd.hidden=N<2;pd.textContent=N>1?'O vídeo saiu em '+N+' partes, uma depois da outra. Salve todas.':'';
 sv.hidden=!dl||N>1;sv.onclick=()=>saveOne(0);
@@ -3165,7 +3165,7 @@ return[...L0,'Pulso ligado: a imagem dá um zoom curto a cada batida ('+Math.rou
 /* ---------- música automática (sintetizada aqui, sem direitos autorais) ---------- */
 const AUM={
 dyn:{n:'dinâmico',bpm:124,r:57,m:0,pr:[0,5,2,6],k:'x...x...x...x...',s:'....x.......x...',h:'..x...x...x...x.',o:'......x.......x.',b:'..x...x...x...x.',ar:2,pd:.45,pl:.3,ld:.5,rv:.2,fl:1,lw:'saw'},
-doc:{n:'documental',bpm:84,r:50,m:0,pr:[0,5,3,4],k:'x.......x.......',s:'',h:'..x...x...x...x.',o:'',b:'x...............',ar:1,pd:.7,pl:.45,ld:0,rv:.3,fl:0,lw:'tri'},
+doc:{n:'documental',bpm:72,r:50,m:0,pr:[0,5,3,4],k:'',s:'',h:'',o:'',b:'x...............',ar:1,pd:.95,pl:.3,ld:.15,rv:.55,fl:0,lw:'sine'},
 cin:{n:'cinematográfico',bpm:68,r:48,m:0,pr:[0,5,2,6],k:'x.......o.......',s:'',h:'',o:'',b:'x...............',ar:0,pd:.95,pl:0,ld:.4,rv:.45,fl:0,lw:'sine'},
 cal:{n:'calmo',bpm:70,r:53,m:1,pr:[0,4,5,3],k:'',s:'',h:'x.x.x.x.x.x.x.x.',o:'',b:'x...............',ar:1,pd:.6,pl:.6,ld:0,rv:.35,fl:0,lw:'sine'},
 inf:{n:'informativo',bpm:100,r:55,m:1,pr:[0,4,5,3],k:'x.......x.x.....',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.',o:'',b:'x.....x.x.......',ar:1,pd:.4,pl:.3,ld:.35,rv:.18,fl:1,lw:'tri'},
@@ -4720,6 +4720,8 @@ async function narrar(op){op=op||{};if(RUN)throw'A voz já está sendo gerada.';
     if(!L[i]||A[i])continue;
     /* frase repartida em vários cortes: gera a frase inteira e divide o áudio nos silêncios entre as palavras */
     {const g=[i];const fg=clips[i].fg;if(fg&&clips[i].im)for(let k=i+1;k<clips.length&&clips[k].fg===fg&&clips[k].im&&L[k]&&VZ[k].V.id===id;k++)g.push(k);
+     /* narrador lê o parágrafo, não frase solta: nas vozes de nuvem (ElevenLabs, Gemini, OpenAI) junta 2 a 4 frases seguidas numa leitura só, com entonação contínua, e divide nas pausas naturais */
+     if(Vx.e==='x'&&/eleven|gemini|openai/.test(Vx.x||'')&&clips[i].im&&!VZ[i].radio&&window.__vozBloco!==false){let ch=g.reduce((n,k)=>n+L[k].length,0),fr=0;for(let k=g[g.length-1]+1;k<clips.length&&clips[k].im&&L[k]&&!A[k]&&VZ[k].V.id===id&&!VZ[k].radio&&!clips[k].pro&&(!clips[k].tr||clips[k].tr==='cut')&&ch+L[k].length<=320&&fr<4;k++){if(/[.!?…]$/.test(String(L[k-1]).trim()))fr++;if(fr>=4)break;g.push(k);ch+=L[k].length}}
      window.__vozCtx={ix:i,tot:clips.length,p:L.slice(0,g[0]).filter(Boolean).slice(-1)[0]||'',n:L.slice(g[g.length-1]+1).find(Boolean)||''};
      if(g.length>1){const a=await falaS(g.map(k=>L[k]).join(' '),cfg.vel*(VZ[i].vel||1)*(Vx.e=='k'?.92:1)*ritmoFrase(g.map(k=>L[k]).join(' '),i),sg);let d=aparaSil(reamostra(a.d,a.sr,sr),sr);if(VZ[i].radio)d=radioFx(d,sr);
       const pd=fraseDivide(d,sr,g.map(k=>L[k]));g.forEach((k,q)=>{A[k]={d:pd[q],sr,meio:q<g.length-1,cont:q>0,pz:q<g.length-1?0:pausaApos(k,L)}});continue}}
@@ -4747,7 +4749,7 @@ async function narrar(op){op=op||{};if(RUN)throw'A voz já está sendo gerada.';
  catch(e){msg(e==='parado'?'Parado.':typeof e=='string'&&e!=='arquivo'&&e!=='fonemas'?e:'Não consegui gerar a voz neste aparelho. '+(e==='arquivo'?'Os arquivos da voz não carregaram.':'Tente outra voz ou um computador.')+((window.claude&&!window.claude.__fake&&!window.EVAndroid&&!window.__EV_STANDALONE)?' Dentro do claude.ai a página não acessa a internet, então as chaves (Gemini, ElevenLabs, Pixabay) não funcionam aqui e a voz offline depende do pacote de modelos, que é pesado para o celular. Para voz humana e vídeos reais, use o app Android: ele usa a voz do Google do próprio aparelho, de graça.':''),null);throw e}
  finally{RUN=null;ui()}}
 /* divide o áudio de uma frase entre os cortes: alvo proporcional às letras de cada trecho, ajustado para o ponto mais silencioso por perto (entre palavras) */
-function fraseDivide(d,sr,ts){const pesos=ts.map(t=>Math.max(1,String(t).replace(/[^\p{L}\p{N}]/gu,'').length+ (/[,;:]$/.test(String(t).trim())?4:0))),tot=pesos.reduce((a,b)=>a+b,0);
+function fraseDivide(d,sr,ts){const pesos=ts.map(t=>Math.max(1,String(t).replace(/[^\p{L}\p{N}]/gu,'').length+ (/[,;:]$/.test(String(t).trim())?4:/[.!?…]$/.test(String(t).trim())?8:0))),tot=pesos.reduce((a,b)=>a+b,0);
  const fp=Math.round(sr*.01),nf=Math.ceil(d.length/fp),en=new Float32Array(nf);for(let j=0;j<nf;j++){let s=0;const a=j*fp,b=Math.min(d.length,a+fp);for(let k=a;k<b;k++)s+=d[k]*d[k];en[j]=s/Math.max(1,b-a)}
  const cuts=[0];let acc=0;const jan=Math.round(.35/.01);
  for(let q=0;q<ts.length-1;q++){acc+=pesos[q];const alvo=Math.round(acc/tot*nf);let best=alvo,bv=Infinity;
@@ -8938,7 +8940,7 @@ window.__relQA=async o=>{try{const rep=await monta(o||{}),qs=await quadros(36),b
 window.__relQABaixa=async()=>{try{if(!ULT){if(!clips.length){toast('Crie ou abra um vídeo primeiro.');return}toast('Montando o relatório…');await window.__relQA({exp:false})}
  const d=await window.claude.use('downloads');const st=new Date().toISOString().slice(0,16).replace(/[:T]/g,'-');
  await d.save({filename:'relatorio-claude-'+st+'.json',data:new Blob([JSON.stringify(ULT.rep,null,1)],{type:'application/json'})});
- if(ULT.bl)await d.save({filename:'relatorio-claude-'+st+'-quadros.jpg',data:ULT.bl});toast('Relatório baixado. Mande os dois arquivos (e o vídeo, se puder) ao Claude na conversa.')}catch(e){toast('Não consegui baixar o relatório aqui.')}};
+ if(ULT.bl)await d.save({filename:'relatorio-claude-'+st+'-quadros.jpg',data:ULT.bl});toast('Relatório baixado. Mande os dois arquivos (e o vídeo, se puder) ao Claude na conversa.')}catch(e){toast('Não consegui baixar o relatório'+(e&&(e.message||typeof e=='string')?': '+String(e.message||e).slice(0,140):'.'))}};
 })();
 </script>
 </body>
