@@ -1196,7 +1196,7 @@ function partPrompt(t,O,k,secs,X){X=X||CR;const S=ST[X.st],K=O.partes.length,w=M
 return'Você é roteirista de vídeos narrados para redes sociais e YouTube.\nTarefa: escrever a PARTE '+(k+1)+' DE '+K+' de um vídeo narrado de '+durTxt(X.dur)+', seguindo a ESTRUTURA abaixo. Esta parte dura cerca de '+secs+' segundos: escreva só as falas dela, com cerca de '+w+' palavras no total, em cerca de '+n+' cenas de 15 a 30 palavras cada.'
 +(k==0?' Abra com um gancho forte em no máximo 3 frases: o momento mais tenso adiantado, um fato que contraria o senso comum ou a pergunta central; depois diga em uma frase o que a pessoa vai descobrir se ficar até o fim (sem entregar a resposta).':' Não cumprimente nem se apresente: o vídeo já começou. Entre direto no assunto desta parte.')
 +(k==K-1?' Esta é a última parte: responda a pergunta do começo com a revelação final e feche em uma frase forte; a chamada para comentar vem só depois.':' Não conclua nem se despeça: termine esta parte com uma frase-ponte que abre a curiosidade para a próxima (uma pergunta, um "mas" ou um detalhe que ainda não foi explicado).')
-+' Ritmo de narrador profissional: alterne frases curtas de impacto com frases médias; detalhes concretos que dão para mostrar na tela (nomes, datas, lugares, objetos, números); use "pausa" de 0.6 a 1.2 antes de uma revelação; nenhuma frase genérica ou repetida. Escreva para o ouvido, como os melhores narradores leem: uma ideia por frase, frases de até 20 palavras, ordem direta (sujeito, verbo, complemento), nada de parênteses, listas com barra ou siglas sem explicação, números redondos e fáceis de dizer, "você" e "a gente" para falar com uma pessoa só, e conectores falados ("só que", "e foi aí que", "agora pensa") no lugar de "entretanto" ou "ademais". Use reticências só onde a voz deve segurar o suspense.'
++' Ritmo de narrador profissional: alterne frases curtas de impacto com frases médias; detalhes concretos que dão para mostrar na tela (nomes, datas, lugares, objetos, números); use "pausa" de 0.6 a 1.2 antes de uma revelação; nenhuma frase genérica ou repetida. Habilidades de roteirista e editor profissional (siga todas): PROMESSA DO TÍTULO: tudo o que o vídeo diz cumpre o título e fica no mesmo assunto, sem misturar temas para encher. GANCHO: a primeira frase abre uma pergunta ou mostra o fato mais forte, sem apresentação. REGANCHO: a cada 40 a 60 segundos, uma frase que reabre a curiosidade (o que vem agora é ainda mais estranho), cada vez com palavras diferentes. ESCALADA: do menos ao mais impressionante; guarde o melhor para o fim e pague a promessa. NADA REPETIDO: nenhuma frase de ligação se repete no mesmo vídeo. CONCRETO: nomes, lugares, datas e objetos que viram imagem na tela; nada abstrato quando houver algo para mostrar. FINAL: termine no pico, com uma pergunta ou um convite curto, sem resumir o vídeo. Escreva para o ouvido, como os melhores narradores leem: uma ideia por frase, frases de até 20 palavras, ordem direta (sujeito, verbo, complemento), nada de parênteses, listas com barra ou siglas sem explicação, números redondos e fáceis de dizer, "você" e "a gente" para falar com uma pessoa só, e conectores falados ("só que", "e foi aí que", "agora pensa") no lugar de "entretanto" ou "ademais". Use reticências só onde a voz deve segurar o suspense.'
 +'\nEstilo do vídeo: '+S.n+' ('+S.q+').'+toneTxt(S)+'\nEscreva no mesmo idioma da ideia.\nIdeia: "'+t.slice(0,600).replace(/\s+/g,' ')+'"\nESTRUTURA'+(O.titulo?' de "'+O.titulo+'"':'')+':\n'+O.partes.map((q,i)=>(i+1)+'. '+q.titulo+(q.resumo?': '+q.resumo:'')).join('\n')
 +'\nEscreva agora a parte '+(k+1)+': "'+O.partes[k].titulo+'". Não repita o que as outras partes cobrem.'+guideTxt(X)
 +'\nResponda SOMENTE com JSON válido neste formato:\n{"cenas":[{"fala":"texto falado na cena","legenda":"2 a 5 palavras para mostrar na tela","imagem":"o que aparece na tela: o assunto concreto citado na fala (pessoa, animal, objeto ou lugar) fazendo a ação dita, de forma literal e desenhável, até 20 palavras","emoji":"1 a 3 emojis da cena","cores":["#rrggbb","#rrggbb"],"quem":"narrador, ou o nome do personagem que diz a fala quando o roteiro tem diálogo (uma cena por fala de personagem; nunca junte falas de pessoas diferentes; indicações de câmera ou de som como A câmera se afasta, O rádio chia ou Silêncio não são faladas: viram a imagem ou a pausa da cena)","genero":"m ou f, de quem fala","radio":"true se a fala sai por rádio, telefone ou alto-falante, senão false","pausa":"segundos de silêncio antes da fala, de 0 a 3, quando o roteiro pede silêncio ou suspense"}]}\nRegras: "cores" são duas cores escuras que combinam com o clima da cena (texto branco precisa ler bem); nenhum texto fora do JSON.'}
@@ -5785,15 +5785,16 @@ games:['Pong, de mil novecentos e setenta e dois, foi um dos primeiros videogame
 const FKW={animais:/anima|bicho|polvo|gato|cachorro|baleia|tubarao|passaro|inseto|natureza/,espaco:/espaco|universo|planeta|estrela|lua|sol|astronaut|galaxia|nasa|marte/,corpo:/corpo|saude|cerebro|coracao|osso|humano|mente/,oceano:/mar|oceano|fundo do mar|praia|agua/,historia:/historia|antig|guerra|imperio|egito|faraon|rei|seculo/,ciencia:/ciencia|fisica|quimica|experiment|cientist/,tecnologia:/tecnolog|internet|celular|computador|robo|ia\b|inteligencia artificial/,comida:/comida|fruta|aliment|cozinha|culinaria/,lugares:/lugar|pais|cidade|viagem|turismo|mundo|geografia/,esportes:/esporte|futebol|copa|olimp|atleta|jogador|formula/,games:/game|jogo|videogame|nintendo|playstation|mario/};
 const TIPF={viagem:'lugares',esportes:'esportes',games:'games',ciencia:'ciencia',noticia:'ciencia',documentario:null,curiosidades:null,top:null};
 function fatosDe(tipo,tema,n){const t=N(tema);let cats=Object.keys(F).filter(k=>FKW[k].test(t));if(!cats.length&&TIPF[tipo])cats=[TIPF[tipo]];
- const pal=t.split(/\W+/).filter(w=>w.length>=5);let pool=[];
- if(pal.length){for(const k in F)for(const x of F[k])if(pal.some(w=>N(x).includes(w)))pool.push(x)}
+ const GEN=/^(fatos?|sobre|mundo|ninguem|conhece|conhecem|sabia|sabem|coisas?|curiosidades?|incriveis?|estranh[oa]s?|todos?|todas?|nunca|maior(es)?|menor(es)?|mais|verdade|segredos?|historias?|misterios?|parecem?|mentira|voce|pessoas?|ninguém|contou|contaram|existem?|lugares)$/;
+ const pal=t.split(/\W+/).filter(w=>w.length>=5&&!GEN.test(w));let pool=[];
+ if(pal.length){for(const k in F)for(const x of F[k])if(pal.some(w=>new RegExp('\\b'+w.slice(0,Math.max(5,w.length-2))).test(N(x))))pool.push(x)}
  const base=cats.length?cats:[rot(Object.keys(F))];for(const k of base)pool.push(...mix(F[k]));
- if(pool.length<n)pool.push(...mix(Object.values(F).flat()));pool=[...new Set(pool)];return{fatos:pool.slice(0,n),cat:base[0]}}
+ if(pool.length<Math.min(n,5))pool.push(...mix(Object.values(F).flat()));pool=[...new Set(pool)];return{fatos:pool.slice(0,n),cat:base[0]}}
 const CATN={animais:'animais',espaco:'o espaço',corpo:'o corpo humano',oceano:'o oceano',historia:'a história',ciencia:'a ciência',tecnologia:'a tecnologia',comida:'comida',lugares:'lugares do mundo',esportes:'esportes',games:'videogames'};
 function curiosidades(tipo,tema,seg){const n=Math.max(4,Math.min(30,Math.round((seg||45)/9)));const{fatos,cat}=fatosDe(tipo,tema,n);const sobre=tema&&tema.length<=60?tema.trim():CATN[cat];
- const L=['Você sabia que '+fatos[0].charAt(0).toLowerCase()+fatos[0].slice(1).replace(/\.$/,'?'),'Fica até o final, porque a última é a mais impressionante.'];
- const lig=['E tem mais.','Agora presta atenção nessa.','Parece mentira, mas é verdade.','Essa pouca gente sabe.','E não para por aí.'];
- fatos.slice(1,-1).forEach((x,i)=>{if(i%2==1)L.push(pick(lig));L.push(x)});
+ const f0=fatos[0],L=[/[.!?]\s/.test(f0.replace(/\.$/,''))||!/^(O|A|Os|As|Um|Uma|Mais|Menos|Existem?|Quando|No|Na|Nos|Nas|Em|Cada|Todo|Toda|Nenhum|Nenhuma|Quase)\s/.test(f0)?'Você sabia? '+f0:'Você sabia que '+f0.charAt(0).toLowerCase()+f0.slice(1).replace(/\.$/,'?'),'Fica até o final, porque a última é a mais impressionante.'];
+ const lig=mix(['E tem mais.','Agora presta atenção nessa.','Parece mentira, mas é verdade.','Essa pouca gente sabe.','E não para por aí.','Mas a próxima é ainda mais estranha.','Só que tem uma ainda maior.','Guarda essa, porque ela volta no final.','Essa aqui quase ninguém acredita.','Agora a coisa fica séria.']);let li=0;
+ fatos.slice(1,-1).forEach((x,i)=>{if(i%2==1&&li<lig.length)L.push(lig[li++]);L.push(x)});
  L.push('E a última:');L.push(fatos[fatos.length-1]);L.push('Qual dessas você não sabia? Comenta aqui, e segue para ver mais curiosidades.');
  return{titulo:cap(tema&&tema.length<=60?tema.trim():pick(['Curiosidades sobre '+sobre+' que parecem mentira','Fatos sobre '+sobre+' que ninguém te contou',n+' curiosidades sobre '+sobre])),roteiro:L.join('\n'),tipo}}
 function top(tipo,tema,seg){const{fatos,cat}=fatosDe(tipo,tema,5);const sobre=tema&&tema.length<=60?tema.trim():CATN[cat];
@@ -8274,7 +8275,11 @@ function caixa(){const d=mk('div',{className:'pro-box',id:'ref-box'});d.append(m
   ouv.disabled=true;vst.textContent='Gerando…';try{const a=await window.__xFala(id,'Você já percebeu que passa horas no celular e, no fim do dia, não lembra de quase nada? Isso tem explicação.');const t=new(window.AudioContext||window.webkitAudioContext)(),b=t.createBuffer(1,a.d.length,a.sr);b.getChannelData(0).set(a.d);const sn=t.createBufferSource();sn.buffer=b;sn.connect(t.destination);sn.start();sn.onended=()=>t.close();vst.textContent='Tocando.'}catch(e){vst.textContent=String(e&&e.message||e)}ouv.disabled=false};
  const h5=mk('h4',{textContent:'🔬 Relatório de qualidade para o Claude'});h5.style.marginTop='12px';const rq=mk('p',{className:'es-m',textContent:'Cada vídeo exportado gera um diagnóstico (quadros do vídeo, cortes, fontes das imagens, voz e revisão). Dentro do claude.ai ele é salvo sozinho e o Claude lê direto. No site e no app, baixe aqui e mande ao Claude na conversa, junto com o vídeo.'});
  const rqb=mk('button',{textContent:'📋 Baixar o relatório para o Claude'});rqb.style.cssText='width:100%;margin-top:4px';rqb.onclick=()=>window.__relQABaixa&&window.__relQABaixa();
- d.append(h3,vs,dvz,dvm,av,k11,v11,m11,kge,vge,koa,voa,ouv,vst,h5,rq,rqb);return d}
+ const hh=mk('h4',{textContent:'🎓 Habilidades de edição'});hh.style.marginTop='12px';
+ const hp=mk('p',{className:'es-m',textContent:'O que os melhores editores e roteiristas fazem, aplicado sozinho em cada vídeo (no roteiro, na montagem e na revisão). Toque para conferir o vídeo aberto, habilidade por habilidade.'});
+ const hl=mk('div');hl.style.cssText='font-size:13px;line-height:1.45;margin:6px 0';const lista=R=>{hl.innerHTML='';(R||window.__HABIL.map(x=>({e:x[1],n:x[2],nota:x[3]}))).forEach(x=>{const l=mk('div');l.style.margin='4px 0';l.textContent=(x.ok===undefined?x.e:x.ok?'✅':'⚠️')+' '+x.n+' — '+x.nota;hl.append(l)})};lista();
+ const hb=mk('button',{textContent:'🎓 Conferir as habilidades no vídeo aberto'});hb.style.cssText='width:100%;margin-top:4px';hb.onclick=async()=>{const R=window.__habAgora&&await window.__habAgora();if(!R){toast('Crie ou abra um vídeo primeiro.');return}lista(R);toast('Nota de habilidades: '+window.__habNota(R).toLocaleString('pt-BR')+' de 10')};
+ d.append(h3,vs,dvz,dvm,av,k11,v11,m11,kge,vge,koa,voa,ouv,vst,h5,rq,rqb,hh,hp,hb,hl);return d}
 setInterval(()=>{try{if(document.getElementById('ref-box'))return;const a=document.getElementById('mg-x')||document.getElementById('pro-x');if(a){const b=caixa();(a.id=='mg-x'?a:a.firstChild||a).after?((a.id=='mg-x'?a:a.firstChild).after(b)):a.append(b)}
  const u=document.getElementById('uc-mg');if(u&&!document.getElementById('uc-ref')){const lb=u.closest('label');if(lb)lb.after(chave('uc-ref','ev-ref','🔥 Estilo viral: personagens ilustrados com cenário e emoção, legenda viral, medidor na tela e “Seguir” animado','1'))}}catch(e){}},1500);
 
@@ -8871,6 +8876,47 @@ async function folha(qs){if(!qs.length)return null;const im=await Promise.all(qs
  const w=ok[0].width,h=ok[0].height,col=w>h?6:9,rows=Math.ceil(ok.length/col),c=document.createElement('canvas');c.width=col*w;c.height=rows*(h+14);const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.font='11px sans-serif';
  ok.forEach((x,k)=>{const X=(k%col)*w,Y=Math.floor(k/col)*(h+14);g.drawImage(x,X,Y);g.fillStyle='#ffd54a';const q=qs[im.indexOf(x)];g.fillText('#'+q.i+' · '+Math.floor(q.t/60)+':'+String(Math.floor(q.t%60)).padStart(2,'0'),X+3,Y+h+11)});
  return await new Promise(r=>c.toBlob(r,'image/jpeg',.7))}
+
+/* ---------- 🎓 Habilidades de edição: o que os melhores editores fazem, verificado em cada vídeo ---------- */
+window.__HABIL=[
+ ['gancho','🪝','Gancho nos 3 primeiros segundos','A primeira fala abre uma pergunta, um número ou o fato mais forte, sem apresentação.'],
+ ['promessa','🎯','Promessa do título cumprida','O vídeo fica no assunto do título do começo ao fim, sem encher com outros temas.'],
+ ['regancho','🔁','Reganchos ao longo do vídeo','A cada 40 a 60 s, uma frase reabre a curiosidade para o público não sair.'],
+ ['bordao','🗣️','Sem bordão repetido','Nenhuma frase de ligação se repete: repetição soa automática.'],
+ ['visual','🎞️','Imagem que mostra o que se fala','Pelo menos 70% dos cortes com vídeo, foto, ilustração ou mapa, e não só texto na tela.'],
+ ['troca','✂️','Cena nova a cada fala','Nenhum trecho passa de 8 s sem mudar o que se vê.'],
+ ['ritmo','⏱️','Ritmo que respira','Cortes de durações variadas: curtos na tensão, longos nas revelações, nunca com metrônomo.'],
+ ['movimento','🎥','Movimento de câmera variado','O mesmo movimento nunca 3 vezes seguidas.'],
+ ['transicao','🌫️','Transição só nas viradas','Transições marcam mudanças de assunto, sem enfeitar todo corte.'],
+ ['efeitos','💥','Efeitos na medida','Impactos sonoros só nas revelações, no máximo 2 por minuto.'],
+ ['voz','🎙️','Voz humana dirigida','Narração presente, entre 130 e 175 palavras por minuto.'],
+ ['credito','📝','Crédito do material real','Toda imagem ou vídeo de acervo leva a fonte.'],
+ ['final','🏁','Final no pico','O vídeo termina com pergunta ou convite curto, sem resumir.']
+];
+const STOPW=new Set('a o e de do da dos das que em no na nos nas um uma para por com como mais se sobre seu sua os as ao à é foi são tem ter ele ela isso esse essa este esta muito mundo ninguem ninguém fatos fato curiosidades coisas sabe sabia video vídeo'.split(' '));
+const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+window.__habilidades=rep=>{const R=[];if(!rep||!rep.cortes)return R;const cs=rep.cortes.filter(c=>c.tipo!=='cta'),T=rep.dur||1,ok=(id,b,nota)=>{const h=window.__HABIL.find(x=>x[0]==id);R.push({id,e:h[1],n:h[2],ok:b,nota})};
+ const frases=cs.map(c=>c.nar).join(' ').split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
+ const f0=nrm(frases.slice(0,2).join(' '));ok('gancho',/\?|\d|voce sabia|imagine|ninguem|nunca|o maior|o mais|segredo|misterio|desapare|morreu|proibid|verdade/.test(f0),'Primeira fala: “'+(frases[0]||'').slice(0,70)+'”');
+ const tw=nrm(rep.titulo).replace(/[-_]/g,' ').split(/\W+/).filter(w=>w.length>=4&&!STOPW.has(w));
+ if(tw.length){const metade=cs.slice(Math.floor(cs.length/2)).map(c=>nrm(c.nar)).join(' '),ini=cs.slice(0,Math.ceil(cs.length/2)).map(c=>nrm(c.nar)).join(' ');const hit=s=>tw.filter(w=>s.includes(w.slice(0,Math.max(4,w.length-2)))).length;
+  ok('promessa',hit(metade)>0||hit(ini)==0,hit(metade)>0?'O fim do vídeo ainda fala do assunto do título.':'A segunda metade não cita mais o assunto do título ('+tw.slice(0,3).join(', ')+'): o público sente que o vídeo mudou de tema.')}
+ else ok('promessa',true,'Sem título para comparar.');
+ const RG=/agora|mas a|so que|ainda mais|presta atencao|e o pior|espera|o que (ninguem|vem)|nao para por ai|a proxima|guarda essa|e tem mais|fica ate o final|a ultima/;let semRG=0,ult=0;cs.forEach(c=>{if(RG.test(nrm(c.nar)))ult=c.t;semRG=Math.max(semRG,c.t-ult)});semRG=Math.max(semRG,T-ult-15);
+ ok('regancho',T<75||semRG<=60,T<75?'Vídeo curto: não precisa.':'Maior trecho sem regancho: '+Math.round(semRG)+' s.');
+ const cnt={};frases.forEach(f=>{const k=nrm(f).replace(/\W+/g,' ').trim();if(k.split(' ').length<=7)cnt[k]=(cnt[k]||0)+1});const rp=Object.entries(cnt).filter(x=>x[1]>1);
+ ok('bordao',!rp.length,rp.length?'Repetidas: '+rp.slice(0,3).map(x=>'“'+x[0]+'” ('+x[1]+'×)').join(', '):'Nenhuma frase repetida.');
+ const vis=cs.filter(c=>!/cartao/.test(c.tipo)).length/Math.max(1,cs.length);ok('visual',vis>=.7,Math.round(vis*100)+'% dos cortes com imagem.'+(vis<.7&&rep.plataforma=='claude.ai'?' Dentro do claude.ai a página não acessa a internet: use o app ou o site.':''));
+ let run=0,mx=0,prv='';cs.forEach(c=>{const k=c.tipo+'|'+(c.cred||'')+'|'+(c.tipo=='cartao'?'':c.i);if(k===prv&&c.tipo!=='cartao')run+=c.d;else run=c.d;prv=k;mx=Math.max(mx,run)});ok('troca',mx<=8,'Maior trecho sem mudar a imagem: '+mx.toFixed(1)+' s.');
+ const ds=cs.map(c=>c.d),md=ds.reduce((a,b)=>a+b,0)/Math.max(1,ds.length),cv=Math.sqrt(ds.reduce((a,b)=>a+(b-md)**2,0)/Math.max(1,ds.length))/Math.max(.01,md);ok('ritmo',cv>=.3,'Variação das durações: '+Math.round(cv*100)+'% (bom acima de 30%).');
+ let rep3=0;for(let i=2;i<cs.length;i++)if(cs[i].mo&&cs[i].mo==cs[i-1].mo&&cs[i].mo==cs[i-2].mo)rep3++;ok('movimento',!rep3,rep3?rep3+' vezes o mesmo movimento 3× seguidas.':'Variado.');
+ const ntr=cs.filter(c=>c.tr&&c.tr!=='cut').length;ok('transicao',ntr<=Math.max(3,cs.length*.3),ntr+' transições em '+cs.length+' cortes.');
+ const nh=cs.filter(c=>/hit|batida|boom|impacto/.test(c.sx)).length;ok('efeitos',nh<=Math.max(2,T/60*2.2),nh+' impactos em '+Math.round(T)+' s.');
+ const sv=/sem narra/.test(rep.voz||'');ok('voz',!sv&&rep.ppm>=125&&rep.ppm<=180,sv?'Sem narração.'+(rep.plataforma=='claude.ai'?' Dentro do claude.ai a voz depende do pacote offline: no app Android a voz do Google sai de graça.':''):rep.ppm+' palavras por minuto.');
+ const real=cs.filter(c=>/video|foto/.test(c.tipo)),sc=real.filter(c=>!c.cred).length;ok('credito',!sc,real.length?(sc?sc+' cortes reais sem fonte.':'Todos com fonte.'):'Sem material de acervo.');
+ const fim=nrm(frases.slice(-2).join(' '));ok('final',/\?|comenta|segue|inscrev|conta pra|e voce|qual/.test(fim)&&!/resumindo|em resumo|recapitul/.test(fim),'Última fala: “'+(frases[frases.length-1]||'').slice(0,70)+'”');
+ return R};
+window.__habNota=R=>R.length?Math.round(R.filter(x=>x.ok).length/R.length*100)/10:0;
 async function monta(o){const T=total();let t=0;const cs=clips.map((c,i)=>{const d=len(c),r={i,t:+t.toFixed(1),d:+d.toFixed(2),tipo:tipoCorte(c),mo:c.mo||'',tr:c.tr||'',sx:c.sx||'',cred:N_(c.cred).slice(0,50),nar:N_(c.nar||c.tx).slice(0,110)};t+=d;return r});
  const cont={};cs.forEach(c=>cont[c.tipo]=(cont[c.tipo]||0)+1);const fontes={};cs.forEach(c=>{if(c.cred)fontes[c.cred]=(fontes[c.cred]||0)+1});
  let chk=[];try{chk=(window.__checaMais?window.__checaMais():[]).map(x=>[x[0],String(x[1]).slice(0,220)])}catch(e){}
@@ -8880,6 +8926,8 @@ async function monta(o){const T=total();let t=0;const cs=clips.map((c,i)=>{const
   dur:+T.toFixed(1),formato:aspect[0]+'x'+aspect[1],estilo:est,direcaoVoz:dv,voz:(typeof vo!='undefined'&&vo&&vo.buf)?N_(vo.name)+(vo.pro&&vo.pro.length?' ('+vo.pro.join(', ')+')':''):'sem narração',
   musica:(typeof trk!='undefined'&&trk)?N_(trk.name||'trilha')+(trk.bpm?' · '+Math.round(trk.bpm)+' BPM':''):'sem música',ppm:T>0?Math.round(pal/(T/60)):0,
   ncortes:cs.length,cortesPorTipo:cont,fontes,revisao:chk,cortes:cs.slice(0,600),exportado:!!(o&&o.exp)}}
+const _monta=monta;monta=async o=>{const r=await _monta(o);try{r.habilidades=window.__habilidades(r).map(x=>[x.ok?'ok':'!',x.n,x.nota]);r.notaHabilidades=window.__habNota(window.__habilidades(r))}catch(e){}return r};
+window.__habAgora=async()=>{if(!clips.length)return null;const r=await monta({});return window.__habilidades(r)};
 let ULT=null;
 window.__relQA=async o=>{try{const rep=await monta(o||{}),qs=await quadros(36),bl=await folha(qs);ULT={rep,bl};try{localStorage.setItem('ev-relqa',JSON.stringify(rep).slice(0,400000))}catch(e){}
  /* dentro do claude.ai: salva no banco do editor, e o Claude lê daqui sem você precisar mandar nada */

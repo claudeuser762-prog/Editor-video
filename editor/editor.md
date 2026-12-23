@@ -977,3 +977,23 @@ Cada estilo soma os sinais que aparecem no texto, e o título e o começo valem 
 - **Tipo de roteiro:** no ⚡ 1 clique com tipo “Automático”, o estilo escolhe o tipo certo e a duração.
 - **⚙️ Ajustar este estilo:** formato, duração, voz, velocidade, música, cor, ritmo dos cortes e protagonista. O ajuste fica salvo e **↺ Voltar ao padrão do estilo** desfaz.
 - O estilo vale para **⚡ 1 clique**, **Criar do zero com IA** e a **Central**; os painéis de criação mostram o estilo em uso e o botão **🎨 Trocar estilo**. **🎞️ Aplicar ao vídeo aberto** refaz formato, cor, movimento, transições, sons, legenda e música do projeto atual. **🎛️ Sem estilo fixo** volta às opções manuais.
+
+## 🎓 Habilidades de edição
+
+O editor aplica sozinho, em cada vídeo, 13 habilidades de editores e roteiristas profissionais, e confere cada uma no vídeo pronto (✨ Extras → 🎓 Habilidades de edição → "Conferir as habilidades no vídeo aberto"). O resultado também entra no relatório para o Claude, com uma nota de 0 a 10.
+
+1. 🪝 Gancho nos 3 primeiros segundos: a primeira fala abre uma pergunta, um número ou o fato mais forte.
+2. 🎯 Promessa do título cumprida: o vídeo não mistura outros temas para encher; um vídeo mais curto e no assunto segura mais que um longo que muda de tema.
+3. 🔁 Reganchos: a cada 40 a 60 s, uma frase que reabre a curiosidade.
+4. 🗣️ Sem bordão repetido: cada frase de ligação aparece uma vez só.
+5. 🎞️ Imagem que mostra o que se fala: pelo menos 70% dos cortes com imagem real, ilustração ou mapa.
+6. ✂️ Cena nova a cada fala: nada passa de 8 s sem mudar a imagem.
+7. ⏱️ Ritmo que respira: durações variadas, nunca metrônomo.
+8. 🎥 Movimento de câmera variado: o mesmo movimento nunca 3 vezes seguidas.
+9. 🌫️ Transição só nas viradas.
+10. 💥 Efeitos na medida: no máximo cerca de 2 impactos por minuto, só nas revelações.
+11. 🎙️ Voz humana dirigida: entre 130 e 175 palavras por minuto.
+12. 📝 Crédito do material real.
+13. 🏁 Final no pico: pergunta ou convite curto, sem resumo.
+
+As habilidades de roteiro (1 a 4, 13 e frases concretas) também vão nas instruções da IA que escreve o roteiro, no editor e na Agência.
