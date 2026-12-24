@@ -1049,3 +1049,10 @@ No topo de Criar → Estilos (e na Agência, que usa o editor):
 - **✨ Gerar prompts novos para o nicho** e **⚡ Pegar o melhor e fazer o vídeo sozinho.**
 - Em cada prompt: **🎬 Fazer o vídeo** (roteiro, voz, imagens, edição, legenda e música), **📋 Copiar prompt** (para colar no Claude) e **📋 Usar o vídeo como base.**
 - **📊 Planilhas:** cada pesquisa vira uma planilha Excel (.xlsx) com 3 abas — **Vídeos virais** (data da pesquisa, nicho, período, idioma, título, canal, visualizações, publicado em, dias no ar, visualizações por hora, vezes a média do canal, Short/longo, duração, link, tema, gancho, estrutura, títulos, thumbnail, por que viralizou e o prompt completo), **Prompts** e **Resumo** (totais, medianas, vídeos por idioma e canais com mais visualizações). Também em CSV, para ver na tela e com o histórico de todas as pesquisas numa planilha só.
+
+## 🤖 Máquina de vídeos automática (1 toque, sem parar, em segundo plano)
+
+No topo do ⚡ 1 clique: escolha o nicho (ou "Todos os nichos dark", que alterna sozinho), tema fixo opcional, período dos virais, formato e idiomas, e toque em **🤖 Ligar a máquina**. Ela repete sem parar e sem limite: pesquisa os vídeos dark que mais viralizaram → tira o prompt de cada um (mesmo modelo do viral) → cria o vídeo pela Central (roteiro, voz, imagens, edição, legenda e música) → exporta e salva na galeria → guarda a planilha da pesquisa → pula os vídeos já feitos → pesquisa de novo (aumenta o período quando acabam os virais novos).
+- **No celular, em segundo plano:** serviço do Android com notificação mostrando o que está fazendo e o botão "Parar a máquina"; segura o processador e o Wi-Fi acordados, com a tela apagada ou com o app minimizado. No primeiro toque, permita "sem restrição de bateria" e as notificações.
+- **Proteções:** um vídeo que travar por 12 min ou passar de 90 min é pulado; se o Android fechar o app para liberar memória, a notificação avisa e a máquina continua de onde parou ao abrir.
+- **Com IA** (Claude no claude.ai ou IA própria grátis no app), cada vídeo é um roteiro novo no assunto e no modelo do viral. **Sem IA**, o gerador do aparelho faz vídeos do mesmo tipo do nicho.
