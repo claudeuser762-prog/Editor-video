@@ -916,7 +916,7 @@ x.filter=filt(c);x.drawImage(v,ox,oy,w,h);if(c.mk&&window.__mkV)window.__mkV(c,v
 if(tfo)x.restore();try{window.__efA&&window.__efA(c,W,H)}catch(e){}
 if(pz!=1)x.restore();
 try{window.__carimbo&&window.__carimbo(c,W,H)}catch(e){}
-auTrans(c,W,H);cap(c,W,H);try{window.__popPal&&window.__popPal(x,c,W,H)}catch(e){}if(c.pro&&window.__mgBarra)try{const T=total();if(T>0)window.__mgBarra(x,W,H,pos()/T,(c.mg&&c.mg.es)||(typeof CR!='undefined'&&CR.st)||'dyn')}catch(e){}}
+auTrans(c,W,H);cap(c,W,H);try{window.__popPal&&window.__popPal(x,c,W,H)}catch(e){}try{window.__modDesenho&&window.__modDesenho(x,c,W,H)}catch(e){}if(c.pro&&window.__mgBarra)try{const T=total();if(T>0)window.__mgBarra(x,W,H,pos()/T,(c.mg&&c.mg.es)||(typeof CR!='undefined'&&CR.st)||'dyn')}catch(e){}}
 function upd(){const T=total(),p=Math.min(pos(),T),s=$('#seek');$('#tc').textContent=tf(p)+' / '+tf(T);s.max=Math.round(T*100);s.value=Math.round(p*100)}
 function lab(){const c=C();if(!c)return;if(!c.im){$('#vs').textContent=c.s.toFixed(1)+'s';$('#ve').textContent=c.e.toFixed(1)+'s'}else $('#dv').textContent=len(c).toFixed(1)+'s';const s=$$('.clip span')[sel];if(s)s.textContent=len(c).toFixed(1)+'s'}
 function sync(){const c=C();try{if(!$('#p-voz').hidden)voUi()}catch(e){}$('#exp').disabled=!clips.length;$('#pres').disabled=!clips.length;$('#cvw').classList.toggle('e',!clips.length);$('#empty').hidden=!!clips.length;
@@ -7287,6 +7287,7 @@ async function proCortar(cl,P,op){op=op||{};try{if(window.claude&&!window.claude
   out.push({uid:++UID,im,th:thumb(im),d:30,s:0,e:2.6,b:2.6,sp:1,vol:1,fl:'none',tx:'segue pra mais 👆',pos:'b',sz:7,col:'#ffffff',mo:'zi',mz:.08,nar:'',sc:null,seed:0,photo:false,ai:false,sx:'pop',cta:1,pro:1})}
  try{window.__capHits&&window.__capHits(out)}catch(e){}
  try{say('Buscando as imagens das palavras-chave…');await popPrep(out,tema)}catch(e){}
+ try{window.__modMontagem&&window.__modMontagem(out,{tema,total:out.reduce((a,c)=>a+len(c),0)});window.__capHits&&window.__capHits(out)}catch(e){}
  return{clips:out,fotos:nF,banco:nB,ilu:nI,cortes:out.length,creds:[...new Set(creds)]}}
 window.__proEnquadra=enquadra;window.__proBPut=async(blob,nome,tags)=>{await bPut({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome:nome||'colada.png',tags:tags||[],blob});await bLoad()};window.__proCortar=proCortar;window.__proPartes=partes;window.__proBusca=busca;window.__proOn=PRO.on;window.__proFotosOn=PRO.fotos;
 /* ---------- no editor: aplicar a edição profissional ao vídeo aberto ---------- */
@@ -8314,7 +8315,21 @@ function caixa(){const d=mk('div',{className:'pro-box',id:'ref-box'});d.append(m
  const hb=mk('button',{textContent:'🎓 Conferir as habilidades no vídeo aberto'});hb.style.cssText='width:100%;margin-top:4px';hb.onclick=async()=>{const R=window.__habAgora&&await window.__habAgora();if(!R){toast('Crie ou abra um vídeo primeiro.');return}lista(R);toast('Nota de habilidades: '+window.__habNota(R).toLocaleString('pt-BR')+' de 10')};
  const ap=mk('p',{className:'es-m'});ap.style.cssText='margin:8px 0;font-weight:600';const apU=()=>{try{ap.textContent=window.__aprendeResumo?window.__aprendeResumo():''}catch(e){}};apU();setInterval(()=>{if(ap.isConnected)apU()},4000);
  const ppl=mk('label');ppl.style.cssText='display:flex;gap:8px;align-items:center;margin:6px 0';const ppc=mk('input',{type:'checkbox'});ppc.checked=localStorage.getItem('ev-pop')!=='0';ppc.onchange=()=>localStorage.setItem('ev-pop',ppc.checked?'1':'0');ppl.append(ppc,mk('span',{textContent:'🎯 Palavra que vira imagem: quando a voz diz “gato”, “dinheiro”, “fogo”… a figura salta na tela no segundo exato'}));
- d.append(h3,vs,dvz,dvm,av,k11,v11,m11,kge,vge,koa,voa,ouv,vst,h5,rq,rqb,hh,hp,ap,ppl,hb,hl);return d}
+ const mh=mk('h4',{textContent:'🧬 Código que o editor escreve para si mesmo'});mh.style.marginTop='12px';
+ const mp=mk('p',{className:'es-m',textContent:'Depois de cada vídeo, a IA disponível (o Claude no claude.ai, ou a “IA própria” no app e no site) escreve um módulo de código para corrigir o problema principal. Cada módulo é testado antes de ligar, não pode usar a internet nem as suas chaves, e é desligado sozinho se der erro.'});
+ const ml=mk('label');ml.style.cssText='display:flex;gap:8px;align-items:center;margin:6px 0';const mc=mk('input',{type:'checkbox'});mc.checked=localStorage.getItem('ev-autocod')!=='0';mc.onchange=()=>localStorage.setItem('ev-autocod',mc.checked?'1':'0');ml.append(mc,mk('span',{textContent:'Deixar o editor escrever e ligar código novo sozinho'}));
+ const mlst=mk('div');mlst.style.cssText='font-size:13px;margin:6px 0';
+ const mu=()=>{mlst.innerHTML='';const L=(window.__modLista&&window.__modLista())||[];if(window.__modSeguro){const w=mk('p',{textContent:'⚠️ Modo seguro: o app não abriu direito com os módulos, então eles estão desligados nesta abertura.'});mlst.append(w)}
+  if(!L.length){mlst.append(mk('p',{className:'es-m',textContent:'Nenhum módulo escrito ainda.'}));return}
+  L.slice().reverse().forEach(m=>{const b=mk('div');b.style.cssText='border:1px solid var(--ln);border-radius:10px;padding:8px;margin:6px 0';
+   const t=mk('div',{textContent:(m.on!==false?'🟢 ':'⚪ ')+m.nome+' — '+m.desc+(m.erro?' ('+m.erro+')':'')});
+   const r=mk('div');r.style.cssText='display:flex;gap:6px;margin-top:6px;flex-wrap:wrap';
+   const b1=mk('button',{textContent:m.on!==false?'Desligar':'Ligar'});b1.onclick=()=>{window.__modAlterna(m.id,m.on===false);mu()};
+   const b2=mk('button',{textContent:'Ver o código'});const pre=mk('pre');pre.style.cssText='display:none;white-space:pre-wrap;font-size:11px;max-height:220px;overflow:auto;background:rgba(0,0,0,.06);padding:6px;border-radius:6px';pre.textContent=m.codigo;b2.onclick=()=>{pre.style.display=pre.style.display=='none'?'block':'none'};
+   const b3=mk('button',{textContent:'Apagar'});b3.onclick=()=>{window.__modApaga(m.id);mu()};r.append(b1,b2,b3);b.append(t,r,pre);mlst.append(b)})};
+ mu();setInterval(()=>{if(mlst.isConnected&&!mlst.querySelector('pre[style*="block"]'))mu()},6000);
+ const mo=mk('button',{textContent:'↩️ Voltar ao original (apaga módulos e aprendizado)'});mo.style.cssText='width:100%;margin-top:4px';mo.onclick=()=>{if(confirm('Apagar todos os módulos que o editor escreveu e tudo o que ele aprendeu?')){window.__modOriginal();mu();toast('O editor voltou ao original.')}};
+ d.append(h3,vs,dvz,dvm,av,k11,v11,m11,kge,vge,koa,voa,ouv,vst,h5,rq,rqb,hh,hp,ap,ppl,hb,hl,mh,mp,ml,mlst,mo);return d}
 setInterval(()=>{try{if(document.getElementById('ref-box'))return;const a=document.getElementById('mg-x')||document.getElementById('pro-x');if(a){const b=caixa();(a.id=='mg-x'?a:a.firstChild||a).after?((a.id=='mg-x'?a:a.firstChild).after(b)):a.append(b)}
  const u=document.getElementById('uc-mg');if(u&&!document.getElementById('uc-ref')){const lb=u.closest('label');if(lb)lb.after(chave('uc-ref','ev-ref','🔥 Estilo viral: personagens ilustrados com cenário e emoção, legenda viral, medidor na tela e “Seguir” animado','1'))}}catch(e){}},1500);
 
@@ -8956,6 +8971,7 @@ window.__habilidades=rep=>{const R=[];if(!rep||!rep.cortes)return R;const cs=rep
  {let ruim=cs.filter((c,k)=>k<cs.length-1&&/\b(de|da|do|das|dos|o|a|os|as|um|uma|e|em|no|na|com|por|para|cerca|mil|cento|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|novecentos|oitocentos)$/i.test(String(c.nar||'').trim()));ok('pensamento',ruim.length<=Math.max(1,cs.length*.05),ruim.length?ruim.length+' cortes no meio da ideia, ex.: “…'+String(ruim[0].nar).slice(-40)+'”':'Todos os cortes no fim de uma ideia.')}
  {let mx=0,ult=0,pv=null;cs.forEach(c=>{const k=c.tipo;if(pv!==null&&(k!==pv||c.sx||c.tr))ult=c.t;mx=Math.max(mx,c.t+c.d-ult);pv=k});ok('quebra',mx<=35,'Maior trecho sem quebra de padrão: '+Math.round(mx)+' s.')}
  {const cur=cs.filter(c=>c.d<1&&c.tipo!=='cta');ok('leitura',cur.length<=Math.max(1,cs.length*.05),cur.length?cur.length+' cortes com menos de 1 s.':'Todos com tempo para o olho.')}
+ try{window.__modHabil&&window.__modHabil(rep,R)}catch(e){}
  return R};
 window.__habNota=R=>R.length?Math.round(R.filter(x=>x.ok).length/R.length*100)/10:0;
 async function monta(o){const T=total();let t=0;const cs=clips.map((c,i)=>{const d=len(c),r={i,t:+t.toFixed(1),d:+d.toFixed(2),tipo:tipoCorte(c),mo:c.mo||'',tr:c.tr||'',sx:c.sx||'',cred:N_(c.cred).slice(0,50),nar:N_(c.nar||c.tx).slice(0,110)};t+=d;return r});
@@ -8991,7 +9007,7 @@ const POP=[[/\bgatos?\b/,'🐱'],[/\bcachorros?|caes|cão\b/,'🐶'],[/\bdinheir
 const nf=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const PC=new Map();
 function popsDe(c){const k=c.uid+'|'+(c.nar||'');if(PC.has(k))return PC.get(k);const n=nf(c.nar),out=[];
- const EX=(window.__popExtra&&window.__popExtra())||[];for(const[re,e]of POP.concat(EX)){const m=re.exec(n);if(m&&!out.some(o=>Math.abs(o.p-m.index)<6))out.push({p:m.index,e,w:m[0]})}
+ const EX=((window.__popExtra&&window.__popExtra())||[]).concat((window.__modPop&&window.__modPop())||[]);for(const[re,e]of POP.concat(EX)){const m=re.exec(n);if(m&&!out.some(o=>Math.abs(o.p-m.index)<6))out.push({p:m.index,e,w:m[0]})}
  if(c.popB)for(const b of c.popB){const i=n.indexOf(b.w);if(i>=0&&!out.some(o=>Math.abs(o.p-i)<6))out.push({p:i,e:'',w:b.w})}
  out.sort((a,b)=>a.p-b.p);const r=out.slice(0,2).map(o=>({f:o.p/Math.max(1,n.length),e:o.e,w:o.w}));PC.set(k,r);return r}
 window.__popsDe=c=>{PC.delete(c.uid+'|'+(c.nar||''));return popsDe(c)};
@@ -9033,11 +9049,66 @@ async function iaAprende(rep,R){try{let sp=null;try{sp=window.claude&&await wind
 window.__iaAprende=iaAprende;
 recalc();
 const AUTO={ritmo:'cortes com durações mais variadas',troca:'trechos mais curtos, imagem nova mais cedo',leitura:'trechos com mais palavras (tempo para o olho)',efeitos:'menos impactos sonoros',visual:'procura foto também nas cenas ilustradas',quebra:'quebra de padrão automática a cada 25 s'};
-window.__aprende=(R,rep)=>{try{if(!R||!R.length)return;setTimeout(()=>{iaAprende(rep||{},R)},50);const A=lerA();A.n=(A.n||0)+1;A.h=A.h||{};R.forEach(r=>{(A.h[r.id]=A.h[r.id]||[]).push(r.ok?1:0);A.h[r.id]=A.h[r.id].slice(-12)});
+window.__aprende=(R,rep)=>{try{if(!R||!R.length)return;setTimeout(async()=>{await iaAprende(rep||{},R);try{window.__modEscreve&&await window.__modEscreve(rep||{},R)}catch(e){}},50);const A=lerA();A.n=(A.n||0)+1;A.h=A.h||{};R.forEach(r=>{(A.h[r.id]=A.h[r.id]||[]).push(r.ok?1:0);A.h[r.id]=A.h[r.id].slice(-12)});
  A.notas=(A.notas||[]).concat([window.__habNota(R)]).slice(-12);localStorage.setItem(KA,JSON.stringify(A));recalc()}catch(e){}};
 window.__aprendeAgora=async()=>{try{if(!clips.length)return;const rep=await window.__relMonta();const R=window.__habilidades(rep);if(R){window.__aprende(R,rep);const on=Object.keys(window.__AJ).filter(k=>AUTO[k]);if(on.length&&typeof toast=='function')toast('🤖 O editor aprendeu com este vídeo: '+on.map(k=>AUTO[k]).join('; ')+'.')}}catch(e){}};
 window.__aprendeResumo=()=>{const A=lerA(),I=lerI(),on=Object.keys(window.__AJ||{}).filter(k=>AUTO[k]),ns=A.notas||[];const extra=(I.n?' A IA estudou '+I.n+' vídeo(s): '+((I.pal||[]).length)+' palavras novas com imagem, '+((I.bus||[]).length)+' buscas corrigidas'+(I.lic&&I.lic.length?'. Última lição: “'+I.lic[I.lic.length-1]+'”':'')+'.':'');
  return (A.n?('🤖 Aprendizado automático: '+A.n+' vídeo(s) conferido(s)'+(ns.length?', nota média '+(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(1).replace('.',',')+(ns.length>1?' (última '+String(ns[ns.length-1]).replace('.',',')+')':''):'')+'. '):'🤖 Aprendizado automático: ainda sem vídeos conferidos. ')+(on.length?'Ajustes ativos: '+on.map(k=>AUTO[k]).join('; ')+'.':'Nenhum ajuste necessário até agora.')+extra};
+})();
+</script>
+
+<script>
+/* ===== 🧬 Código que o próprio editor escreve: módulos criados pela IA, testados antes de ativar, desligados sozinhos se derem erro ===== */
+(function(){
+const KM='ev-modulos',KS='ev-mod-boot';
+const ler=()=>{try{return JSON.parse(localStorage.getItem(KM)||'[]')}catch(e){return[]}};
+const grava=L=>{try{localStorage.setItem(KM,JSON.stringify(L.slice(-30)))}catch(e){}};
+/* modo seguro: se o app não terminou de abrir nas duas últimas vezes com módulos ligados, abre sem eles */
+let boot=+(localStorage.getItem(KS)||0);const SEGURO=boot>=2;localStorage.setItem(KS,String(boot+1));setTimeout(()=>localStorage.setItem(KS,'0'),8000);
+/* o código do módulo não pode usar a internet, as chaves guardadas nem trocar a página: só a API do editor */
+const PROIBIDO=/\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts|import\s*\(|eval|Function\s*\(|localStorage|sessionStorage|indexedDB|document\.cookie|cookie|location|window\.open|open\s*\(|navigator|postMessage|claude|EVAndroid|__IND|top\.|parent\.|opener|setInterval|innerHTML|outerHTML|insertAdjacentHTML|createElement\s*\(\s*['"]script|ev-[a-z0-9]*key|apikey|api_key|token)\b/i;
+const H={montagem:[],desenho:[],habil:[],pop:[]};let ativos=[];
+function api(m){const reg=k=>f=>{if(typeof f==='function')H[k].push({m:m.id,f})};
+ return Object.freeze({montagem:reg('montagem'),desenho:reg('desenho'),habilidade:reg('habil'),palavras:arr=>{if(Array.isArray(arr))H.pop.push({m:m.id,f:()=>arr}),0},
+  util:Object.freeze({len:c=>len(c),norm:t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),clamp:(v,a,b)=>Math.max(a,Math.min(b,+v||0))})})}
+function carrega(m){const ant={};for(const k in H)ant[k]=H[k].length;try{if(PROIBIDO.test(m.codigo))throw'usa algo proibido';new Function('api','"use strict";'+m.codigo)(api(m));return true}catch(e){for(const k in H)H[k].length=ant[k];m.erro=String(e&&e.message||e).slice(0,160);return false}}
+function tira(id){for(const k in H)H[k]=H[k].filter(h=>h.m!==id)}
+function falhou(id,e){tira(id);const L=ler(),m=L.find(x=>x.id===id);if(m){m.on=false;m.erro='desligado sozinho: '+String(e&&e.message||e).slice(0,140);grava(L)}try{toast('🧬 Um módulo escrito pelo editor deu erro e foi desligado sozinho.')}catch(_){}}
+function liga(){for(const k in H)H[k]=[];ativos=[];if(SEGURO)return;for(const m of ler())if(m.on!==false&&carrega(m))ativos.push(m.id)}
+liga();
+/* limites do que um módulo pode mudar nos cortes */
+const CAMPOS={mo:/^(zi|zo|pl|pr|pu|pd|zi2|kb|st|sh)$/,sx:/^(|whoosh|hit|riser|pop|sino|batida)$/,tr:/^(|cut|fade|wipe|slide|zoom|flash|blur|glitch)$/};
+window.__modMontagem=(arr,info)=>{for(const h of H.montagem.slice()){try{const cp=arr.map(c=>({nar:c.nar||'',mo:c.mo||'',sx:c.sx||'',tr:c.tr||'',d:len(c),foto:!!c.photo,video:!!c.bv,cartao:!!(c.mg&&!c.mgc),cta:!!c.cta}));h.f(cp,Object.freeze({...info}));
+  cp.forEach((o,i)=>{const c=arr[i];if(!c||c.cta)return;for(const k in CAMPOS)if(typeof o[k]==='string'&&CAMPOS[k].test(o[k])&&o[k]!==(c[k]||''))c[k]=o[k]||undefined;
+   if(c.im&&typeof o.d==='number'&&isFinite(o.d)&&Math.abs(o.d-len(c))>.05&&!c.nar){const d=Math.max(.6,Math.min(12,o.d));c.e=c.s+d*(c.sp||1);c.b=len(c)}})}catch(e){falhou(h.m,e)}}};
+let errD={};window.__modDesenho=(x,c,W,H2)=>{if(!H.desenho.length)return;const t=c.im?(typeof ip=='number'?ip:0):0;for(const h of H.desenho.slice()){x.save();try{h.f(x,Object.freeze({nar:c.nar||'',t,dur:len(c),cta:!!c.cta,foto:!!c.photo}),W,H2)}catch(e){errD[h.m]=(errD[h.m]||0)+1;if(errD[h.m]>=3)falhou(h.m,e)}x.restore()}};
+window.__modHabil=(rep,R)=>{for(const h of H.habil.slice()){try{const r=h.f(Object.freeze(JSON.parse(JSON.stringify(rep))));if(r&&r.nome)R.push({id:'mod-'+h.m,e:'🧬',n:String(r.nome).slice(0,60),ok:!!r.ok,nota:String(r.nota||'').slice(0,160)})}catch(e){falhou(h.m,e)}}};
+window.__modPop=()=>{const o=[];for(const h of H.pop)try{for(const p of h.f()||[]){if(p&&p.palavra&&p.emoji){const w=String(p.palavra).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'');if(w.length>=3)o.push([new RegExp('\\b'+w+'\\b'),String(p.emoji).slice(0,4)])}}}catch(e){}return o};
+/* teste antes de ativar: roda o módulo com cortes de exemplo, um quadro de desenho e um relatório de exemplo */
+function testa(m){const L0=ativos.slice();if(!carrega(m))return m.erro||'não carregou';let erro=null;
+ try{const ex=[{nar:'O gato caiu de pé',mo:'zi',sx:'',tr:'',d:2,foto:true},{nar:'E ninguém sabe por quê',mo:'pl',sx:'whoosh',tr:'',d:1.6,cartao:true}];for(const h of H.montagem.filter(h=>h.m===m.id))h.f(ex.map(o=>({...o})),{tema:'teste',total:3.6});
+  const k=document.createElement('canvas');k.width=360;k.height=640;const g=k.getContext('2d');for(const h of H.desenho.filter(h=>h.m===m.id))for(const t of[0,.5,1.5]){g.save();h.f(g,{nar:'teste',t,dur:2,cta:false,foto:true},360,640);g.restore()}
+  const rp={cortes:[{i:0,t:0,d:2,tipo:'foto',nar:'teste',mo:'zi',sx:'',tr:'',cred:''}],dur:2,ppm:150,titulo:'teste',voz:'x'};for(const h of H.habil.filter(h=>h.m===m.id))h.f(rp)}catch(e){erro=String(e&&e.message||e).slice(0,160)}
+ tira(m.id);ativos=L0;return erro}
+const DOC=`Você escreve um módulo de JavaScript para melhorar um editor de vídeo automático. O código roda dentro de function(api){ ... } em modo estrito.
+API disponível (use só ela; é proibido usar fetch, rede, localStorage, eval, DOM, setInterval, window.claude, chaves):
+- api.montagem((cortes, info) => { ... }): cortes é uma lista de objetos {nar (fala), mo (movimento: zi, zo, pl, pr, pu, pd), sx (som: '', whoosh, hit, riser, pop, sino, batida), tr (transição: '', fade, wipe, slide, zoom, flash, blur, glitch), d (duração s, só muda em cortes sem fala), foto, video, cartao, cta}. Altere mo, sx, tr ou d direto nos objetos. info = {tema, total}.
+- api.desenho((ctx, corte, W, H) => { ... }): desenha por cima de cada quadro num canvas 2D. corte = {nar, t (segundos desde o início do corte), dur, cta, foto}. Seja leve: roda 30 vezes por segundo. Não deixe estado de ctx alterado.
+- api.habilidade(rel => ({nome, ok, nota})): uma conferência nova sobre o relatório rel = {cortes:[{i,t,d,tipo,mo,sx,tr,cred,nar}], dur, ppm, titulo, voz}.
+- api.palavras([{palavra, emoji}]): palavras que viram figura na tela quando ditas.
+- api.util.len, api.util.norm (minúsculas sem acento), api.util.clamp.`;
+window.__modEscreve=async(rep,R)=>{try{if(localStorage.getItem('ev-autocod')==='0'||SEGURO)return;let sp=null;try{sp=window.claude&&await window.claude.use('sample')}catch(e){}if(!sp||!sp.json)return;
+ const L=ler(),falhas=R.filter(r=>!r.ok).map(r=>'- '+r.n+': '+r.nota).join('\n');if(!falhas)return;
+ const ja=L.filter(m=>m.on!==false).map(m=>'- '+m.nome+': '+m.desc).join('\n')||'nenhum';
+ const cortes=(rep.cortes||[]).slice(0,40).map(c=>c.i+' ['+c.tipo+' '+c.mo+' '+(c.sx||'-')+' '+(c.tr||'-')+' '+c.d+'s] '+c.nar).join('\n');
+ let prompt=DOC+'\n\nProblemas encontrados no último vídeo:\n'+falhas+'\n\nCortes:\n'+cortes+'\n\nMódulos que o editor já escreveu (não repita):\n'+ja+'\n\nEscreva UM módulo novo que corrija o problema mais importante, como um editor profissional faria. Responda SOMENTE com JSON: {"nome":"nome curto","descricao":"o que o módulo faz, em uma frase","codigo":"o corpo da função, usando api"}';
+ for(let tent=0;tent<2;tent++){const j=await sp.json(prompt);if(!j||!j.codigo)return;const m={id:Date.now().toString(36),nome:String(j.nome||'Módulo').slice(0,60),desc:String(j.descricao||'').slice(0,200),codigo:String(j.codigo).slice(0,6000),quando:new Date().toISOString(),on:true};
+  const er=testa(m);if(!er){L.push(m);grava(L);liga();try{toast('🧬 O editor escreveu um código novo para si mesmo: '+m.nome+'.')}catch(_){}return m}
+  prompt+='\n\nA tentativa anterior falhou no teste: '+er+'. Corrija e responda de novo só com o JSON.'}}catch(e){}};
+window.__modLista=()=>ler();window.__modSeguro=SEGURO;
+window.__modAlterna=(id,on)=>{const L=ler(),m=L.find(x=>x.id===id);if(!m)return;m.on=on;if(on){const er=testa(m);if(er){m.on=false;m.erro=er}else delete m.erro}grava(L);liga()};
+window.__modApaga=id=>{grava(ler().filter(x=>x.id!==id));liga()};
+window.__modOriginal=()=>{localStorage.removeItem(KM);localStorage.removeItem('ev-aprende');localStorage.removeItem('ev-aprende-ia');liga();try{window.__AJ={}}catch(e){}};
 })();
 </script>
 </body>
