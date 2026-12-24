@@ -980,7 +980,7 @@ Cada estilo soma os sinais que aparecem no texto, e o título e o começo valem 
 
 ## 🎓 Habilidades de edição
 
-O editor aplica sozinho, em cada vídeo, 13 habilidades de editores e roteiristas profissionais, e confere cada uma no vídeo pronto (✨ Extras → 🎓 Habilidades de edição → "Conferir as habilidades no vídeo aberto"). O resultado também entra no relatório para o Claude, com uma nota de 0 a 10.
+O editor aplica sozinho, em cada vídeo, 16 habilidades de editores e roteiristas profissionais, e confere cada uma no vídeo pronto (✨ Extras → 🎓 Habilidades de edição → "Conferir as habilidades no vídeo aberto"). O resultado também entra no relatório para o Claude, com uma nota de 0 a 10.
 
 1. 🪝 Gancho nos 3 primeiros segundos: a primeira fala abre uma pergunta, um número ou o fato mais forte.
 2. 🎯 Promessa do título cumprida: o vídeo não mistura outros temas para encher; um vídeo mais curto e no assunto segura mais que um longo que muda de tema.
@@ -995,5 +995,12 @@ O editor aplica sozinho, em cada vídeo, 13 habilidades de editores e roteirista
 11. 🎙️ Voz humana dirigida: entre 130 e 175 palavras por minuto.
 12. 📝 Crédito do material real.
 13. 🏁 Final no pico: pergunta ou convite curto, sem resumo.
+14. 🧠 Corte no fim do pensamento (regra de Walter Murch, "In the Blink of an Eye": emoção 51%, história 23%, ritmo 10%, direção do olhar 7%): nenhum corte no meio de um número por extenso, de um nome próprio ou de uma data.
+15. ⚡ Quebra de padrão a cada 20 a 30 s: muda o tipo de imagem, entra um som ou uma transição.
+16. 👁️ Tempo para o olho: cada corte com pelo menos 1 s, para o olhar achar o assunto.
+
+Técnicas de som aplicadas sozinhas: o whoosh do próximo corte começa cerca de 0,4 s antes da troca de imagem (J-cut de som), com o pico exatamente no corte; hierarquia da mixagem com a narração em primeiro plano, a música abaixo (abaixa sozinha quando a voz fala) e os efeitos mais baixos.
+
+Regras novas do roteiro (editor e Agência): laço aberto (ao pagar uma curiosidade, já abra a próxima), cada frase mostrável (lugar, objeto, pessoa, ano) e números ditos de forma curta.
 
 As habilidades de roteiro (1 a 4, 13 e frases concretas) também vão nas instruções da IA que escreve o roteiro, no editor e na Agência.
