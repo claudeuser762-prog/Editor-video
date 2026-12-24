@@ -1018,3 +1018,11 @@ As habilidades de roteiro (1 a 4, 13 e frases concretas) também vão nas instru
 - **Segurança:** antes de ligar, o módulo passa por teste de sintaxe, por um bloqueio de código perigoso (não pode usar a internet, as suas chaves, a memória do aparelho nem mudar a página) e por um teste de funcionamento. Se falhar, a IA tenta corrigir uma vez; se falhar de novo, é descartado.
 - **Proteção em uso:** o módulo que der erro é desligado sozinho. Se o app não abrir direito duas vezes seguidas, ele abre em modo seguro, sem os módulos.
 - **Painel** em ✨ Extras → 🎓 Habilidades de edição: lista dos módulos, ver o código, ligar, desligar, apagar, a chave "Deixar o editor escrever e ligar código novo sozinho" e o botão "↩️ Voltar ao original".
+
+## 🔥 Formatos que estão dando views e 📡 Fórmula do momento
+
+Pesquisa de 2026 sobre canais sem rosto: o que cresce não é um "estilo bonito", é uma fórmula que já provou que dá views. Os melhores editores acham os vídeos **fora da curva** do nicho (3x a 10x a média do próprio canal) e usam a fórmula deles — gancho, ritmo dos cortes, estrutura e título — com conteúdo original.
+
+- **📡 Fórmula do momento** (topo de Criar → Estilos): você escreve o nicho, o editor busca os vídeos que estão viralizando agora (app: direto pelo YouTube; site: chave do YouTube ou vidIQ; claude.ai: pesquisa na web), estuda a edição dos 3 melhores, junta numa fórmula (ritmo, palavras por segundo, gancho, estrutura), escolhe o formato visual que combina e liga tudo. Mostra os vídeos de base com o multiplicador (🔥 8,2x) e cria ideias originais com um toque. Refaz sozinho toda semana.
+- **🔥 13 formatos comprovados**, cada um com gancho, estrutura com tempo, mecanismos de retenção, fórmula de título, fórmula de capa e por que dá views: Uma pergunta irresistível, História sombria em 60 s, Iceberg explicado, Caso real documental, "E se…" com linha do tempo, Comparação de escala, Psicologia em lista animada, Relato de terror em 1ª pessoa, Desastres e falhas explicados, Por que faliu, Mistério sem solução em 60 s e História para dormir.
+- O **🧭 Automático pelo tema** escolhe esses formatos quando o tema pede (iceberg, "7 sinais de que…", "por que…", "e se…", faliu, desastre, caso real, para dormir).
