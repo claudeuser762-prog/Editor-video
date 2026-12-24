@@ -3219,7 +3219,7 @@ if(trk&&!trk.gen&&!o.ok)throw{confirm:'Já existe um áudio importado ("'+String
 auSay('Compondo a música no estilo '+canMuN(sty)+'…');auProg(.3);await auYield();auAb(auSg());
 const sd0=o.seed!=null?+o.seed:Math.floor(Math.random()*4e9)+1,S=auSynth(sty,sd0);auProg(.9);await auYield();auAb(auSg());
 audio();stop();trkStop();const buf=ac.createBuffer(1,S.data.length,S.sr);buf.getChannelData(0).set(S.data);
-const vol=o.vol!=null?Math.max(0,Math.min(2,+o.vol)):clips.some(c=>c.im&&c.nar&&vz.on)?.3:.4;
+const vol=o.vol!=null?Math.max(0,Math.min(2,+o.vol)):clips.some(c=>c.im&&c.nar&&vz.on)?((window.__AJ&&window.__AJ.mv)||.3):.4;
 trk={buf,name:'Música automática ('+canMuN(sty)+')',vol,src:null,t0:0,gen:1,sty,seed:sd0,bpm:S.bpm,bt:0,cf:9,loop:true,dur:Math.max(5,total())};
 tg.gain.value=vol;trkUi();cx.dirty=1;
 return['Criei uma música no estilo '+canMuN(sty)+' de '+S.bpm+' BPM. Ela repete até o fim do vídeo e vai para a exportação.','Volume em '+Math.round(vol*100)+'% (dá para mudar na aba Voz). É uma música simples, gerada aqui no aparelho.']};
@@ -4699,10 +4699,10 @@ function sfxRevela(L){if(cfg.sfx===false)return 0;if(!clips.some(c=>c.pro||c.mg)
  /* teto de impactos (cerca de 2 por minuto): o que estiver mais colado a outro impacto vira um whoosh leve, para o impacto continuar tendo peso */
  capHits(clips);
  return n}
-function capHits(arr){try{let T=0;for(const c of arr)T+=len(c);const mx=Math.max(2,Math.floor(T/60*((window.__AJ&&window.__AJ.efeitos)?1.6:2.2))),ts=[];let a=0;arr.forEach((c,i)=>{if((c.sx==='hit'||c.sx==='batida')&&(c.pro||c.mg))ts.push({i,t:a});a+=len(c)});
+function capHits(arr){try{let T=0;for(const c of arr)T+=len(c);const AJh=window.__AJ||{},mx=Math.max(2,Math.floor(T/60*(AJh.ipm||(AJh.efeitos?1.6:2.2)))),ts=[];let a=0;arr.forEach((c,i)=>{if((c.sx==='hit'||c.sx==='batida')&&(c.pro||c.mg))ts.push({i,t:a});a+=len(c)});
   while(ts.length>mx){let bi=1,bd=1e9;for(let k=1;k<ts.length;k++){const d=Math.min(ts[k].t-ts[k-1].t,k<ts.length-1?ts[k+1].t-ts[k].t:1e9);if(d<bd){bd=d;bi=k}}arr[ts[bi].i].sx='whoosh';ts.splice(bi,1)}
   /* revisão automática: trecho longo sem quebra de padrão ganha um som de passagem no próximo corte (a atenção se renova) */
-  const lim=(window.__AJ&&window.__AJ.quebra)?20:28;let ult=0,t2=0,pv=null;arr.forEach((c,i)=>{const tp=c.bv?'v':c.photo?'f':c.mg?'m':'o';if(i>0&&(c.sx||c.tr||tp!==pv))ult=t2;else if(i>0&&c.pro&&!c.cta&&t2-ult>=lim){c.sx='whoosh';ult=t2}pv=tp;t2+=len(c)})}catch(e){}}
+  const lim=(window.__AJ&&window.__AJ.qs)||((window.__AJ&&window.__AJ.quebra)?20:28);let ult=0,t2=0,pv=null;arr.forEach((c,i)=>{const tp=c.bv?'v':c.photo?'f':c.mg?'m':'o';if(i>0&&(c.sx||c.tr||tp!==pv))ult=t2;else if(i>0&&c.pro&&!c.cta&&t2-ult>=lim){c.sx='whoosh';ult=t2}pv=tp;t2+=len(c)})}catch(e){}}
 window.__capHits=capHits;
 async function narrar(op){op=op||{};if(RUN)throw'A voz já está sendo gerada.';if(!clips.length)throw'Crie ou abra um vídeo primeiro.';if(exporting)throw'O editor está exportando.';
  const L=clips.map(textoDe);if(!L.some(Boolean))throw cfg.leg?'Nenhuma cena tem fala nem legenda.':'As cenas não têm texto de fala. Ligue “usar o texto da legenda” ou escreva a fala das cenas.';
@@ -7036,7 +7036,7 @@ const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e
 const PRO={on:()=>lsG('ev-pro','1')!=='0',fotos:()=>lsG('ev-fotos','1')!=='0',cta:()=>lsG('ev-cta','1')!=='0',canal:()=>lsG('ev-canal','')};
 const NN=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 /* divide a fala em trechos de 4 a 9 palavras, de preferência na pontuação: cada trecho vira um corte */
-function partes(f){{const sp=String(f||'').split(/(?<=[.!?…])\s+(?=n[uú]mero\s)/i);if(sp.length>1)return sp.flatMap(partes)}const AJ_=window.__AJ||{},MX=Math.max(5,Math.min(15,Math.round((+window.__estMax||15)*(window.__ritmoArc||1)*(AJ_.troca?.8:1)*(AJ_.ritmo?(.78+((String(f||'').length*7)%9)/18):1)))),MN=Math.max(3,Math.round(MX/3))+(AJ_.leitura?1:0);const w=String(f||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);if(w.length<=MX-1)return w.length?[w.join(' ')]:[];
+function partes(f){{const sp=String(f||'').split(/(?<=[.!?…])\s+(?=n[uú]mero\s)/i);if(sp.length>1)return sp.flatMap(partes)}const AJ_=window.__AJ||{},MX=Math.max(5,Math.min(15,Math.round((AJ_.mx||+window.__estMax||15)*(window.__ritmoArc||1)*(AJ_.troca?.8:1)*(AJ_.ritmo?(.78+((String(f||'').length*7)%9)/18):1)))),MN=Math.max(3,Math.round(MX/3))+(AJ_.leitura?1:0);const w=String(f||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);if(w.length<=MX-1)return w.length?[w.join(' ')]:[];
  /* trechos de 6 a 15 palavras (cerca de 3 a 5 s de fala), sempre numa pausa natural: ritmo calmo, sem cortar a ideia no meio */
  const out=[];let cur=[];for(let i=0;i<w.length;i++){cur.push(w[i]);const n=cur.length,resto=w.length-i-1,p=/[.!?…;:]$/.test(w[i]),v=/,$/.test(w[i]);
   /* novo item da lista ("Número dois.") sempre começa num corte novo, com a sua própria cena */
@@ -7128,7 +7128,7 @@ const ORD=/\b(primeir|segund|terceir|quart|quint|sext|s[eé]tim|oitav|non|d[eé]
 const NIMP=/^(tire|tira|defina|troque|troca|use|usa|deixe|deixa|abra|abre|faca|coloque|evite|pare|comece|veja|olhe|rolar|role|alimenta|recebe|quer|feitos|feita|feito|acostuma|poderiam|significa|escolheu|atrasa|viram|vira|perceber|percebe|passou|deveria|retomar)$/;
 const NGEN=/^(problema|problemas|segundos|minutos|horas|semana|semanas|tempo|coisa|coisas|favor|controle|noticia|sensacao|forma|maneira|novidade|dose|pequena|pequeno|grande|dificil|perfeita|perfeitas|verdade|geral|exemplo|lugar|parte|resto|motivo|jeito|deslizada|alguns|algumas|todo|toda|qualquer)$/;
 function semOrd(t){return String(t||'').replace(ORD,' ')}
-function qNat(chunk,tema){chunk=semOrd(chunk);const tag=String(window.__proTag||'').toLowerCase();let nome=null;try{const k=window.__pKw?window.__pKw(chunk):null;if(k&&!/\d/.test(k))nome=k.toLowerCase()}catch(e){}
+function qNat(chunk,tema){chunk=semOrd(chunk);try{const lb=window.__buscaAprendida&&window.__buscaAprendida(chunk);if(lb)return lb}catch(e){}const tag=String(window.__proTag||'').toLowerCase();let nome=null;try{const k=window.__pKw?window.__pKw(chunk):null;if(k&&!/\d/.test(k))nome=k.toLowerCase()}catch(e){}
  const ws=String(chunk||'').toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(w=>w.length>3&&!/\d/.test(w)&&!(typeof NUMW!='undefined'&&NUMW.test(NN(w)))&&!NSTOP.test(NN(w))&&!NVERB.test(NN(w))&&!NGEN.test(NN(w))&&!NIMP.test(NN(w))&&!(nome&&nome.includes(w)));
  const out=(nome?[nome]:[]).concat(ws).slice(0,nome?2:3);
  /* o assunto do vídeo entra como contexto ("tela" vira "tela vídeos curtos", não pneu) */
@@ -7160,6 +7160,20 @@ var LIGA_=/^(e tem mais|agora presta atencao|parece mentira|essa pouca gente|e n
 const NUMW=/^(mil|milhao|milhoes|bilhao|bilhoes|cem|cento|duzentos|trezentos|quatrocentos|quinhentos|seiscentos|setecentos|oitocentos|novecentos|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|metade|cerca|quase|apenas|ainda|final|primeiro|primeira|ultimo|ultima)$/;
 window.__LIGA_=LIGA_;window.__temAssunto=t=>{t=semOrd(String(t||''));let nome=null;try{const k=window.__pKw?window.__pKw(t):null;if(k&&!/\d/.test(k))nome=k}catch(e){}if(nome)return true;
  return t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).some(w=>w.length>3&&!/\d/.test(w)&&!NUMW.test(NN(w))&&!NSTOP.test(NN(w))&&!NVERB.test(NN(w))&&!NGEN.test(NN(w))&&!NIMP.test(NN(w)))};
+/* 🎯 imagem de verdade para a palavra que salta na tela: primeiro os arquivos do usuário (memes e imagens dele, pelo nome do arquivo), depois foto da internet; sem nada, fica o emoji */
+async function popPrep(arr,tema){if(localStorage.getItem('ev-pop')==='0'||!window.__popsDe)return;const t0=Date.now(),us=new Set(),cache=new Map();let n=0;
+ const circ=im=>{const k=document.createElement('canvas');k.width=k.height=256;const g=k.getContext('2d'),w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,m=Math.min(w,h);g.drawImage(im,(w-m)/2,(h-m)/2,m,m,0,0,256,256);return k};
+ for(const c of arr){if(Date.now()-t0>20000||n>=24)break;if(!c.nar||c.cta)continue;
+  /* arquivos do usuário cujo nome aparece na fala também saltam na tela */
+  try{const ws=NN(c.nar).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>3);const bs=[];for(const m of BK.it)for(const tg of m.tags||[])if(tg.length>3&&ws.includes(tg)&&!bs.some(b=>b.w===tg))bs.push({w:tg,m});if(bs.length)c.popB=bs.slice(0,2).map(b=>({w:b.w}))}catch(e){}
+  const ps=window.__popsDe(c);if(!ps.length)continue;c.popIm=c.popIm||{};
+  for(const o of ps){if(c.popIm[o.w])continue;const key=NN(o.w);if(cache.has(key)){if(cache.get(key))c.popIm[o.w]=cache.get(key);continue}let k=null;
+   try{const m=BK.it.find(b=>(b.tags||[]).includes(key));if(m){const u=URL.createObjectURL(m.blob);try{const im=await new Promise((ok,no)=>{const x=new Image();x.onload=()=>ok(x);x.onerror=no;x.src=u});k=circ(im)}finally{setTimeout(()=>URL.revokeObjectURL(u),2000)}}}catch(e){}
+   if(!k&&await redeOk()){try{const b=busca(o.w,tema);const q=(window.__popBusca&&window.__popBusca(key))||(b&&b.q)||o.w;
+     if(NAT()){const L=await natBusca(q+'||'+((b&&b.q)||q),3,false);for(const x of L){if(!x||!x.d||us.has(x.u))continue;try{k=circ(await carrega(x.d));us.add(x.u);break}catch(e){}}}
+     if(!k){const L=await lista(q);for(const x of L.slice(0,6)){if(us.has(x.u))continue;try{k=circ(await carrega(x.u));us.add(x.u);break}catch(e){}}}}catch(e){}}
+   cache.set(key,k);if(k){c.popIm[o.w]=k;n++}}}}
+window.__popPrep=popPrep;
 async function fotoPara(chunk,tema,W,H,usadas){if(window.__refVid&&window.__refVid.meu){try{const mv=await window.__refVid.meu(chunk,W,H,usadas);if(mv)return mv}catch(e){}} if(ESPF.test(chunk+' '+tema+' '+String(window.__proTag||''))||espVid()){const nq=nasaQ(chunk,tema);{nasaN++;
   if(nq.a&&nasaN%2==1&&window.__refVid&&window.__refVid.ok()){try{const rv=await window.__refVid.busca('||'+nq.a,W,H,usadas)||(nq.b!==nq.a?await window.__refVid.busca('||'+nq.b,W,H,usadas):null);if(rv){rv.q=nq.a;return rv}}catch(e){}}
   /* sem assunto concreto na frase: imagem do tema do vídeo (banco de até 100 fotos da NASA sobre o assunto), como o B-roll de apoio de um editor */
@@ -7272,6 +7286,7 @@ async function proCortar(cl,P,op){op=op||{};try{if(window.claude&&!window.claude
  if(op.cta!==false&&PRO.cta()&&out.length){const nome=PRO.canal()||'',im=cartaoSeguir(W,H,nome?(nome.startsWith('@')?nome:'@'+nome):'',({dyn:'#ffcf3a',cin:'#e8c27a',doc:'#d9b85a',not:'#4aa3ff',inf:'#38c6a4',cal:'#ff9fb3',mot:'#ff7a3a'})[es]||'#ffcc33');
   out.push({uid:++UID,im,th:thumb(im),d:30,s:0,e:2.6,b:2.6,sp:1,vol:1,fl:'none',tx:'segue pra mais 👆',pos:'b',sz:7,col:'#ffffff',mo:'zi',mz:.08,nar:'',sc:null,seed:0,photo:false,ai:false,sx:'pop',cta:1,pro:1})}
  try{window.__capHits&&window.__capHits(out)}catch(e){}
+ try{say('Buscando as imagens das palavras-chave…');await popPrep(out,tema)}catch(e){}
  return{clips:out,fotos:nF,banco:nB,ilu:nI,cortes:out.length,creds:[...new Set(creds)]}}
 window.__proEnquadra=enquadra;window.__proBPut=async(blob,nome,tags)=>{await bPut({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome:nome||'colada.png',tags:tags||[],blob});await bLoad()};window.__proCortar=proCortar;window.__proPartes=partes;window.__proBusca=busca;window.__proOn=PRO.on;window.__proFotosOn=PRO.fotos;
 /* ---------- no editor: aplicar a edição profissional ao vídeo aberto ---------- */
@@ -8953,9 +8968,9 @@ async function monta(o){const T=total();let t=0;const cs=clips.map((c,i)=>{const
   musica:(typeof trk!='undefined'&&trk)?N_(trk.name||'trilha')+(trk.bpm?' · '+Math.round(trk.bpm)+' BPM':''):'sem música',ppm:T>0?Math.round(pal/(T/60)):0,
   ncortes:cs.length,cortesPorTipo:cont,fontes,revisao:chk,cortes:cs.slice(0,600),exportado:!!(o&&o.exp)}}
 const _monta=monta;monta=async o=>{const r=await _monta(o);try{r.habilidades=window.__habilidades(r).map(x=>[x.ok?'ok':'!',x.n,x.nota]);r.notaHabilidades=window.__habNota(window.__habilidades(r))}catch(e){}return r};
-window.__habAgora=async()=>{if(!clips.length)return null;const r=await monta({});return window.__habilidades(r)};
+window.__relMonta=o=>monta(o||{});window.__habAgora=async()=>{if(!clips.length)return null;const r=await monta({});return window.__habilidades(r)};
 let ULT=null;
-window.__relQA=async o=>{try{const rep=await monta(o||{});try{if(o&&o.exp&&window.__aprende)window.__aprende(window.__habilidades(rep))}catch(_){}const qs=await quadros(36),bl=await folha(qs);ULT={rep,bl};try{localStorage.setItem('ev-relqa',JSON.stringify(rep).slice(0,400000))}catch(e){}
+window.__relQA=async o=>{try{const rep=await monta(o||{});try{if(o&&o.exp&&window.__aprende)window.__aprende(window.__habilidades(rep),rep)}catch(_){}const qs=await quadros(36),bl=await folha(qs);ULT={rep,bl};try{localStorage.setItem('ev-relqa',JSON.stringify(rep).slice(0,400000))}catch(e){}
  /* dentro do claude.ai: salva no banco do editor, e o Claude lê daqui sem você precisar mandar nada */
  let salvo=false;try{if(window.claude&&!window.claude.__fake){const db=await window.claude.use('db');if(db){let sheet='';try{const a=await window.claude.use('assets');if(a&&bl){const f=new File([bl],'relatorio-'+Date.now()+'.jpg',{type:'image/jpeg'});const up=await a.upload(f);sheet=(up&&(up.id||up.assetId))||''}}catch(e){}
   const id=new Date().toISOString().replace(/[:.]/g,'-');await db.collection('relatorios').doc(id).set({...rep,folha:sheet});salvo=true}}}catch(e){}
@@ -8976,8 +8991,10 @@ const POP=[[/\bgatos?\b/,'🐱'],[/\bcachorros?|caes|cão\b/,'🐶'],[/\bdinheir
 const nf=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const PC=new Map();
 function popsDe(c){const k=c.uid+'|'+(c.nar||'');if(PC.has(k))return PC.get(k);const n=nf(c.nar),out=[];
- for(const[re,e]of POP){const m=re.exec(n);if(m&&!out.some(o=>Math.abs(o.p-m.index)<6))out.push({p:m.index,e})}
- out.sort((a,b)=>a.p-b.p);const r=out.slice(0,2).map(o=>({f:o.p/Math.max(1,n.length),e:o.e}));PC.set(k,r);return r}
+ const EX=(window.__popExtra&&window.__popExtra())||[];for(const[re,e]of POP.concat(EX)){const m=re.exec(n);if(m&&!out.some(o=>Math.abs(o.p-m.index)<6))out.push({p:m.index,e,w:m[0]})}
+ if(c.popB)for(const b of c.popB){const i=n.indexOf(b.w);if(i>=0&&!out.some(o=>Math.abs(o.p-i)<6))out.push({p:i,e:'',w:b.w})}
+ out.sort((a,b)=>a.p-b.p);const r=out.slice(0,2).map(o=>({f:o.p/Math.max(1,n.length),e:o.e,w:o.w}));PC.set(k,r);return r}
+window.__popsDe=c=>{PC.delete(c.uid+'|'+(c.nar||''));return popsDe(c)};
 const easeB=k=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2)};
 window.__popPal=(x,c,W,H)=>{if(!c||!c.nar||c.cta||localStorage.getItem('ev-pop')==='0')return;const L=len(c);if(L<.6)return;
  const t=c.im?(typeof ip=='number'?ip:0):((typeof v!='undefined'&&v.currentTime||c.s)-c.s)/(c.sp||1);const ps=popsDe(c);
@@ -8985,19 +9002,42 @@ window.__popPal=(x,c,W,H)=>{if(!c||!c.nar||c.cta||localStorage.getItem('ev-pop')
   const sc=k<.22?easeB(k/.22):k>.8?Math.max(0,1-(k-.8)/.2):1,rot=Math.sin(k*9)*.08*(1-k),vert=H>W,R=(vert?W*.11:H*.12)*sc,cx=W*(j%2?.7:.3)+Math.sin((c.uid||1)*1.7)*W*.05,cy=vert?H*.33:H*.3;
   if(R<2)return;x.save();x.translate(cx,cy);x.rotate(rot);x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=R*.35;x.shadowOffsetY=R*.08;
   x.fillStyle='#fff';x.beginPath();x.arc(0,0,R,0,7);x.fill();x.shadowColor='transparent';x.lineWidth=R*.07;x.strokeStyle='#111';x.stroke();
-  x.font=Math.round(R*1.15)+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(o.e,0,R*.06);x.restore()})};
+  const pim=c.popIm&&c.popIm[o.w];if(pim&&pim.width){x.save();x.beginPath();x.arc(0,0,R*.9,0,7);x.clip();x.drawImage(pim,-R*.9,-R*.9,R*1.8,R*1.8);x.restore()}
+  else if(o.e){x.font=Math.round(R*1.15)+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(o.e,0,R*.06)}x.restore()})};
 
 /* 🤖 aprendizado: cada vídeo exportado é conferido nas habilidades; o que falha com frequência vira ajuste automático no próximo vídeo */
 const KA='ev-aprende';
 const lerA=()=>{try{return JSON.parse(localStorage.getItem(KA)||'{}')}catch(e){return{}}};
 function ajustes(A){const aj={};const h=A.h||{};for(const id in h){const a=h[id].slice(-6);if(a.length>=2&&a.filter(x=>!x).length/a.length>=.4)aj[id]=1}return aj}
-window.__AJ=ajustes(lerA());
+const KI='ev-aprende-ia';const lerI=()=>{try{return JSON.parse(localStorage.getItem(KI)||'{}')}catch(e){return{}}};
+const cl=(v,a,b)=>{v=+v;return isFinite(v)?Math.max(a,Math.min(b,v)):null};
+function ajIA(){const I=lerI(),a=I.aj||{},o={};if(a.mx!=null)o.mx=a.mx;if(a.ipm!=null)o.ipm=a.ipm;if(a.qs!=null)o.qs=a.qs;if(a.mv!=null)o.mv=a.mv;return o}
+const recalc=()=>{window.__AJ=Object.assign(ajustes(lerA()),ajIA())};
+window.__popExtra=()=>{const I=lerI();return(I.pal||[]).map(p=>{try{return[new RegExp('\\b'+nf(p.w).replace(/[^a-z0-9 ]/g,'')+'\\b'),p.e||'']}catch(e){return null}}).filter(x=>x&&x[0].source.length>6)};
+window.__buscaAprendida=t=>{const n=' '+nf(t).replace(/[^a-z0-9 ]/g,' ')+' ',I=lerI(),b=(I.bus||[]).find(x=>x.w&&n.includes(' '+x.w+' '));return b?b.t:null};
+window.__popBusca=w=>{const I=lerI(),b=(I.bus||[]).find(x=>nf(x.w)===nf(w));return b?b.t:null};
+/* a IA disponível (o Claude no claude.ai, ou a “IA própria” no app e no site) estuda o vídeo e ensina o editor */
+async function iaAprende(rep,R){try{let sp=null;try{sp=window.claude&&await window.claude.use('sample')}catch(e){}if(!sp||!sp.json)return null;
+ const falhas=R.filter(r=>!r.ok).map(r=>r.n+': '+r.nota).join('\n')||'nenhuma';
+ const cortes=(rep.cortes||[]).slice(0,70).map(c=>c.i+' ['+c.tipo+(c.cred?' · '+c.cred.slice(0,30):'')+'] '+c.nar).join('\n');
+ const j=await sp.json('Você é um editor de vídeo sênior revisando um vídeo feito por um editor automático, para ensinar o editor a melhorar sozinho no próximo vídeo.\nHabilidades que falharam:\n'+falhas+'\nEstilo: '+rep.estilo+' · '+rep.dur+' s · '+rep.ppm+' palavras/min · voz: '+rep.voz+' · música: '+rep.musica+'\nCortes (tipo, fonte da imagem, fala):\n'+cortes+'\n\nResponda SOMENTE com JSON: {"ajustes":{"palavrasPorCorte":número de 5 a 15 ou null,"impactosPorMinuto":1 a 3 ou null,"quebraSegundos":15 a 35 ou null,"volumeMusica":0.1 a 0.4 ou null},"palavras":[{"palavra":"palavra concreta em português que apareceu na fala e merece uma figura na tela","emoji":"um emoji"}],"buscas":[{"palavra":"palavra da fala cuja imagem ficou errada ou genérica","termo":"termo de busca em inglês, curto e concreto, que traria a imagem certa"}],"licao":"uma frase com a principal lição para o próximo vídeo"}. No máximo 8 palavras e 8 buscas. Use null quando um ajuste não for necessário.');
+ if(!j||typeof j!=='object')return null;const I=lerI(),a=j.ajustes||{};I.aj=I.aj||{};
+ const mx=cl(a.palavrasPorCorte,5,15),ipm=cl(a.impactosPorMinuto,1,3),qs=cl(a.quebraSegundos,15,35),mv=cl(a.volumeMusica,.1,.4);
+ if(mx!=null)I.aj.mx=Math.round(mx);if(ipm!=null)I.aj.ipm=ipm;if(qs!=null)I.aj.qs=Math.round(qs);if(mv!=null)I.aj.mv=mv;
+ const pal=(Array.isArray(j.palavras)?j.palavras:[]).filter(p=>p&&p.palavra&&String(p.palavra).length>=3&&String(p.palavra).length<=24).slice(0,8).map(p=>({w:nf(p.palavra).trim(),e:String(p.emoji||'').slice(0,4)}));
+ I.pal=(I.pal||[]).filter(p=>!pal.some(q=>q.w===p.w)).concat(pal).slice(-200);
+ const bus=(Array.isArray(j.buscas)?j.buscas:[]).filter(b=>b&&b.palavra&&b.termo).slice(0,8).map(b=>({w:nf(b.palavra).trim(),t:String(b.termo).slice(0,60)}));
+ I.bus=(I.bus||[]).filter(b=>!bus.some(q=>q.w===b.w)).concat(bus).slice(-300);
+ if(j.licao)I.lic=(I.lic||[]).concat([String(j.licao).slice(0,220)]).slice(-10);I.n=(I.n||0)+1;
+ localStorage.setItem(KI,JSON.stringify(I));recalc();return I}catch(e){return null}}
+window.__iaAprende=iaAprende;
+recalc();
 const AUTO={ritmo:'cortes com durações mais variadas',troca:'trechos mais curtos, imagem nova mais cedo',leitura:'trechos com mais palavras (tempo para o olho)',efeitos:'menos impactos sonoros',visual:'procura foto também nas cenas ilustradas',quebra:'quebra de padrão automática a cada 25 s'};
-window.__aprende=R=>{try{if(!R||!R.length)return;const A=lerA();A.n=(A.n||0)+1;A.h=A.h||{};R.forEach(r=>{(A.h[r.id]=A.h[r.id]||[]).push(r.ok?1:0);A.h[r.id]=A.h[r.id].slice(-12)});
- A.notas=(A.notas||[]).concat([window.__habNota(R)]).slice(-12);localStorage.setItem(KA,JSON.stringify(A));window.__AJ=ajustes(A)}catch(e){}};
-window.__aprendeAgora=async()=>{try{const R=window.__habAgora&&await window.__habAgora();if(R){window.__aprende(R);const on=Object.keys(window.__AJ).filter(k=>AUTO[k]);if(on.length&&typeof toast=='function')toast('🤖 O editor aprendeu com este vídeo: '+on.map(k=>AUTO[k]).join('; ')+'.')}}catch(e){}};
-window.__aprendeResumo=()=>{const A=lerA(),on=Object.keys(window.__AJ||{}).filter(k=>AUTO[k]),ns=A.notas||[];
- return (A.n?('🤖 Aprendizado automático: '+A.n+' vídeo(s) conferido(s)'+(ns.length?', nota média '+(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(1).replace('.',',')+(ns.length>1?' (última '+String(ns[ns.length-1]).replace('.',',')+')':''):'')+'. '):'🤖 Aprendizado automático: ainda sem vídeos conferidos. ')+(on.length?'Ajustes ativos: '+on.map(k=>AUTO[k]).join('; ')+'.':'Nenhum ajuste necessário até agora.')};
+window.__aprende=(R,rep)=>{try{if(!R||!R.length)return;setTimeout(()=>{iaAprende(rep||{},R)},50);const A=lerA();A.n=(A.n||0)+1;A.h=A.h||{};R.forEach(r=>{(A.h[r.id]=A.h[r.id]||[]).push(r.ok?1:0);A.h[r.id]=A.h[r.id].slice(-12)});
+ A.notas=(A.notas||[]).concat([window.__habNota(R)]).slice(-12);localStorage.setItem(KA,JSON.stringify(A));recalc()}catch(e){}};
+window.__aprendeAgora=async()=>{try{if(!clips.length)return;const rep=await window.__relMonta();const R=window.__habilidades(rep);if(R){window.__aprende(R,rep);const on=Object.keys(window.__AJ).filter(k=>AUTO[k]);if(on.length&&typeof toast=='function')toast('🤖 O editor aprendeu com este vídeo: '+on.map(k=>AUTO[k]).join('; ')+'.')}}catch(e){}};
+window.__aprendeResumo=()=>{const A=lerA(),I=lerI(),on=Object.keys(window.__AJ||{}).filter(k=>AUTO[k]),ns=A.notas||[];const extra=(I.n?' A IA estudou '+I.n+' vídeo(s): '+((I.pal||[]).length)+' palavras novas com imagem, '+((I.bus||[]).length)+' buscas corrigidas'+(I.lic&&I.lic.length?'. Última lição: “'+I.lic[I.lic.length-1]+'”':'')+'.':'');
+ return (A.n?('🤖 Aprendizado automático: '+A.n+' vídeo(s) conferido(s)'+(ns.length?', nota média '+(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(1).replace('.',',')+(ns.length>1?' (última '+String(ns[ns.length-1]).replace('.',',')+')':''):'')+'. '):'🤖 Aprendizado automático: ainda sem vídeos conferidos. ')+(on.length?'Ajustes ativos: '+on.map(k=>AUTO[k]).join('; ')+'.':'Nenhum ajuste necessário até agora.')+extra};
 })();
 </script>
 </body>
