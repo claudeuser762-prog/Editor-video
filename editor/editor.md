@@ -1056,3 +1056,8 @@ No topo do ⚡ 1 clique: escolha o nicho (ou "Todos os nichos dark", que alterna
 - **No celular, em segundo plano:** serviço do Android com notificação mostrando o que está fazendo e o botão "Parar a máquina"; segura o processador e o Wi-Fi acordados, com a tela apagada ou com o app minimizado. No primeiro toque, permita "sem restrição de bateria" e as notificações.
 - **Proteções:** um vídeo que travar por 12 min ou passar de 90 min é pulado; se o Android fechar o app para liberar memória, a notificação avisa e a máquina continua de onde parou ao abrir.
 - **Com IA** (Claude no claude.ai ou IA própria grátis no app), cada vídeo é um roteiro novo no assunto e no modelo do viral. **Sem IA**, o gerador do aparelho faz vídeos do mesmo tipo do nicho.
+- **Máquina, versão melhorada:** ajustes recolhidos (o cartão mostra só o botão e o que está fazendo); **🔀 formato misto** (2 Shorts para 1 longo); **limite por dia** opcional (sem limite por padrão); **pausa entre vídeos** para esfriar o celular; **📦 texto de publicação** salvo ao lado de cada vídeo (título, outras opções, descrição com hashtags, tags, thumbnail e o viral usado); **🔋 pausa sozinha com bateria abaixo de 15%** fora da tomada e volta ao carregar; se a internet cair na pesquisa, tenta de novo em 2 min; mostra quantos minutos leva cada vídeo.
+
+## ✨ Tela inicial simples
+
+O 🏠 abre com "O que você quer fazer?": a **🤖 Máquina de vídeos** no topo (ligar e desligar ali mesmo) e 4 botões grandes — **⚡ Criar um vídeo agora**, **🔥 Virais e prompts**, **✂️ Editar meu vídeo** e **📋 Fila de produção** — mais os projetos recentes. As outras ferramentas e os modelos ficam em "🧰 Mais ferramentas e modelos".
