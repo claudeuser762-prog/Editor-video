@@ -717,12 +717,13 @@ const PRE={
  groq:{n:'Groq (rápido, plano grátis)',t:'oa',url:'https://api.groq.com/openai/v1',m:'llama-3.3-70b-versatile',k:1},
  openrouter:{n:'OpenRouter (vários modelos)',t:'oa',url:'https://openrouter.ai/api/v1',m:'openrouter/auto',k:1},
  deepseek:{n:'DeepSeek',t:'oa',url:'https://api.deepseek.com/v1',m:'deepseek-chat',k:1},
+ pollinations:{n:'Pollinations (grátis, sem chave — 100 respostas por dia)',t:'oa',url:'https://text.pollinations.ai/openai',m:'openai',k:0},
  ollama:{n:'Ollama (no seu computador, grátis)',t:'oa',url:'http://localhost:11434/v1',m:'llama3.1',k:0},
  lmstudio:{n:'LM Studio (no seu computador, grátis)',t:'oa',url:'http://localhost:1234/v1',m:'',k:0},
  outro:{n:'Outro compatível com OpenAI',t:'oa',url:'',m:'',k:1}};
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=no;r.readAsDataURL(b)});
-async function call(prompt,o={}){const c=cfg(),p=PRE[c.p];if(!p)throw{code:'unavailable',message:'Nenhuma IA configurada.'};
- const url=(c.url||p.url).replace(/\/+$/,''),m=c.m||p.m,key=c.key||'',imgs=Array.isArray(o.images)?o.images.slice(0,6):[];
+async function call(prompt,o={}){const c=cfg(),p=PRE[c.p]||(c.semGratis?null:PRE.pollinations);if(!p)throw{code:'unavailable',message:'Nenhuma IA configurada.'};const own=!!PRE[c.p];
+ const url=((own&&c.url)||p.url).replace(/\/+$/,''),m=(own&&c.m)||p.m,key=(own&&c.key)||(p===PRE.pollinations?(localStorage.getItem('ev-pollkey')||''):''),imgs=Array.isArray(o.images)?o.images.slice(0,6):[];
  if(p.k&&!key)throw{code:'unauthorized',message:'Falta a chave da API.'};
  const ims=await Promise.all(imgs.map(async x=>{const d=typeof x==='string'?x:await b64(x);const mm=/^data:([^;]+);base64,(.*)$/.exec(d)||[];return{d,mt:mm[1]||'image/jpeg',b:mm[2]||''}}));
  let r,j,txt='',src=[];
@@ -737,13 +738,13 @@ async function call(prompt,o={}){const c=cfg(),p=PRE[c.p];if(!p)throw{code:'unav
   r=await fetch(url+'/chat/completions',{method:'POST',signal:o.signal,headers:{'content-type':'application/json',...(key?{authorization:'Bearer '+key}:{})},body:JSON.stringify({model:m,messages:[{role:'user',content}],temperature:.8,...(o.json?{response_format:{type:'json_object'}}:{})})});
   j=await r.json().catch(()=>({}));if(!r.ok&&o.json&&r.status===400)return call(prompt,{...o,json:false});if(r.ok)txt=(((j.choices||[])[0]||{}).message||{}).content||''}
  }catch(e){if(e&&e.name==='AbortError')throw{code:'aborted',message:'Cancelado.'};throw{code:'unavailable',message:'Não consegui falar com '+p.n+'. Confira a internet e o endereço.'}}
- if(!r.ok){const msg=(j.error&&(j.error.message||j.error))||('erro '+r.status);throw{code:r.status===401||r.status===403?'unauthorized':r.status===429?'rate_limited':'unavailable',message:p.n+': '+String(msg).slice(0,200)}}
+ if(!r.ok){const msg=(j.error&&(j.error.message||j.error))||('erro '+r.status);throw{code:r.status===401||r.status===403?'unauthorized':r.status===429||r.status===402?'rate_limited':'unavailable',message:p===PRE.pollinations&&r.status===402?'A IA grátis chegou ao limite de 100 respostas de hoje nesta rede (volta às 21h). Para não ter limite, configure uma IA própria em Extras.':p.n+': '+String(msg).slice(0,200)}}
  return{text:txt,sources:src}}
 const parse=t=>{t=String(t||'').replace(/```(?:json)?/gi,'');const a=t.indexOf('{'),b=t.lastIndexOf('}'),a2=t.indexOf('['),b2=t.lastIndexOf(']');
  for(const s of [t,a>=0&&b>a?t.slice(a,b+1):'',a2>=0&&b2>a2?t.slice(a2,b2+1):''])if(s)try{return JSON.parse(s)}catch(e){}throw{code:'invalid_response',message:'A IA não respondeu em JSON.'}};
 const sample=async(t,o={})=>call(String(t),o);
 sample.json=async(t,o={})=>parse((await call(String(t)+'\n\nResponda somente com JSON válido, sem texto antes ou depois.',{...o,json:true})).text);
-sample.limits=async()=>{const p=PRE[cfg().p]||{};return{webSearch:!!p.web,images:!!p.img,provider:p.n||''}};
+sample.limits=async()=>{const p=PRE[cfg().p]||(cfg().semGratis?{}:PRE.pollinations);return{webSearch:!!p.web,images:!!p.img,provider:p.n||''}};
 /* salvar arquivos fora do Claude: escolher pasta quando der, senão download normal (sem limite de tamanho) */
 const downloads={async save({filename,data}){const blob=data instanceof Blob?data:new Blob([data]);
  if(G.EVAndroid&&G.__evaSave)return G.__evaSave(filename||'arquivo',blob);
@@ -752,7 +753,7 @@ const downloads={async save({filename,data}){const blob=data instanceof Blob?dat
 const ST=!!G.__EV_STANDALONE;
 if(ST&&!PRE[cfg().p]){try{['ev-free','ag-free'].forEach(k=>localStorage.getItem(k)==null&&localStorage.setItem(k,'1'))}catch(e){}}
 G.__IND={cfg,set:c=>{try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}},PRE,sample,downloads,standalone:ST,test:async()=>{const r=await call('Responda só: OK');return r.text}};
-if(ST&&!G.claude){G.claude={use:async n=>n==='sample'?(PRE[cfg().p]&&cfg().on!==false?sample:null):n==='downloads'?downloads:n==='embed'?(G.__EV_EMBED?G.__EV_EMBED():null):null,__fake:1}}
+if(ST&&!G.claude){G.claude={use:async n=>n==='sample'?((PRE[cfg().p]?cfg().on!==false:!cfg().semGratis)&&!G.__forceLivre?sample:null):n==='downloads'?downloads:n==='embed'?(G.__EV_EMBED?G.__EV_EMBED():null):null,__fake:1}}
 })();
 
 </script>
@@ -4913,7 +4914,7 @@ async function cria(id,tema,n,op){op=op||{};try{window.__estAutoTema&&window.__e
  if(RUN)throw'Já estou preparando outra criação. Espere um instante.';
  if(CR.run)throw'O Criar do zero está produzindo agora. Espere terminar.';
  if(smpS=='wait')await Promise.race([smpP,cwait(4000)]);
- if(window.__evFree&&window.__evFree()&&!(smp&&window.claude&&window.claude.__fake))return criaLivre(t,tema,op,n);
+ if(window.__forceLivre||(window.__evFree&&window.__evFree()&&!(smp&&window.claude&&window.claude.__fake)))return criaLivre(t,tema,op,n);
  if(!smp)throw'Para escrever o roteiro preciso do Claude, que não está disponível aqui. Abra pelo claude.ai. Ou ligue o Modo sem créditos e cole o roteiro.';
  if(t.id=='livre'&&!tema)throw'No tipo “Qualquer coisa”, escreva o tema.';
  RUN=true;try{
@@ -5075,7 +5076,7 @@ async function mqPacote(p){if(MQ.pac===false)return;const o=MQ.atual||{},D=windo
  const hs=tg.slice(0,5).map(t=>'#'+NRMx(t).replace(/[^a-z0-9]/g,'')).join(' ');
  const t=['TÍTULO: '+ti,o.tit&&o.tit.length>1?'OUTRAS OPÇÕES: '+o.tit.filter(x=>x!==ti).join(' | '):'','',
   'DESCRIÇÃO:',(o.gancho?o.gancho+'\n\n':'')+ti+'. Assista até o final.\nSe você curte '+String(o.nicho||'mistérios').toLowerCase()+', se inscreva e ative o sininho.\n\n'+hs,'',
-  'TAGS: '+tg.join(', '),o.thumb?'THUMBNAIL: '+o.thumb:'',o.vti&&!o.livre?'\nBASEADO NO VIRAL: '+o.vti+(o.vviews?' ('+Number(o.vviews).toLocaleString('pt-BR')+' visualizações)':'')+(o.id?' — https://youtu.be/'+o.id:''):'',o.full&&!o.livre?'\nPROMPT USADO:\n'+o.full:''].filter(x=>x!=='').join('\n');
+  'TAGS: '+tg.join(', '),o.orig!=null&&o.temTxt?'ORIGINALIDADE: '+o.orig+'% do texto é novo (comparado com a fala do viral)':'',o.thumb?'THUMBNAIL: '+o.thumb:'',o.vti&&!o.livre?'\nBASEADO NO VIRAL: '+o.vti+(o.vviews?' ('+Number(o.vviews).toLocaleString('pt-BR')+' visualizações)':'')+(o.id?' — https://youtu.be/'+o.id:''):'',o.full&&!o.livre?'\nPROMPT USADO:\n'+o.full:''].filter(x=>x!=='').join('\n');
  await D.salvaArq(('publicar-'+ti).slice(0,60).replace(/[^\wÀ-ú-]+/g,'-').toLowerCase()+'.txt',new Blob([t],{type:'text/plain'}))}
 /* 🔋 bateria: pausa sozinha com menos de 15% fora da tomada e volta quando carregar */
 let MQBAT=null;try{navigator.getBattery&&navigator.getBattery().then(b=>{MQBAT=b}).catch(()=>{})}catch(e){}
@@ -5085,7 +5086,7 @@ async function mqTick(){if(!MQ.on||MQB)return;MQB=true;try{
  /* acompanha o vídeo atual */
  if(MQ.alvo){const p=CEN.list.find(x=>x.id===MQ.alvo);
   if(p&&p.st=='pronta'&&(p.ex||!estado().ex)){MQ.n++;MQ.hoje++;MQ.tms=(MQ.tms||0)+(Date.now()-MQ.desde);mqLog('✅ Pronto e salvo: '+String(p.ti||'').slice(0,60));try{await mqPacote(p)}catch(e){}MQ.alvo=null;MQ.atual=null;if(MQ.pausa)MQ.espera=Date.now()+MQ.pausa*60e3;mqSv()}
-  else if(p&&p.st=='pausada'&&Date.now()-MQ.desde>12*60e3){p.mqPula=1;mqLog('⏭️ Pulando um vídeo que travou: '+String(p.ti||'').slice(0,50));MQ.alvo=null;mqSv()}
+  else if(p&&p.st=='pausada'&&Date.now()-MQ.desde>6*60e3){p.mqPula=1;mqLog('⏭️ Pulando um vídeo que travou: '+String(p.ti||'').slice(0,50));MQ.alvo=null;mqSv()}
   else if(!p&&Date.now()-MQ.desde>3*60e3){MQ.alvo=null;mqSv()}
   else if(Date.now()-MQ.desde>90*60e3){if(p)p.mqPula=1;mqLog('⏭️ Um vídeo passou de 90 min, seguindo para o próximo.');MQ.alvo=null;mqSv()}
   if(MQ.alvo)return}
@@ -5098,10 +5099,20 @@ async function mqTick(){if(!MQ.on||MQB)return;MQB=true;try{
  autoTudo(null);try{localStorage.setItem('ev-musauto','1')}catch(e){}
  try{if(o.full)localStorage.setItem('ev-ultimo-prompt',o.full)}catch(e){}
  const antes=new Set(CEN.list.map(p=>p.id));mqLog('🎬 Criando: '+String(o.ti).slice(0,60));
- const vai=()=>cria('auto',o.ideia||'',1,{du:o.fmt||'auto'});
+ if(MQ.iaOff&&MQ.iaOff!==hoje){MQ.iaOff='';MQ.iaF=0;window.__forceLivre=false;mqLog('🧠 Novo dia: a IA voltou.')}
+ window.__forceLivre=!!MQ.iaOff;
+ let rotB=null;
+ if(o.id&&MQ.base!==false&&!MQ.iaOff){let sp=null;try{sp=window.claude&&await window.claude.use('sample')}catch(e){}
+  if(sp&&sp.json){mqLog('📥 Estudando o viral: fala, estrutura, gancho e ritmo…');
+   try{const alvo={curto:55,medio:240,longo:600}[o.fmt]||55,vb={id:o.id,ti:o.vti||o.ti,canal:'',dur:alvo};let r;try{r=await window.__yt.usarBase(vb,()=>{})}catch(e1){if(e1&&e1.code==='rate_limited'&&!/100 respostas/.test(e1.message||'')){await new Promise(z=>setTimeout(z,20000));r=await window.__yt.usarBase(vb,()=>{})}else throw e1}
+    if(r&&!r.sem&&r.roteiro&&r.roteiro.length>150){rotB=r;MQ.iaF=0;o.orig=r.orig;o.temTxt=r.txt;if(r.titulo){o.tit=[r.titulo].concat((o.tit||[]).filter(x=>x!==r.titulo)).slice(0,3);o.ti=r.titulo}
+     mqLog('✍️ Roteiro novo pronto'+(r.txt?' ('+r.orig+'% texto novo, comparado com a fala do viral)':' (sem legenda no viral: feito pelo título e pela pesquisa)'))}}
+   catch(e){MQ.iaF=(MQ.iaF||0)+1;if(MQ.iaF>=2||(e&&e.code)){MQ.iaOff=hoje;window.__forceLivre=true;mqLog('🧠 A IA não está respondendo (limite grátis de hoje?). Sigo com o gerador do aparelho até amanhã — ou configure uma IA própria em ✨ Extras.')}}}}
+ MQ.atual=o;mqSv();
+ const vai=()=>rotB?cria('auto',(rotB.titulo?rotB.titulo+'\n\n':'')+rotB.roteiro,1,{du:o.fmt||'auto',rot:true}):cria('auto',o.ideia||'',1,{du:o.fmt||'auto'});
  /* sem IA, o gerador do aparelho só escreve os assuntos que conhece: cria um vídeo do mesmo tipo do nicho em vez de perder o vídeo da fila */
  const TPN=n=>{n=NRMx(n);return /terror|relato|lenda|assombr/.test(n)?'terror':/crim|serial/.test(n)?'documentario':/misterio|abandon|enigma/.test(n)?'misterio':/espaco|universo|oceano|ciencia/.test(n)?'ciencia':/historia|imperio|guerra/.test(n)?'historia':/biograf/.test(n)?'biografia':'curiosidades'};
- const doTipo=async()=>{o.livre=1;if(!MQ.avisoIA){MQ.avisoIA=1;mqLog('💡 Sem IA própria, o gerador do aparelho cria vídeos do mesmo tipo do nicho, mas não reescreve o assunto de cada viral. Para isso, ligue a IA própria grátis em ✨ Extras.')}await cria(TPN(o.nicho||MQ.nicho||''),'',1,{du:o.fmt||'auto'})};
+ const doTipo=async()=>{o.livre=1;if(!MQ.avisoIA){MQ.avisoIA=1;mqLog('💡 Sem IA no momento, o gerador do aparelho cria vídeos do mesmo tipo do nicho, mas não reescreve o assunto de cada viral. Para isso, ligue a IA própria grátis em ✨ Extras.')}await cria(TPN(o.nicho||MQ.nicho||''),'',1,{du:o.fmt||'auto'})};
  try{await vai()}catch(e){if(/não conhece/.test(String(e))){try{await doTipo();const nv=CEN.list.find(p=>!antes.has(p.id));MQ.alvo=nv?nv.id:null;MQ.desde=Date.now();mqSv()}catch(e3){mqLog('⚠️ '+(typeof e3=='string'?e3:'não consegui criar agora, tentando o próximo'))}return}const m=typeof e=='string'?e:'';if(/Claude|sem créditos|roteiro/i.test(m)&&!(window.__evFree&&window.__evFree())){try{localStorage.setItem('ev-free','1')}catch(_){}mqLog('🆓 Sem IA disponível: liguei o Modo sem créditos (gerador do aparelho).');try{await vai()}catch(e2){mqLog('⚠️ '+(typeof e2=='string'?e2:'não consegui criar agora, tentando o próximo'));return}}else{mqLog('⚠️ '+(m||'não consegui criar agora, tentando o próximo'));return}}
  const novo=CEN.list.find(p=>!antes.has(p.id));MQ.alvo=novo?novo.id:null;MQ.desde=Date.now();mqSv()}
  catch(e){mqLog('⚠️ '+(typeof e=='string'?e:(e&&e.message)||'erro')+' — tentando de novo')}finally{MQB=false}}
@@ -8626,8 +8637,8 @@ async function usarBase(v,say){say=say||(()=>{});let segs=v.segs&&v.segs.length?
  const alvo=Math.round((dur||60)*2.4),Q='"'+'""';
  const P='Você é roteirista de um canal dark (sem rosto) em português do Brasil. Vou te dar um vídeo de outro canal que está dando muitas visualizações. Use-o como BASE: mesmo assunto, mesmo tipo de gancho, mesma estrutura e mesmo ritmo — mas o roteiro tem que ser SEU.\nVídeo base: "'+v.ti+'"'+(v.canal?' (canal '+v.canal+')':'')+(dur?', '+Math.round(dur)+' s':'')+'.\n'+(txt?'Fala do vídeo base:\n'+Q+'\n'+txt.slice(0,9000)+'\n'+Q+'\n':'Descrição: '+String(v.desc||'').slice(0,800)+'\n')+
   'Faça: 1) o mapa do vídeo base (assunto, como abre, as partes em ordem com o que cada uma faz, ritmo, tom e a lista dos fatos que ele cita); 2) um roteiro NOVO de cerca de '+alvo+' palavras sobre o mesmo assunto, seguindo o mesmo mapa.\nRegras do roteiro novo: nenhuma frase copiada ou só trocada de palavras; gancho com outras palavras; fatos verdadeiros e verificáveis (corrija o que o vídeo base errou); pelo menos 2 fatos ou detalhes que o vídeo base não tem; pode mudar a ordem dos fatos dentro de cada parte; nada de nome do outro canal, bordões ou personagens dele; texto só de narração, sem marcações.\nResponda SOMENTE com JSON: {"mapa":{"assunto":"","abertura":"","partes":["..."],"ritmo":"","tom":"","fatos":["..."]},"titulo":"título novo que segue o padrão do título base sem copiar","roteiro":"o texto da narração"}';
- say('✍️ A IA está mapeando o vídeo e escrevendo o seu roteiro…');let j=null;try{j=await sp.json(P,{modelTier:'default'})}catch(e){}
- if(!j||!j.roteiro)throw'A IA não conseguiu escrever o roteiro agora. Tente de novo.';let rot=String(j.roteiro),c=txt?copiado(rot,txt):0;
+ say('✍️ A IA está mapeando o vídeo e escrevendo o seu roteiro…');let j=null,eIA=null;try{j=await sp.json(P,{modelTier:'default'})}catch(e){eIA=e}
+ if(!j||!j.roteiro){if(eIA&&eIA.code&&eIA.code!=='invalid_response')throw eIA;throw'A IA não conseguiu escrever o roteiro agora. Tente de novo.'}let rot=String(j.roteiro),c=txt?copiado(rot,txt):0;
  for(let k=0;k<2&&c>.04;k++){say('🔁 Reescrevendo os trechos parecidos demais com o original ('+Math.round(c*100)+'% iguais)…');const A=grams(rot,5),B=grams(txt,5),rp=[...A].filter(g=>B.has(g)).slice(0,30);
   try{const j2=await sp.json('Reescreva este roteiro com palavras totalmente novas nos trechos que ficaram iguais ao vídeo original, mantendo os fatos, o assunto e a estrutura. Trechos iguais: '+rp.join(' | ')+'\nRoteiro:\n'+Q+'\n'+rot+'\n'+Q+'\nResponda SOMENTE com JSON: {"roteiro":""}',{modelTier:'default'});if(j2&&j2.roteiro){rot=String(j2.roteiro);c=copiado(rot,txt)}}catch(e){break}}
  return{roteiro:rot,titulo:String(j.titulo||'').slice(0,120),mapa:j.mapa||null,orig:Math.max(0,Math.round((1-c)*100)),txt:!!txt,dur}}

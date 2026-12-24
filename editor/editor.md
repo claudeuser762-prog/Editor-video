@@ -1061,3 +1061,9 @@ No topo do ⚡ 1 clique: escolha o nicho (ou "Todos os nichos dark", que alterna
 ## ✨ Tela inicial simples
 
 O 🏠 abre com "O que você quer fazer?": a **🤖 Máquina de vídeos** no topo (ligar e desligar ali mesmo) e 4 botões grandes — **⚡ Criar um vídeo agora**, **🔥 Virais e prompts**, **✂️ Editar meu vídeo** e **📋 Fila de produção** — mais os projetos recentes. As outras ferramentas e os modelos ficam em "🧰 Mais ferramentas e modelos".
+
+## 🧩 O que faltava para fazer vídeos em cima dos virais de forma 100% automática (adicionado)
+
+- **🆓 IA grátis sem chave, ligada por padrão:** sem configurar nada, o editor e a Máquina usam a IA grátis do Pollinations (até 100 respostas por dia em cada rede). Com uma IA própria em Extras (Gemini, Groq, OpenAI…), não há esse limite. A opção também aparece na lista de IAs de Extras.
+- **A Máquina estuda o viral de verdade:** antes de cada vídeo, ela baixa a fala (legenda) do viral, monta o mapa (assunto, abertura, partes, ritmo, tom, fatos), escreve um **roteiro novo** com a mesma estrutura no tamanho do formato escolhido, mede a **originalidade** (reescreve os trechos parecidos) e usa um **título novo no padrão** do viral. O texto de publicação mostra a originalidade.
+- **Nunca trava por falta de IA:** se a IA estiver no limite, tenta de novo em 20 s; se continuar sem responder, segue com o gerador do aparelho até o dia seguinte e volta a usar a IA sozinha no novo dia. Vídeos parados na fila são pulados em 6 min.
