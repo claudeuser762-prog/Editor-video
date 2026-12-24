@@ -1004,3 +1004,9 @@ Técnicas de som aplicadas sozinhas: o whoosh do próximo corte começa cerca de
 Regras novas do roteiro (editor e Agência): laço aberto (ao pagar uma curiosidade, já abra a próxima), cada frase mostrável (lugar, objeto, pessoa, ano) e números ditos de forma curta.
 
 As habilidades de roteiro (1 a 4, 13 e frases concretas) também vão nas instruções da IA que escreve o roteiro, no editor e na Agência.
+
+## 🎯 Palavra que vira imagem e 🤖 aprendizado automático
+
+- **Palavra que vira imagem:** quando a voz diz uma palavra concreta (gato, dinheiro, fogo, morte, coração, relógio, foguete, rei, perigo e outras 60), uma figura salta na tela no segundo em que ela é dita, com entrada elástica e saída suave. Liga e desliga em ✨ Extras → 🎓 Habilidades de edição.
+- **Revisão automática em cada vídeo:** antes de exportar, o editor limita os impactos sonoros, varia os movimentos e coloca uma quebra de padrão (som de passagem) em todo trecho longo sem novidade.
+- **Aprendizado automático:** todo vídeo exportado é conferido nas 16 habilidades e o resultado fica guardado no aparelho. A habilidade que falha em 40% ou mais dos últimos vídeos vira ajuste automático no próximo: durações mais variadas, trechos mais curtos ou mais longos, menos impactos, foto também nas cenas ilustradas ou quebra de padrão mais frequente. O painel mostra quantos vídeos foram conferidos, a nota média e os ajustes ativos.
