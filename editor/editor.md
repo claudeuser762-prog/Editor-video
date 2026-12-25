@@ -1117,3 +1117,14 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Sem emoji em estilo realista:** estilos cinematográficos, documentais ou de fotos reais não mostram emojis saltando por palavra.
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
+
+## 🎬 Copiar o estilo de um vídeo (9.3)
+Tela inicial → **🎬 Copiar o estilo de um vídeo** (também no painel Estilos e no YouTube → 🎓 Aprender a edição → "Já baixei o vídeo").
+1. (Opcional) cole a fala/transcrição do vídeo.
+2. Toque em **📁 Escolher o vídeo baixado**. Tudo é medido no próprio aparelho:
+   - imagem: ritmo dos cortes (cortes por minuto), tipo de transição (seco, escurecer, fusão, flash) e duração, movimento de câmera, brilho, saturação, cor quente/fria, contraste, barras de cinema, vinheta, posição da legenda (embaixo, centro, topo) e palavra em amarelo, formato (vertical/horizontal) e duração;
+   - som (arquivos até 350 MB): palavras por segundo, pausas por minuto, música por baixo da voz, efeito sonoro nos cortes;
+   - IA de visão (opcional, se houver chave): tipo de imagem, gancho, estrutura, clima e efeitos.
+3. O editor cria o estilo "Copiado: nome do arquivo" (guarda até 15) com essas medidas e mostra o relatório.
+4. Escolha **Tema novo, com este estilo** (escreva o tema ou cole o roteiro) ou **Mesmo assunto do vídeo, com roteiro novo** (precisa da fala colada) e toque em **🎬 Criar o vídeo nesse estilo**. Ou toque em **🏆 Usar este estilo no Estúdio de Qualidade**.
+Só a técnica de edição é copiada: imagens, voz e texto do original não entram no vídeo.

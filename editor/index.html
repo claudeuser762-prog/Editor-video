@@ -6934,6 +6934,7 @@ async function homeUi(){if(hw.hidden)return;let L=[];try{L=CE.pj?await CE.pj.lis
   window.__maqCard?window.__maqCard():null,
   E('div',{className:'hm-cs'},
    card('⚡','Criar um vídeo','Um vídeo bem feito: escreva o tema ou cole o roteiro',()=>evAbre('criar'),'pri'),
+   card('🎬','Copiar o estilo de um vídeo','Escolha um vídeo baixado e faça o seu com a mesma edição',()=>window.__copiaAbre&&window.__copiaAbre()),
    card('🔥','Virais e prompts','Veja o que viralizou, baixe a planilha e faça igual',()=>evAbre('virais')),
    card('✂️','Editar meu vídeo','Abra um vídeo ou foto do celular',()=>evAbre('editar')),
    card('📋','Produção','Acompanhe cada etapa do vídeo sendo feito',()=>evAbre('central'))),
@@ -8845,7 +8846,7 @@ function abrir(){if(OV){OV.hidden=false;return}const msg=mk('p',{className:'yt-m
   bY.onclick=()=>{if(!v.id)return;if(NAV())natNav((v.curto?'https://m.youtube.com/shorts/':'https://m.youtube.com/watch?v=')+v.id);else window.open('https://www.youtube.com/watch?v='+v.id,'_blank')};
   bI.onclick=()=>ocupado(bI,async()=>{out.textContent='Pensando em ideias…';const I=await ideias(v);out.textContent='';for(const x of I){const bt=mk('button',{textContent:'🎬 Criar este vídeo'});bt.onclick=()=>{OV.hidden=true;criarVideo(x.ti+'. Gancho: '+x.ga+'. '+x.rs)};out.append(mk('div',{className:'yt-e'},mk('b',{textContent:x.ti}),mk('small',{textContent:'🪝 '+x.ga}),mk('small',{textContent:x.rs}),bt))}});
   bE.onclick=()=>{out2.textContent='';const ta=mk('textarea',{rows:4,placeholder:NAT()?'(opcional) cole a transcrição, se a legenda não vier sozinha':'Cole a transcrição do vídeo (no YouTube: ⋯ → Mostrar transcrição → copiar)'}),fi=mk('input',{type:'file',accept:'video/*'}),go=mk('button',{className:'pri',textContent:'🎓 Aprender e guardar o estilo'}),st=mk('p',{className:'yt-m'});
-   out2.append(mk('p',{className:'yt-m',textContent:'Para medir o ritmo exato dos cortes, escolha também uma gravação de tela desse vídeo (opcional). O editor estuda o tempo de cada corte, a velocidade da fala, o gancho, a estrutura e os recursos de edição — nada do conteúdo é copiado.'}),ta,fi,go,st);
+   const bCp=mk('button',{className:'pri',textContent:'🎬 Já baixei o vídeo: copiar a edição completa'});bCp.onclick=()=>{OV.hidden=true;try{window.__copiaAbre();const t=document.querySelector('#cpe-ov textarea');if(t&&ta.value.trim())t.value=ta.value.trim()}catch(_){}};out2.append(bCp);out2.append(mk('p',{className:'yt-m',textContent:'Para medir o ritmo exato dos cortes, escolha também uma gravação de tela desse vídeo (opcional). O editor estuda o tempo de cada corte, a velocidade da fala, o gancho, a estrutura e os recursos de edição — nada do conteúdo é copiado.'}),ta,fi,go,st);
    go.onclick=()=>ocupado(go,async()=>{const e=await aprender(v,fi.files&&fi.files[0],ta.value,m=>st.textContent=m);lsS('ev-estativo',e.id);aplicaEstilo();st.textContent='Estilo guardado e ligado. Os próximos vídeos usam esse ritmo e essa estrutura.';estilos()})};
   b.append(mk('div',{className:'yt-row'},bU,bI,bE,bY),out,out2);c.append(b);lst.append(c)}}
  function estilos(){estBox.textContent='';const L=EST.lista(),at=lsG('ev-estativo','');estBox.append(mk('h3',{textContent:'🎓 Estilos de edição aprendidos'}));
@@ -9522,7 +9523,7 @@ let GAL=null;
 function painel(){const p=q('#p-est');if(!p||p.dataset.ok)return;p.dataset.ok='1';
  const fl=mk('div',{className:'evf'});const fb=(g,t)=>{const b=mk('button',{type:'button',textContent:t});b.dataset.f=g;b.onclick=()=>{FIL=g;qa('.evf button').forEach(o=>o.classList.toggle('on',o===b));const n=galeria();GAL.replaceWith(n);GAL=n;sync()};return b};
  fl.append(fb('','Todos'),...G.map(([g,t])=>fb(g,t)));fl.firstChild.classList.add('on');
- p.append(mk('h3',{textContent:'🎨 Estilos de vídeo e edição'}),mk('p',{className:'lb',textContent:'Comece pelo 📡 Fórmula do momento ou pelos 🔥 Formatos que estão dando views: eles vêm da pesquisa dos canais sem rosto que mais crescem e dos vídeos fora da curva. '+EV.length+' estilos prontos, cada um com narrador, estrutura de roteiro, legenda, efeitos visuais, ritmo de voz e trilha próprios para não ficar genérico. Cada um ajusta tudo junto: formato, tipo de imagem (desenho 2D, fotos reais ou texto animado), personagens, legenda, cor, transições, efeitos sonoros, música, ritmo dos cortes, voz e o jeito de escrever o roteiro. Vale para “1 clique”, “Criar do zero com IA” e a Central. Em ⚙️ Ajustar, você muda formato, duração, voz, música e cor de qualquer estilo.'}),
+ p.append(mk('h3',{textContent:'🎨 Estilos de vídeo e edição'}),mk('button',{type:'button',className:'pri',textContent:'🎬 Copiar o estilo de um vídeo que eu baixei',onclick:()=>window.__copiaAbre&&window.__copiaAbre()}),mk('p',{className:'lb',textContent:'Comece pelo 📡 Fórmula do momento ou pelos 🔥 Formatos que estão dando views: eles vêm da pesquisa dos canais sem rosto que mais crescem e dos vídeos fora da curva. '+EV.length+' estilos prontos, cada um com narrador, estrutura de roteiro, legenda, efeitos visuais, ritmo de voz e trilha próprios para não ficar genérico. Cada um ajusta tudo junto: formato, tipo de imagem (desenho 2D, fotos reais ou texto animado), personagens, legenda, cor, transições, efeitos sonoros, música, ritmo dos cortes, voz e o jeito de escrever o roteiro. Vale para “1 clique”, “Criar do zero com IA” e a Central. Em ⚙️ Ajustar, você muda formato, duração, voz, música e cor de qualquer estilo.'}),
   vozBox(),fl,GAL=galeria(),DET=mk('div',{className:'evd',hidden:true}));SELV=null;detalhe();sync()}
 function vozBox(){const d=mk('div',{className:'lb'});d.style.cssText='margin:6px 0 10px;padding:8px 10px;border:1px solid #ffffff22;border-radius:10px';
  const s=mk('select');s.style.cssText='width:100%;margin:4px 0';[['','Voz do próprio estilo (offline, grátis: soa sintética)'],['x:android','Google neural do aparelho (grátis no app Android, bem mais natural)'],['x:eleven','ElevenLabs (a mais humana; precisa da sua chave)'],['x:openai','OpenAI natural (precisa da sua chave)']].forEach(([v,t])=>s.append(mk('option',{value:v,textContent:t})));
@@ -9830,6 +9831,170 @@ if(!poe()){let k=0;const t=setInterval(()=>{if(poe()||++k>40)clearInterval(t)},5
 window.__gp={prompt:()=>prompt(),nichos:N.map(n=>n[1]),set:o=>{Object.assign(S,o);sv();if(box){['n','t','f','v','b','p'].forEach(k=>{const e=document.getElementById('gp-'+k);if(e&&S[k]!=null)e.value=S[k]});box.querySelector('#gp-o').value=prompt()}}};
 })();
 </script>
+<script>
+/* ===== 🎬 Copiar o estilo de um vídeo =====
+   Você escolhe um vídeo baixado (do YouTube ou de qualquer lugar). O editor mede a EDIÇÃO dele no próprio aparelho:
+   ritmo de cortes, transições, movimento de câmera, cores, barras de cinema, vinheta, legenda (lugar e destaque amarelo),
+   formato, duração, velocidade da fala, pausas, música de fundo e efeitos sonoros nos cortes.
+   Com isso cria um estilo novo no editor e faz um vídeo SEU nesse estilo (tema novo, ou o mesmo assunto com roteiro novo).
+   Nada do conteúdo do vídeo (imagens, voz, texto) entra no seu vídeo: só a técnica de edição. */
+(function(){
+const CPK='ev-estcopias';const lgx=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},lsx=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const lista=()=>{try{return JSON.parse(lgx(CPK,'[]'))||[]}catch(e){return[]}};
+function registra(e){const EV=window.__ESTV;if(!EV)return;const i=EV.findIndex(x=>x.id===e.id);if(i>=0)EV[i]=e;else EV.push(e)}
+lista().forEach(registra);
+const med=a=>{if(!a.length)return 0;const b=a.slice().sort((x,y)=>x-y);return b[Math.floor(b.length/2)]},pct=(a,p)=>{if(!a.length)return 0;const b=a.slice().sort((x,y)=>x-y);return b[Math.min(b.length-1,Math.max(0,Math.floor(b.length*p)))]};
+const tmo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('tempo')),ms))]);
+
+/* ---------- imagem: cortes, transições, movimento, cores, legenda ---------- */
+async function analisaImagem(file,say){const url=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+ try{v.src=url;await tmo(new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(new Error('Não consegui abrir esse vídeo neste aparelho. Tente um MP4.'))}),20000);
+  const dur=v.duration,w=v.videoWidth,h=v.videoHeight;if(!isFinite(dur)||dur<=0||!w||!h)throw new Error('Vídeo sem imagem.');
+  const seek=t=>tmo(new Promise(ok=>{const f=()=>{v.removeEventListener('seeked',f);ok()};v.addEventListener('seeked',f);v.currentTime=Math.min(dur-.05,Math.max(0,t))}),8000);
+  const W=128,H=Math.max(36,Math.round(128*h/w)),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d',{willReadFrequently:true});
+  /* trecho denso (até 150 s, a cada 0,25 s) para medir cortes e transições; o resto do vídeo em amostras espaçadas para as cores */
+  const t0=Math.min(1,dur*.02),span=Math.min(150,dur-t0),step=span>100?.3:.25,N=Math.max(20,Math.floor(span/step));
+  const S=[];let prev=null;
+  for(let i=0;i<N;i++){const t=t0+i*step;await seek(t);g.drawImage(v,0,0,W,H);const d=g.getImageData(0,0,W,H).data;
+   let L=0,L2=0,sat=0,rb=0,diff=0;const n=W*H;
+   for(let p=0;p<d.length;p+=4){const r=d[p],gg=d[p+1],b=d[p+2],l=.299*r+.587*gg+.114*b;L+=l;L2+=l*l;const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);sat+=mx?(mx-mn)/mx:0;rb+=r-b;if(prev)diff+=Math.abs(r-prev[p])+Math.abs(gg-prev[p+1])+Math.abs(b-prev[p+2])}
+   L/=n;const sd=Math.sqrt(Math.max(0,L2/n-L*L));
+   /* barras pretas em cima e embaixo */
+   const bar=k=>{let s=0,c=0;for(let y=k[0];y<k[1];y++)for(let x=0;x<W;x+=2){const q=(y*W+x)*4;s+=.299*d[q]+.587*d[q+1]+.114*d[q+2];c++}return s/c};const bh=Math.max(2,Math.round(H*.08)),topL=bar([0,bh]),botL=bar([H-bh,H]);
+   /* vinheta: cantos x centro */
+   const ar=(x0,y0,x1,y1)=>{let s=0,c=0;for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const q=(y*W+x)*4;s+=.299*d[q]+.587*d[q+1]+.114*d[q+2];c++}return s/c};const cw=Math.round(W*.15),chh=Math.round(H*.15);
+   const cant=(ar(0,bh,cw,bh+chh)+ar(W-cw,bh,W,bh+chh)+ar(0,H-bh-chh,cw,H-bh)+ar(W-cw,H-bh-chh,W,H-bh))/4,cen=ar(Math.round(W*.35),Math.round(H*.35),Math.round(W*.65),Math.round(H*.65));
+   /* legenda: pixels brancos (ou amarelos) com contorno escuro ao lado, por faixa da tela */
+   const faixa=(a,b)=>{let tw=0,ty=0,c=0;for(let y=Math.round(H*a);y<Math.round(H*b);y++)for(let x=2;x<W-2;x++){const q=(y*W+x)*4,r=d[q],gg=d[q+1],bb=d[q+2];c++;const l=.299*r+.587*gg+.114*bb;
+     const esc=(k)=>{const z=(y*W+x+k)*4;return .299*d[z]+.587*d[z+1]+.114*d[z+2]<70};
+     if(l>215&&Math.max(r,gg,bb)-Math.min(r,gg,bb)<35&&(esc(-2)||esc(2)))tw++;else if(r>200&&gg>165&&bb<90&&(esc(-2)||esc(2)))ty++}return{w:tw/c,y:ty/c}};
+   const fb=faixa(.62,.92),fc=faixa(.38,.62),ft=faixa(.08,.3);
+   S.push({t,L,sd,sat:sat/n,rb:rb/n,diff:prev?diff/n/3:0,topL,botL,vin:cen>25?cant/cen:1,fb,fc,ft});prev=d.slice();
+   if(i%20==0)say('🎬 Medindo a edição: '+Math.round(i/N*100)+'%');}
+  /* amostras espaçadas do resto, para as cores */
+  for(let k=0;k<12&&dur>span+10;k++){const t=t0+span+(k+.5)*(dur-span-t0)/12;await seek(t);g.drawImage(v,0,0,W,H);const d=g.getImageData(0,0,W,H).data;let L=0,sat=0,rb=0;const n=W*H;for(let p=0;p<d.length;p+=4){const r=d[p],gg=d[p+1],b=d[p+2];L+=.299*r+.587*gg+.114*b;const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);sat+=mx?(mx-mn)/mx:0;rb+=r-b}S.push({t,L:L/n,sat:sat/n,rb:rb/n,extra:1})}
+  /* 10 quadros grandes para a IA olhar (se houver IA com visão) */
+  const big=document.createElement('canvas'),bs=Math.min(1,512/Math.max(w,h));big.width=Math.round(w*bs);big.height=Math.round(h*bs);const bg=big.getContext('2d'),fr=[];
+  for(let k=0;k<10;k++){await seek((k+.5)/10*dur);bg.drawImage(v,0,0,big.width,big.height);const b=await new Promise(ok=>big.toBlob(ok,'image/jpeg',.8));if(b)fr.push(b)}
+  return{dur,w,h,S,step,frames:fr}}
+ finally{URL.revokeObjectURL(url);v.removeAttribute('src')}}
+
+function leImagem(A){const D=A.S.filter(s=>!s.extra),all=A.S;
+ const dif=D.slice(1).map(s=>s.diff),md=med(dif),th=Math.max(26,md*2.6);
+ const cuts=[];for(let i=1;i<D.length;i++){if(D[i].diff>th&&(i<2||D[i].diff>D[i-1].diff*1.4))cuts.push(i)}
+ /* transições em volta de cada corte */
+ let preto=0,flash=0,fade=0,seco=0,durTr=[];
+ for(const i of cuts){const win=D.slice(Math.max(0,i-3),Math.min(D.length,i+3));if(win.some(s=>s.L<16)){preto++;durTr.push(win.filter(s=>s.L<16).length*A.step)}else if(win.some(s=>s.L>232))flash++;else if(D[i-1]&&D[i-1].diff>th*.5&&D[i+1]&&D[i+1].diff>th*.5){fade++;durTr.push(3*A.step)}else seco++}
+ const span=D.length*A.step,porMin=cuts.length/(span/60),corte=cuts.length?span/(cuts.length+1):Math.min(8,span);
+ const dentro=D.slice(1).filter((s,k)=>!cuts.includes(k+1)).map(s=>s.diff),mov=med(dentro);
+ const Lm=med(all.map(s=>s.L)),sat=med(all.map(s=>s.sat)),rb=med(all.map(s=>s.rb)),con=med(D.map(s=>s.sd));
+ const cine=D.filter(s=>s.topL<14&&s.botL<14&&s.L>25).length/D.length>.6;
+ const vin=med(D.filter(s=>s.L>40).map(s=>s.vin))||1;
+ const temLeg=k=>D.filter(s=>s[k].w>.006&&s[k].w>(s.fb.w+s.fc.w+s.ft.w)/3*1.2).length/D.length;
+ const lb=temLeg('fb'),lc=temLeg('fc'),lt=temLeg('ft'),amarelo=D.filter(s=>(s.fb.y+s.fc.y)>.0015).length/D.length;
+ return{cuts:cuts.length,porMin:+porMin.toFixed(1),corte:+corte.toFixed(2),tr:{preto,flash,fade,seco},td:durTr.length?+Math.min(.9,Math.max(.2,med(durTr))).toFixed(2):.3,mov:+mov.toFixed(1),
+  luz:Math.round(Lm),sat:+sat.toFixed(2),quente:+rb.toFixed(1),contraste:Math.round(con),cine,vinheta:vin<.62,leg:{baixo:+lb.toFixed(2),centro:+lc.toFixed(2),topo:+lt.toFixed(2),amarelo:+amarelo.toFixed(2)},
+  vertical:A.h>A.w*1.15,quadrado:Math.abs(A.h-A.w)<A.w*.15,dur:Math.round(A.dur)}}
+
+/* ---------- som: fala, pausas, música de fundo e efeitos nos cortes ---------- */
+async function analisaSom(file,cortesT,say){if(file.size>350e6)return null;say('🎧 Ouvindo a fala, a música e os efeitos…');
+ const buf=await file.arrayBuffer();const AC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!AC)return null;const ac=new AC(1,16000,16000);
+ let ab;try{ab=await ac.decodeAudioData(buf)}catch(e){return null}
+ const sr=ab.sampleRate,ch=ab.numberOfChannels,len=ab.length,x=new Float32Array(len);for(let c=0;c<ch;c++){const d=ab.getChannelData(c);for(let i=0;i<len;i++)x[i]+=d[i]/ch}
+ const fl=Math.round(sr*.02),nF=Math.floor(len/fl),db=new Float32Array(nF),hf=new Float32Array(nF);
+ for(let f=0;f<nF;f++){let s=0,s2=0,pv=0;for(let i=f*fl;i<(f+1)*fl;i++){const v=x[i];s+=v*v;const dv=v-pv;s2+=dv*dv;pv=v}db[f]=10*Math.log10(s/fl+1e-10);hf[f]=10*Math.log10(s2/fl+1e-10)}
+ const arr=Array.from(db),p90=pct(arr,.9),p10=pct(arr,.1);if(p90<-60)return{mudo:true};
+ const thV=p90-15,voz=arr.map(v=>v>thV);let ini=voz.indexOf(true),fim=voz.lastIndexOf(true);if(ini<0)return{mudo:true};
+ /* pausas de 0,3 s ou mais dentro da fala */
+ const pausas=[];let run=0;for(let f=ini;f<=fim;f++){if(!voz[f])run++;else{if(run*0.02>=.3)pausas.push(run*.02);run=0}}
+ const falaS=(fim-ini)*.02,pPorMin=pausas.length/(falaS/60);
+ /* fundo nas pausas: se continua alto, tem música por baixo da voz */
+ const nasPausas=[];run=0;for(let f=ini;f<=fim;f++){if(!voz[f])nasPausas.push(db[f])}
+ const fundo=nasPausas.length?med(nasPausas):p10,fundoRel=fundo-p90,musica=fundoRel>-32&&fundo>-55;
+ /* sílabas por segundo: picos do envelope de alta frequência durante a fala */
+ let sil=0,ult=-99;const env=Array.from(hf);for(let f=ini+2;f<fim-2;f++){if(voz[f]&&env[f]>env[f-1]&&env[f]>=env[f+1]&&env[f]>env[f-2]+2.5&&env[f]>thV-6&&f-ult>=6){sil++;ult=f}}
+ const silS=sil/Math.max(1,falaS-pausas.reduce((a,b)=>a+b,0)),wps=silS/2.15;
+ /* efeito sonoro no corte: salto de energia logo no corte */
+ let sx=0;for(const t of cortesT||[]){const f=Math.round(t/.02);if(f<15||f>=nF-5)continue;const antes=Math.max(...arr.slice(f-15,f-3)),no=Math.max(...arr.slice(f-2,f+4));if(no-antes>6)sx++}
+ return{falaS:Math.round(falaS),pausasMin:+pPorMin.toFixed(1),pausaMed:+(med(pausas)||0).toFixed(2),musica,fundoRel:Math.round(fundoRel),wps:+Math.max(1.2,Math.min(4.2,wps)).toFixed(2),sxCortes:cortesT&&cortesT.length?+(sx/cortesT.length).toFixed(2):0}}
+
+/* ---------- a IA olha os quadros (opcional): tipo de imagem, legenda, clima e estrutura ---------- */
+async function iaOlha(A,txt,say){let sp=null;try{sp=window.claude&&await window.claude.use('sample')}catch(e){}if(!sp||!sp.json)return null;
+ let imgs=[];try{const lim=sp.limits?await sp.limits():null;if(lim&&lim.images)imgs=A.frames.slice(0,Math.min(lim.images.maxCount||6,10))}catch(e){}
+ if(!imgs.length&&!txt)return null;say('🧠 A IA está estudando o estilo…');
+ const p='Você é um editor de vídeo profissional analisando a TÉCNICA de um vídeo de referência (não o conteúdo).'+(imgs.length?' Estas são '+imgs.length+' imagens do vídeo, em ordem.':'')+(txt?'\nFala do vídeo:\n"""\n'+String(txt).slice(0,5000)+'\n"""':'')+
+  '\nDescreva o estilo para eu fazer um vídeo ORIGINAL com a mesma edição, sem copiar falas, nomes ou imagens. Responda SOMENTE com JSON: {"imagens":"fotos reais|vídeos reais|animação 2D|imagens de IA|texto animado|misto","legenda":"como é a legenda (posição, cor, caixa-alta, palavra destacada)","clima":"","tom":"tom da narração","gancho":"como abre nos primeiros 5 s","estrutura":["partes em ordem"],"efeitos":["recursos de edição que aparecem"],"resumo":"o estilo em uma frase"}';
+ try{return await sp.json(p,{cache:false,...(imgs.length?{images:imgs}:{})})}catch(e){return null}}
+
+/* ---------- medidas → estilo do editor ---------- */
+function monta(nome,I,Sd,B){const EV=window.__ESTV||[],por=id=>EV.find(e=>e.id===id);
+ const escuro=I.luz<85,frio=I.quente<-6,quente=I.quente>10,vivo=I.sat>.42;
+ const tipoIA=String(B&&B.imagens||'');const anim=/anima|2d|desenho/i.test(tipoIA),texto=/texto animado/i.test(tipoIA);
+ let baseId=I.vertical?(EV.some(e=>e.id==='v_misterio')&&escuro?'v_misterio':(EV.find(e=>e.as==='720x1280'&&e.vis&&/Fotos/.test(e.vis))||{}).id):(anim?'canal':escuro?'mist':'doc');
+ const base=por(baseId)||por('doc')||EV[0]||{};
+ const look=escuro&&I.sat<.3?'misterio':vivo&&I.sat>.55?'neon':vivo?'alegre':quente?(I.sat<.28?'vintage':'quente'):frio?'frio':'nenhum';
+ const T=I.tr,tot=Math.max(1,T.preto+T.flash+T.fade+T.seco);const tr=[];if(T.preto/tot>.08)tr.push('preto');if(T.fade/tot>.08)tr.push('fade');if(T.flash/tot>.06)tr.push('flash');if(!tr.length)tr.push('fade');
+ const fx=[];if(I.cine)fx.push('cine');if(I.vinheta)fx.push('vinheta');if(escuro&&!fx.includes('vinheta'))fx.push('vinheta');
+ const L=I.leg,leg=(L.centro>.25||L.amarelo>.2)?(L.amarelo>.2?'shorts':'viral'):L.baixo>.25?(escuro?'terror':'doc'):(base.leg||'doc');
+ const wps=(Sd&&!Sd.mudo&&Sd.wps)||2.4,vel=+Math.max(.85,Math.min(1.2,wps/2.45)).toFixed(2),corte=Math.max(1,Math.min(8,I.corte));
+ const pz=I.mov<3?1.05:I.mov<7?1.15:1.3;const ed=I.porMin>24?'dyn':escuro?'cin':(base.ed||'doc');
+ const mus=look==='misterio'?'mis':look==='neon'||look==='alegre'?'dyn':look==='vintage'||look==='quente'?'cal':(base.mus||'doc');
+ const desc=['corte a cada '+String(corte).replace('.',',')+' s ('+I.porMin+'/min)','transições: '+tr.join(', '),'cor: '+look,'legenda: '+leg,I.cine?'barras de cinema':'',I.vinheta?'vinheta':'',Sd&&!Sd.mudo?('fala '+String(Sd.wps).replace('.',',')+' palavras/s, '+Sd.pausasMin+' pausas/min'):'',Sd&&Sd.musica?'música por baixo da voz':'sem música de fundo',Sd&&Sd.sxCortes>=.3?'efeito sonoro nos cortes':''].filter(Boolean).join(' · ');
+ const e={...base,id:'cp_'+Date.now().toString(36),g:I.vertical?'sh':'lg',e:'🎬',n:'Copiado: '+String(nome).replace(/\.[a-z0-9]+$/i,'').slice(0,40),tag:'Estilo copiado do seu vídeo',
+  as:I.vertical?'720x1280':I.quadrado?'720x720':'1280x720',dur:Math.max(20,Math.min(1800,I.dur)),corte:+corte.toFixed(2),pal:Math.max(3,Math.min(15,Math.round(corte*wps))),tr,td:I.td,look,leg,fx,pz,ed,mus,vel,sx:Sd&&Sd.sxCortes>=.3?1:0,
+  d:'Copiado da edição do seu vídeo: '+desc+'.'+(B&&B.resumo?' '+String(B.resumo).slice(0,200):''),copia:{I,S:Sd,B,em:Date.now()}};
+ if(anim){Object.assign(e,{vis:'Desenho 2D',fotos:0,ref:1,src:'card'})}else if(texto){Object.assign(e,{vis:'Texto animado'})}else{Object.assign(e,{vis:'Fotos e vídeos reais',fotos:1,bv:1,src:'ai'})}
+ if(B&&(B.tom||B.estrutura)){const R=base.R||{};e.R={...R,v:String(B.tom||R.v||'').slice(0,200),e:Array.isArray(B.estrutura)&&B.estrutura.length?B.estrutura.map((s,i)=>(i+1)+') '+String(s).slice(0,80)).join('; '):R.e,x:((R.x?R.x+', ':'')+'copiar falas, nomes ou trechos do vídeo de referência').slice(0,300)}}
+ return e}
+
+async function copiar(file,txt,say){say=say||(()=>{});const A=await analisaImagem(file,say);const I=leImagem(A);
+ const D=A.S.filter(s=>!s.extra),th=Math.max(26,med(D.slice(1).map(s=>s.diff))*2.6),ct=[];for(let i=1;i<D.length;i++)if(D[i].diff>th)ct.push(D[i].t);
+ let Sd=null;try{Sd=await analisaSom(file,ct,say)}catch(e){Sd=null}
+ let B=null;try{B=await iaOlha(A,txt,say)}catch(e){}
+ const e=monta(file.name,I,Sd,B);const L=lista().filter(x=>x.id!==e.id);L.unshift(e);lsx(CPK,JSON.stringify(L.slice(0,15)));registra(e);
+ return e}
+window.__copiaEstilo=copiar;
+
+/* usa o estilo: fixa no editor (e no Estúdio), com o ritmo medido */
+function usa(e){lsx('ev-estativo','');registra(e);try{window.__estVSet&&window.__estVSet(e.id)}catch(_){}
+ try{if(e.copia&&e.copia.S&&e.copia.S.musica===false)lsx('ev-musauto','0');else lsx('ev-musauto','1')}catch(_){}
+ try{const M=window.__maq;if(M){M.vis='estilo';}}catch(_){}}
+window.__copiaUsa=usa;
+
+/* ---------- tela ---------- */
+const mk=(t,p,...k)=>{const x=Object.assign(document.createElement(t),p||{});k.forEach(c=>c!=null&&x.append(c));return x};
+function relatorio(e){const I=e.copia.I,S=e.copia.S,B=e.copia.B,T=I.tr,tot=Math.max(1,T.preto+T.flash+T.fade+T.seco),pc=v=>Math.round(v/tot*100)+'%';
+ const L=[['✂️ Ritmo','um corte a cada '+String(I.corte).replace('.',',')+' s ('+String(I.porMin).replace('.',',')+' cortes por minuto)'],['🔀 Transições','corte seco '+pc(T.seco)+' · escurecer '+pc(T.preto)+' · fusão '+pc(T.fade)+' · flash '+pc(T.flash)],
+  ['🎥 Câmera',I.mov<3?'imagem quase parada':I.mov<7?'movimento suave (zoom lento)':'movimento forte'],['🎨 Cor',(I.luz<85?'escura':'clara')+', '+(I.sat<.3?'pouco saturada':I.sat>.5?'muito saturada':'saturação média')+', '+(I.quente>10?'quente':I.quente<-6?'fria':'neutra')+(I.cine?', barras de cinema':'')+(I.vinheta?', vinheta':'')],
+  ['💬 Legenda',I.leg.centro>.25?'no centro'+(I.leg.amarelo>.2?', com palavra em amarelo':''):I.leg.baixo>.25?'embaixo'+(I.leg.amarelo>.2?', com palavra em amarelo':''):'pouca ou nenhuma legenda na tela'],
+  ['📐 Formato',(I.vertical?'vertical 9:16':I.quadrado?'quadrado':'horizontal 16:9')+' · '+Math.floor(I.dur/60)+' min '+(I.dur%60)+' s'],
+  ['🎙️ Fala',S&&!S.mudo?String(S.wps).replace('.',',')+' palavras por segundo · '+S.pausasMin+' pausas por minuto':'não consegui ouvir (ou o vídeo não tem fala)'],
+  ['🎵 Música',S?(S.musica?'música por baixo da voz':'sem música de fundo'):'—'],['💥 Efeitos sonoros',S&&S.sxCortes!=null?(S.sxCortes>=.3?'efeito em '+Math.round(S.sxCortes*100)+'% dos cortes':'quase sem efeito nos cortes'):'—']];
+ if(B&&B.imagens)L.push(['🖼️ Imagens',B.imagens]);if(B&&B.gancho)L.push(['🪝 Abertura',B.gancho]);if(B&&B.legenda)L.push(['💬 Legenda (IA)',B.legenda]);
+ return mk('div',{className:'cpe-r'},...L.map(([a,b])=>mk('div',{},mk('b',{textContent:a+': '}),mk('span',{textContent:b}))))}
+function abre(){let o=document.getElementById('cpe-ov');if(o){o.hidden=false;return}
+ o=mk('div',{id:'cpe-ov',role:'dialog','aria-label':'Copiar o estilo de um vídeo'});const cx=mk('div',{className:'cpe-c'});o.append(cx);document.body.append(o);
+ const fi=mk('input',{type:'file',accept:'video/*'});fi.hidden=true;const st=mk('p',{className:'cpe-m',textContent:''}),res=mk('div');
+ const ta=mk('textarea',{rows:3,placeholder:'(opcional) Cole a fala/transcrição do vídeo. Ajuda a IA a entender a estrutura e permite fazer o mesmo assunto com roteiro novo.'});
+ const bt=mk('button',{className:'pri',textContent:'📁 Escolher o vídeo baixado'});bt.onclick=()=>fi.click();
+ fi.onchange=async()=>{const f=fi.files&&fi.files[0];fi.value='';if(!f)return;bt.disabled=true;res.textContent='';st.textContent='Abrindo “'+f.name+'”…';
+  try{const e=await copiar(f,ta.value.trim(),m=>st.textContent=m);st.textContent='✅ Estilo “'+e.n+'” criado. Veja o que o editor aprendeu:';mostra(e)}catch(err){st.textContent='Não deu certo: '+String(err&&err.message||err)}bt.disabled=false};
+ function mostra(e){res.textContent='';const tema=mk('textarea',{rows:3,placeholder:'Tema do SEU vídeo (ex.: o mistério do navio Mary Celeste) ou cole o seu roteiro'});
+  const modo=mk('select',{},mk('option',{value:'novo',textContent:'Tema novo, com este estilo'}),mk('option',{value:'base',textContent:'Mesmo assunto do vídeo, com roteiro novo (precisa da fala colada acima)'}));
+  const go=mk('button',{className:'pri big',textContent:'🎬 Criar o vídeo nesse estilo'}),est=mk('button',{textContent:'🏆 Usar este estilo no Estúdio de Qualidade'}),msg=mk('p',{className:'cpe-m'});
+  go.onclick=async()=>{usa(e);try{if(modo.value==='base'){const fala=ta.value.trim();if(fala.split(/\s+/).length<40){msg.textContent='Para o mesmo assunto, cole a fala do vídeo no campo de cima.';return}if(!(window.__yt&&window.__yt.usarBase)){msg.textContent='Precisa de IA para reescrever o roteiro.';return}
+     msg.textContent='✍️ Escrevendo um roteiro novo sobre o mesmo assunto…';go.disabled=true;const r=await window.__yt.usarBase({ti:e.n,segs:[[0,e.dur,fala]],dur:e.dur},m=>msg.textContent=m);if(!r||!r.roteiro)throw new Error('a IA não devolveu o roteiro');o.hidden=true;await window.__umClique('auto',(r.titulo?r.titulo+'\n\n':'')+r.roteiro,1,{rot:true});return}
+    const t=tema.value.trim();if(!t){msg.textContent='Escreva o tema do seu vídeo (ou cole o roteiro).';return}o.hidden=true;await window.__umClique('auto',t,1,{})}catch(err){msg.textContent='Não deu certo: '+String(err&&err.message||err)}finally{go.disabled=false}};
+  est.onclick=()=>{usa(e);msg.textContent='Pronto: o Estúdio de Qualidade vai usar este estilo (Ajustes → Visual: estilo escolhido). Toque em 🏆 Fazer o melhor vídeo possível.';try{window.__maqUi&&window.__maqUi()}catch(_){}};
+  res.append(relatorio(e),mk('p',{className:'cpe-m',textContent:'O editor copia só a técnica de edição. As imagens, a voz e o texto do vídeo original não entram no seu vídeo.'}),modo,tema,go,est,msg)}
+ const salvos=lista();const sel=salvos.length?mk('div',{className:'cpe-s'},mk('b',{textContent:'Estilos já copiados: '}),...salvos.slice(0,6).map(e=>{const b=mk('button',{textContent:e.n.replace(/^Copiado: /,'')});b.onclick=()=>{st.textContent='Estilo “'+e.n+'”:';mostra(e)};return b})):null;
+ cx.append(mk('div',{className:'cpe-h'},mk('h3',{textContent:'🎬 Copiar o estilo de um vídeo'}),mk('button',{textContent:'✕','aria-label':'Fechar',onclick:()=>{o.hidden=true}})),
+  mk('p',{className:'cpe-m',textContent:'Escolha um vídeo que você baixou (do YouTube ou de qualquer lugar). O editor mede no seu aparelho o ritmo de cortes, as transições, o movimento de câmera, as cores, a legenda, a velocidade da fala, as pausas, a música e os efeitos sonoros, cria um estilo com essas medidas e faz o SEU vídeo nesse estilo.'}),...[ta,bt,fi,st,sel,res].filter(Boolean))}
+window.__copiaAbre=abre;
+const css=document.createElement('style');css.textContent='#cpe-ov{position:fixed;inset:0;z-index:99990;background:#000b;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(12px,env(safe-area-inset-top)) 10px 24px}#cpe-ov[hidden]{display:none}.cpe-c{background:#14171c;color:#eef;border:1px solid #ffffff22;border-radius:14px;max-width:560px;width:100%;padding:14px;display:grid;gap:8px}.cpe-h{display:flex;justify-content:space-between;align-items:center}.cpe-h h3{margin:0}.cpe-c textarea,.cpe-c select{width:100%;box-sizing:border-box}.cpe-m{margin:0;font-size:13px;opacity:.9}.cpe-r{display:grid;gap:4px;font-size:13.5px;background:#ffffff0d;border-radius:10px;padding:10px}.cpe-s{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.cpe-c button.big{min-height:48px;font-size:16px}.cpe-c button:not(.big){background:#2a2f38!important;color:#eef!important;border:1px solid #ffffff33!important;border-radius:9px;padding:6px 10px}';document.head.append(css);
+})();
+</script>
+
 </body>
 </html>
 <!--APP-FIM-->
