@@ -4490,7 +4490,7 @@ const DIRV={
  motiv:{n:'Motivacional',p:'Voz motivadora e firme, que cresce aos poucos: começa contida, ganha força nas frases de virada e fecha com convicção. Ritmo médio (cerca de 155 palavras por minuto).',stab:.4,sty:.45,gv:'Alnilam',ov:'onyx',tom:1},
  inf:{n:'Infantil',p:'Contador de histórias para crianças: voz alegre, expressiva e bem articulada, ritmo calmo (cerca de 135 palavras por minuto), com surpresa e carinho, sem infantilizar demais.',stab:.35,sty:.5,gv:'Leda',ov:'nova',tom:1.03},
  tut:{n:'Tutorial',p:'Instrutor simpático e claro: frases bem articuladas, ritmo médio (cerca de 155 palavras por minuto), pausa curta entre os passos, tom de quem ajuda um amigo.',stab:.6,sty:.15,gv:'Iapetus',ov:'alloy',tom:1}};
-function dirVozId(){const f=xG('ev-dirvoz','');if(f&&DIRV[f])return f;let k='';try{const E=window.__estV&&window.__estV();if(E)k=[E.id,E.tipo,E.ed,E.n].join(' ')}catch(e){}
+function dirVozId(){const f=xG('ev-dirvoz','');if(f&&DIRV[f])return f;try{const cp=window.__copiaDirVoz&&window.__copiaDirVoz();if(cp){DIRV.cpv=cp;return'cpv'}}catch(e){}let k='';try{const E=window.__estV&&window.__estV();if(E)k=[E.id,E.tipo,E.ed,E.n].join(' ')}catch(e){}
  try{if(typeof proj!='undefined'&&proj)k+=' '+(proj.tipo||'')+' '+(proj.estilo||'')}catch(e){}k=NRM(k);
  if(/terror|mister|crime|dark|sombr|assombr|paranormal|caso/.test(k))return'mist';if(/infant|kids|crianc/.test(k))return'inf';if(/noticia|jornal|\bnot\b/.test(k))return'not';
  if(/curios|top|ranking|viral|games|esporte|dyn|fatos/.test(k))return'cur';if(/motiv/.test(k))return'motiv';if(/calm|psico|medit|reflex|\bfe\b|\bcal\b/.test(k))return'calmo';if(/tutorial|receita|passo|produto|review/.test(k))return'tut';
@@ -9923,10 +9923,19 @@ async function analisaSom(file,cortesT,say){if(file.size>350e6)return null;say('
  const fundo=nasPausas.length?med(nasPausas):p10,fundoRel=fundo-p90,musica=fundoRel>-32&&fundo>-55;
  /* sílabas por segundo: picos do envelope de alta frequência durante a fala */
  let sil=0,ult=-99;const env=Array.from(hf);for(let f=ini+2;f<fim-2;f++){if(voz[f]&&env[f]>env[f-1]&&env[f]>=env[f+1]&&env[f]>env[f-2]+2.5&&env[f]>thV-6&&f-ult>=6){sil++;ult=f}}
- const silS=sil/Math.max(1,falaS-pausas.reduce((a,b)=>a+b,0)),wps=silS/2.15;
+ const silS=sil/Math.max(1,falaS-pausas.reduce((a,b)=>a+b,0)),wps=silS/1.46;/* calibrado: 147 palavras/min reais no vídeo de teste */
  /* efeito sonoro no corte: salto de energia logo no corte */
  let sx=0;for(const t of cortesT||[]){const f=Math.round(t/.02);if(f<15||f>=nF-5)continue;const antes=Math.max(...arr.slice(f-15,f-3)),no=Math.max(...arr.slice(f-2,f+4));if(no-antes>6)sx++}
- return{falaS:Math.round(falaS),pausasMin:+pPorMin.toFixed(1),pausaMed:+(med(pausas)||0).toFixed(2),musica,fundoRel:Math.round(fundoRel),wps:+Math.max(1.2,Math.min(4.2,wps)).toFixed(2),sxCortes:cortesT&&cortesT.length?+(sx/cortesT.length).toFixed(2):0}}
+ /* jeito da voz: altura (F0) por autocorrelação, variação de melodia, energia e brilho; só medidas, nada da voz é guardado */
+ let vozP=null;try{const W=640,F0=[],dbV=[],brV=[];const fortes=[];for(let f=ini;f<=fim;f++)if(voz[f]&&db[f]>thV+3)fortes.push(f);const passo=Math.max(1,Math.floor(fortes.length/1500));
+  for(let k=0;k<fortes.length;k+=passo){const f=fortes[k],i0=f*fl;if(i0+W+240>len)continue;let e0=0;for(let i=0;i<W;i++)e0+=x[i0+i]*x[i0+i];if(e0<=0)continue;let best=0,lag=0;
+   for(let L=46;L<=229;L++){let c=0,e1=0;for(let i=0;i<W;i+=2){c+=x[i0+i]*x[i0+i+L];e1+=x[i0+i+L]*x[i0+i+L]}const r=c/Math.sqrt(e0/2*e1+1e-12);if(r>best){best=r;lag=L}}
+   if(best>.55&&lag){let L=lag;/* evita oitava abaixo */const h=Math.round(lag/2);if(h>=46){let c=0,e1=0;for(let i=0;i<W;i+=2){c+=x[i0+i]*x[i0+i+h];e1+=x[i0+i+h]*x[i0+i+h]}if(c/Math.sqrt(e0/2*e1+1e-12)>best*.9)L=h}F0.push(sr/L)}
+   dbV.push(db[f]);brV.push(hf[f]-db[f])}
+  if(F0.length>=25){const f0=med(F0),p10=pct(F0,.25),p90=pct(F0,.75),st=12*Math.log2(p90/Math.max(50,p10)),m=dbV.reduce((a,b)=>a+b,0)/dbV.length,sdE=Math.sqrt(dbV.reduce((a,b)=>a+(b-m)*(b-m),0)/dbV.length);
+   const fem=f0>=170,alt=fem?(f0<190?'grave':f0<235?'média':'aguda'):(f0<105?'grave':f0<140?'média':'aguda');
+   vozP={f0:Math.round(f0),gen:fem?'feminina':'masculina',alt,faixa:+st.toFixed(1),expr:st<2.5?'contida':st<5?'natural':'expressiva',energia:sdE<4?'constante':sdE<7?'equilibrada':'dinâmica',brilho:+med(brV).toFixed(1),ppm:Math.round(Math.max(1.2,Math.min(4.2,wps))*60)}}}catch(e){vozP=null}
+ return{voz:vozP,falaS:Math.round(falaS),pausasMin:+pPorMin.toFixed(1),pausaMed:+(med(pausas)||0).toFixed(2),musica,fundoRel:Math.round(fundoRel),wps:+Math.max(1.2,Math.min(4.2,wps)).toFixed(2),sxCortes:cortesT&&cortesT.length?+(sx/cortesT.length).toFixed(2):0}}
 
 /* ---------- a IA olha os quadros (opcional): tipo de imagem, legenda, clima e estrutura ---------- */
 async function iaOlha(A,txt,say){let sp=null;try{sp=window.claude&&await window.claude.use('sample')}catch(e){}if(!sp||!sp.json)return null;
@@ -9951,11 +9960,12 @@ function monta(nome,I,Sd,B){const EV=window.__ESTV||[],por=id=>EV.find(e=>e.id==
  const T=I.tr,tot=Math.max(1,T.preto+T.flash+T.fade+T.seco);const tr=[];if(T.preto/tot>.08)tr.push('preto');if(T.fade/tot>.08)tr.push('fade');if(T.flash/tot>.06)tr.push('flash');if(!tr.length)tr.push('fade');
  const fx=[];if(I.cine)fx.push('cine');if(I.vinheta)fx.push('vinheta');if(escuro&&!fx.includes('vinheta'))fx.push('vinheta');
  const L=I.leg,leg=(L.centro>.25||L.amarelo>.2)?(L.amarelo>.2?'shorts':'viral'):L.baixo>.25?(escuro?'terror':'doc'):(base.leg||'doc');
- const wps=(Sd&&!Sd.mudo&&Sd.wps)||2.4,vel=+Math.max(.85,Math.min(1.2,wps/2.45)).toFixed(2),corte=Math.max(1,Math.min(8,I.corte));
+ const wps=(Sd&&!Sd.mudo&&Sd.wps)||2.4,vel=+Math.max(.85,Math.min(1.2,wps/2.5)).toFixed(2),corte=Math.max(1,Math.min(8,I.corte));
  const pz=I.mov<3?1.05:I.mov<7?1.15:1.3;const ed=I.porMin>24?'dyn':escuro?'cin':(base.ed||'doc');
  const mus=look==='misterio'?'mis':look==='neon'||look==='alegre'?'dyn':look==='vintage'||look==='quente'?'cal':(base.mus||'doc');
  const desc=['corte a cada '+String(corte).replace('.',',')+' s ('+I.porMin+'/min)','transições: '+tr.join(', '),'cor: '+look,'legenda: '+leg,I.cine?'barras de cinema':'',I.vinheta?'vinheta':'',Sd&&!Sd.mudo?('fala '+String(Sd.wps).replace('.',',')+' palavras/s, '+Sd.pausasMin+' pausas/min'):'',Sd&&Sd.musica?'música por baixo da voz':'sem música de fundo',Sd&&Sd.sxCortes>=.3?'efeito sonoro nos cortes':''].filter(Boolean).join(' · ');
- const e={...base,id:'cp_'+Date.now().toString(36),g:I.vertical?'sh':'lg',e:'🎬',n:'Copiado: '+String(nome).replace(/\.[a-z0-9]+$/i,'').slice(0,40),tag:'Estilo copiado do seu vídeo',
+ const VP=Sd&&Sd.voz,vozOff=VP?(VP.gen==='feminina'?'k:pf_dora':VP.alt==='grave'?'k:pm_santa':'k:pm_alex'):base.voz;
+ const e={...base,voz:vozOff,id:'cp_'+Date.now().toString(36),g:I.vertical?'sh':'lg',e:'🎬',n:'Copiado: '+String(nome).replace(/\.[a-z0-9]+$/i,'').slice(0,40),tag:'Estilo copiado do seu vídeo',
   as:I.vertical?'720x1280':I.quadrado?'720x720':'1280x720',dur:Math.max(20,Math.min(1800,I.dur)),corte:+corte.toFixed(2),pal:Math.max(3,Math.min(15,Math.round(corte*wps))),tr,td:I.td,look,leg,fx,pz,ed,mus,vel,sx:Sd&&Sd.sxCortes>=.3?1:0,
   grade:gradeDe(I),d:'Copiado da edição do seu vídeo: '+desc+'.'+(B&&B.resumo?' '+String(B.resumo).slice(0,200):''),copia:{I,S:Sd,B,em:Date.now()}};
  if(anim){Object.assign(e,{vis:'Desenho 2D',fotos:0,ref:1,src:'card'})}else if(texto){Object.assign(e,{vis:'Texto animado'})}else{Object.assign(e,{vis:'Fotos e vídeos reais',fotos:1,bv:1,src:'ai'})}
@@ -9976,10 +9986,34 @@ async function copiar(file,txt,say){const r=await medir(file,txt,say);
 window.__copiaEstilo=copiar;
 
 /* usa o estilo: fixa no editor (e no Estúdio), com o ritmo medido */
-function usa(e){lsx('ev-estativo','');registra(e);try{window.__estVSet&&window.__estVSet(e.id)}catch(_){}
+function usa(e){lsx('ev-estativo','');registra(e);try{window.__estVSet&&window.__estVSet(e.id)}catch(_){}try{ligaVoz(e)}catch(_){}
  try{if(e.copia&&e.copia.S&&e.copia.S.musica===false)lsx('ev-musauto','0');else lsx('ev-musauto','1')}catch(_){}
  try{const M=window.__maq;if(M){M.vis='estilo';}}catch(_){}}
 window.__copiaUsa=usa;
+/* ---------- jeito da voz: o editor imita a maneira de narrar (altura, ritmo, pausas, melodia, energia) com uma voz diferente; não clona a voz de ninguém ---------- */
+const GV={masculina:{grave:['Algenib','Charon','Orus'],média:['Schedar','Iapetus','Puck'],aguda:['Achird','Umbriel','Fenrir']},feminina:{grave:['Gacrux','Sulafat','Kore'],média:['Achernar','Despina','Aoede'],aguda:['Vindemiatrix','Leda','Laomedeia']}};
+const OV={masculina:{grave:'onyx',média:'ash',aguda:'echo'},feminina:{grave:'sage',média:'nova',aguda:'shimmer'}};
+function vozTexto(S){const V=S&&S.voz;if(!V)return'';const pa=S.pausasMin>=14?'pausas frequentes':S.pausasMin>=7?'pausas naturais':'quase sem pausas';const rit=V.ppm<135?'ritmo lento':V.ppm<165?'ritmo médio':'ritmo rápido';
+ return 'voz '+V.gen+' '+V.alt+', '+rit+' (cerca de '+V.ppm+' palavras por minuto), '+pa+(S.pausaMed&&S.pausasMin>=7?' de '+String(S.pausaMed).replace('.',',')+' s':'')+', melodia '+V.expr+', energia '+V.energia}
+function perfilVoz(e){const S=e&&e.copia&&e.copia.S,V=S&&S.voz;if(!V)return null;const ix=V.expr==='contida'?0:V.expr==='natural'?1:2;
+ const intimo=V.energia==='constante'&&V.ppm<150&&!(S.musica&&S.fundoRel>-20);
+ const p='Narrador'+(V.gen==='feminina'?'a':'')+' com '+vozTexto(S)+'. '+(intimo?'Fala perto do microfone, íntima e contida, como quem conta um segredo. ':'')+(V.expr==='expressiva'?'Varia bastante a melodia e dá ênfase nas palavras fortes. ':V.expr==='contida'?'Mantém a melodia estável e séria, sem exageros. ':'Melodia natural de conversa. ')+(S.pausasMin>=14?'Deixa as frases respirarem com pausas antes das revelações. ':'')+'Sotaque brasileiro natural, nunca robótico.';
+ return{n:'Jeito de narrar copiado',p,stab:[.6,.45,.3][ix],sty:[.12,.3,.45][ix],gv:(intimo?(V.gen==='feminina'?'Achernar':'Enceladus'):GV[V.gen][V.alt][ix]),ov:OV[V.gen][V.alt],tom:1,of:e.id}}
+window.__copiaDirVoz=()=>{try{const E=window.__estV&&window.__estV();return E&&E.copia?perfilVoz(E):null}catch(_){return null}};
+window.__copiaVozTexto=vozTexto;
+/* voz nova criada na ElevenLabs a partir da DESCRIÇÃO do jeito de narrar (Voice Design); não usa o áudio do vídeo */
+function descEn(S){const V=S.voz,g=V.gen==='feminina'?'female':'male',a={grave:'deep, low-pitched',média:'mid-pitched',aguda:'higher-pitched'}[V.alt],r=V.ppm<135?'slow, unhurried pace':V.ppm<165?'moderate pace':'fast, energetic pace',x={contida:'restrained, serious and steady intonation',natural:'natural conversational intonation',expressiva:'very expressive, dynamic intonation with strong emphasis'}[V.expr];
+ return 'Brazilian Portuguese '+g+' narrator for YouTube storytelling, '+a+' voice, '+r+' (about '+V.ppm+' words per minute), '+x+(S.pausasMin>=14?', dramatic pauses between sentences':'')+(V.energia==='constante'?', close-mic, intimate, even volume':V.energia==='dinâmica'?', wide dynamic range':'')+'. Clear studio-quality recording, natural Brazilian accent, not robotic.'}
+async function elFetch(paths,body){const key=lgx('ev-11key','');if(!key)throw new Error('Cole a sua chave da ElevenLabs em Extras → Voz humana.');let last='';
+ for(const pth of paths){const r=await fetch('https://api.elevenlabs.io'+pth,{method:'POST',headers:{'xi-api-key':key,'content-type':'application/json'},body:JSON.stringify(body)});if(r.ok)return r.json();last=r.status+' '+(await r.text().catch(()=>'')).slice(0,160);if(r.status!==404&&r.status!==405&&r.status!==422)break}
+ throw new Error('A ElevenLabs recusou ('+last+').')}
+const AMOSTRA='Existe um lugar no mapa onde ninguém quer chegar perto. As pessoas que foram até lá voltaram diferentes, e nenhuma delas aceitou contar o que viu. Hoje você vai entender por quê.';
+async function elPrevias(e){const S=e.copia.S,d=descEn(S);const j=await elFetch(['/v1/text-to-voice/design','/v1/text-to-voice/create-previews'],{voice_description:d,text:AMOSTRA,model_id:'eleven_multilingual_ttv_v2'});
+ const P=(j.previews||[]).filter(x=>x&&x.generated_voice_id&&x.audio_base_64);if(!P.length)throw new Error('A ElevenLabs não devolveu prévias.');return{d,P}}
+async function elCria(e,gid,d){const j=await elFetch(['/v1/text-to-voice','/v1/text-to-voice/create-voice-from-preview'],{voice_name:('Narrador '+String(e.n).replace(/^Copiado: /,'')).slice(0,40),voice_description:d.slice(0,1000),generated_voice_id:gid});
+ const id=j.voice_id||(j.voice&&j.voice.voice_id);if(!id)throw new Error('A ElevenLabs não devolveu a voz.');return id}
+function ligaVoz(e){try{if(e.vozEleven){lsx('ev-11voz',e.vozEleven);window.__vozSet&&window.__vozSet({id:'x:eleven',usr:true,vel:e.vel,auto:true})}}catch(_){}}
+window.__copiaElPrevias=elPrevias;window.__copiaElCria=elCria;
 window.__semMusica=()=>{try{const E=window.__estV&&window.__estV();return !!(E&&E.copia&&E.copia.S&&E.copia.S.musica===false&&lgx('ev-musauto','1')==='0')}catch(_){return false}};
 
 /* ---------- modelo fixo: o estilo copiado vira o padrão do editor, do Estúdio e da Agência ---------- */
@@ -10007,7 +10041,7 @@ function misturaI(Is){Is=Is.filter(Boolean);if(Is.length<2)return Is[0];const r=
  const maior=k=>{const n=Is.filter(i=>i[k]).length;return n*2>Is.length?true:n*2<Is.length?false:!!Is[0][k]};for(const k of['cine','vinheta','vertical','quadrado'])r[k]=maior(k);
  r.leg={};for(const k of['baixo','centro','topo','amarelo'])r.leg[k]=+avgN(Is.map(i=>i.leg&&i.leg[k])).toFixed(2);r.dur=Math.round(avgN(Is.map(i=>i.dur)));return r}
 function misturaS(Ss){Ss=Ss.filter(Boolean);if(Ss.length<2)return Ss[0]||null;const f=Ss.filter(s=>!s.mudo),r={...Ss[Ss.length-1]};
- if(f.length){for(const k of['wps','pausasMin','pausaMed','fundoRel','sxCortes','falaS'])if(f.some(s=>s[k]!=null))r[k]=+avgN(f.map(s=>s[k])).toFixed(2);r.mudo=false}r.musica=Ss.filter(s=>s.musica).length*2>=Ss.length;return r}
+ if(f.length){for(const k of['wps','pausasMin','pausaMed','fundoRel','sxCortes','falaS'])if(f.some(s=>s[k]!=null))r[k]=+avgN(f.map(s=>s[k])).toFixed(2);r.mudo=false}r.musica=Ss.filter(s=>s.musica).length*2>=Ss.length;const V=Ss.map(s=>s.voz).filter(Boolean);if(V.length){const f0=Math.round(avgN(V.map(v=>v.f0))),fem=V.filter(v=>v.gen==='feminina').length*2>V.length,st=+avgN(V.map(v=>v.faixa)).toFixed(1),ppm=Math.round(avgN(V.map(v=>v.ppm)));r.voz={...V[V.length-1],f0,gen:fem?'feminina':'masculina',alt:fem?(f0<190?'grave':f0<235?'média':'aguda'):(f0<105?'grave':f0<140?'média':'aguda'),faixa:st,expr:st<2.5?'contida':st<5?'natural':'expressiva',ppm}}return r}
 function misturaB(Bs){Bs=Bs.filter(Boolean);if(!Bs.length)return null;const r={};Bs.forEach(b=>{for(const k in b)if(b[k]!=null&&b[k]!==''&&!(Array.isArray(b[k])&&!b[k].length))r[k]=b[k]});return r}
 async function ensina(e,file,txt,say){const r=await medir(file,txt,say);const c=e.copia||{};
  const refs=(c.refs&&c.refs.length?c.refs:[{I:c.I,S:c.S,B:c.B,nome:e.n,em:c.em}]).concat(r).slice(-12);
@@ -10024,6 +10058,7 @@ function relatorio(e){const I=e.copia.I,S=e.copia.S,B=e.copia.B,T=I.tr,tot=Math.
   ['💬 Legenda',I.leg.centro>.25?'no centro'+(I.leg.amarelo>.2?', com palavra em amarelo':''):I.leg.baixo>.25?'embaixo'+(I.leg.amarelo>.2?', com palavra em amarelo':''):'pouca ou nenhuma legenda na tela'],
   ['📐 Formato',(I.vertical?'vertical 9:16':I.quadrado?'quadrado':'horizontal 16:9')+' · '+Math.floor(I.dur/60)+' min '+(I.dur%60)+' s'],
   ['🎙️ Fala',S&&!S.mudo?String(S.wps).replace('.',',')+' palavras por segundo · '+S.pausasMin+' pausas por minuto':'não consegui ouvir (ou o vídeo não tem fala)'],
+  ['🗣️ Jeito da voz',S&&S.voz?vozTexto(S)+' (altura média '+S.voz.f0+' Hz)':'não consegui medir a voz'],
   ['🎵 Música',S?(S.musica?'música por baixo da voz':'sem música de fundo'):'—'],['💥 Efeitos sonoros',S&&S.sxCortes!=null?(S.sxCortes>=.3?'efeito em '+Math.round(S.sxCortes*100)+'% dos cortes':'quase sem efeito nos cortes'):'—']];
  L.unshift(['📚 Aprendido de',(e.copia.n||1)+((e.copia.n||1)>1?' vídeos (média das medidas)':' vídeo')+(fixo()===e.id?' · 📌 modelo fixo':'')]);if(B&&B.imagens)L.push(['🖼️ Imagens',B.imagens]);if(B&&B.gancho)L.push(['🪝 Abertura',B.gancho]);if(B&&B.legenda)L.push(['💬 Legenda (IA)',B.legenda]);
  return mk('div',{className:'cpe-r'},...L.map(([a,b])=>mk('div',{},mk('b',{textContent:a+': '}),mk('span',{textContent:b}))))}
@@ -10045,7 +10080,16 @@ function abre(){let o=document.getElementById('cpe-ov');if(o){o.hidden=false;ret
   fx.onclick=()=>{if(fixo()===e.id){solta();st.textContent='Modelo solto: os vídeos voltam a escolher o estilo pelo tema.'}else{fixa(e);st.textContent='📌 Fixado. Todo vídeo novo (1 clique, Estúdio de Qualidade e roteiros da Agência) sai com esta edição até você soltar.'}mostra(lista().find(x=>x.id===e.id)||e);};
   const fi2=mk('input',{type:'file',accept:'video/*'});fi2.hidden=true;const en=mk('button',{textContent:'➕ Ensinar com mais um vídeo (o modelo evolui)'});en.onclick=()=>fi2.click();
   fi2.onchange=async()=>{const f=fi2.files&&fi2.files[0];fi2.value='';if(!f)return;en.disabled=true;try{const n=await ensina(e,f,ta.value.trim(),m=>msg.textContent=m);st.textContent='✅ Aprendi com mais um vídeo. Agora o modelo é a média de '+n.copia.n+' vídeos:';mostra(n)}catch(err){msg.textContent='Não deu certo: '+String(err&&err.message||err)}en.disabled=false};
-  res.append(relatorio(e),fx,mk('p',{className:'cpe-m',textContent:'O editor copia só a técnica de edição. As imagens, a voz e o texto do vídeo original não entram no seu vídeo.'}),modo,tema,go,est,en,fi2,msg)}
+  const vbox=mk('div',{className:'cpe-r'});(function vozUi(){vbox.textContent='';const S=e.copia&&e.copia.S;if(!S||!S.voz){vbox.append(mk('span',{textContent:'🎙️ Não consegui medir a voz deste vídeo (sem fala, ou arquivo acima de 350 MB).'}));return}
+   const nomeOff={'k:pf_dora':'Dora','k:pm_alex':'Alex','k:pm_santa':'Santa'}[e.voz]||'offline';
+   vbox.append(mk('b',{textContent:'🎙️ Voz parecida (não é a voz do vídeo)'}),mk('span',{textContent:'O editor não clona a voz do narrador: ela é de outra pessoa. Ele narra o SEU vídeo com o mesmo jeito: '+vozTexto(S)+'. Sem chave: voz '+nomeOff+' com esse ritmo. Com Gemini ou OpenAI: a voz mais parecida delas, dirigida com esse jeito de narrar.'+(e.vozEleven?' ✅ Voz própria da ElevenLabs criada para este modelo e ligada.':'')}));
+   const bE=mk('button',{textContent:e.vozEleven?'🎙️ Criar outra voz parecida (ElevenLabs)':'🎙️ Criar uma voz nova parecida (ElevenLabs)'}),pv=mk('div',{className:'cpe-s'});
+   bE.onclick=async()=>{bE.disabled=true;pv.textContent='Criando 3 vozes novas a partir da descrição…';try{const r=await elPrevias(e);pv.textContent='';
+     r.P.slice(0,3).forEach((x,i)=>{const au=mk('audio',{controls:true,src:'data:'+(x.media_type||'audio/mpeg')+';base64,'+x.audio_base_64});au.style.maxWidth='100%';const ok=mk('button',{className:'pri',textContent:'Usar a voz '+(i+1)});
+      ok.onclick=async()=>{ok.disabled=true;try{const id=await elCria(e,x.generated_voice_id,r.d);e.vozEleven=id;salva(e);usa(e);envia(e);msg.textContent='✅ Voz nova criada na sua conta da ElevenLabs e ligada neste modelo.';vozUi()}catch(err){msg.textContent=String(err&&err.message||err);ok.disabled=false}};
+      pv.append(mk('div',{style:'display:grid;gap:4px;width:100%'},au,ok))})}catch(err){pv.textContent=String(err&&err.message||err)}bE.disabled=false};
+   vbox.append(bE,pv)})();
+  res.append(relatorio(e),fx,vbox,mk('p',{className:'cpe-m',textContent:'O editor copia só a técnica de edição. As imagens, a voz e o texto do vídeo original não entram no seu vídeo.'}),modo,tema,go,est,en,fi2,msg)}
  const salvos=lista();const sel=salvos.length?mk('div',{className:'cpe-s'},mk('b',{textContent:'Estilos já copiados: '}),...salvos.slice(0,6).map(e=>{const b=mk('button',{textContent:e.n.replace(/^Copiado: /,'')});b.onclick=()=>{st.textContent='Estilo “'+e.n+'”:';mostra(e)};return b})):null;
  cx.append(mk('div',{className:'cpe-h'},mk('h3',{textContent:'🎬 Copiar o estilo de um vídeo'}),mk('button',{textContent:'✕','aria-label':'Fechar',onclick:()=>{o.hidden=true}})),
   mk('p',{className:'cpe-m',textContent:'Escolha um vídeo que você baixou (do YouTube ou de qualquer lugar). O editor mede no seu aparelho o ritmo de cortes, as transições, o movimento de câmera, as cores, a legenda, a velocidade da fala, as pausas, a música e os efeitos sonoros, cria um estilo com essas medidas e faz o SEU vídeo nesse estilo.'}),...[ta,bt,fi,st,sel,res].filter(Boolean))}

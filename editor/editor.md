@@ -1118,6 +1118,14 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
 
+## 🎙️ Voz parecida com a do vídeo copiado — 9.5
+Ao copiar um vídeo, o editor também mede o jeito da voz: masculina ou feminina, grave/média/aguda (altura em Hz), palavras por minuto, pausas, melodia (contida, natural, expressiva) e energia. Aparece no relatório como "🗣️ Jeito da voz".
+- O editor não clona a voz do narrador (é a voz de outra pessoa). Ele narra o seu vídeo com esse jeito, usando outra voz:
+  - sem chave: Dora, Alex ou Santa (offline), na velocidade medida;
+  - com Gemini ou OpenAI: a voz delas mais parecida, dirigida com o mesmo jeito de narrar;
+  - com ElevenLabs: **🎙️ Criar uma voz nova parecida** gera 3 vozes novas a partir de uma descrição do jeito de narrar (Voice Design, sem usar o áudio do vídeo). Você ouve, escolhe uma e ela fica na sua conta, ligada ao modelo.
+- Com o modelo fixo, todo vídeo novo sai com esse jeito de narrar. Ensinar com mais vídeos também faz a média da voz.
+
 ## 🎬 Copiar estilo e edição (modelo fixo) — 9.4
 Tela inicial → **🎬 Copiar estilo e edição (modelo fixo)** (também no painel Estilos, no YouTube → 🎓 Aprender a edição → "Já baixei o vídeo", e na Agência → Estilos).
 1. (Opcional) cole a fala/transcrição do vídeo.
