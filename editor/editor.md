@@ -1091,3 +1091,18 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 7. **📦 Entrega:** vídeo, capa e texto de publicação com base viral, visual, revisão, nota do roteiro e nota da edição.
 - Roteiros da Agência entram no Estúdio um por vez, com a mesma revisão e o mesmo controle de qualidade.
 - No resto do editor: Criar com 1 clique faz no máximo 3 vídeos de uma vez (padrão 1) e o piloto agendado em massa foi desligado.
+
+## 🏆 Qualidade acima de quantidade no editor inteiro (9.1)
+- **Acabamento de qualidade em todo vídeo:** Estúdio, Central, Criar do zero, Criar com 1 clique, roteiros da Agência e até a exportação manual passam pela mesma linha de chegada antes de exportar:
+  - conferência de cada foto contra a fala;
+  - espera pelas fotos reais e pelas imagens de IA;
+  - zero cenas sem imagem;
+  - nota de edição. Abaixo de 9, refaz o acabamento e refina (divide cortes longos, tira impactos em excesso).
+
+  Desligar: `ev-qualidade=0`.
+- **Revisão de roteirista-chefe para todo roteiro:** cada roteiro que entra na linha de produção recebe revisão, crítica e nota, e é refeito até a nota 9 (até 3 rodadas). Desligar: `ev-revisao=0`.
+- **Nada de tudo no mesmo estilo:** o estilo automático escolhido pelo tema nunca repete os 2 últimos vídeos. Troca por outro do mesmo gênero e da mesma linguagem visual.
+- **Sem massa:**
+  - Criar com 1 clique, Criar do zero, Remodelar e o lote da Agência fazem no máximo 3 vídeos por vez (padrão 1);
+  - o piloto agendado em massa foi desligado.
+- **Tela inicial:** "Criar um vídeo" (um vídeo bem feito) e "Produção" (cada etapa do vídeo), com o lembrete do que todo vídeo recebe.
