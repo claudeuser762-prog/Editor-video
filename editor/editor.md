@@ -1118,6 +1118,13 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
 
+## 🔎 A mesma voz de IA do vídeo copiado — 9.6
+Na janela do vídeo copiado, bloco **🎙️ Voz do modelo** → **🔎 Achar a mesma voz de IA (biblioteca da ElevenLabs)** (precisa da chave da ElevenLabs em Extras → Voz humana).
+- O editor separa no aparelho os 25 segundos com mais fala do vídeo e pede à ElevenLabs as vozes mais parecidas da biblioteca pública dela (vozes que os donos publicaram para uso). Se o vídeo usa uma voz de IA dessa biblioteca, ela costuma aparecer entre as primeiras.
+- Aparecem até 6 vozes com nome, gênero, sotaque e amostra para ouvir. Vozes de famosos (pessoas reais) ficam de fora.
+- **Usar esta voz neste modelo** adiciona a voz à sua conta da ElevenLabs e liga no modelo: com o modelo fixo, todo vídeo novo (editor, Estúdio e Agência) sai narrado com ela.
+- O áudio do vídeo não é clonado; só serve para a busca. Se o vídeo não estiver mais na memória, o editor pede para escolher o arquivo de novo.
+
 ## 🎙️ Voz parecida com a do vídeo copiado — 9.5
 Ao copiar um vídeo, o editor também mede o jeito da voz: masculina ou feminina, grave/média/aguda (altura em Hz), palavras por minuto, pausas, melodia (contida, natural, expressiva) e energia. Aparece no relatório como "🗣️ Jeito da voz".
 - O editor não clona a voz do narrador (é a voz de outra pessoa). Ele narra o seu vídeo com esse jeito, usando outra voz:

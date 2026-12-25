@@ -9980,7 +9980,7 @@ async function medir(file,txt,say){say=say||(()=>{});const A=await analisaImagem
 function salva(e){const L=lista().filter(x=>x.id!==e.id);L.unshift(e);
  /* guarda até 15 modelos; o fixo nunca sai */const fx=lgx(FXK,''),keep=L.slice(0,15);if(fx&&!keep.some(x=>x.id===fx)){const f=L.find(x=>x.id===fx);if(f)keep[keep.length-1]=f}
  let txt=JSON.stringify(keep);if(txt.length>3e6){keep.forEach(x=>{if(x.copia&&x.copia.refs)x.copia.refs=x.copia.refs.slice(-6)});txt=JSON.stringify(keep)}lsx(CPK,txt);registra(e)}
-async function copiar(file,txt,say){const r=await medir(file,txt,say);
+async function copiar(file,txt,say){const r=await medir(file,txt,say);window.__cpUlt=file;
  const e=monta(file.name,r.I,r.S,r.B);e.copia.refs=[r];e.copia.n=1;salva(e);envia(e);
  return e}
 window.__copiaEstilo=copiar;
@@ -10013,6 +10013,24 @@ async function elPrevias(e){const S=e.copia.S,d=descEn(S);const j=await elFetch(
 async function elCria(e,gid,d){const j=await elFetch(['/v1/text-to-voice','/v1/text-to-voice/create-voice-from-preview'],{voice_name:('Narrador '+String(e.n).replace(/^Copiado: /,'')).slice(0,40),voice_description:d.slice(0,1000),generated_voice_id:gid});
  const id=j.voice_id||(j.voice&&j.voice.voice_id);if(!id)throw new Error('A ElevenLabs não devolveu a voz.');return id}
 function ligaVoz(e){try{if(e.vozEleven){lsx('ev-11voz',e.vozEleven);window.__vozSet&&window.__vozSet({id:'x:eleven',usr:true,vel:e.vel,auto:true})}}catch(_){}}
+/* ---------- a mesma voz de IA: busca na biblioteca pública da ElevenLabs as vozes mais parecidas com a fala do vídeo ----------
+   (só procura vozes que os donos publicaram para uso; não clona o áudio do vídeo) */
+async function trechoVoz(file){if(file.size>350e6)throw new Error('Vídeo grande demais para ouvir no aparelho (até 350 MB).');
+ const AC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const ac=new AC(1,22050,22050);let ab;try{ab=await ac.decodeAudioData(await file.arrayBuffer())}catch(e){throw new Error('Não consegui ler o áudio desse vídeo.')}
+ const sr=ab.sampleRate,ch=ab.numberOfChannels,len=Math.min(ab.length,sr*240),x=new Float32Array(len);for(let c=0;c<ch;c++){const d=ab.getChannelData(c);for(let i=0;i<len;i++)x[i]+=d[i]/ch}
+ const fl=Math.round(sr*.25),nF=Math.floor(len/fl),db=[];for(let f=0;f<nF;f++){let q=0;for(let i=f*fl;i<(f+1)*fl;i++)q+=x[i]*x[i];db.push(10*Math.log10(q/fl+1e-10))}
+ const so=[...db].sort((a,b)=>a-b),th=so[Math.floor(so.length*.9)]-14,W=Math.min(nF,100);/* 25 s com mais fala */let best=0,bi=0,cur=0;for(let f=0;f<nF;f++){if(db[f]>th)cur++;if(f>=W&&db[f-W]>th)cur--;if(f>=W-1&&cur>best){best=cur;bi=f-W+1}}
+ if(best<W*.35)throw new Error('Quase não há fala nesse vídeo para comparar a voz.');
+ const a=bi*fl,n=W*fl,y=x.subarray(a,a+n);let pk=0;for(const v of y)pk=Math.max(pk,Math.abs(v));const g=pk>0?.9/pk:1;
+ const B=new ArrayBuffer(44+n*2),dv=new DataView(B),ws=(o,t)=>{for(let i=0;i<t.length;i++)dv.setUint8(o+i,t.charCodeAt(i))};ws(0,'RIFF');dv.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);ws(36,'data');dv.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)dv.setInt16(44+i*2,Math.max(-1,Math.min(1,(y[i]||0)*g))*32767,true);return new Blob([B],{type:'audio/wav'})}
+async function elSimilares(file){const key=lgx('ev-11key','');if(!key)throw new Error('Cole a sua chave da ElevenLabs em Extras → Voz humana.');
+ const fd=new FormData();fd.append('audio_file',await trechoVoz(file),'voz.wav');fd.append('top_k','8');
+ const r=await fetch('https://api.elevenlabs.io/v1/similar-voices',{method:'POST',headers:{'xi-api-key':key},body:fd});if(!r.ok)throw new Error('A ElevenLabs recusou a busca ('+r.status+' '+(await r.text().catch(()=>'')).slice(0,140)+').');
+ const j=await r.json();/* vozes de famosos ficam de fora: são pessoas reais */return(j.voices||[]).filter(v=>v&&v.voice_id&&v.public_owner_id&&v.category!=='famous'&&!v.add_blocked_reason)}
+async function elAdiciona(v){const key=lgx('ev-11key','');const r=await fetch('https://api.elevenlabs.io/v1/voices/add/'+encodeURIComponent(v.public_owner_id)+'/'+encodeURIComponent(v.voice_id),{method:'POST',headers:{'xi-api-key':key,'content-type':'application/json'},body:JSON.stringify({new_name:String(v.name||'Voz da biblioteca').slice(0,40)})});
+ if(!r.ok){const t=(await r.text().catch(()=>'')).slice(0,160);if(/already|exist/i.test(t))return v.voice_id;throw new Error('A ElevenLabs não adicionou a voz ('+r.status+' '+t+').')}const j=await r.json();return j.voice_id||v.voice_id}
+window.__copiaSimilares=elSimilares;window.__copiaTrechoVoz=trechoVoz;
 window.__copiaElPrevias=elPrevias;window.__copiaElCria=elCria;
 window.__semMusica=()=>{try{const E=window.__estV&&window.__estV();return !!(E&&E.copia&&E.copia.S&&E.copia.S.musica===false&&lgx('ev-musauto','1')==='0')}catch(_){return false}};
 
@@ -10043,7 +10061,7 @@ function misturaI(Is){Is=Is.filter(Boolean);if(Is.length<2)return Is[0];const r=
 function misturaS(Ss){Ss=Ss.filter(Boolean);if(Ss.length<2)return Ss[0]||null;const f=Ss.filter(s=>!s.mudo),r={...Ss[Ss.length-1]};
  if(f.length){for(const k of['wps','pausasMin','pausaMed','fundoRel','sxCortes','falaS'])if(f.some(s=>s[k]!=null))r[k]=+avgN(f.map(s=>s[k])).toFixed(2);r.mudo=false}r.musica=Ss.filter(s=>s.musica).length*2>=Ss.length;const V=Ss.map(s=>s.voz).filter(Boolean);if(V.length){const f0=Math.round(avgN(V.map(v=>v.f0))),fem=V.filter(v=>v.gen==='feminina').length*2>V.length,st=+avgN(V.map(v=>v.faixa)).toFixed(1),ppm=Math.round(avgN(V.map(v=>v.ppm)));r.voz={...V[V.length-1],f0,gen:fem?'feminina':'masculina',alt:fem?(f0<190?'grave':f0<235?'média':'aguda'):(f0<105?'grave':f0<140?'média':'aguda'),faixa:st,expr:st<2.5?'contida':st<5?'natural':'expressiva',ppm}}return r}
 function misturaB(Bs){Bs=Bs.filter(Boolean);if(!Bs.length)return null;const r={};Bs.forEach(b=>{for(const k in b)if(b[k]!=null&&b[k]!==''&&!(Array.isArray(b[k])&&!b[k].length))r[k]=b[k]});return r}
-async function ensina(e,file,txt,say){const r=await medir(file,txt,say);const c=e.copia||{};
+async function ensina(e,file,txt,say){const r=await medir(file,txt,say);window.__cpUlt=file;const c=e.copia||{};
  const refs=(c.refs&&c.refs.length?c.refs:[{I:c.I,S:c.S,B:c.B,nome:e.n,em:c.em}]).concat(r).slice(-12);
  const n=monta(e.n,misturaI(refs.map(x=>x.I)),misturaS(refs.map(x=>x.S)),misturaB(refs.map(x=>x.B)));
  Object.assign(n,{id:e.id,n:e.n,tag:'Modelo aprendido de '+refs.length+' vídeos'});n.copia.refs=refs;n.copia.n=refs.length;salva(n);
@@ -10082,7 +10100,15 @@ function abre(){let o=document.getElementById('cpe-ov');if(o){o.hidden=false;ret
   fi2.onchange=async()=>{const f=fi2.files&&fi2.files[0];fi2.value='';if(!f)return;en.disabled=true;try{const n=await ensina(e,f,ta.value.trim(),m=>msg.textContent=m);st.textContent='✅ Aprendi com mais um vídeo. Agora o modelo é a média de '+n.copia.n+' vídeos:';mostra(n)}catch(err){msg.textContent='Não deu certo: '+String(err&&err.message||err)}en.disabled=false};
   const vbox=mk('div',{className:'cpe-r'});(function vozUi(){vbox.textContent='';const S=e.copia&&e.copia.S;if(!S||!S.voz){vbox.append(mk('span',{textContent:'🎙️ Não consegui medir a voz deste vídeo (sem fala, ou arquivo acima de 350 MB).'}));return}
    const nomeOff={'k:pf_dora':'Dora','k:pm_alex':'Alex','k:pm_santa':'Santa'}[e.voz]||'offline';
-   vbox.append(mk('b',{textContent:'🎙️ Voz parecida (não é a voz do vídeo)'}),mk('span',{textContent:'O editor não clona a voz do narrador: ela é de outra pessoa. Ele narra o SEU vídeo com o mesmo jeito: '+vozTexto(S)+'. Sem chave: voz '+nomeOff+' com esse ritmo. Com Gemini ou OpenAI: a voz mais parecida delas, dirigida com esse jeito de narrar.'+(e.vozEleven?' ✅ Voz própria da ElevenLabs criada para este modelo e ligada.':'')}));
+   vbox.append(mk('b',{textContent:e.vozNome?'🎙️ Voz: '+e.vozNome+' (ElevenLabs)':'🎙️ Voz do modelo'}),mk('span',{textContent:'O editor não clona o áudio do vídeo. Ele acha a mesma voz de IA na biblioteca (abaixo) ou narra com o mesmo jeito: '+vozTexto(S)+'. Sem chave: voz '+nomeOff+' com esse ritmo. Com Gemini ou OpenAI: a voz mais parecida delas, dirigida com esse jeito de narrar.'+(e.vozEleven?(e.vozNome?' ✅ Voz “'+e.vozNome+'” da biblioteca da ElevenLabs ligada neste modelo.':' ✅ Voz própria da ElevenLabs criada para este modelo e ligada.'):'')}));
+   const bS=mk('button',{className:'pri',textContent:'🔎 Achar a mesma voz de IA (biblioteca da ElevenLabs)'}),ps=mk('div',{className:'cpe-s'}),fiV=mk('input',{type:'file',accept:'video/*,audio/*'});fiV.hidden=true;
+   const busca=async f=>{bS.disabled=true;ps.textContent='🎧 Separando 25 s da fala e procurando vozes parecidas na biblioteca…';try{const L=await elSimilares(f);ps.textContent=L.length?'':'Nenhuma voz parecida na biblioteca. Use “Criar uma voz nova parecida”.';
+     L.slice(0,6).forEach((v,i)=>{const box=mk('div',{style:'display:grid;gap:4px;width:100%;padding:6px 0;border-top:1px solid #ffffff1a'});box.append(mk('b',{textContent:(i+1)+'. '+v.name}),mk('small',{textContent:[v.gender,v.age,v.accent,v.language,v.use_case].filter(Boolean).join(' · ')+(v.description?' — '+String(v.description).slice(0,120):'')}));
+      if(v.preview_url){const au=mk('audio',{controls:true,src:v.preview_url,preload:'none'});au.style.maxWidth='100%';box.append(au)}
+      const ok=mk('button',{textContent:'Usar esta voz neste modelo'});ok.onclick=async()=>{ok.disabled=true;try{const id=await elAdiciona(v);e.vozEleven=id;e.vozNome=v.name;salva(e);usa(e);envia(e);msg.textContent='✅ Voz “'+v.name+'” adicionada à sua conta da ElevenLabs e ligada neste modelo. Os próximos vídeos saem com ela.';vozUi()}catch(err){msg.textContent=String(err&&err.message||err);ok.disabled=false}};box.append(ok);ps.append(box)})}
+     catch(err){ps.textContent=String(err&&err.message||err)}bS.disabled=false};
+   bS.onclick=()=>{const f=window.__cpUlt;if(f)busca(f);else fiV.click()};fiV.onchange=()=>{const f=fiV.files&&fiV.files[0];fiV.value='';if(f){window.__cpUlt=f;busca(f)}};
+   vbox.append(mk('small',{textContent:'Se a voz do vídeo é uma voz de IA da biblioteca da ElevenLabs, a busca costuma achar a mesma voz (ou as mais parecidas). Ouça as amostras e escolha. Precisa da sua chave da ElevenLabs.'}),bS,fiV,ps);
    const bE=mk('button',{textContent:e.vozEleven?'🎙️ Criar outra voz parecida (ElevenLabs)':'🎙️ Criar uma voz nova parecida (ElevenLabs)'}),pv=mk('div',{className:'cpe-s'});
    bE.onclick=async()=>{bE.disabled=true;pv.textContent='Criando 3 vozes novas a partir da descrição…';try{const r=await elPrevias(e);pv.textContent='';
      r.P.slice(0,3).forEach((x,i)=>{const au=mk('audio',{controls:true,src:'data:'+(x.media_type||'audio/mpeg')+';base64,'+x.audio_base_64});au.style.maxWidth='100%';const ok=mk('button',{className:'pri',textContent:'Usar a voz '+(i+1)});
