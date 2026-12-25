@@ -1079,3 +1079,15 @@ O 🏠 abre com "O que você quer fazer?": a **🤖 Máquina de vídeos** no top
 - **🔄 Pesquisa em todos os períodos:** opção nova (agora padrão) que alterna a pesquisa entre virais dos últimos dias, da semana, do mês, do ano e de todos os tempos. Os virais são ordenados pelas views por hora (o sucesso comprovado) e a Máquina começa pelos que mais deram certo.
 - **🧩 Zero cartões:** cena que nenhuma fonte cobriu ganha um plano de detalhe (recorte aproximado) de uma foto real do mesmo vídeo, como o editor de documentário faz com material de arquivo. A Máquina só exporta com 100% das cenas com imagem.
 - **🎯 Conferência das fotos:** antes de exportar, cada foto é conferida contra a fala. No aparelho: foto cujo título no acervo não tem nenhuma palavra do que foi procurado sai. Com a IA: uma leitura de todas as cenas aponta foto de outro assunto, lugar ou época (na dúvida, troca). A foto reprovada vira imagem realista gerada a partir da própria frase ou, sem IA de imagem, plano de detalhe da foto certa da cena vizinha. As fotos que chegam depois (segunda passada) também são conferidas. Para desligar: localStorage `ev-confere=0`.
+
+## 🏆 Estúdio de Qualidade (a Máquina foi destruída e refeita)
+Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção sem parar, meta por dia, roteiros adiantados, piloto agendado) foi apagada. No lugar, o Estúdio faz **um vídeo por vez, o mais bem feito possível**, e para quando termina (opção para começar o próximo, sempre um por vez).
+1. **🔎 Pesquisa:** virais dark da última semana, do mês, do ano e de todos os tempos, em PT/EN/ES (ou 13 idiomas).
+2. **🎯 Escolha:** compara todos pelas views por hora; os 5 de maior sucesso vão para a IA, que escolhe o que rende a melhor história original, com o motivo.
+3. **📥 Estudo:** lê a fala, a estrutura e o gancho do viral e escreve um roteiro novo nesse modelo (com a porcentagem de texto novo).
+4. **🖋️ Roteiro:** revisão de roteirista-chefe (gancho, reganchos, detalhes concretos sem inventar, ritmo, arco, final) e crítica com nota; refaz com os pontos do crítico até a nota 9 (até 3 rodadas).
+5. **🎞️ Visual próprio:** estilo realista que combina com a história e diferente dos 2 últimos vídeos (nada de tudo no mesmo estilo).
+6. **🎬 Produção:** todas as ferramentas do editor — retenção, voz, música, acabamento, conferência de cada foto contra a fala, 100% das cenas com imagem, nota de edição. Nota abaixo de 9: refaz o acabamento e o **refinamento** divide cortes de foto com mais de 6 s (plano de detalhe na segunda metade) e tira impactos em excesso.
+7. **📦 Entrega:** vídeo, capa e texto de publicação com base viral, visual, revisão, nota do roteiro e nota da edição.
+- Roteiros da Agência entram no Estúdio um por vez, com a mesma revisão e o mesmo controle de qualidade.
+- No resto do editor: Criar com 1 clique faz no máximo 3 vídeos de uma vez (padrão 1) e o piloto agendado em massa foi desligado.

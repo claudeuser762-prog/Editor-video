@@ -995,7 +995,7 @@ const end=async s=>{try{s.r.stop()}catch(e){}await Promise.race([s.f,new Promise
 try{
 stream=new MediaStream([...cv.captureStream(EXQ().f).getVideoTracks(),...sink.stream.getAudioTracks()]);
 ov('prog');$('#pg').value=0;$('#pgt').textContent='';
-$('#pgn').textContent='O vídeo é gravado em tempo real'+(T>120?' e vai levar cerca de '+durTxt(Math.round(T)):'')+((window.__maqOn&&window.__maqOn())?'. 🤖 Máquina ligada: pode apagar a tela ou sair do app, ela continua em segundo plano.':'. Mantenha a tela ligada e este app aberto.')+(nP>1?' O arquivo sai em '+nP+' partes.':'');
+$('#pgn').textContent='O vídeo é gravado em tempo real'+(T>120?' e vai levar cerca de '+durTxt(Math.round(T)):'')+((window.__maqOn&&window.__maqOn())?'. 🏆 Estúdio de Qualidade trabalhando: pode apagar a tela ou sair do app, ele continua em segundo plano.':'. Mantenha a tela ligada e este app aberto.')+(nP>1?' O arquivo sai em '+nP+' partes.':'');
 $('#cx').onclick=()=>{cancel=true;stop()};
 await load(0);draw();seg=mk();go();
 pr=setInterval(()=>{const p=pos();$('#pg').value=Math.min(1,p/T);$('#pgt').textContent=T>120?tf(p)+' de '+tf(T)+(nP>1?' · parte '+pi+' de '+nP:''):'';
@@ -4316,10 +4316,13 @@ async function one(p){await cenReview(p);await wait(400);if(!clips.length)throw'
 try{if(p.vz&&window.__vozSet)window.__vozSet({id:p.vz})}catch(e){}
 try{if(window.__vozAutoOn&&window.__vozAutoOn()&&!vo){msg('Gerando a voz de “'+p.ti+'”…');await window.__vozAuto()}}catch(e){}
 try{if(window.__auditaFotos&&localStorage.getItem('ev-confere')!=='0'){const k=await window.__auditaFotos(m=>msg(m));if(k&&window.__maqLog&&window.__maqOn&&window.__maqOn())window.__maqLog('🎯 '+k+' foto(s) fora do assunto trocadas por imagem feita para a frase.')}}catch(e){}
-try{if(window.__esperaImagens)await window.__esperaImagens(window.__maqOn&&window.__maqOn()?480000:150000,m=>msg(m+' (“'+p.ti+'”)'))}catch(e){}
+try{if(window.__esperaImagens)await window.__esperaImagens(window.__maqQual&&window.__maqQual()?1500000:window.__maqOn&&window.__maqOn()?480000:150000,m=>msg(m+' (“'+p.ti+'”)'))}catch(e){}
 try{if(window.__auditaFotos&&localStorage.getItem('ev-confere')!=='0'){const k=await window.__auditaFotos(m=>msg(m));if(k&&window.__maqLog&&window.__maqOn&&window.__maqOn())window.__maqLog('🎯 '+k+' foto(s) fora do assunto trocadas por imagem feita para a frase.')}}catch(e){}
 try{if(!(window.__maqOn&&window.__maqOn())&&window.__semCartao){const n=window.__semCartao();if(n)msg('🧩 '+n+' cena(s) sem foto ganharam plano de detalhe de uma foto real do vídeo.')}}catch(e){}
 try{if(window.__maqOn&&window.__maqOn()&&window.__esperaQual){let ul=0;const ok=await window.__esperaQual(50*60e3,m=>{msg(m);if(Date.now()-ul>300000){ul=Date.now();try{window.__maqLog&&window.__maqLog(m)}catch(e){}}});if(!ok)try{window.__maqLog&&window.__maqLog('⚠️ Nenhuma fonte de imagem respondeu por 50 min; exportei assim mesmo. Para não depender deles, coloque a chave grátis do Pixabay ou do Pexels em ✨ Extras.')}catch(e){}}}catch(e){}
+try{if(window.__maqQual&&window.__maqQual()&&window.__habAgora){const nt=async()=>{const R=await window.__habAgora();return R?{n:window.__habNota(R),f:R.filter(x=>!x.ok).map(x=>x.n+(x.nota?' ('+x.nota+')':''))}:null};let A=await nt();
+ if(A&&A.n<9&&window.__acab&&window.__acab.acabar){msg('🏆 Nota '+A.n.toLocaleString('pt-BR')+'/10: refazendo o acabamento…');const bk=clips.map(c=>({c,tr:c.tr,td:c.td,sx:c.sx,lt:c.__lt}));try{window.__acab.acabar(true)}catch(e){}try{const rf=window.__refinaEdicao&&window.__refinaEdicao();window.__rfLog=rf;if(rf&&(rf.div||rf.sx))msg('🛠️ Refinamento: '+rf.div+' corte(s) longo(s) dividido(s), '+rf.sx+' impacto(s) a menos.')}catch(e){}const B=await nt();if(B&&B.n<A.n){bk.forEach(k=>{k.c.tr=k.tr;k.c.td=k.td;k.c.sx=k.sx;k.c.__lt=k.lt})}else if(B)A=B}
+ if(A){window.__ultNota=A;window.__maqLog&&window.__maqLog('🏆 Nota de qualidade: '+A.n.toLocaleString('pt-BR')+'/10'+(A.f.length?' · a melhorar: '+A.f.slice(0,3).join('; ').slice(0,200):' · todas as regras de edição cumpridas'))}}}catch(e){}
 try{if(window.__musAuto){msg('Compondo a música de “'+p.ti+'”…');await window.__musAuto(p.es)}}catch(e){}
 window.__expName=nm(p.ti);
 await exportV();if($('#o-done').hidden)throw'A exportação de “'+p.ti+'” não terminou.';const __b=window.__expName;
@@ -4946,7 +4949,7 @@ async function cria(id,tema,n,op){op=op||{};try{window.__estAutoTema&&window.__e
  if(!smp)throw'Para escrever o roteiro preciso do Claude, que não está disponível aqui. Abra pelo claude.ai. Ou ligue o Modo sem créditos e cole o roteiro.';
  if(t.id=='livre'&&!tema)throw'No tipo “Qualquer coisa”, escreva o tema.';
  RUN=true;try{
- n=Math.max(1,Math.min(50,n|0||1));
+ n=Math.max(1,Math.min(3,n|0||1));
  const rot=!!tema&&(op.rot===true||(op.rot!==false&&ehRoteiro(tema)));
  let D=null;
  if(t.id=='auto'){if(tema){say('A IA está escolhendo o melhor tipo de vídeo…');D=await decide(tema,rot)}
@@ -4978,7 +4981,7 @@ const NRMx=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 async function criaLivre(t,tema,op,n){
  if(CR.run)throw'O Criar do zero está produzindo agora. Espere terminar.';
  RUN=true;try{
- n=Math.max(1,Math.min(50,n|0||1));const L=[];
+ n=Math.max(1,Math.min(3,n|0||1));const L=[];
  const pronto=!!tema&&(op.rot===true||(op.rot!==false&&ehRoteiro(tema)));
  if(pronto){/* roteiro colado: usa como está (vários separados por ---) */
   for(let x of tema.split(/\n\s*-{3,}\s*(?:\n|$)/).map(x=>x.trim()).filter(x=>x.length>=8).slice(0,50)){const tt=(t.id=='auto'||t.id=='livre')?tipoLocal(x):t;
@@ -5024,7 +5027,7 @@ frI.onchange=()=>{if(window.__evFreeSet)window.__evFreeSet(frI.checked);frUi()};
 const rotL=E('label',{className:'sw'},rotI,E('span',{textContent:'É um roteiro pronto: usar o texto como está (cada personagem ganha uma voz)'}));
 tema.addEventListener('input',()=>{if(!rotI.dataset.m)rotI.checked=ehRoteiro(tema.value)});rotI.onchange=()=>{rotI.dataset.m='1'};
 const sel=(id,opts,v)=>{const s=E('select',{id});opts.forEach(([k,n])=>s.append(E('option',{value:k,textContent:n})));s.value=v;return s};
-const qt=sel('uc-n',[[1,'1 vídeo'],[2,'2 vídeos'],[3,'3 vídeos'],[5,'5 vídeos'],[10,'10 vídeos'],[20,'20 vídeos'],[50,'50 vídeos']],S.n);
+const qt=sel('uc-n',[[1,'1 vídeo (qualidade máxima)'],[2,'2 vídeos'],[3,'3 vídeos']],Math.min(3,+S.n||1));/* qualidade acima de quantidade: no máximo 3 de uma vez */
 const fo=sel('uc-fo',Object.entries(FO).map(([k,n])=>[k,n]),S.fo);
 const du=sel('uc-du',[['auto','Do tipo'],['curto','Curto (45 s)'],['medio','Médio (3 min)'],['longo','Longo (10 min)']],S.du);
 const VZ=[['auto','Do tipo'],['k:pf_dora','Dora (fem.)'],['k:pm_alex','Alex'],['k:pm_santa','Santa (grave)'],['p:faber','Faber'],['p:cadu','Cadu'],['k:af_heart','Heart (inglês)'],['k:am_michael','Michael (inglês)'],['k:ef_dora','Dora (espanhol)'],['k:em_alex','Alex (espanhol)']];
@@ -5061,9 +5064,7 @@ function auUi(){const s=estado();box.replaceChildren(
  chk('uc-a8','Capa (miniatura), título, descrição, hashtags e tags baixados junto com cada vídeo',(()=>{try{return localStorage.getItem('ev-1c-pac')!=='0'}catch(e){return true}})(),v=>{try{localStorage.setItem('ev-1c-pac',v?'1':'0')}catch(e){}}),
  chk('uc-a6','Conferir se cada imagem mostra o que a fala diz (o Claude olha e refaz as que não combinam)',(()=>{try{return localStorage.getItem('ev-ilchk')!=='0'}catch(e){return true}})(),v=>{try{localStorage.setItem('ev-ilchk',v?'1':'0')}catch(e){}}),
  chk('uc-a4','Auto análise: corrigir problemas ao importar e antes de exportar',s.aa,v=>{const c=$('#aa');c.checked=v;aa=v}),
- E('div',{className:'lb',textContent:'Piloto agendado'}),
- chk('uc-a5','Criar vídeos sozinho enquanto o app estiver aberto',A.on,v=>{A.on=v;sv(AG,A);agUi()}),
- agBox)}
+ E('p',{className:'lb',textContent:'🏆 Vídeos automáticos: use o Estúdio de Qualidade no topo desta aba. Ele faz um vídeo por vez, o mais bem feito possível, em vez de vários no mesmo estilo.'}))}
 const agT=sel('uc-agt',TIPOS.filter(t=>t.id!='livre'&&t.id!='auto').map(t=>[t.id,t.e+' '+t.n]),A.t);
 const agH=sel('uc-agh',[[0.5,'a cada 30 min'],[1,'a cada 1 h'],[2,'a cada 2 h'],[3,'a cada 3 h'],[6,'a cada 6 h'],[12,'a cada 12 h'],[24,'1 por dia']],A.h);
 const agM=sel('uc-agm',[[1,'até 1 por dia'],[3,'até 3 por dia'],[5,'até 5 por dia'],[10,'até 10 por dia'],[20,'até 20 por dia'],[50,'até 50 por dia'],[999,'sem limite por dia']],A.max);
@@ -5071,121 +5072,130 @@ const agI=E('p',{className:'lb',id:'uc-agi'});
 const agBox=E('div',null,E('div',{className:'ag'},agT,agH,agM),agI);
 [agT,agH,agM].forEach(s=>s.onchange=()=>{A.t=agT.value;A.h=+agH.value;A.max=+agM.value;sv(AG,A);agUi()});
 function agUi(){agBox.hidden=!A.on;const hoje=new Date().toDateString(),c=A.dia==hoje?A.cnt:0;agI.textContent=A.on?'Próximo: '+(A.last?new Date(A.last+A.h*3600e3).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'agora')+' · feitos hoje: '+c+(A.max>=999?' (sem limite)':' de '+A.max)+'. Cada vídeo sai pronto e baixado.':''}
-async function agTick(){if(!A.on||RUN||document.hidden)return;const hoje=new Date().toDateString();if(A.dia!=hoje){A.dia=hoje;A.cnt=0}
+async function agTick(){A.on=false;return;/* piloto em massa desligado: qualidade acima de quantidade (o Estúdio faz um vídeo por vez) */if(!A.on||RUN||document.hidden)return;const hoje=new Date().toDateString();if(A.dia!=hoje){A.dia=hoje;A.cnt=0}
  if(A.cnt>=A.max||Date.now()-A.last<A.h*3600e3)return;if(CEN.list.some(p=>p.uc&&(p.st=='fila'||p.st=='rodando')))return;
  A.last=Date.now();A.cnt++;sv(AG,A);try{await cria(A.t,'',1,{})}catch(e){say('Piloto: '+(typeof e=='string'?e:'não consegui criar agora.'))}agUi()}
-/* ---------- 🤖 Máquina de vídeos: um toque e ela trabalha sozinha, sem parar ----------
-   Pesquisa os virais dark → tira os prompts → cria cada vídeo pela Central → narra, edita, exporta e salva → guarda a planilha → pesquisa de novo.
-   No app Android roda em segundo plano (serviço com notificação, tela apagada). */
-const MQK='ev-maq';const MQ=(()=>{let s={};try{s=JSON.parse(localStorage.getItem(MQK))||{}}catch(e){}return Object.assign({on:false,nicho:'',tema:'',d:0,vis:'real',langs:['pt','en','es'],fmt:'curto',voz:'',fila:[],feitos:[],n:0,hoje:0,dia:'',log:[],alvo:null,desde:0,ciclo:0},s)})();
-const mqSv=()=>{try{MQ.feitos=MQ.feitos.slice(-800);MQ.log=MQ.log.slice(-40);MQ.fila=MQ.fila.slice(0,40);localStorage.setItem(MQK,JSON.stringify(MQ))}catch(e){}};
+/* ---------- 🏆 Estúdio de Qualidade (a Máquina refeita do zero) ----------
+   Qualidade acima de quantidade: UM vídeo por vez, o mais bem feito possível, cada um com visual próprio.
+   Etapas, como numa produtora: pesquisa dos virais dark de todos os períodos → escolha do viral de maior sucesso →
+   estudo do viral (fala, estrutura, gancho) → roteiro novo → revisão de roteirista-chefe → crítica com nota (refaz até ≥ 9) →
+   visual diferente dos últimos vídeos → produção com todas as ferramentas do editor (conferência de cada foto, 100% das cenas com imagem,
+   nota de edição e refação do acabamento) → entrega (vídeo, capa e texto de publicação com as notas). Depois para, a não ser que você peça o próximo.
+   No app Android roda em segundo plano (serviço com notificação). */
+try{localStorage.removeItem('ev-maq')}catch(e){}/* a máquina antiga (produção em massa) foi destruída */
+const MQK='ev-estudio';const MQ=(()=>{let s={};try{s=JSON.parse(localStorage.getItem(MQK))||{}}catch(e){}return Object.assign({on:false,nicho:'',tema:'',fmt:'medio',langs:['pt','en','es'],vis:'real',seguir:false,et:'',ciclo:0,feitos:[],visHist:[],log:[],n:0,alvo:null,desde:0,atual:null,ult:null,agFila:[],agFeitos:[]},s)})();
+const mqSv=()=>{try{MQ.feitos=MQ.feitos.slice(-800);MQ.log=MQ.log.slice(-40);localStorage.setItem(MQK,JSON.stringify(MQ))}catch(e){}};
 const mqLog=t=>{MQ.log.push(new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' '+t);mqSv();mqNat();try{window.__maqUi&&window.__maqUi()}catch(e){}};
-const mqNat=()=>{try{if(window.EVAndroid&&EVAndroid.maquina)EVAndroid.maquina(!!MQ.on,(MQ.n?MQ.n+' vídeos feitos · ':'')+(MQ.log[MQ.log.length-1]||'trabalhando').replace(/^\S+\s/,'').slice(0,90))}catch(e){}};
-/* com a máquina ligada, o editor age como se a tela estivesse sempre à vista (o Android não pausa nada) */
+const mqNat=()=>{try{if(window.EVAndroid&&EVAndroid.maquina)EVAndroid.maquina(!!MQ.on,'🏆 '+(MQ.log[MQ.log.length-1]||'trabalhando').replace(/^\S+\s/,'').slice(0,90))}catch(e){}};
+/* com o Estúdio trabalhando, o editor age como se a tela estivesse sempre à vista (o Android não pausa nada) */
 {const dh=Object.getOwnPropertyDescriptor(Document.prototype,'hidden'),dv=Object.getOwnPropertyDescriptor(Document.prototype,'visibilityState');
  try{Object.defineProperty(document,'hidden',{configurable:true,get(){return MQ.on?false:dh.get.call(document)}});Object.defineProperty(document,'visibilityState',{configurable:true,get(){return MQ.on?'visible':dv.get.call(document)}})}catch(e){}
  document.addEventListener('visibilitychange',e=>{if(MQ.on)e.stopImmediatePropagation()},true);window.addEventListener('pagehide',e=>{if(MQ.on)mqSv()},true)}
-window.__maqOn=()=>MQ.on;window.__maqLog=t=>mqLog(t);
+window.__maqOn=()=>MQ.on;window.__maqQual=()=>MQ.on;window.__maqLog=t=>mqLog(t);
 const NICHOS_TODOS=['Mistérios sem solução','Histórias de terror','Relatos reais de terror','Casos criminais reais','Curiosidades','Fatos bizarros','Psicologia sombria','História sombria','Lugares abandonados','Lendas urbanas','Espaço e universo','Oceano profundo'];
-const mqOcupado=()=>{if(typeof exporting!='undefined'&&exporting)return true;if(RUN||CR.run)return true;
- return CEN.list.some(p=>p.uc&&!p.mqPula&&(p.st=='fila'||p.st=='rodando'||(p.st=='pronta'&&!p.ex&&estado().ex)))};
-async function mqPesquisa(junta){const Y=window.__yt,D=window.__promptDk;if(!Y||!D)throw'carregando';
- const todos=!MQ.nicho,nicho=todos?NICHOS_TODOS[MQ.ciclo%NICHOS_TODOS.length]:MQ.nicho;MQ.ciclo++;
- const ROT=[3,7,30,365,3650],d0=+MQ.d?+MQ.d:ROT[(MQ.ciclo-1)%ROT.length];/* 0 = alterna: dias → semanas → meses → anos → todos os tempos */
- const dias=[d0,Math.max(d0,30),Math.max(d0,365),3650].filter((v,i,a)=>a.indexOf(v)===i);let L=[];
- for(const d of dias){mqLog('🔎 Pesquisando virais de '+nicho+' — '+(d>=3650?'todos os tempos':d>=365?'último ano':d>=30?'último mês':d>=7?'última semana':'últimos '+d+' dias')+(d!==d0?' (período maior)':''));try{const M=await Y.viraisMundo(nicho,MQ.tema,d,MQ.langs,()=>{});L=(M.L||[]).filter(v=>v.id&&!MQ.feitos.includes(v.id))}catch(e){L=[]}if(L.length>=2)break}
- /* os que mais deram certo primeiro: views por dia desde a publicação (o sucesso comprovado) */
- try{const vpd=v=>+v.vph||((+v.views||0)/Math.max(1,+v.horas||8760));L.sort((a,b)=>vpd(b)-vpd(a))}catch(e){}
- let P=[];if(L.length){P=await D.promptsDe(L,nicho,MQ.fmt==='misto'?'curto':MQ.fmt,MQ.voz||undefined,()=>{});try{const R=D.linhasDe(P,{nicho,periodo:'máquina',idiomas:MQ.langs.join(', ')});D.histAdd&&D.histAdd(R);if(D.salvaArq&&MQ.plan!==false)await D.salvaArq(('maquina-virais-'+nicho+'-'+new Date().toISOString().slice(0,16)).replace(/[^\wÀ-ú-]+/g,'-').toLowerCase()+'.xlsx',D.planilhaXlsx(R,{nicho,periodo:'máquina',idiomas:MQ.langs.join(', ')}))}catch(e){}}
- if(!P.length){try{P=await D.promptsNovos(nicho,MQ.tema,MQ.fmt==='misto'?'curto':MQ.fmt,MQ.voz||undefined,()=>{})||[]}catch(e){P=[]}}
- if(!P.length)P=[{tema:'',ideia:'',nicho,livre:1}];
- const NV=P.map(o=>({id:o.v&&o.v.id||'',ti:(o.titulos&&o.titulos[0])||(o.v&&o.v.ti)||o.tema||nicho,tit:(o.titulos||[]).slice(0,3),thumb:o.thumb||'',gancho:o.gancho||'',vti:o.v&&o.v.ti||'',vviews:o.v&&o.v.views||0,ideia:o.ideia||'',fmt:o.fmt||MQ.fmt,nicho,full:o.full||''}));MQ.fila=junta?MQ.fila.concat(NV.filter(x=>!x.id||!MQ.fila.some(y=>y.id===x.id))):NV;mqLog('🧠 '+NV.length+' vídeos '+(junta?'acrescentados à':'na')+' fila de '+nicho+(junta?' (pesquisa adiantada)':''));mqSv()}
-let MQB=false,MQPR=false;
-/* ⚡ trabalho em paralelo: enquanto um vídeo é produzido e exportado, a máquina já pesquisa os próximos virais e escreve o próximo roteiro */
-async function mqPrep(){if(MQPR||!MQ.on)return;MQPR=true;try{
- if(MQ.fila.length<=2&&!MQ.pesq){MQ.pesq=1;try{await mqPesquisa(true)}catch(e){}finally{MQ.pesq=0}}
- if(MQ.iaOff||MQ.base===false)return;if(MQ.fila.some(x=>x.rot))return;/* só 1 roteiro adiantado: não gasta a cota da IA à toa */const o=MQ.fila.find(x=>x.id&&!x.rot&&!x.prepF&&!x.roteiro);if(!o)return;
- let sp=null;try{sp=window.claude&&await window.claude.use('sample')}catch(e){}if(!sp||!sp.json)return;
- if(MQ.fmt==='misto'&&!o.fmtF){o.fmt=(MQ.n+1+MQ.fila.indexOf(o))%3==2?'longo':'curto';o.fmtF=1}
- const alvo={curto:55,medio:240,longo:600}[o.fmt]||55;
- try{const r=await window.__yt.usarBase({id:o.id,ti:o.vti||o.ti,canal:'',dur:alvo},()=>{});if(r&&!r.sem&&r.roteiro&&r.roteiro.length>150){o.rot={roteiro:r.roteiro,titulo:r.titulo,orig:r.orig,txt:r.txt};mqLog('⚡ Próximo roteiro já adiantado: '+String(r.titulo||o.ti).slice(0,50));mqSv()}else o.prepF=1}catch(e){o.prepF=1}
-}finally{MQPR=false}}
-/* 📥 roteiros de fora (Agência): entram no começo da fila e são produzidos primeiro */
-window.__maqAdd=L=>{const N=(L||[]).filter(x=>x&&x.roteiro).map(x=>({ag:String(x.id||''),ti:String(x.titulo||'Vídeo da Agência').slice(0,90),roteiro:String(x.roteiro),fmt:/9:16/.test(x.fo||'')?'curto':'auto',nicho:'Agência'})).filter(x=>!MQ.fila.some(y=>y.ag&&y.ag===x.ag)&&!(MQ.agFeitos||[]).includes(x.ag));if(!N.length)return 0;MQ.fila=N.concat(MQ.fila);mqLog('📥 '+N.length+' roteiro(s) da Agência entraram na frente da fila');mqSv();return N.length};
-/* 📦 pacote de publicação: um .txt ao lado do vídeo com título, títulos alternativos, descrição, tags, thumbnail e o prompt */
-async function mqPacote(p){if(MQ.pac===false)return;const o=MQ.atual||{},D=window.__promptDk;if(!D||!D.salvaArq)return;const ti=String(p.ti||o.ti||'Vídeo').replace(/^\W+\s*/,'');
- const tg=[...new Set([o.nicho,MQ.tema,'canal dark','curiosidades','mistério','história real','shorts'].concat(NRMx(ti).split(/\s+/).filter(w=>w.length>5).slice(0,5)).filter(Boolean).map(x=>String(x).toLowerCase()))].slice(0,12);
- const hs=tg.slice(0,5).map(t=>'#'+NRMx(t).replace(/[^a-z0-9]/g,'')).join(' ');
- const t=['TÍTULO: '+ti,o.tit&&o.tit.length>1?'OUTRAS OPÇÕES: '+o.tit.filter(x=>x!==ti).join(' | '):'','',
-  'DESCRIÇÃO:',(o.gancho?o.gancho+'\n\n':'')+ti+'. Assista até o final.\nSe você curte '+String(o.nicho||'mistérios').toLowerCase()+', se inscreva e ative o sininho.\n\n'+hs,'',
-  'TAGS: '+tg.join(', '),o.orig!=null&&o.temTxt?'ORIGINALIDADE: '+o.orig+'% do texto é novo (comparado com a fala do viral)':'',o.thumb?'THUMBNAIL: '+o.thumb:'',o.vti&&!o.livre?'\nBASEADO NO VIRAL: '+o.vti+(o.vviews?' ('+Number(o.vviews).toLocaleString('pt-BR')+' visualizações)':'')+(o.id?' — https://youtu.be/'+o.id:''):'',o.full&&!o.livre?'\nPROMPT USADO:\n'+o.full:''].filter(x=>x!=='').join('\n');
+const ETAPAS=[['pesquisa','🔎 Pesquisa dos virais'],['escolha','🎯 Escolha do viral'],['estudo','📥 Estudo do viral'],['roteiro','🖋️ Roteiro e revisão'],['visual','🎞️ Visual próprio'],['producao','🎬 Produção e conferência'],['entrega','📦 Entrega']];
+const mqEt=k=>{MQ.et=k;mqSv();try{window.__maqUi&&window.__maqUi()}catch(e){}};
+const IAQ_=async()=>{let sp=null;try{sp=window.claude&&await window.claude.use('sample')}catch(e){}return sp&&sp.json?sp:null};
+const ocupado=()=>{if(typeof exporting!='undefined'&&exporting)return true;if(RUN||CR.run)return true;return CEN.list.some(p=>p.uc&&(p.st=='fila'||p.st=='rodando'))};
+/* 1–2. pesquisa em todos os períodos e escolha do viral de maior sucesso (a IA escolhe entre os 5 melhores o que rende a melhor história original) */
+async function qPesquisa(){const Y=window.__yt;if(!Y)throw'carregando';const nicho=MQ.nicho||NICHOS_TODOS[MQ.ciclo%NICHOS_TODOS.length];MQ.ciclo++;
+ mqEt('pesquisa');const todos=[],vis=new Set();
+ for(const d of [7,30,365,3650]){mqLog('🔎 Virais de '+nicho+' — '+(d>=3650?'todos os tempos':d>=365?'último ano':d>=30?'último mês':'última semana'));
+  try{const M=await Y.viraisMundo(nicho,MQ.tema,d,MQ.langs,()=>{});for(const v of (M.L||[]))if(v.id&&!vis.has(v.id)&&!MQ.feitos.includes(v.id)){vis.add(v.id);todos.push(v)}}catch(e){}}
+ if(!todos.length)return{nicho,v:null};
+ const vph=v=>+v.vph||((+v.views||0)/Math.max(1,+v.horas||8760));todos.sort((a,b)=>vph(b)-vph(a));const top=todos.slice(0,5);
+ try{const D=window.__promptDk;if(D&&D.salvaArq&&D.linhasDe){const R=D.linhasDe(todos.slice(0,16).map(v=>({v,tema:v.ti})),{nicho,periodo:'estúdio',idiomas:MQ.langs.join(', ')});D.histAdd&&D.histAdd(R)}}catch(e){}
+ mqEt('escolha');mqLog('🎯 Comparei '+todos.length+' virais de todos os períodos. Os 5 de maior sucesso vão para a escolha.');
+ let esc=top[0];const sp=await IAQ_();
+ if(sp&&top.length>1){try{const r=await sp.json('Você é o produtor de um canal dark de alta qualidade. Escolha, entre estes vídeos que viralizaram, o que rende o MELHOR vídeo original: história forte e verificável, com gancho, mistério ou virada, que dê para contar com imagens reais, sem depender de copiar o original.\n'+top.map((v,i)=>i+') "'+v.ti+'" · '+Number(v.views||0).toLocaleString('pt-BR')+' views · canal '+(v.canal||v.ch||'?')).join('\n')+'\nResponda só em JSON: {"i":número,"porque":"uma frase"}',{modelTier:'default',cache:false});
+  if(r&&top[+r.i]){esc=top[+r.i];if(r.porque)mqLog('🎯 Escolhido: “'+String(esc.ti).slice(0,70)+'” — '+String(r.porque).slice(0,140))}}catch(e){}}
+ if(esc&&!MQ.log[MQ.log.length-1].includes('Escolhido'))mqLog('🎯 Escolhido: “'+String(esc.ti).slice(0,70)+'” ('+Number(esc.views||0).toLocaleString('pt-BR')+' views)');
+ return{nicho,v:esc}}
+/* 4. revisão de roteirista-chefe + crítica com nota: refaz até a nota chegar a 9 (no máximo 3 rodadas), sem inventar fatos */
+async function qRoteiro(rot,sp){let melhor={...rot,nota:0},atual=rot;const Q='"'+'""';
+ for(let k=0;k<3;k++){const w0=atual.roteiro.split(/\s+/).length;
+  try{mqLog(k?'🖋️ Rodada '+(k+1)+' de revisão, com os pontos do crítico…':'🖋️ Revisão de roteirista-chefe: gancho, reganchos, detalhes concretos, ritmo e final…');
+   const pr='Você é o roteirista-chefe de um canal dark com milhões de visualizações. Revise o roteiro abaixo para narração em português do Brasil, deixando-o no nível dos melhores canais.\nRegras:\n1) A primeira frase é o gancho mais forte do vídeo (fato chocante, contradição ou pergunta), com até 12 palavras.\n2) A cada cerca de 40 segundos de fala, uma frase curta que reabre a curiosidade.\n3) Troque frases genéricas por detalhes concretos (datas, nomes, lugares, números) que JÁ estejam no roteiro ou sejam fatos conhecidos do caso. NÃO invente fatos.\n4) Varie o tamanho das frases; frases curtas nos momentos de tensão.\n5) Arco: gancho → contexto → escalada → virada → revelação ou mistério → final com uma pergunta para o público comentar.\n6) Linguagem falada e natural. Proibido clichê ("prepare-se", "você não vai acreditar", "fique até o final").\n7) Mesma duração (entre '+Math.round(w0*.9)+' e '+Math.round(w0*1.1)+' palavras). Sem marcações, sem títulos de seção, sem indicação de cena.'+(atual.critica?'\nPontos que o crítico pediu para corrigir: '+atual.critica:'')+'\nTítulo atual: '+(atual.titulo||'')+'\nRoteiro:\n'+Q+'\n'+atual.roteiro.slice(0,9000)+'\n'+Q+'\nResponda só em JSON: {"titulo":"título com curiosidade, até 70 caracteres","roteiro":"...","mudancas":["até 4 frases curtas"]}';
+   const r=await sp.json(pr,{modelTier:'default',cache:false});const w1=r&&r.roteiro?String(r.roteiro).split(/\s+/).length:0;
+   if(w1>=w0*.7&&w1<=w0*1.4)atual={...atual,roteiro:String(r.roteiro).trim(),titulo:String(r.titulo||atual.titulo||'').slice(0,90),mud:(r.mudancas||[]).slice(0,4).map(String)}}catch(e){}
+  try{const c=await sp.json('Você é um crítico exigente de roteiros para canais dark do YouTube. Dê nota de 0 a 10 (uma casa decimal) a este roteiro para narração, pensando em retenção e qualidade profissional: gancho nos primeiros 5 s, clareza, ritmo, detalhes concretos, tensão crescente, final que faz comentar, e nenhum clichê ou fato inventado.\nTítulo: '+(atual.titulo||'')+'\nRoteiro:\n'+Q+'\n'+atual.roteiro.slice(0,9000)+'\n'+Q+'\nResponda só em JSON: {"nota":número,"corrigir":["até 4 pontos concretos"]}',{modelTier:'default',cache:false});
+   const n=Math.max(0,Math.min(10,+String(c&&c.nota||0).replace(',','.')||0));atual.nota=n;atual.critica=(c&&c.corrigir||[]).slice(0,4).map(String).join('; ');mqLog('🧐 Nota do crítico para o roteiro: '+n.toLocaleString('pt-BR')+'/10'+(atual.critica&&n<9?' · corrigir: '+atual.critica.slice(0,160):''));
+   if(n>=melhor.nota)melhor={...atual};if(n>=9)break}catch(e){if(!melhor.nota)melhor={...atual};break}}
+ return melhor}
+/* 5. visual próprio: estilo realista que combina com a história e diferente dos últimos vídeos (nada de tudo no mesmo estilo) */
+function qVisual(o,rot){if(MQ.vis==='estilo')return null;const n=NRMx((o.nicho||MQ.nicho||'')+' '+(o.ti||'')),sh=MQ.fmt==='curto',tx=NRMx(String(rot&&rot.roteiro||'').slice(0,3000));
+ const OP=/terror|relato|assombr|paranormal|creepy|fantasma|demon|possess/.test(n)?(sh?['v_sombria','v_misterio']:['v_relato','conto','v_caso','mist']):/crime|serial|assassin|true crime|policia|investiga/.test(n)?(sh?['v_misterio','v_sombria']:['v_caso','mist','doc','v_iceberg']):/misterio|enigma|desapare|sem solu|conspira|segredo/.test(n)?(sh?['v_misterio','v_sombria','v_pergunta']:['mist','v_caso','v_iceberg','doc','tempo']):/desastre|tragedia|acidente|naufrag|falha|catastrof/.test(n)?(sh?['v_sombria','v_misterio']:['v_falha','doc','tempo','v_caso']):/abandon|ruina|cidade fantasma/.test(n)?(sh?['v_sombria','v_pergunta']:['aband','doc','mist']):/mitolog|lenda|deuses|folclore/.test(n)?(sh?['v_sombria','v_pergunta']:['mito','conto','v_iceberg']):/espaco|universo|planeta|nasa|galax/.test(n)?(sh?['v_pergunta','v_escala']:['espaco','v_iceberg','doc']):/biograf|vida de|historia|imperio|guerra|antig|medieval/.test(n)?(sh?['v_sombria','v_pergunta']:['bio','tempo','doc','v_negocio']):/oceano|mar |abismo|animal|natureza|criatura/.test(n)?(sh?['v_pergunta','v_escala']:['animais','v_iceberg','doc']):(sh?['v_sombria','v_pergunta','v_misterio']:['v_iceberg','doc','mist','tempo']);
+ const pref=(/\b(eu|meu|minha|comigo)\b.{0,40}\b(vi|ouvi|senti|acordei)\b/.test(tx)&&!sh)?'v_relato':((tx.match(/\b(1[5-9]\d\d|20[0-2]\d)\b|mil novecentos|mil oitocentos/g)||[]).length>=4&&!sh)?'tempo':(/naufrag|explos|desab|acidente|colis/.test(tx)&&!sh)?'v_falha':(/empresa|faliu|fortuna|bilion/.test(tx)&&!sh)?'v_negocio':'';
+ const hist=MQ.visHist||[],cand=(pref&&!hist.slice(-2).includes(pref)?[pref]:[]).concat(OP.filter(x=>!hist.slice(-2).includes(x))),id=cand[0]||OP[0];MQ.visHist=hist.concat(id).slice(-6);
+ try{localStorage.setItem('ev-pro','1');localStorage.setItem('ev-fotos','1');window.__maqVisTrava=1;if(window.__estVSet)window.__estVSet(id)}catch(e){}
+ return (window.__estV&&window.__estV()||{}).n||id}
+/* 7. entrega: texto de publicação com título, opções, descrição, tags, base viral, revisão e notas */
+async function qPacote(p){const o=MQ.atual||{},D=window.__promptDk;if(!D||!D.salvaArq)return;const ti=String(p.ti||o.ti||'Vídeo').replace(/^\W+\s*/,'');
+ const tg=[...new Set([o.nicho,MQ.tema,'canal dark','mistério','história real'].concat(NRMx(ti).split(/\s+/).filter(w=>w.length>5).slice(0,5)).filter(Boolean).map(x=>String(x).toLowerCase()))].slice(0,12);
+ const hs=tg.slice(0,5).map(t=>'#'+NRMx(t).replace(/[^a-z0-9]/g,'')).join(' ');const N=window.__ultNota;window.__ultNotaV=N?N.n:0;
+ const t=['TÍTULO: '+ti,o.tit&&o.tit.length>1?'OUTRAS OPÇÕES: '+o.tit.filter(x=>x!==ti).join(' | '):'','','DESCRIÇÃO:',ti+'.\nSe você curte '+String(o.nicho||'mistérios').toLowerCase()+', se inscreva e ative o sininho.\n\n'+hs,'',
+  'TAGS: '+tg.join(', '),o.orig!=null&&o.temTxt?'ORIGINALIDADE: '+o.orig+'% do texto é novo (comparado com a fala do viral)':'',o.estilo?'VISUAL: '+o.estilo:'',
+  o.vti&&!o.livre?'\nBASEADO NO VIRAL: '+o.vti+(o.vviews?' ('+Number(o.vviews).toLocaleString('pt-BR')+' visualizações)':'')+(o.id?' — https://youtu.be/'+o.id:''):'',
+  o.mud&&o.mud.length?'\nREVISÃO DE ROTEIRISTA: '+o.mud.join('; '):'',o.notaRot?'NOTA DO ROTEIRO: '+String(o.notaRot).replace('.',',')+'/10':'',
+  N?'NOTA DA EDIÇÃO: '+String(N.n).replace('.',',')+'/10'+(N.f.length?'\nPONTOS A MELHORAR:\n- '+N.f.join('\n- '):''):''].filter(x=>x!=='').join('\n');window.__ultNota=null;
  await D.salvaArq(('publicar-'+ti).slice(0,60).replace(/[^\wÀ-ú-]+/g,'-').toLowerCase()+'.txt',new Blob([t],{type:'text/plain'}))}
-/* 🔋 bateria: pausa sozinha com menos de 15% fora da tomada e volta quando carregar */
 let MQBAT=null;try{navigator.getBattery&&navigator.getBattery().then(b=>{MQBAT=b}).catch(()=>{})}catch(e){}
-const mqBateriaBaixa=()=>{const b=MQBAT;if(!b)return false;if(b.charging||b.level>=.25){if(MQ.batAv){MQ.batAv=0;mqLog('🔋 Bateria ok: voltando ao trabalho.')}return false}if(b.level<.15){if(!MQ.batAv){MQ.batAv=1;mqLog('🪫 Bateria abaixo de 15%: pausei até você colocar na tomada.')}return true}return !!MQ.batAv};
-async function mqTick(){if(!MQ.on||MQB)return;MQB=true;try{
- const hoje=new Date().toDateString();if(MQ.dia!==hoje){MQ.dia=hoje;MQ.hoje=0}
- /* acompanha o vídeo atual */
- if(MQ.alvo){const p=CEN.list.find(x=>x.id===MQ.alvo);
-  if(p&&p.st=='pronta'&&(p.ex||!estado().ex)){MQ.n++;MQ.hoje++;MQ.tms=(MQ.tms||0)+(Date.now()-MQ.desde);mqLog('✅ Pronto e salvo: '+String(p.ti||'').slice(0,60));try{await mqPacote(p)}catch(e){}try{const a=MQ.atual;if(a&&a.ag){MQ.agFeitos=(MQ.agFeitos||[]).concat(a.ag).slice(-300);const ch=window.__EV_EMBED&&window.__EV_EMBED();if(ch&&ch.emit){ch.emit({t:'montado',id:a.ag});ch.emit({t:'exportado',id:a.ag})}}}catch(e){}MQ.alvo=null;MQ.atual=null;if(MQ.pausa)MQ.espera=Date.now()+MQ.pausa*60e3;mqSv()}
-  else if(p&&p.st=='pausada'&&Date.now()-MQ.desde>6*60e3){p.mqPula=1;mqLog('⏭️ Pulando um vídeo que travou: '+String(p.ti||'').slice(0,50));MQ.alvo=null;mqSv()}
-  else if(!p&&Date.now()-MQ.desde>3*60e3){MQ.alvo=null;mqSv()}
-  else if(Date.now()-MQ.desde>150*60e3){if(p)p.mqPula=1;mqLog('⏭️ Um vídeo passou de 150 min, seguindo para o próximo.');MQ.alvo=null;mqSv()}
-  if(MQ.alvo){mqPrep();return}}
- if(mqOcupado()){mqPrep();return}
- if(mqBateriaBaixa())return;
- if(MQ.espera&&Date.now()<MQ.espera)return;
- if(MQ.lim&&MQ.hoje>=MQ.lim){if(MQ.limAv!==hoje){MQ.limAv=hoje;mqLog('🎯 Meta de '+MQ.lim+' vídeos de hoje batida. Amanhã ela continua sozinha.')}return}
- if(!MQ.fila.length){try{await mqPesquisa()}catch(e){MQ.espera=Date.now()+120e3;mqLog('🌐 A pesquisa falhou (internet?). Tento de novo em 2 min.')}return}
- const o=MQ.fila.shift();if(o.id)MQ.feitos.push(o.id);if(MQ.fmt==='misto'&&!o.fmtF&&!o.roteiro)o.fmt=MQ.n%3==2?'longo':'curto';MQ.atual=o;mqSv();
- autoTudo(null);try{localStorage.setItem('ev-musauto','1')}catch(e){}
- try{if(o.full)localStorage.setItem('ev-ultimo-prompt',o.full)}catch(e){}
- const antes=new Set(CEN.list.map(p=>p.id));mqLog('🎬 Criando: '+String(o.ti).slice(0,60));
- if(MQ.iaOff&&MQ.iaOff!==hoje){MQ.iaOff='';MQ.iaF=0;window.__forceLivre=false;mqLog('🧠 Novo dia: a IA voltou.')}
- window.__forceLivre=!!MQ.iaOff;
- let rotB=o.roteiro?{roteiro:o.roteiro,titulo:o.ti}:o.rot&&!MQ.iaOff?o.rot:null;if(o.rot&&rotB){o.orig=o.rot.orig;o.temTxt=o.rot.txt;if(o.rot.titulo){o.tit=[o.rot.titulo].concat((o.tit||[]).filter(x=>x!==o.rot.titulo)).slice(0,3);o.ti=o.rot.titulo}mqLog('⚡ Usando o roteiro adiantado')}
- if(!rotB&&o.id&&MQ.base!==false&&!MQ.iaOff){let sp=null;try{sp=window.claude&&await window.claude.use('sample')}catch(e){}
-  if(sp&&sp.json){mqLog('📥 Estudando o viral: fala, estrutura, gancho e ritmo…');
-   try{const alvo={curto:55,medio:240,longo:600}[o.fmt]||55,vb={id:o.id,ti:o.vti||o.ti,canal:'',dur:alvo};let r;try{r=await window.__yt.usarBase(vb,()=>{})}catch(e1){if(e1&&e1.code==='rate_limited'&&!/100 respostas/.test(e1.message||'')){await new Promise(z=>setTimeout(z,20000));r=await window.__yt.usarBase(vb,()=>{})}else throw e1}
-    if(r&&!r.sem&&r.roteiro&&r.roteiro.length>150){rotB=r;MQ.iaF=0;o.orig=r.orig;o.temTxt=r.txt;if(r.titulo){o.tit=[r.titulo].concat((o.tit||[]).filter(x=>x!==r.titulo)).slice(0,3);o.ti=r.titulo}
-     mqLog('✍️ Roteiro novo pronto'+(r.txt?' ('+r.orig+'% texto novo, comparado com a fala do viral)':' (sem legenda no viral: feito pelo título e pela pesquisa)'))}}
-   catch(e){MQ.iaF=(MQ.iaF||0)+1;if(MQ.iaF>=2||(e&&e.code)){MQ.iaOff=hoje;window.__forceLivre=true;mqLog('🧠 A IA não está respondendo (limite grátis de hoje?). Sigo com o gerador do aparelho até amanhã — ou configure uma IA própria em ✨ Extras.')}}}}
+const bateriaBaixa=()=>{const b=MQBAT;if(!b||b.charging||b.level>=.15){if(MQ.batAv){MQ.batAv=0;mqLog('🔋 Bateria ok: voltando ao trabalho.')}return false}if(!MQ.batAv){MQ.batAv=1;mqLog('🪫 Bateria abaixo de 15%: pausei até você colocar na tomada.')}return true};
+const TPN=n=>{n=NRMx(n);return /terror|relato|lenda|assombr/.test(n)?'terror':/crim|serial/.test(n)?'documentario':/misterio|abandon|enigma/.test(n)?'misterio':/espaco|universo|oceano|ciencia/.test(n)?'ciencia':/historia|imperio|guerra/.test(n)?'historia':/biograf/.test(n)?'biografia':'curiosidades'};
+/* um vídeo, do começo ao fim */
+let MQB=false;
+async function qUm(){const hoje=new Date().toDateString();window.__forceLivre=false;
+ let o,rot=null;const ag=MQ.agFila.shift();
+ if(ag){o={ag:ag.id,ti:ag.titulo,nicho:'Agência'};rot={roteiro:ag.roteiro,titulo:ag.titulo};mqLog('📥 Roteiro da Agência: “'+String(ag.titulo).slice(0,60)+'”');mqEt('roteiro')}
+ else{const R=await qPesquisa();if(!R.v){mqLog('🌐 Não achei virais agora (internet?). Tento de novo em 2 min.');MQ.espera=Date.now()+120e3;return}
+  const v=R.v;o={id:v.id,ti:v.ti,vti:v.ti,vviews:v.views||0,nicho:R.nicho,tit:[]};MQ.feitos.push(v.id);
+  mqEt('estudo');const sp=await IAQ_();
+  if(sp){mqLog('📥 Estudando o viral: fala, estrutura, gancho e ritmo…');const alvo={curto:55,medio:240,longo:600}[MQ.fmt]||240;
+   try{const r=await window.__yt.usarBase({id:v.id,ti:v.ti,canal:'',dur:alvo},()=>{});if(r&&!r.sem&&r.roteiro&&r.roteiro.length>150){rot=r;o.orig=r.orig;o.temTxt=r.txt;mqLog('✍️ Roteiro novo escrito em cima do viral'+(r.txt?' ('+r.orig+'% texto novo)':' (pelo título e pela pesquisa: o viral não tem legenda)'))}}
+   catch(e){mqLog('🧠 A IA não respondeu ('+String(e&&e.message||e).slice(0,80)+').')}}}
  MQ.atual=o;mqSv();
- /* 🎞️ visual realista: fotos e vídeos reais (acervos, banco de vídeos, imagem realista de IA), nunca a animação 2D genérica */
- window.__maqVisTrava=0;if(MQ.vis!=='estilo'){try{const n=NRMx((o.nicho||MQ.nicho||'')+' '+(o.ti||'')),sh=(o.fmt||MQ.fmt)==='curto';
-  const id=/terror|relato|assombr|paranormal|creepy|fantasma|demon/.test(n)?(sh?'v_sombria':'v_relato'):/crime|serial|assassin|true crime|policia|investiga/.test(n)?(sh?'v_misterio':'v_caso'):/misterio|enigma|desapare|sem solu|conspira|segredo/.test(n)?(sh?'v_misterio':'mist'):/desastre|tragedia|acidente|naufrag|falha|catastrof/.test(n)?(sh?'v_sombria':'v_falha'):/abandon|ruina|cidade fantasma/.test(n)?(sh?'v_sombria':'aband'):/mitolog|lenda|deuses|folclore/.test(n)?(sh?'v_sombria':'mito'):/espaco|universo|planeta|nasa|galax/.test(n)?(sh?'v_pergunta':'espaco'):/biograf|vida de|historia|imperio|guerra|antig|medieval/.test(n)?(sh?'v_sombria':'bio'):/oceano|mar |abismo|animal|natureza|criatura/.test(n)?(sh?'v_pergunta':'animais'):/curios|voce sabia|fatos|psicolog|mente/.test(n)?(sh?'v_pergunta':'v_iceberg'):(sh?'v_sombria':'doc');
-  localStorage.setItem('ev-pro','1');localStorage.setItem('ev-fotos','1');window.__maqVisTrava=1;if(window.__estVSet){window.__estVSet(id);if(MQ.visU!==id){MQ.visU=id;mqLog('🎞️ Visual realista: estilo “'+((window.__estV&&window.__estV()||{}).n||id)+'” (fotos e vídeos reais, sem animação genérica)')}}}catch(e){}}
- const vai=()=>rotB?cria('auto',(rotB.titulo?rotB.titulo+'\n\n':'')+rotB.roteiro,1,{du:o.fmt||'auto',rot:true}):cria('auto',o.ideia||'',1,{du:o.fmt||'auto'});
- /* sem IA, o gerador do aparelho só escreve os assuntos que conhece: cria um vídeo do mesmo tipo do nicho em vez de perder o vídeo da fila */
- const TPN=n=>{n=NRMx(n);return /terror|relato|lenda|assombr/.test(n)?'terror':/crim|serial/.test(n)?'documentario':/misterio|abandon|enigma/.test(n)?'misterio':/espaco|universo|oceano|ciencia/.test(n)?'ciencia':/historia|imperio|guerra/.test(n)?'historia':/biograf/.test(n)?'biografia':'curiosidades'};
- const doTipo=async()=>{o.livre=1;if(!MQ.avisoIA){MQ.avisoIA=1;mqLog('💡 Sem IA no momento, o gerador do aparelho cria vídeos do mesmo tipo do nicho, mas não reescreve o assunto de cada viral. Para isso, ligue a IA própria grátis em ✨ Extras.')}await cria(TPN(o.nicho||MQ.nicho||''),'',1,{du:o.fmt||'auto'})};
- try{await vai()}catch(e){if(/não conhece/.test(String(e))){try{await doTipo();const nv=CEN.list.find(p=>!antes.has(p.id));MQ.alvo=nv?nv.id:null;MQ.desde=Date.now();mqSv()}catch(e3){mqLog('⚠️ '+(typeof e3=='string'?e3:'não consegui criar agora, tentando o próximo'))}return}const m=typeof e=='string'?e:'';if(/Claude|sem créditos|roteiro/i.test(m)&&!(window.__evFree&&window.__evFree())){try{localStorage.setItem('ev-free','1')}catch(_){}mqLog('🆓 Sem IA disponível: liguei o Modo sem créditos (gerador do aparelho).');try{await vai()}catch(e2){mqLog('⚠️ '+(typeof e2=='string'?e2:'não consegui criar agora, tentando o próximo'));return}}else{mqLog('⚠️ '+(m||'não consegui criar agora, tentando o próximo'));return}}
- const novo=CEN.list.find(p=>!antes.has(p.id));MQ.alvo=novo?novo.id:null;MQ.desde=Date.now();mqSv()}
- catch(e){mqLog('⚠️ '+(typeof e=='string'?e:(e&&e.message)||'erro')+' — tentando de novo')}finally{MQB=false}}
+ if(rot){const sp=await IAQ_();if(sp){mqEt('roteiro');const m=await qRoteiro(rot,sp);rot=m;o.notaRot=m.nota||0;o.mud=m.mud||[];if(m.titulo){o.ti=m.titulo;o.tit=[m.titulo].concat(o.tit||[]).slice(0,3)}}}
+ mqEt('visual');window.__maqVisTrava=0;const est=qVisual(o,rot);if(est){o.estilo=est;mqLog('🎞️ Visual próprio: “'+est+'” (fotos e vídeos reais, diferente dos últimos vídeos)')}
+ mqEt('producao');autoTudo(null);try{localStorage.setItem('ev-musauto','1')}catch(e){}const antes=new Set(CEN.list.map(p=>p.id));mqLog('🎬 Produzindo: '+String(o.ti).slice(0,60));
+ try{if(rot)await cria('auto',(rot.titulo?rot.titulo+'\n\n':'')+rot.roteiro,1,{du:MQ.fmt,rot:true});
+  else{o.livre=1;window.__forceLivre=true;mqLog('💡 Sem IA agora: o roteiro sai do gerador do aparelho, no tipo do nicho (não segue o viral). Para o roteiro em cima do viral, ligue uma IA própria grátis em ✨ Extras.');await cria(TPN(o.nicho||''),'',1,{du:MQ.fmt})}}
+ catch(e){mqLog('⚠️ '+(typeof e=='string'?e:'não consegui começar a produção')+' — tento de novo em 2 min.');MQ.espera=Date.now()+120e3;mqEt('');return}
+ const nv=CEN.list.find(p=>!antes.has(p.id));MQ.alvo=nv?nv.id:null;MQ.desde=Date.now();mqSv()}
+async function mqTick(){if(!MQ.on||MQB)return;MQB=true;try{
+ if(MQ.alvo){const p=CEN.list.find(x=>x.id===MQ.alvo);
+  if(p&&p.st=='pronta'&&(p.ex||!estado().ex)){mqEt('entrega');MQ.n++;try{await qPacote(p)}catch(e){}const a=MQ.atual||{};
+   try{if(a.ag){MQ.agFeitos=(MQ.agFeitos||[]).concat(a.ag).slice(-300);const ch=window.__EV_EMBED&&window.__EV_EMBED();if(ch&&ch.emit){ch.emit({t:'montado',id:a.ag});ch.emit({t:'exportado',id:a.ag})}}}catch(e){}
+   MQ.ult={ti:a.ti||p.ti,estilo:a.estilo||'',notaRot:a.notaRot||0,notaEd:(window.__ultNotaV||0),min:Math.round((Date.now()-MQ.desde)/60000)};
+   mqLog('✅ Vídeo entregue: “'+String(p.ti||'').replace(/^\W+\s*/,'').slice(0,60)+'” — vídeo, capa e texto de publicação salvos.');MQ.alvo=null;MQ.atual=null;mqEt('');
+   if(!MQ.seguir&&!MQ.agFila.length){MQ.on=false;mqLog('🏁 Pronto. Um vídeo por vez: toque de novo quando quiser o próximo.');mqNat()}mqSv();return}
+  if(p&&p.st=='pausada'&&Date.now()-MQ.desde>15*60e3){mqLog('⚠️ A produção travou. Recomeço este vídeo do zero.');MQ.alvo=null;mqEt('');mqSv();return}
+  if(!p&&Date.now()-MQ.desde>3*60e3){MQ.alvo=null;mqEt('');mqSv();return}
+  if(Date.now()-MQ.desde>150*60e3){if(p)p.mqPula=1;mqLog('⏭️ O vídeo passou de 150 min. Recomeço com outro viral.');MQ.alvo=null;mqEt('');mqSv()}
+  return}
+ if(ocupado()||bateriaBaixa())return;if(MQ.espera&&Date.now()<MQ.espera)return;
+ await qUm()}catch(e){mqLog('⚠️ '+(typeof e=='string'?e:(e&&e.message)||'erro')+' — tento de novo.');MQ.espera=Date.now()+60e3}finally{MQB=false}}
 setInterval(()=>{mqTick()},15000);
-function maqLiga(on){MQ.on=!!on;if(on){MQ.alvo=MQ.alvo||null;autoTudo(null);mqLog('🤖 Máquina ligada: pesquisando, criando, exportando e salvando sem parar.');try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}setTimeout(mqTick,1500)}else{mqLog('⏹️ Máquina desligada.')}mqSv();mqNat()}
+function maqLiga(on){MQ.on=!!on;if(on){MQ.alvo=MQ.alvo||null;MQ.espera=0;autoTudo(null);mqLog('🏆 Estúdio ligado: um vídeo, o mais bem feito possível.');try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}setTimeout(mqTick,1500)}else{mqLog('⏹️ Estúdio parado.');mqEt('')}mqSv();mqNat()}
 window.__maqLiga=maqLiga;window.__maq=MQ;window.__maqTick=mqTick;
-/* volta sozinha quando o app abre de novo */
-if(MQ.on)setTimeout(()=>{mqNat();mqLog('🔁 Máquina retomada.');mqTick()},6000);
+/* roteiros da Agência: entram um por vez, com a mesma revisão e o mesmo controle de qualidade */
+window.__maqAdd=L=>{const N=(L||[]).filter(x=>x&&x.roteiro).map(x=>({id:String(x.id||''),titulo:String(x.titulo||'Vídeo da Agência').slice(0,90),roteiro:String(x.roteiro)})).filter(x=>!MQ.agFila.some(y=>y.id===x.id)&&!(MQ.agFeitos||[]).includes(x.id));if(!N.length)return 0;MQ.agFila=MQ.agFila.concat(N);mqLog('📥 '+N.length+' roteiro(s) da Agência na fila do Estúdio (feitos um por vez, com revisão e conferência).');mqSv();return N.length};
+if(MQ.on)setTimeout(()=>{mqNat();mqLog('🔁 Estúdio retomado.');mqTick()},6000);
 let MQOP=false;const MQP=new Set();
-window.__maqCard=()=>{const c=E('div',{className:'maqc'});c.dataset.keep='1';c.style.cssText='border:2px solid #16a34a;border-radius:14px;padding:12px;margin:8px 0;background:linear-gradient(135deg,#16a34a14,#7c3aed10)';
- const pinta=()=>{const D=window.__promptDk,N=(D&&D.NICHOS_DK)||NICHOS_TODOS;
-  const ni=E('select');[['','🔄 Todos os nichos dark (alterna)']].concat(N.map(n=>[n,'🕶️ '+n])).forEach(([v,t])=>ni.append(E('option',{value:v,textContent:t})));ni.value=MQ.nicho;ni.onchange=()=>{MQ.nicho=ni.value;MQ.fila=[];mqSv()};
-  const tm=E('input',{type:'text',placeholder:'Tema fixo (opcional)',value:MQ.tema});tm.onchange=()=>{MQ.tema=tm.value.trim();MQ.fila=[];mqSv()};
-  const pe=E('select');[[0,'🔄 Alternar: dias, semanas, meses e anos'],[3,'Virais dos últimos 3 dias'],[7,'Da última semana'],[30,'Do último mês'],[365,'Do último ano'],[3650,'De todos os tempos']].forEach(([v,t])=>pe.append(E('option',{value:v,textContent:t})));pe.value=String(+MQ.d||0);pe.onchange=()=>{MQ.d=+pe.value;MQ.fila=[];mqSv()};
-  const vs=E('select');[['real','🎞️ Visual realista (fotos e vídeos reais)'],['estilo','🎨 Usar o estilo escolhido em 🎨 Estilos']].forEach(([v,t])=>vs.append(E('option',{value:v,textContent:t})));vs.value=MQ.vis||'real';vs.onchange=()=>{MQ.vis=vs.value;mqSv()};
-  const fm=E('select');[['curto','📱 Shorts'],['medio','🖥️ Médio (3–5 min)'],['longo','🎞️ Longo (8–12 min)'],['misto','🔀 Misturar (2 Shorts para 1 longo)']].forEach(([v,t])=>fm.append(E('option',{value:v,textContent:t})));fm.value=MQ.fmt;fm.onchange=()=>{MQ.fmt=fm.value;mqSv()};
-  const id=E('select');[['pt,en,es','🌍 Virais em PT, EN e ES'],['pt','🇧🇷 Só em português'],['pt,en,es,fr,de,it,ru,ja,ko,hi,ar,id,tr','🌍 Todos os 13 idiomas']].forEach(([v,t])=>id.append(E('option',{value:v,textContent:t})));id.value=MQ.langs.join(',');if(!id.value)id.value='pt,en,es';id.onchange=()=>{MQ.langs=id.value.split(',');MQ.fila=[];mqSv()};
-  const li=E('select');[[0,'♾️ Sem limite de vídeos por dia'],[3,'3 vídeos por dia'],[5,'5 por dia'],[10,'10 por dia'],[20,'20 por dia'],[50,'50 por dia']].forEach(([v,t])=>li.append(E('option',{value:v,textContent:t})));li.value=String(MQ.lim||0);li.onchange=()=>{MQ.lim=+li.value;mqSv()};
-  const pz=E('select');[[0,'⏩ Sem pausa entre vídeos'],[5,'Pausa de 5 min (esfria o celular)'],[15,'Pausa de 15 min'],[60,'Pausa de 1 hora']].forEach(([v,t])=>pz.append(E('option',{value:v,textContent:t})));pz.value=String(MQ.pausa||0);pz.onchange=()=>{MQ.pausa=+pz.value;mqSv()};
-  const pc=E('label',{style:'display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0'});const pci=E('input',{type:'checkbox',checked:MQ.pac!==false});pci.onchange=()=>{MQ.pac=pci.checked;mqSv()};pc.append(pci,'📦 Salvar o texto de publicação de cada vídeo (título, descrição, tags)');
-  [ni,tm,pe,vs,fm,id,li,pz].forEach(x=>x.style.cssText='width:100%;box-sizing:border-box;margin:3px 0;padding:9px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font:inherit');
-  const bt=E('button',{type:'button',className:'pri big',textContent:MQ.on?'⏹️ Desligar a máquina':'🤖 Ligar a máquina (1 toque)'});bt.style.cssText='width:100%;margin:6px 0;'+(MQ.on?'background:#dc2626;border-color:#dc2626':'background:#16a34a;border-color:#16a34a');bt.onclick=()=>{maqLiga(!MQ.on);pinta()};
-  const st=E('div');st.style.cssText='font-size:12px;opacity:.9;max-height:150px;overflow:auto;border-top:1px solid var(--ln);margin-top:6px;padding-top:6px';
-  st.append(E('b',{textContent:(MQ.on?'🟢 Trabalhando':'⚪ Desligada')+' · '+MQ.n+' vídeos feitos ('+MQ.hoje+' hoje) · '+MQ.fila.length+' na fila'}),...MQ.log.slice(-8).reverse().map(t=>E('div',{textContent:t})));
-  const aj=E('details');aj.open=MQOP;aj.ontoggle=()=>{MQOP=aj.open};aj.append(E('summary',{textContent:'⚙️ Ajustes (nicho: '+(MQ.nicho||'todos')+' · '+({curto:'Shorts',medio:'médio',longo:'longo',misto:'misto'}[MQ.fmt]||'Shorts')+(MQ.lim?' · '+MQ.lim+'/dia':'')+')',style:'cursor:pointer;font-size:13px;margin:4px 0'}),ni,tm,pe,vs,fm,id,li,pz,pc);
-  const med=MQ.n&&MQ.tms?' · ~'+Math.max(1,Math.round(MQ.tms/MQ.n/60e3))+' min por vídeo':'';st.firstChild&&(st.firstChild.textContent+=med);
-  c.replaceChildren(E('b',{textContent:'🤖 Máquina de vídeos automática'}),E('p',{className:'lb',textContent:'1 toque e ela faz tudo sozinha, sem parar: acha os vídeos dark que viralizaram, cria um vídeo seu em cima de cada um, exporta e salva. Funciona com a tela apagada.'}),bt,aj,st)};
+window.__maqCard=()=>{const c=E('div',{className:'maqc'});c.dataset.keep='1';c.style.cssText='border:2px solid #b45309;border-radius:14px;padding:12px;margin:8px 0;background:linear-gradient(135deg,#f59e0b14,#7c3aed10)';
+ const pinta=()=>{const D=window.__promptDk,N=(D&&D.NICHOS_DK)||NICHOS_TODOS,st='width:100%;box-sizing:border-box;margin:3px 0;padding:9px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font:inherit';
+  const sel=(L,v,f)=>{const s=E('select');L.forEach(([a,b])=>s.append(E('option',{value:a,textContent:b})));s.value=v;s.onchange=()=>f(s.value);s.style.cssText=st;return s};
+  const ni=sel([['','🔄 Um nicho dark diferente a cada vídeo']].concat(N.map(n=>[n,'🕶️ '+n])),MQ.nicho,v=>{MQ.nicho=v;mqSv()});
+  const tm=E('input',{type:'text',placeholder:'Tema (opcional)',value:MQ.tema});tm.style.cssText=st;tm.onchange=()=>{MQ.tema=tm.value.trim();mqSv()};
+  const fm=sel([['curto','📱 Short (até 1 min)'],['medio','🖥️ Médio (3–5 min)'],['longo','🎞️ Longo (8–12 min)']],MQ.fmt,v=>{MQ.fmt=v;mqSv()});
+  const id=sel([['pt,en,es','🌍 Virais em PT, EN e ES'],['pt','🇧🇷 Só em português'],['pt,en,es,fr,de,it,ru,ja,ko,hi,ar,id,tr','🌍 Todos os 13 idiomas']],MQ.langs.join(','),v=>{MQ.langs=v.split(',');mqSv()});
+  const vs=sel([['real','🎞️ Visual realista próprio a cada vídeo'],['estilo','🎨 Usar o estilo escolhido em 🎨 Estilos']],MQ.vis||'real',v=>{MQ.vis=v;mqSv()});
+  const sg=E('input',{type:'checkbox',checked:!!MQ.seguir});sg.onchange=()=>{MQ.seguir=sg.checked;mqSv()};
+  const bt=E('button',{type:'button',className:'pri big',textContent:MQ.on?'⏹️ Parar o Estúdio':'🏆 Fazer o melhor vídeo possível'});bt.style.cssText='width:100%;margin:6px 0;'+(MQ.on?'background:#dc2626;border-color:#dc2626':'background:#b45309;border-color:#b45309');bt.onclick=()=>{maqLiga(!MQ.on);pinta()};
+  const aj=E('details');aj.open=MQOP;aj.ontoggle=()=>{MQOP=aj.open};aj.append(E('summary',{textContent:'⚙️ Ajustes ('+(MQ.nicho||'nicho alternado')+' · '+({curto:'Short',medio:'médio',longo:'longo'}[MQ.fmt]||'médio')+')',style:'cursor:pointer;font-size:13px;margin:4px 0'}),ni,tm,fm,id,vs,E('label',{style:'display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0'},sg,E('span',{textContent:'Quando terminar, começar o próximo (sempre um por vez)'})));
+  const ix=ETAPAS.findIndex(x=>x[0]===MQ.et),et=E('div',{style:'display:flex;flex-wrap:wrap;gap:4px;margin:6px 0'},...ETAPAS.map(([k,t],i)=>E('span',{textContent:(MQ.on&&ix>i?'✓ ':MQ.on&&ix===i?'▶ ':'')+t,style:'font-size:11.5px;padding:3px 7px;border-radius:999px;border:1px solid var(--ln);'+(MQ.on&&ix===i?'background:#b45309;color:#fff;border-color:#b45309':MQ.on&&ix>i?'opacity:.75':'opacity:.55')})));
+  const u=MQ.ult,res=u?E('p',{className:'lb',textContent:'Último vídeo: “'+String(u.ti||'').replace(/^\W+\s*/,'').slice(0,60)+'”'+(u.estilo?' · visual '+u.estilo:'')+(u.notaRot?' · roteiro '+String(u.notaRot).replace('.',',')+'/10':'')+(u.min?' · '+u.min+' min de produção':'')}):null;
+  const lg=E('div',{style:'font-size:12px;line-height:1.45;max-height:150px;overflow:auto;margin-top:4px;opacity:.9'},...MQ.log.slice(-7).reverse().map(l=>E('div',{textContent:l})));
+  c.replaceChildren(E('b',{textContent:'🏆 Estúdio de Qualidade'}),E('p',{className:'lb',textContent:'Um vídeo por vez, o mais bem feito possível: acha o viral dark de maior sucesso (de dias a anos), estuda, escreve e revisa o roteiro até a nota 9, escolhe um visual próprio, confere cada imagem e entrega vídeo, capa e texto. Funciona com a tela apagada.'}),bt,et,res,aj,lg)};
  MQP.add(()=>{if(!c.isConnected)return false;if(!c.contains(document.activeElement))pinta();return true});
  window.__maqUi=()=>{MQP.forEach(f=>{try{if(!f())MQP.delete(f)}catch(e){MQP.delete(f)}})};pinta();return c};
 const tudo=E('button',{id:'uc-all',textContent:'Ligar todas as automações'});
@@ -5302,7 +5312,7 @@ document.querySelector('#tabs [data-t="um"]').addEventListener('click',()=>{auUi
 
 /* Assistente */
 try{const ids=TIPOS.map(t=>t.id).join('|');
-iaA('um_clique','tipo: '+ids+' (auto = a IA decide); tema (opcional: tema, ideia ou um roteiro inteiro); roteiro: true se o tema é um roteiro pronto para usar como está; quantidade (1 a 50). Cria vídeos completos com 1 clique: roteiro, cenas, ilustrações, voz de IA, exportação e download, tudo sozinho.',async a=>{const id=String(a.tipo||a.valor||'').toLowerCase().trim(),t=TIPOS.find(x=>x.id==id||iaN(x.n).includes(iaN(id)))||T(S.t);const r=await cria(t.id,String(a.tema||a.roteiro_texto||'').trim(),+a.quantidade||1,{rot:a.roteiro==null?undefined:iaBool(a.roteiro)});return r.length+' vídeo(s) de '+t.n+' na linha de produção. Saem prontos e baixados.'},{free:1});
+iaA('um_clique','tipo: '+ids+' (auto = a IA decide); tema (opcional: tema, ideia ou um roteiro inteiro); roteiro: true se o tema é um roteiro pronto para usar como está; quantidade (1 a 3: qualidade acima de quantidade). Cria vídeos completos com 1 clique: roteiro, cenas, ilustrações, voz de IA, exportação e download, tudo sozinho.',async a=>{const id=String(a.tipo||a.valor||'').toLowerCase().trim(),t=TIPOS.find(x=>x.id==id||iaN(x.n).includes(iaN(id)))||T(S.t);const r=await cria(t.id,String(a.tema||a.roteiro_texto||'').trim(),+a.quantidade||1,{rot:a.roteiro==null?undefined:iaBool(a.roteiro)});return r.length+' vídeo(s) de '+t.n+' na linha de produção. Saem prontos e baixados.'},{free:1});
 iaA('automatizar_tudo','sem parâmetros. Liga todas as automações: exportar e baixar sozinho, voz de IA automática, retomar após falhas, auto análise e etapas de melhoria.',async()=>{tudo.onclick();return'Todas as automações ligadas.'},{free:1});
 iaA('piloto_agendado','ligar: true|false; tipo; horas (1,2,3,6,12,24); maximo por dia. Cria vídeos sozinho de tempos em tempos.',async a=>{A.on=iaBool(a.ligar??a.valor??true);if(TIPOS.some(t=>t.id==a.tipo))A.t=a.tipo;if(+a.horas>0)A.h=Math.max(.5,Math.min(24,+a.horas));if(+a.maximo>0)A.max=Math.min(999,+a.maximo);sv(AG,A);agT.value=A.t;agH.value=A.h;agM.value=A.max;auUi();agUi();return A.on?'Piloto agendado ligado: '+T(A.t).n+' a cada '+A.h+' h, até '+A.max+' por dia.':'Piloto agendado desligado.'},{free:1});
 }catch(e){}
@@ -8320,6 +8330,19 @@ window.__auditaFotos=async(say)=>{if(typeof clips=='undefined'||!clips.length)re
  for(const c of ruins){const grp=clips.filter(q=>q===c||(c.fg&&q.fg===c.fg&&q.photo&&!q.bv&&!q.reuso));for(const q of grp){q.photo=false;q.pf=0;q.mgc=0;q.mg=q.mg||{kw:'',i:0};delete q.mg.ia;delete q.mg.iaX;q.pro=q.pro||1;q.__fx=9;q.cred='';q.__aud=1}}
  if(ruins.size)try{say&&say('🎯 '+ruins.size+' foto(s) não mostravam o que a fala diz: vão virar imagem feita para a frase.')}catch(e){}
  try{render();draw()}catch(e){}return ruins.size};
+/* 🛠️ refinamento de editor: corrige sozinho o que a nota de edição apontar.
+   1) foto parada mais de 6 s: divide o corte em dois, com um plano de detalhe da mesma foto na segunda metade (a legenda é repartida);
+   2) impactos demais: fica no máximo ~2 por minuto, mantendo os mais espaçados (os que marcam as viradas). */
+window.__refinaEdicao=()=>{if(typeof clips=='undefined'||!clips.length)return{div:0,sx:0};let div=0,tir=0;const T0=clips.reduce((a,c)=>a+len(c),0);window.__rfT0=T0;
+ for(let i=0;i<clips.length;i++){const c=clips[i],L=len(c);if(L<=6||!c.photo||c.bv||c.cta||!c.im||c.v||c.vid)continue;
+  const n2=Math.max(2,Math.ceil(L/4.5)),ws=String(c.tx||'').split(/\s+/).filter(Boolean),wn=String(c.nar||'').split(/\s+/).filter(Boolean),d=(c.e-c.s)/n2,parts=[];
+  for(let k=0;k<n2;k++){const q=k?{...c,uid:(c.uid||0)*100+k+Date.now()%1e5}:c;q.s=c.s+d*k;q.e=q.s+d;if(c.b!=null)q.b=q.e-q.s;
+   if(ws.length)q.tx=ws.slice(Math.round(ws.length*k/n2),Math.round(ws.length*(k+1)/n2)).join(' ');if(wn.length)q.nar=wn.slice(Math.round(wn.length*k/n2),Math.round(wn.length*(k+1)/n2)).join(' ');
+   if(k){q.im=detalhe(c.im,i+k);try{q.th=thumb(q.im)}catch(e){}q.mo=(k%2)?(c.mo==='zi'?'zo':'zi'):c.mo;delete q.sx;delete q.tr;delete q.td;delete q.stamp;delete q.__lt;q.reuso=1}parts.push(q)}
+  const s0=c.s,e0=c.e;parts[0].s=s0;parts[parts.length-1].e=s0+d*n2;clips.splice(i,1,...parts);i+=parts.length-1;div++}
+ const T=clips.reduce((a,c)=>a+len(c),0),mx=Math.max(2,Math.floor(T/60*2.2)),H=[];let t=0;clips.forEach(c=>{if(/hit|batida|boom|impacto/.test(c.sx||''))H.push({c,t});t+=len(c)});
+ while(H.length>mx){let bi=1,bd=1e9;for(let k=1;k<H.length;k++){const dd=H[k].t-H[k-1].t;if(dd<bd){bd=dd;bi=k}}delete H[bi].c.sx;H.splice(bi,1);tir++}
+ try{render();draw()}catch(e){}return{div,sx:tir}};
 /* 🧩 zero cartões: cena que nenhuma fonte cobriu ganha um plano de detalhe (recorte aproximado de outra parte) de uma foto real do mesmo vídeo, como o editor de documentário faz com material de arquivo */
 function detalhe(im,n){const W=im.width,H=im.height,k=document.createElement('canvas');k.width=W;k.height=H;const g=k.getContext('2d'),z=1.45+(n%3)*.12,P=[[.32,.38],[.68,.4],[.5,.62],[.35,.64],[.66,.32],[.5,.45]][n%6],w=W/z,h=H/z;
  const sx=Math.max(0,Math.min(W-w,P[0]*W-w/2)),sy=Math.max(0,Math.min(H-h,P[1]*H-h/2));g.drawImage(im,sx,sy,w,h,0,0,W,H);return k}
@@ -8332,7 +8355,7 @@ window.__semCartao=()=>{try{if(typeof clips=='undefined'||!clips.length||!estFot
 window.__esperaQual=async(max,say)=>{const fo=window.__proFotosOn?window.__proFotosOn():true;if(typeof clips=='undefined'||!clips.length||!fo||!estFoto())return true;
  const tot=()=>Math.max(1,clips.filter(q=>!q.cta&&String(q.nar||'').trim()).length),com=()=>clips.filter(q=>q.photo&&!q.cta).length;
  const t0=Date.now();let ur=0,k=semImg().length,tu=Date.now();
- while(k&&Date.now()-t0<max){/* já tem fotos de sobra e parou de achar novas há 4 min: cobre o resto com planos de detalhe */if(com()/tot()>=.4&&Date.now()-tu>240000)break;
+ while(k&&Date.now()-t0<max){/* já tem fotos de sobra e parou de achar novas há 4 min: cobre o resto com planos de detalhe */if(com()/tot()>=.4&&Date.now()-tu>(window.__maqQual&&window.__maqQual()?1200000:240000))break;
   if(Date.now()-ur>300000){ur=Date.now();clips.forEach(q=>{q.__fx=0;if(q.mg)delete q.mg.iaX});iaPausa=0;iaFalhas=0}
   try{say&&say('✅ Controle de qualidade: '+k+' de '+tot()+' cenas ainda sem imagem real. Buscando fotos e imagens ('+Math.round((Date.now()-t0)/60000)+' min)…')}catch(e){}await new Promise(r=>setTimeout(r,15000));try{if(window.__auditaFotos&&localStorage.getItem('ev-confere')!=='0'){const a=await window.__auditaFotos(say);if(a&&window.__maqLog)window.__maqLog('🎯 '+a+' foto(s) fora do assunto trocadas por imagem feita para a frase.')}}catch(e){}const k2=semImg().length;if(k2<k)tu=Date.now();k=k2}
  const n=window.__semCartao();if(n)try{say&&say('🧩 '+n+' cena(s) ganharam plano de detalhe de uma foto real do vídeo.')}catch(e){}
