@@ -1118,6 +1118,21 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
 
+## 🎬 Copiar estilo e edição (modelo fixo) — 9.4
+Tela inicial → **🎬 Copiar estilo e edição (modelo fixo)** (também no painel Estilos, no YouTube → 🎓 Aprender a edição → "Já baixei o vídeo", e na Agência → Estilos).
+1. (Opcional) cole a fala/transcrição do vídeo.
+2. Toque em **📁 Escolher o vídeo baixado**. Tudo é medido no próprio aparelho:
+   - imagem: ritmo dos cortes, cortes secos e transições lentas (fusão, escurecer, flash) com a duração, movimento de câmera, brilho, saturação, cor quente/fria, contraste, barras de cinema, vinheta, posição da legenda (embaixo, centro, topo) e palavra em amarelo, formato e duração;
+   - cor exata: brilho, saturação, contraste e calor viram um filtro de cor aplicado em todas as cenas do seu vídeo;
+   - som (arquivos até 350 MB): palavras por segundo, pausas por minuto, música por baixo da voz, efeito sonoro nos cortes;
+   - IA de visão (opcional): tipo de imagem, gancho, estrutura, clima e efeitos.
+3. O editor cria o modelo "Copiado: nome do arquivo" (guarda até 15; o fixo nunca é apagado) e mostra o relatório.
+4. **📌 Fixar como modelo padrão**: todo vídeo novo (1 clique, Estúdio de Qualidade e roteiros que chegam da Agência) sai com essa edição até você tocar em soltar. O modelo continua fixo quando o app é fechado e aberto.
+5. **➕ Ensinar com mais um vídeo**: cada vídeo novo entra na média das medidas (até 12 vídeos). O modelo evolui e o relatório mostra de quantos vídeos ele aprendeu.
+6. **🎬 Criar o vídeo nesse estilo** (tema novo ou mesmo assunto com roteiro novo) ou **🏆 Usar este estilo no Estúdio de Qualidade**.
+Integração com a Agência: cada modelo criado ou ensinado vai para a Agência (aba Estilos), com a marca de fixo. A Agência pode pedir para abrir a cópia, fixar, soltar ou trazer todos os modelos; e todo roteiro enviado por ela leva o modelo junto, então o editor o aplica mesmo em outro aparelho.
+Só a técnica de edição é copiada: imagens, voz e texto do original não entram no vídeo.
+
 ## 🎬 Copiar o estilo de um vídeo (9.3)
 Tela inicial → **🎬 Copiar o estilo de um vídeo** (também no painel Estilos e no YouTube → 🎓 Aprender a edição → "Já baixei o vídeo").
 1. (Opcional) cole a fala/transcrição do vídeo.
