@@ -1806,7 +1806,8 @@ else{X.say('Planejando as cenas com o Claude…');
 try{P=normPlan(await smp.json(planPrompt(txt,0,'',X),{signal:sg,modelTier:IAQ('rot'),cache:false}),{max:40})}catch(e){if(e&&e.code=='cancelled')throw e;aiErr(e,X)}
 if(P)X.log('Roteiro com '+P.length+' cenas pronto.')}}
 cenChk(sg);cenFatal(X);
-if(!P&&X.m=='ideia')throw FR?'No modo sem créditos o app não escreve a história: cole o roteiro pronto (o texto que será narrado).':smp?'Não consegui escrever o roteiro agora. Toque em Continuar para tentar de novo.':'Para escrever o roteiro a partir de uma ideia preciso do Claude, que não está disponível aqui. Use um roteiro pronto.';
+/* a IA falhou uma vez: tenta de novo na hora, em partes, antes de pausar */if(!P&&X.m=='ideia'&&smp&&!FR){X.log('A IA não devolveu o roteiro; tentando de novo…');try{P=await planIdeia(txt,sg,X)}catch(e){if(e&&e.code=='cancelled')throw e}cenChk(sg);cenFatal(X)}
+if(!P&&X.m=='ideia')throw FR?'No modo sem créditos o app não escreve a história: cole o roteiro pronto (o texto que será narrado).':smp?'Não consegui escrever o roteiro agora. Tento de novo sozinho em alguns minutos (ou toque em Continuar).':'Para escrever o roteiro a partir de uma ideia preciso do Claude, que não está disponível aqui. Use um roteiro pronto.';
 if(!P){P=localPlan(txt);X.log('Dividi o roteiro em '+P.length+' cenas.')}
 return P}
 async function cenRun(pr,sg){
@@ -1879,7 +1880,7 @@ if(c=='stalled'){pr.err='O Claude demorou demais para responder. '+(CEN.auto?'Te
 else if(c=='cancelled'){pr.err='Parado por você.';CEN.halt=true}
 else if(c=='rate_limited'){pr.err='O limite de uso do Claude foi atingido.'+(CEN.auto?' Tento de novo sozinho em alguns minutos.':' Toque em Continuar mais tarde.');pr.ar=1;CEN.rl=1;CEN.halt=true}
 else if(FATAL.includes(c)){pr.err=c=='session_expired'?'Entre de novo na sua conta Claude e toque em Continuar.':'O Claude não está liberado para este app agora.';CEN.halt=true}
-else{pr.err=typeof e=='string'?e:'Algo deu errado: '+((e&&e.message)||c||e);if(/segundo plano/.test(pr.err))pr.ar=1;CEN.fails++}
+else{pr.err=typeof e=='string'?e:'Algo deu errado: '+((e&&e.message)||c||e);if(/segundo plano/.test(pr.err))pr.ar=1;if(/escrever o roteiro agora/.test(pr.err)){pr.ar=1;CEN.rl=1}CEN.fails++}
 pr.st='pausada';pr.msg='';cenLog(pr,pr.err);try{await cenSave(pr)}catch(er){}}}
 async function cenPump(){if(CEN.run||!CEN.list.some(x=>x.st=='fila'))return;
 DS.warm();CEN.run=true;CEN.halt=false;CEN.rl=0;CEN.fails=0;clearTimeout(CEN.tm);CEN.tm=0;keepAwake(true);cenUi();
@@ -1887,6 +1888,7 @@ try{for(;;){const pr=CEN.list.filter(x=>x.st=='fila').sort((a,b)=>a.t0-b.t0)[0];
 finally{CEN.run=false;CEN.cur=null;CEN.ctl=null;keepAwake(false);
 if(CEN.rl&&CEN.auto&&CEN.list.some(x=>x.st=='pausada'&&x.ar)){CEN.tmAt=Date.now()+CEN.retryMs;CEN.tm=setTimeout(cenKick,CEN.retryMs)}
 cenUi()}}
+window.__cenLista=()=>CEN.list.map(x=>({ti:x.ti,st:x.st,et:x.et,err:x.err,n:x.n,log:(x.log||[]).slice(-4)}));
 /* retomar: sozinho (limite, app fechado) ou por toque */
 function cenKick(){CEN.tm=0;if(CEN.run)return;if(document.hidden){CEN.kickShow=1;return}
 let n=0;CEN.list.forEach(p=>{if(p.st=='pausada'&&p.ar&&(p.rt|0)<8){p.st='fila';p.rt=(p.rt|0)+1;p.ar=0;cenSave(p);n++}});if(n)cenPump()}
@@ -5215,7 +5217,7 @@ const rmD=E('details',{className:'ucd',id:'uc-rm'});document.head.append(E('styl
  const rG=sel('rm-g',[['mesmo','Mesmo assunto, cenário e capa · tudo reescrito'],['leve','Leve · mesmo assunto, ângulo novo'],['medio','Médio · assunto vizinho'],['forte','Forte · só a fórmula']],S0.g||'medio');
  const rQ=sel('rm-q',[1,2,3].map(n=>[n,n+(n>1?' vídeos':' vídeo (qualidade máxima)')]),Math.min(3,S0.n||1));
  const rDu=sel('rm-du',[['auto','Duração do original'],['curto','Curto (até 1 min)'],['medio','Médio (~3 min)'],['longo','Longo (~10 min)']],S0.du||'auto');
- const rGo=E('button',{id:'rm-go',className:'pri big',textContent:'🔁 Remodelar e criar'}),rSo=E('button',{id:'rm-so',textContent:'Só estudar a fórmula'});
+ const rGo=E('button',{id:'rmv-go',className:'pri big',textContent:'🔁 Remodelar e criar'}),rSo=E('button',{id:'rm-so',textContent:'Só estudar a fórmula'});
  const rM=E('p',{className:'lb',id:'rm-m'}),rO=E('div',{id:'rm-o'});
  const rSv=()=>{try{localStorage.setItem(RMK,JSON.stringify({txt:rT.value.slice(0,60000),ti:rTi.value,tema:rN.value,g:rG.value,n:+rQ.value,du:rDu.value,dna:S0.dna||null,rel:S0.rel||[],vis:S0.vis||null,capa:S0.capa||null}))}catch(e){}};
  [rT,rTi,rN,rG,rQ,rDu].forEach(x=>x.addEventListener('change',rSv));
@@ -9600,9 +9602,10 @@ window.__habilidades=rep=>{const R=[];if(!rep||!rep.cortes)return R;const cs=rep
  let run=0,mx=0,prv='';cs.forEach(c=>{const k=c.tipo+'|'+(c.cred||'')+'|'+(c.tipo=='cartao'?'':c.i);if(k===prv&&c.tipo!=='cartao')run+=c.d;else run=c.d;prv=k;mx=Math.max(mx,run)});ok('troca',mx<=8,'Maior trecho sem mudar a imagem: '+mx.toFixed(1)+' s.');
  const ds=cs.map(c=>c.d),md=ds.reduce((a,b)=>a+b,0)/Math.max(1,ds.length),cv=Math.sqrt(ds.reduce((a,b)=>a+(b-md)**2,0)/Math.max(1,ds.length))/Math.max(.01,md);ok('ritmo',cv>=.3,'Variação das durações: '+Math.round(cv*100)+'% (bom acima de 30%).');
  let rep3=0;for(let i=2;i<cs.length;i++)if(cs[i].mo&&cs[i].mo==cs[i-1].mo&&cs[i].mo==cs[i-2].mo)rep3++;ok('movimento',!rep3,rep3?rep3+' vezes o mesmo movimento 3× seguidas.':'Variado.');
- const ntr=cs.filter(c=>c.tr&&c.tr!=='cut').length;ok('transicao',ntr<=Math.max(3,cs.length*.3),ntr+' transições em '+cs.length+' cortes.');
+ const ntr=cs.filter(c=>c.tr&&c.tr!=='cut').length;{/* com modelo copiado de um vídeo, a régua é a referência, não a regra geral */let fM=null;try{const E=window.__estV&&window.__estV(),Tq=E&&E.copia&&E.copia.I&&E.copia.I.tr;if(Tq){const tot=(Tq.preto||0)+(Tq.flash||0)+(Tq.fade||0)+(Tq.seco||0);if(tot>=3)fM=((Tq.preto||0)+(Tq.flash||0)+(Tq.fade||0))/tot}}catch(_){}
+ if(fM!=null)ok('transicao',ntr<=Math.max(3,cs.length*(fM+.15)),ntr+' transições em '+cs.length+' cortes (o modelo copiado tem transição em '+Math.round(fM*100)+'% dos cortes).');else ok('transicao',ntr<=Math.max(3,cs.length*.3),ntr+' transições em '+cs.length+' cortes.')}
  const nh=cs.filter(c=>/hit|batida|boom|impacto/.test(c.sx)).length;ok('efeitos',nh<=Math.max(2,T/60*2.2),nh+' impactos em '+Math.round(T)+' s.');
- const sv=/sem narra/.test(rep.voz||'');ok('voz',!sv&&rep.ppm>=125&&rep.ppm<=180,sv?'Sem narração.'+(rep.plataforma=='claude.ai'?' Dentro do claude.ai a voz depende do pacote offline: no app Android a voz do Google sai de graça.':''):rep.ppm+' palavras por minuto.');
+ const sv=/sem narra/.test(rep.voz||'');const pM=(()=>{try{const E=window.__estV&&window.__estV(),S=E&&E.copia&&E.copia.S;return S&&!S.mudo&&S.wps?Math.round(S.wps*60):0}catch(_){return 0}})();ok('voz',!sv&&(pM?rep.ppm>=pM*.75&&rep.ppm<=pM*1.3:rep.ppm>=125&&rep.ppm<=180),sv?'Sem narração.'+(rep.plataforma=='claude.ai'?' Dentro do claude.ai a voz depende do pacote offline: no app Android a voz do Google sai de graça.':''):rep.ppm+' palavras por minuto.');
  const real=cs.filter(c=>/video|foto/.test(c.tipo)),sc=real.filter(c=>!c.cred).length;ok('credito',!sc,real.length?(sc?sc+' cortes reais sem fonte.':'Todos com fonte.'):'Sem material de acervo.');
  const fim=nrm(frases.slice(-2).join(' '));ok('final',/\?|comenta|segue|inscrev|conta pra|e voce|qual/.test(fim)&&!/resumindo|em resumo|recapitul/.test(fim),'Última fala: “'+(frases[frases.length-1]||'').slice(0,70)+'”');
  {let ruim=cs.filter((c,k)=>k<cs.length-1&&/\b(de|da|do|das|dos|o|a|os|as|um|uma|e|em|no|na|com|por|para|cerca|mil|cento|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|novecentos|oitocentos)$/i.test(String(c.nar||'').trim()));ok('pensamento',ruim.length<=Math.max(1,cs.length*.05),ruim.length?ruim.length+' cortes no meio da ideia, ex.: “…'+String(ruim[0].nar).slice(-40)+'”':'Todos os cortes no fim de uma ideia.')}
@@ -9960,7 +9963,7 @@ function monta(nome,I,Sd,B){const EV=window.__ESTV||[],por=id=>EV.find(e=>e.id==
  const T=I.tr,tot=Math.max(1,T.preto+T.flash+T.fade+T.seco);const tr=[];if(T.preto/tot>.08)tr.push('preto');if(T.fade/tot>.08)tr.push('fade');if(T.flash/tot>.06)tr.push('flash');if(!tr.length)tr.push('fade');
  const fx=[];if(I.cine)fx.push('cine');if(I.vinheta)fx.push('vinheta');if(escuro&&!fx.includes('vinheta'))fx.push('vinheta');
  const L=I.leg,leg=(L.centro>.25||L.amarelo>.2)?(L.amarelo>.2?'shorts':'viral'):L.baixo>.25?(escuro?'terror':'doc'):(base.leg||'doc');
- const wps=(Sd&&!Sd.mudo&&Sd.wps)||2.4,vel=+Math.max(.85,Math.min(1.2,wps/2.5)).toFixed(2),corte=Math.max(1,Math.min(8,I.corte));
+ const wps=(Sd&&!Sd.mudo&&Sd.wps)||2.4,vel=+Math.max(.75,Math.min(1.25,wps/2.5)).toFixed(2),corte=Math.max(1,Math.min(8,I.corte));
  const pz=I.mov<3?1.05:I.mov<7?1.15:1.3;const ed=I.porMin>24?'dyn':escuro?'cin':(base.ed||'doc');
  const mus=look==='misterio'?'mis':look==='neon'||look==='alegre'?'dyn':look==='vintage'||look==='quente'?'cal':(base.mus||'doc');
  const desc=['corte a cada '+String(corte).replace('.',',')+' s ('+I.porMin+'/min)','transições: '+tr.join(', '),'cor: '+look,'legenda: '+leg,I.cine?'barras de cinema':'',I.vinheta?'vinheta':'',Sd&&!Sd.mudo?('fala '+String(Sd.wps).replace('.',',')+' palavras/s, '+Sd.pausasMin+' pausas/min'):'',Sd&&Sd.musica?'música por baixo da voz':'sem música de fundo',Sd&&Sd.sxCortes>=.3?'efeito sonoro nos cortes':''].filter(Boolean).join(' · ');

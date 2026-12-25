@@ -1118,6 +1118,12 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
 
+## Correções 9.7 (remodelagem, qualidade e copiar estilo)
+- Remodelagem: quando a IA falhava ao escrever o roteiro, o vídeo ficava parado na Central em "Toque em Continuar". Agora o editor tenta de novo na hora (em partes) e, se ainda falhar, tenta sozinho de novo em alguns minutos.
+- Remodelagem: o botão "🔁 Remodelar e criar" tinha o mesmo identificador do botão do painel Criar/Remodelar; agora cada um tem o seu.
+- Qualidade: com um modelo copiado fixo, a nota de qualidade usa a referência como régua (proporção de transições e velocidade da fala do vídeo copiado), em vez de penalizar o que o modelo pede.
+- Copiar estilo: a velocidade da voz acompanha melhor narradores lentos ou rápidos (0,75× a 1,25×).
+
 ## 🔎 A mesma voz de IA do vídeo copiado — 9.6
 Na janela do vídeo copiado, bloco **🎙️ Voz do modelo** → **🔎 Achar a mesma voz de IA (biblioteca da ElevenLabs)** (precisa da chave da ElevenLabs em Extras → Voz humana).
 - O editor separa no aparelho os 25 segundos com mais fala do vídeo e pede à ElevenLabs as vozes mais parecidas da biblioteca pública dela (vozes que os donos publicaram para uso). Se o vídeo usa uma voz de IA dessa biblioteca, ela costuma aparecer entre as primeiras.
