@@ -8378,9 +8378,9 @@ window.__qualidadeFinal=async(say,op)=>{op=op||{};if(typeof clips=='undefined'||
  const pro=clips.some(c=>c.pro);
  const aud=async()=>{try{if(pro&&window.__auditaFotos&&localStorage.getItem('ev-confere')!=='0'){const k=await window.__auditaFotos(say);if(k)log('🎯 '+k+' foto(s) fora do assunto trocadas por imagem feita para a frase.')}}catch(e){}};
  await aud();
- try{if(pro&&window.__esperaImagens)await window.__esperaImagens(maq?1500000:600000,m=>say(m+(op.nome?' (“'+op.nome+'”)':'')))}catch(e){}
+ try{if(pro&&window.__esperaImagens)await window.__esperaImagens(maq?360000:240000,m=>say(m+(op.nome?' (“'+op.nome+'”)':'')))}catch(e){}
  await aud();
- try{if(pro&&window.__esperaQual){let ul=0;const ok=await window.__esperaQual(maq?50*60e3:15*60e3,m=>{say(m);if(Date.now()-ul>300000){ul=Date.now();log(m)}});if(!ok)log('⚠️ Nenhuma fonte de imagem respondeu a tempo; exportei assim mesmo. Para não depender delas, coloque a chave grátis do Pixabay ou do Pexels em ✨ Extras.')}}catch(e){}
+ try{if(pro&&window.__esperaQual){let ul=0;const ok=await window.__esperaQual(maq?8*60e3:5*60e3,m=>{say(m);if(Date.now()-ul>300000){ul=Date.now();log(m)}});if(!ok)log('⚠️ Nenhuma fonte de imagem respondeu a tempo; exportei assim mesmo. Para não depender delas, coloque a chave grátis do Pixabay ou do Pexels em ✨ Extras.')}}catch(e){}
  let A=null;try{if(pro&&window.__habAgora){const nt=async()=>{const R=await window.__habAgora();return R?{n:window.__habNota(R),f:R.filter(x=>!x.ok).map(x=>x.n+(x.nota?' ('+x.nota+')':''))}:null};A=await nt();
   if(A&&A.n<9&&window.__acab&&window.__acab.acabar){say('🏆 Nota '+A.n.toLocaleString('pt-BR')+'/10: refazendo o acabamento…');const bk=clips.map(c=>({c,tr:c.tr,td:c.td,sx:c.sx,lt:c.__lt}));try{window.__acab.acabar(true)}catch(e){}try{const rf=window.__refinaEdicao&&window.__refinaEdicao();window.__rfLog=rf;if(rf&&(rf.div||rf.sx))say('🛠️ Refinamento: '+rf.div+' corte(s) longo(s) dividido(s), '+rf.sx+' impacto(s) a menos.')}catch(e){}const B=await nt();if(B&&B.n<A.n){bk.forEach(k=>{k.c.tr=k.tr;k.c.td=k.td;k.c.sx=k.sx;k.c.__lt=k.lt})}else if(B)A=B}
   if(A){window.__ultNota=A;const t='🏆 Nota de qualidade: '+A.n.toLocaleString('pt-BR')+'/10'+(A.f.length?' · a melhorar: '+A.f.slice(0,3).join('; ').slice(0,200):' · todas as regras de edição cumpridas');log(t);if(!maq)say(t)}}}catch(e){}
@@ -8397,7 +8397,7 @@ window.__semCartao=()=>{try{if(typeof clips=='undefined'||!clips.length||!estFot
 window.__esperaQual=async(max,say)=>{const fo=window.__proFotosOn?window.__proFotosOn():true;if(typeof clips=='undefined'||!clips.length||!fo||!estFoto())return true;
  const tot=()=>Math.max(1,clips.filter(q=>!q.cta&&String(q.nar||'').trim()).length),com=()=>clips.filter(q=>q.photo&&!q.cta).length;
  const t0=Date.now();let ur=0,k=semImg().length,tu=Date.now();
- while(k&&Date.now()-t0<max){/* já tem fotos de sobra e parou de achar novas há 4 min: cobre o resto com planos de detalhe */if(com()/tot()>=.4&&Date.now()-tu>(window.__maqOn&&window.__maqOn()?1200000:240000))break;
+ while(k&&Date.now()-t0<max){/* já tem fotos de sobra e parou de achar novas há 4 min: cobre o resto com planos de detalhe *//* sem foto nova há um tempo: para de esperar (com fotos de sobra, 3 a 5 min; com poucas, 8 min) e cobre o resto */if(Date.now()-tu>(com()/tot()>=.4?(window.__maqOn&&window.__maqOn()?300000:180000):480000))break;
   if(Date.now()-ur>300000){ur=Date.now();clips.forEach(q=>{if(!q.rej)q.__fx=0;if(q.mg)delete q.mg.iaX});iaPausa=0;iaFalhas=0}
   /* só sobraram cenas reprovadas ou sem nada para buscar e nenhuma imagem de IA a caminho: não adianta esperar, cobre com planos de detalhe */
   try{const busc=semImg().filter(q=>!q.rej&&(q.__fx||0)<4).length,iap=(typeof iaPend=='function'?iaPend().length:0);if(!busc&&!iap&&Date.now()-t0>60000)break}catch(e){}

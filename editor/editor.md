@@ -1118,6 +1118,10 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
 
+## Correções 9.8
+- Exportação muito mais rápida: antes de exportar, o editor esperava até 25 min por imagens (até 75 min no Estúdio). Com o gerador de imagens grátis (1 imagem a cada 45 s), um vídeo com muitas cenas ficava mais de meia hora parado. Agora espera no máximo 4 min (6 min no Estúdio) pelas imagens e 5 min (8 min no Estúdio) pela conferência de fotos; o que faltar vira plano de detalhe de uma foto real do vídeo.
+- Sem foto nova há 3 a 8 minutos, a busca para de esperar e segue.
+
 ## Correções 9.7 (remodelagem, qualidade e copiar estilo)
 - Remodelagem: quando a IA falhava ao escrever o roteiro, o vídeo ficava parado na Central em "Toque em Continuar". Agora o editor tenta de novo na hora (em partes) e, se ainda falhar, tenta sozinho de novo em alguns minutos.
 - Remodelagem: o botão "🔁 Remodelar e criar" tinha o mesmo identificador do botão do painel Criar/Remodelar; agora cada um tem o seu.
