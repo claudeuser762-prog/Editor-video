@@ -1315,9 +1315,32 @@ const r=await smp.json('Estas são '+sub.length+' fotos, numeradas de 1 a '+sub.
 const pr=Array.isArray(r)?r:r&&r.pares;if(Array.isArray(pr))pr.forEach(p=>{const a=(+p.cena||0)-1,b=(+p.foto||0)-1;if(a>=0&&a<sc.length&&b>=0&&b<sub.length)map[a]=sub[b]});crLog('Fotos combinadas com as falas.')}
 catch(e){if(e&&e.code=='cancelled')throw e;aiErr(e)}}}
 return{map,ras}}
+/* 🎣 Retenção automática do roteiro (como os roteiristas de canais dark fazem):
+   1) gancho: se a 1ª frase é lenta (data, contexto), a frase mais forte do começo vai para a abertura (cold open);
+   2) reganchos: a cada ~40 s de fala, uma frase curta reabre a curiosidade (nunca nos 15% finais). Desliga em localStorage ev-retencao=0. */
+window.__retencao=function(txt,op){op=op||{};try{if(localStorage.getItem('ev-retencao')==='0')return txt}catch(e){}
+ txt=String(txt||'');const N=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const W=txt.split(/\s+/).filter(Boolean).length;if(W<40)return txt;
+ if(!/[ãõçáéíóúâêô]|\b(que|não|nao|uma|para|com|ele|ela|eles)\b/i.test(txt))return txt;/* só português */
+ if((txt.match(/^[A-ZÀ-Ý][\wÀ-ÿ ]{0,24}:/gm)||[]).length>=3)return txt;/* roteiro com personagens: não mexe */
+ const HK=/\?|\d|voce sabia|imagine|ninguem|nenhum|nunca|o maior|o mais|segredo|misterio|desapare|sumi|morreu|morte|mortos|proibid|verdade|ate hoje/;
+ const RG=/agora|mas a|so que|ainda mais|presta atencao|e o pior|espera|o que (ninguem|vem)|nao para por ai|a proxima|guarda essa|e tem mais|fica ate o final|a ultima/;
+ const fr=p=>p.match(/[^.!?…]+(?:[.!?…]+["”»]?|$)/g)||[p];
+ let P=txt.split(/\n\s*\n/).map(p=>fr(p.trim()).map(x=>x.trim()).filter(Boolean)).filter(p=>p.length);if(!P.length)return txt;
+ const all=P.flat();let feito={gancho:'',reg:0};
+ /* 1) gancho */
+ if(!HK.test(N(all[0]))){const lim=Math.max(3,Math.min(12,Math.floor(all.length*.45)));let best=null,bs=0;
+  const CJ=/^(mas|e|so|porque|pois|como|que|entao|ainda|tambem|ela|ele|eles|elas|isso|isto|aquilo|la|ali|depois|antes|mesmo)\b/;all.slice(1,lim).forEach((x,ix)=>{const n=N(x),w=x.split(/\s+/).length;if(w<3||w>16||CJ.test(n))return;const sc=(ix<3?1:0)+(n.match(/ninguem|nenhum|nunca|morr|mort|desapare|sumi|rasgad|por dentro|proibid|segredo|misterio|ate hoje|sem explica|jamais|\?/g)||[]).length*2+(w<=9?1:0)+(/\d/.test(n)?1:0);if(sc>bs){bs=sc;best=x}});
+  if(best&&bs>=2){const ix=all.indexOf(best);if(ix>0&&ix<=3){for(const p of P){const j=p.indexOf(best);if(j>=0){p.splice(j,1);break}}P=P.filter(p=>p.length)}P.unshift([best]);feito.gancho=best}}
+ /* 2) reganchos a cada ~100 palavras (≈40 s) */
+ if(W>=170){const FR=['Mas a história não para por aí.','E o pior ainda estava por vir.','Só que ninguém estava preparado para o que veio depois.','Presta atenção nesse detalhe, porque ele muda tudo.','E tem mais.','Agora vem a parte que ninguém consegue explicar.'];
+  let cont=0,tot=0,k=(W*7)%FR.length;const fim=W*.85,out=[];
+  for(const p of P){const np=[];for(let i=0;i<p.length;i++){const x=p[i],w=x.split(/\s+/).length;np.push(x);cont+=w;tot+=w;if(RG.test(N(x)))cont=0;
+    const prox=p[i+1]||'',fimPar=i===p.length-1,np2=N(prox),bom=fimPar||(!/^(mas|e|so|porque|pois|como|que|entao|ainda|tambem|ela|ele|eles|elas|isso|la|ali)\b/.test(np2)&&prox.split(/\s+/).length>=5&&w>=5);if(cont>=(fimPar?90:130)&&bom&&tot<fim&&!RG.test(np2)&&/[.!…]["”»]?$/.test(x)){np.push(FR[k%FR.length]);k++;cont=0;feito.reg++}}out.push(np)}P=out}
+ window.__retUlt=feito;return P.map(p=>p.join(' ')).join('\n\n')};
 async function gerar(){
 if(CR.run)return;if(CEN.run){crSay('A Central de automação está produzindo agora. Pause a fila para criar um vídeo por aqui.');return}
-const txt=$('#cr-t').value.trim();
+let txt=$('#cr-t').value.trim();if(CR.m!='ideia'&&window.__retencao&&txt.length>=8){const t2=window.__retencao(txt);if(t2!==txt){txt=t2;const f=window.__retUlt||{};try{crLog('🎣 Retenção: '+(f.gancho?'abertura com a frase mais forte':'')+(f.gancho&&f.reg?' e ':'')+(f.reg?f.reg+' regancho(s)':'')+'.')}catch(e){}}}
 if(txt.length<8){crSay('Escreva uma ideia ou um roteiro com pelo menos uma frase.');return}
 try{window.__estAutoTema&&window.__estAutoTema(txt)}catch(e){}
 if(smpS=='wait')await Promise.race([smpP,new Promise(r=>setTimeout(r,4000))]);
@@ -1766,12 +1789,12 @@ if(pr.vi)X.ident=X.ident?X.ident+' '+pr.vi:pr.vi;if(!X.pal&&pr.pa)X.pal=pr.pa;
 return X}
 async function cenParts(id,K){const r=Array(K).fill(null),names=await DS.listB(id);
 for(let k=0;k<K;k++){if(!names.includes('pt_'+k))continue;const v=jparse(await DS.getB(id,'pt_'+k));if(Array.isArray(v)&&v.length)r[k]=v}return r}
-async function cenPlan(pr,X,sg,txt){
+async function cenPlan(pr,X,sg,txt){if(X.m!='ideia'&&window.__retencao){const t2=window.__retencao(txt);if(t2!==txt){txt=t2;const f=window.__retUlt||{};try{X.log('🎣 Retenção: '+(f.gancho?'abertura com a frase mais forte':'')+(f.gancho&&f.reg?' e ':'')+(f.reg?f.reg+' regancho(s) ao longo do vídeo':'')+'.')}catch(e){}}}
 if(pr.ck.cn){const P=jparse(await DS.getB(pr.id,'cenas'));if(Array.isArray(P)&&P.length)return P;pr.ck.cn=0;pr.ck.ot=0}
 let P=null;
 try{if(ghAuto('rot'))X.guide=await ghGuide()}catch(e){}
 const FR=(pr.free||(window.__evFree&&window.__evFree()))||IAL('rot');
-if(FR&&X.m=='ideia'&&window.__gerLocal){try{const g=window.__gerLocal(window.__gerTipo(txt+' '+(pr.cx||'')),txt.split('\n')[0].slice(0,120),pr.dur||60);const r=window.__rotLocal&&window.__rotLocal(g.roteiro);P=normPlan(r&&r.length?r:localPlan(g.roteiro),{max:400});if(P)X.log('O roteirista do aparelho escreveu o roteiro: '+P.length+' cenas, sem usar o Claude.')}catch(e){P=null}}
+if(FR&&X.m=='ideia'&&window.__gerLocal){try{const g=window.__gerLocal(window.__gerTipo(txt+' '+(pr.cx||'')),txt.split('\n')[0].slice(0,120),pr.dur||60);if(window.__retencao)g.roteiro=window.__retencao(g.roteiro);const r=window.__rotLocal&&window.__rotLocal(g.roteiro);P=normPlan(r&&r.length?r:localPlan(g.roteiro),{max:400});if(P)X.log('O roteirista do aparelho escreveu o roteiro: '+P.length+' cenas, sem usar o Claude.')}catch(e){P=null}}
 if(FR&&X.m!='ideia'){try{const r=window.__rotLocal&&window.__rotLocal(txt);if(r&&r.length){P=normPlan(r,{max:400});if(P)X.log('Li o roteiro no aparelho, sem usar o Claude: '+P.length+' cenas.')}}catch(e){P=null}}
 if(smp&&!FR){
 if(crLong(txt,X)){
@@ -7157,7 +7180,10 @@ const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e
 const PRO={on:()=>lsG('ev-pro','1')!=='0',fotos:()=>lsG('ev-fotos','1')!=='0',cta:()=>lsG('ev-cta','1')!=='0',canal:()=>lsG('ev-canal','')};
 const NN=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 /* divide a fala em trechos de 4 a 9 palavras, de preferência na pontuação: cada trecho vira um corte */
-function partes(f){{const sp=String(f||'').split(/(?<=[.!?…])\s+(?=n[uú]mero\s)/i);if(sp.length>1)return sp.flatMap(partes)}const AJ_=window.__AJ||{},MX=Math.max(5,Math.min(15,Math.round((AJ_.mx||+window.__estMax||15)*(window.__ritmoArc||1)*(AJ_.troca?.8:1)*(AJ_.ritmo?(.78+((String(f||'').length*7)%9)/18):1)))),MN=Math.max(3,Math.round(MX/3))+(AJ_.leitura?1:0);const w=String(f||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);if(w.length<=MX-1)return w.length?[w.join(' ')]:[];
+/* pedaço de até 4 palavras ("Do lado de fora,") não vira corte sozinho: some da tela antes de o olho ler. Junta com o vizinho */
+function partes(f){const L=partes0(f);if(L.length<2)return L;const nw=t=>t.split(/\s+/).filter(Boolean).length,o=[];
+ for(let i=0;i<L.length;i++){const t=L[i];if(nw(t)<=4&&!/^n[uú]mero\s/i.test(t)){if(i<L.length-1&&!/[.!?…]$/.test(t.trim())&&nw(t)+nw(L[i+1])<=17&&!/^n[uú]mero\s/i.test(L[i+1])){L[i+1]=t+' '+L[i+1];continue}if(o.length&&nw(o[o.length-1])+nw(t)<=17){o[o.length-1]+=' '+t;continue}}o.push(t)}return o}
+function partes0(f){{const sp=String(f||'').split(/(?<=[.!?…])\s+(?=n[uú]mero\s)/i);if(sp.length>1)return sp.flatMap(partes)}const AJ_=window.__AJ||{},MX=Math.max(5,Math.min(15,Math.round((AJ_.mx||+window.__estMax||15)*(window.__ritmoArc||1)*(AJ_.troca?.8:1)*(AJ_.ritmo?(.78+((String(f||'').length*7)%9)/18):1)))),MN=Math.max(3,Math.round(MX/3))+(AJ_.leitura?1:0);const w=String(f||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);if(w.length<=MX-1)return w.length?[w.join(' ')]:[];
  /* trechos de 6 a 15 palavras (cerca de 3 a 5 s de fala), sempre numa pausa natural: ritmo calmo, sem cortar a ideia no meio */
  const out=[];let cur=[];for(let i=0;i<w.length;i++){cur.push(w[i]);const n=cur.length,resto=w.length-i-1,p=/[.!?…;:]$/.test(w[i]),v=/,$/.test(w[i]);
   /* novo item da lista ("Número dois.") sempre começa num corte novo, com a sua própria cena */
@@ -7179,17 +7205,17 @@ function busca(chunk,tema){try{const k=window.__pKw?window.__pKw(chunk):null;if(
  if(tema){const t=NN(tema).replace(/[^a-z0-9 ]/g,' ').split(/\s+/);for(const w of t)if(PAL[w])return{q:PAL[w],tema:1};try{for(const [k,re] of (window.__SUJ||[]))if(k!=='pessoa'&&re.test(NN(tema))&&EN[k])return{q:EN[k],tema:1}}catch(e){}}
  return null}
 /* ---------- fotos reais livres (Openverse e Wikimedia Commons): funcionam no app Android e no site; dentro do Claude a página não pode buscar na internet ---------- */
-let NET=null,FALHA=0;const FCACHE=new Map();
+let NET=null,FALHA=0,NETt=0;/* NET=false vale só 40 s: um bloqueio curto de um acervo não deixa o resto do vídeo sem fotos */const FCACHE=new Map();
 const tFetch=(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||7000);return fetch(u,{signal:c.signal,mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'}).finally(()=>clearTimeout(t))};
-async function lista(q){if(FCACHE.has(q))return FCACHE.get(q);let r=[];
- try{const j=await(await tFetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&page_size=12&mature=false')).json();r=(j.results||[]).filter(x=>x.thumbnail&&(x.width||600)>=400).map(x=>({u:x.thumbnail,w:x.width,h:x.height,cred:(x.creator?x.creator+' · ':'')+(x.license?('CC '+String(x.license).toUpperCase()+' '+(x.license_version||'')).trim():'')+' · Openverse'}))}catch(e){}
+async function lista(q){if(FCACHE.has(q))return FCACHE.get(q);let r=[],erro=0;
+ try{const j=await(await tFetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&page_size=12&mature=false')).json();r=(j.results||[]).filter(x=>x.thumbnail&&(x.width||600)>=400).map(x=>({u:x.thumbnail,w:x.width,h:x.height,cred:(x.creator?x.creator+' · ':'')+(x.license?('CC '+String(x.license).toUpperCase()+' '+(x.license_version||'')).trim():'')+' · Openverse'}))}catch(e){erro++}
  if(!r.length){try{const j=await(await tFetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=960&iiextmetadatafilter=LicenseShortName|Artist')).json();
-  r=Object.values((j.query&&j.query.pages)||{}).map(p=>{const ii=(p.imageinfo||[])[0]||{},em=ii.extmetadata||{};return{u:ii.thumburl,w:ii.thumbwidth,h:ii.thumbheight,cred:String((em.Artist&&em.Artist.value)||'').replace(/<[^>]*>/g,'').trim().slice(0,60)+' · '+((em.LicenseShortName&&em.LicenseShortName.value)||'')+' · Wikimedia Commons'}}).filter(x=>x.u&&(x.w||0)>=400)}catch(e){}}
+  r=Object.values((j.query&&j.query.pages)||{}).map(p=>{const ii=(p.imageinfo||[])[0]||{},em=ii.extmetadata||{};return{u:ii.thumburl,w:ii.thumbwidth,h:ii.thumbheight,cred:String((em.Artist&&em.Artist.value)||'').replace(/<[^>]*>/g,'').trim().slice(0,60)+' · '+((em.LicenseShortName&&em.LicenseShortName.value)||'')+' · Wikimedia Commons'}}).filter(x=>x.u&&(x.w||0)>=400)}catch(e){erro++}}
  /* acervos livres sem chave: animais (iNaturalist, só licenças que permitem uso comercial), fotos de época (Biblioteca do Congresso dos EUA) e arte antiga (Art Institute of Chicago) */
  try{const ex=await livres(q);if(ex.pri)r=ex.l.concat(r);else r=r.concat(ex.l)}catch(e){}
  /* NASA: fotos de domínio público, sem chave; só quando o assunto é espaço (antes entrava em qualquer tema e trazia antena e foguete para história de avião) */
  const espq=ESPF.test(q)||(ESPQ.test(q)&&espVid());if(espq){try{const j=await(await tFetch('https://images-api.nasa.gov/search?media_type=image&page_size=12&q='+encodeURIComponent(q))).json();const n=((j.collection||{}).items||[]).map(it=>{const l=(it.links||[])[0],d=(it.data||[])[0]||{};if(!l||!l.href||!/~thumb\./.test(l.href))return null;return{u:l.href.replace(/^http:/,'https:').replace('~thumb.','~medium.'),w:1000,h:700,cred:(d.center?d.center+' · ':'')+'NASA (domínio público)'}}).filter(Boolean);r=n.concat(r)}catch(e){}}
- FCACHE.set(q,r);if(r.length)FALHA=0;else if(++FALHA>=8)NET=false;return r}
+ if(r.length||!erro)FCACHE.set(q,r);if(r.length)FALHA=0;else if(++FALHA>=8){NET=false;NETt=Date.now()}return r}
 const ANIQ=/\b(octopus|squid|shark|whale|dolphin|fish|bird|eagle|owl|parrot|penguin|dog|cat|lion|tiger|leopard|jaguar|cheetah|elephant|monkey|gorilla|chimpanzee|horse|cow|pig|sheep|goat|chicken|duck|snake|lizard|crocodile|alligator|turtle|tortoise|frog|toad|spider|scorpion|ant|bee|wasp|butterfly|moth|beetle|insect|jellyfish|crab|lobster|shrimp|starfish|coral|seal|walrus|bear|wolf|fox|deer|rabbit|rat|mouse|bat|hippopotamus|rhinoceros|giraffe|zebra|camel|kangaroo|koala|sloth|anteater|armadillo|capybara|piranha|anaconda|hummingbird|vulture|hawk|flamingo|mushroom|fungus|cactus|orchid|tree frog|mosquito|fly|worm|snail|slug)s?\b/;
 /* época do vídeo: "mil novecentos e quarenta e cinco" → anos 1940; usado para pedir ao acervo fotos do período certo, como faz um pesquisador de arquivo */
 const DEZ={dez:1,vinte:2,trinta:3,quarenta:4,cinquenta:5,sessenta:6,setenta:7,oitenta:8,noventa:9};let epK='',epV=null;
@@ -7200,7 +7226,7 @@ const GENQ=/^(sun|moon|starry sky|sky|earth|clouds|storm|rain|ocean|sea|heart|bl
 const HISTQ=/\b(seculo|imperio|imperador|imperatriz|farao|reino|rainha|guerra mundial|medieval|antig[ao]s?|revolucao|colonia|escravid[aã]o|naufragio|expedicao)\b/;
 /* a Biblioteca do Congresso limita a ~20 pedidos a cada 10 s: fila com intervalo e pausa de 1 min depois de um bloqueio (para o acervo não travar no meio do vídeo) */
 let locQ=Promise.resolve(),locPausa=0;
-function locGet(u){const run=locQ.then(async()=>{if(Date.now()<locPausa)throw new Error('pausa');await new Promise(r=>setTimeout(r,1500));const x=await tFetch(u,20000).catch(()=>null);if(!x||!x.ok){locPausa=Date.now()+120000;throw new Error('loc '+(x?x.status:'rede'))}return x.json()});locQ=run.catch(()=>{});return run}
+function locGet(u){const run=locQ.then(async()=>{if(Date.now()<locPausa)throw new Error('pausa');await new Promise(r=>setTimeout(r,1500));const x=await tFetch(u,20000).catch(()=>null);if(!x||!x.ok){locPausa=Date.now()+45000;throw new Error('loc '+(x?x.status:'rede'))}return x.json()});locQ=run.catch(()=>{});return run}
 async function locFotos(q,ano,c){const k='loc|'+q+'|'+(ano||'');if(FCACHE.has(k))return FCACHE.get(k);let r=[],falhou=false;try{const d=ano?Math.floor(ano/10)*10:0;const j=await(locGet('https://www.loc.gov/photos/?fo=json&at=results&c='+(c||30)+'&q='+encodeURIComponent(q)+(d?'&dates='+(d-5)+'/'+(d+9):'')));
  r=(j.results||[]).map(x=>{const iu=(x.image_url||[]).filter(u=>!/\.svg|\.gif/.test(u));const u=iu[iu.length-1]||'';const m=/#h=(\d+)&w=(\d+)/.exec(u)||[0,0,0];return{u:u.split('#')[0].replace(/^\/\//,'https://'),w:+m[2],h:+m[1],cred:'Library of Congress (acervo público)',t:NN(String(x.title||'')),z:NN(JSON.stringify([x.partof||'',x.subject||'',x.contributor||'',x.original_format||'',x.description||'',x.group||'']).slice(0,3000))}}).filter(x=>x.u&&/^https:/.test(x.u)&&Math.max(x.w,x.h)>=600&&!/\b(sung|song|songs|recorded|recording|program no|ballad|interview|transcript|catalog card)\b/.test(x.t)&&!/folklife|folk culture|folk music|lomax|sound recording|discoteca|music division|ballads?|card catalog|catalog cards?|manuscript|typescript|lyrics/.test(x.z||''));
  /* a foto precisa ser do que foi pedido: título com a palavra procurada vem antes; com 3 ou mais assim, as outras saem (evita "heart" trazer o retrato do chefe "Bear Heart") */
@@ -7270,7 +7296,7 @@ async function nasaFotos(q,pg){if(!q)return[];const k='nasa|'+q+'|'+(pg||15);if(
 let nasaN=0;
 /* o vídeo inteiro é sobre espaço? (5+ termos de espaço na narração): então toda frase pode usar o acervo da NASA */
 let espK='',espV=false;function espVid(){try{const t=(typeof clips!=='undefined'?clips:[]).map(c=>c.nar||'').join(' ');if(t.length!==espK.length){espK=t;const g=new RegExp(ESPQ.source,'gi');espV=(t.match(g)||[]).length>=5}}catch(e){}return espV}
-async function redeOk(){if(PRO.fotos()&&(NAT()||lsG('ev-pexels','')||lsG('ev-pixabay','')))return true;if(NET!=null)return NET;if(!PRO.fotos()){return false}try{const r=await tFetch('https://api.openverse.org/v1/rate_limit/',4000).catch(()=>null)||await tFetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&meta=siteinfo',4000);NET=!!r;if(!r){const n=await tFetch('https://images-api.nasa.gov/search?media_type=image&page_size=1&q=earth',5000).catch(()=>null);NET=!!(n&&n.ok)}}catch(e){NET=false}return NET}
+async function redeOk(){if(NET===false&&Date.now()-NETt>40000){NET=null;FALHA=0}if(PRO.fotos()&&(NAT()||lsG('ev-pexels','')||lsG('ev-pixabay','')))return true;if(NET!=null)return NET;if(!PRO.fotos()){return false}try{const r=await tFetch('https://api.openverse.org/v1/rate_limit/',4000).catch(()=>null)||await tFetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&meta=siteinfo',4000);NET=!!r;if(!r){const n=await tFetch('https://images-api.nasa.gov/search?media_type=image&page_size=1&q=earth',5000).catch(()=>null);NET=!!(n&&n.ok)}}catch(e){NET=false}if(NET===false)NETt=Date.now();return NET}
 /* foto encaixada no formato do vídeo: a própria foto no centro e uma cópia desfocada preenchendo o fundo (como nos Shorts profissionais) */
 function enquadra(img,W,H){const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,k=document.createElement('canvas');k.width=W;k.height=H;const g=k.getContext('2d');
  const ar=iw/ih,ta=W/H;if(Math.abs(ar-ta)/ta<.22){const s=Math.max(W/iw,H/ih);g.drawImage(img,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s);return k}
@@ -7410,7 +7436,17 @@ async function proCortar(cl,P,op){op=op||{};try{if(window.claude&&!window.claude
  try{say('Buscando as imagens das palavras-chave…');await popPrep(out,tema)}catch(e){}
  try{window.__modMontagem&&window.__modMontagem(out,{tema,total:out.reduce((a,c)=>a+len(c),0)});window.__capHits&&window.__capHits(out)}catch(e){}
  return{clips:out,fotos:nF,banco:nB,ilu:nI,cortes:out.length,creds:[...new Set(creds)]}}
-window.__proEnquadra=enquadra;window.__proBPut=async(blob,nome,tags)=>{await bPut({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome:nome||'colada.png',tags:tags||[],blob});await bLoad()};window.__proCortar=proCortar;window.__proPartes=partes;window.__proBusca=busca;window.__proOn=PRO.on;window.__proFotosOn=PRO.fotos;
+window.__proEnquadra=enquadra;window.__proBPut=async(blob,nome,tags)=>{await bPut({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nome:nome||'colada.png',tags:tags||[],blob});await bLoad()};window.__proCortar=proCortar;
+/* 📸 segunda passada de fotos: se um acervo estava bloqueado na hora da montagem, os trechos que ficaram com cartão tentam a foto real de novo, sem travar nada (3 s depois de um acerto, 20 s depois de uma falha; tentativa durante bloqueio não conta) */
+{const elig=()=>typeof clips=='undefined'?[]:clips.filter(q=>q.pro&&q.mg&&!q.photo&&!q.mgc&&!q.mg.ia&&!q.cta&&String(q.nar||'').trim()&&(q.__fx||0)<4);
+ window.__fotoPend=()=>{try{return PRO.fotos()?elig().length:0}catch(e){return 0}};
+ const passo=async()=>{try{if(!clips.length||!PRO.fotos())return 20000;if(typeof exporting!='undefined'&&exporting&&!window.__fotoEsperando)return 20000;if(typeof CR!='undefined'&&CR.run&&!clips.some(c=>c.cta))return 20000;
+  const c=elig()[0];if(!c)return 20000;if(!(await redeOk())||Date.now()<locPausa)return 20000;
+  const grp=clips.filter(q=>q===c||(c.fg&&q.fg===c.fg&&!q.photo&&!q.mgc)),fr=grp.map(q=>q.nar).join(' '),[W,H]=aspect;
+  const us=new Set(clips.map(q=>q.__fu).filter(Boolean)),n0=us.size;let r=null;try{r=await fotoPara(fr,String(window.__proTag||''),W,H,us)}catch(e){}
+  if(r&&r.im&&!r.bv&&clips.includes(c)){const u=us.size>n0?[...us].pop():'';for(const q of grp){q.im=r.im;q.th=thumb(r.im);q.photo=true;q.pf=1;q.mgc=1;q.cred=r.cred||'acervo';q.__fu=u}try{render();draw()}catch(e){}return 3000}
+  if(NET!==false&&Date.now()>=locPausa)grp.forEach(q=>q.__fx=(q.__fx||0)+1);return 20000}catch(e){return 20000}};
+ const loop=async()=>{const d=await passo();setTimeout(loop,d)};setTimeout(loop,20000)}window.__proPartes=partes;window.__proBusca=busca;window.__proOn=PRO.on;window.__proFotosOn=PRO.fotos;
 /* ---------- no editor: aplicar a edição profissional ao vídeo aberto ---------- */
 async function proAplicar(){if(typeof exporting!='undefined'&&exporting)throw'O editor está exportando.';if(!clips.length)throw'Crie ou abra um vídeo primeiro.';
  if(!clips.some(c=>c.im&&String(c.nar||'').trim()))throw'As cenas não têm texto de fala. A edição profissional corta o vídeo pelo que é falado.';
@@ -8455,7 +8491,7 @@ setInterval(()=>{try{if(document.getElementById('ref-box'))return;const a=docume
  const u=document.getElementById('uc-mg');if(u&&!document.getElementById('uc-ref')){const lb=u.closest('label');if(lb)lb.after(chave('uc-ref','ev-ref','🔥 Estilo viral: personagens ilustrados com cenário e emoção, legenda viral, medidor na tela e “Seguir” animado','1'))}}catch(e){}},1500);
 
 /* a exportação espera a IA terminar as ilustrações (com aviso do progresso) */
-if(typeof exportGo=='function'){const eg0=exportGo;exportGo=async function(){if(REF.on()&&IA.on()&&NOCLAUDE()&&iaPend().length){const t0=Date.now();while(iaPend().length&&Date.now()-t0<1200000&&Date.now()>=iaPausa&&IA.on()){try{toast('Esperando a IA ilustrar as cenas: faltam '+iaPend().length+'…')}catch(e){}await new Promise(r=>setTimeout(r,3000))}}try{if(window.__marPronto)await window.__marPronto(25000)}catch(e){}return eg0.apply(this,arguments)}}
+if(typeof exportGo=='function'){const eg0=exportGo;exportGo=async function(){try{if(window.__fotoPend&&window.__fotoPend()){window.__fotoEsperando=1;const t0=Date.now();let ult=window.__fotoPend(),tu=Date.now();while(window.__fotoPend()&&Date.now()-t0<120000&&Date.now()-tu<45000){try{toast('Buscando fotos reais para '+window.__fotoPend()+' cena(s) com cartão…')}catch(e){}await new Promise(r=>setTimeout(r,3000));const k=window.__fotoPend();if(k<ult){ult=k;tu=Date.now()}}}}catch(e){}window.__fotoEsperando=0;if(REF.on()&&IA.on()&&NOCLAUDE()&&iaPend().length){const t0=Date.now();while(iaPend().length&&Date.now()-t0<1200000&&Date.now()>=iaPausa&&IA.on()){try{toast('Esperando a IA ilustrar as cenas: faltam '+iaPend().length+'…')}catch(e){}await new Promise(r=>setTimeout(r,3000))}}try{if(window.__marPronto)await window.__marPronto(25000)}catch(e){}return eg0.apply(this,arguments)}}
 window.__refOn=REF.on;window.__refCena=cena;window.__refLeg=legenda;window.__refPlano=plano;
 })();
 </script>
@@ -8744,9 +8780,10 @@ function rotulos(){const vis=new Set(),L=lista();let n=0;L.forEach(c=>delete c._
   for(const e of achou){const k=NN(e.t);if(vis.has(k)||n>=8)continue;vis.add(k);const alvo=g.find(q=>String(L[q].nar||'').includes(e.w)&&!L[q].__lt);if(alvo==null)continue;L[alvo].__lt={t:e.i=='📅'?e.t:e.t.toUpperCase(),i:e.i};n++}}
  return n}
 /* transição pelo sentido: passagem de tempo escurece, revelação ganha flash, troca de cena ganha zoom ou fusão; dentro da mesma cena, corte seco */
-function transicoes(){let n=0,alt=0,tA=0,uF=-99,uZ=-99;transicoes.uP=null;const L=lista();/* contenção de editor profissional: corte seco é a regra; flash no máximo a cada 40 s e transição forte (zoom) no máximo a cada 30 s */L.forEach((c,i)=>{if(i>0){const q=L[i-1];tA+=Math.max(0,(q.e-q.s)/(q.sp||1))}if(i==0)return;if(c.tr&&!c.__trA)return;delete c.tr;delete c.td;c.__trA=1;if(!inicio(i)||c.cta)return;const t=NN(c.nar),p=L[i-1];
- if(TEMPO.test(t)){if(tA-(c.__uP=transicoes.uP==null?-99:transicoes.uP)<25){c.tr='fade';c.td=.45;n++;return}c.tr='preto';c.td=.8;transicoes.uP=tA;n++;return}if(REV.test(t)){if(tA-uF<40)return;c.tr='flash';c.td=.3;uF=tA;n++;return}
- if(p&&c.sc!=null&&p.sc!=null&&c.sc!==p.sc){const ES=window.__estV&&window.__estV(),TL=ES&&ES.tr;if(TL&&!TL.length)return;c.tr=TL?TL[alt++%TL.length]:((alt++%2)?'zoom':'fade');if(c.tr=='flash'&&tA-uF<40)c.tr='fade';if(c.tr=='preto'){if(transicoes.uP!=null&&tA-transicoes.uP<25)c.tr='fade';else transicoes.uP=tA}if(c.tr=='zoom'){if(tA-uZ<30)c.tr='fade';else uZ=tA}if(c.tr=='flash')uF=tA;c.td=ES&&ES.td?ES.td:(c.tr=='zoom'?.35:.45);n++}});return n}
+function transicoes(){let n=0,alt=0,tA=0,uF=-99,uZ=-99,uT=-99;transicoes.uP=null;const L=lista();/* contenção de editor profissional: corte seco é a regra; flash no máximo a cada 40 s e transição forte (zoom) no máximo a cada 30 s */L.forEach((c,i)=>{if(i>0){const q=L[i-1];tA+=Math.max(0,(q.e-q.s)/(q.sp||1))}if(i==0)return;if(c.tr&&!c.__trA)return;delete c.tr;delete c.td;c.__trA=1;if(!inicio(i)||c.cta)return;const t=NN(c.nar),p=L[i-1];
+ if(TEMPO.test(t)){if(tA-(c.__uP=transicoes.uP==null?-99:transicoes.uP)<25){c.tr='fade';c.td=.45;n++;return}c.tr='preto';c.td=.8;transicoes.uP=tA;uT=tA;n++;return}if(REV.test(t)){if(tA-uF<40)return;c.tr='flash';c.td=.3;uF=tA;uT=tA;n++;return}
+ /* troca de cena comum: transição no máximo a cada 7 s; no resto, corte seco (como os editores fazem) */
+ if(p&&c.sc!=null&&p.sc!=null&&c.sc!==p.sc&&tA-uT>=7){uT=tA;const ES=window.__estV&&window.__estV(),TL=ES&&ES.tr;if(TL&&!TL.length)return;c.tr=TL?TL[alt++%TL.length]:((alt++%2)?'zoom':'fade');if(c.tr=='flash'&&tA-uF<40)c.tr='fade';if(c.tr=='preto'){if(transicoes.uP!=null&&tA-transicoes.uP<25)c.tr='fade';else transicoes.uP=tA}if(c.tr=='zoom'){if(tA-uZ<30)c.tr='fade';else uZ=tA}if(c.tr=='flash')uF=tA;c.td=ES&&ES.td?ES.td:(c.tr=='zoom'?.35:.45);n++}});return n}
 /* som pelo sentido: passagem de tempo e troca de cena ganham whoosh, revelação ganha impacto, medo ganha batida de coração, pergunta no mistério ganha subida, local/data na tela ganha estalo; nunca dois sons a menos de 2,5 s */
 const MEDO=/\b(medo|pavor|terror|panico|coracao|grito|gritou|morte|morreu|corpo|sangue|desaparec\w*|sumiu|sumiram)\b/;
 function sons(){const L=lista();let n=0,t=0,ult=-9,ultW=-99,ultB=-99;const cnt={};L.forEach(c=>{if(c.sx&&!c.__sxA)cnt[c.sx]=(cnt[c.sx]||0)+1});const cob=Object.keys(cnt).filter(k=>cnt[k]>Math.max(3,L.length*.5));
@@ -9433,7 +9470,7 @@ const STOPW=new Set('a o e de do da dos das que em no na nos nas um uma para por
 const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 window.__habilidades=rep=>{const R=[];if(!rep||!rep.cortes)return R;const cs=rep.cortes.filter(c=>c.tipo!=='cta'),T=rep.dur||1,ok=(id,b,nota)=>{const h=window.__HABIL.find(x=>x[0]==id);R.push({id,e:h[1],n:h[2],ok:b,nota})};
  const frases=cs.map(c=>c.nar).join(' ').split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);
- const f0=nrm(frases.slice(0,2).join(' '));ok('gancho',/\?|\d|voce sabia|imagine|ninguem|nunca|o maior|o mais|segredo|misterio|desapare|morreu|proibid|verdade/.test(f0),'Primeira fala: “'+(frases[0]||'').slice(0,70)+'”');
+ const f0=nrm(frases.slice(0,2).join(' '));ok('gancho',/\?|\d|voce sabia|imagine|ninguem|nenhum|nunca|o maior|o mais|segredo|misterio|desapare|sumi|morreu|morte|mortos|proibid|verdade|ate hoje/.test(f0),'Primeira fala: “'+(frases[0]||'').slice(0,70)+'”');
  const semTit=!rep.titulo||nrm((cs[0]||{}).nar).replace(/\W+/g,' ').startsWith(nrm(rep.titulo).replace(/^video\W*/,'').replace(/\W+/g,' ').trim().slice(0,25));const tw=semTit?[]:nrm(rep.titulo).replace(/^video[-_ ]/,'').replace(/[-_]/g,' ').split(/\W+/).filter(w=>w.length>=4&&!STOPW.has(w));
  if(tw.length){const metade=cs.slice(Math.floor(cs.length/2)).map(c=>nrm(c.nar)).join(' '),ini=cs.slice(0,Math.ceil(cs.length/2)).map(c=>nrm(c.nar)).join(' ');const hit=s=>tw.filter(w=>s.includes(w.slice(0,Math.max(4,w.length-2)))).length;
   ok('promessa',hit(metade)>0||hit(ini)==0,hit(metade)>0?'O fim do vídeo ainda fala do assunto do título.':'A segunda metade não cita mais o assunto do título ('+tw.slice(0,3).join(', ')+'): o público sente que o vídeo mudou de tema.')}
