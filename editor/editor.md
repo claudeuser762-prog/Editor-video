@@ -1106,3 +1106,14 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
   - Criar com 1 clique, Criar do zero, Remodelar e o lote da Agência fazem no máximo 3 vídeos por vez (padrão 1);
   - o piloto agendado em massa foi desligado.
 - **Tela inicial:** "Criar um vídeo" (um vídeo bem feito) e "Produção" (cada etapa do vídeo), com o lembrete do que todo vídeo recebe.
+
+## 🎬 Ajustes vindos do vídeo de teste do Estúdio (9.2)
+- **Banco de mídia com o assunto do vídeo:** quando o banco tem fotos do assunto principal (o nome próprio que mais se repete no roteiro, ou o tema do Estúdio), toda fala sem foto própria usa uma delas, em vez de buscar foto genérica na internet. Falas com outro nome (pessoa, cidade) buscam esse nome primeiro.
+- **Busca por nomes:** os nomes próprios da fala ("William Friedman", "Praga" → Prague) são a primeira pesquisa nos acervos. A primeira palavra da frase não conta como nome.
+- **Foto reprovada não volta:** a cena reprovada na conferência não repete a mesma pesquisa genérica. Com fotos do assunto no banco, ela ganha uma delas na hora. Os planos de detalhe só recortam fotos do banco ou fotos já aprovadas. As fotos do seu banco não passam pela conferência.
+- **Estúdio sem estilo trocado:** mistério nunca recebe "Linha do tempo" (narrador bem-humorado). Datas no roteiro só puxam esse estilo quando ele combina com o gênero.
+- **Título não é narrado:** a primeira linha curta, seguida de linha em branco, vira o nome do vídeo e não entra na narração.
+- **Sem reganchos por cima:** roteiro já revisado pelo roteirista-chefe não recebe frases de regancho automáticas.
+- **Sem emoji em estilo realista:** estilos cinematográficos, documentais ou de fotos reais não mostram emojis saltando por palavra.
+- **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
+- **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
