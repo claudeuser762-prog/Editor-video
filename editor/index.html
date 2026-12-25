@@ -4315,8 +4315,11 @@ p.pub={titulo,capa:capaT,hashtags:hs,tags:tg};if(ok)msg('Capa e texto de publica
 async function one(p){await cenReview(p);await wait(400);if(!clips.length)throw'Não consegui abrir “'+p.ti+'”.';
 try{if(p.vz&&window.__vozSet)window.__vozSet({id:p.vz})}catch(e){}
 try{if(window.__vozAutoOn&&window.__vozAutoOn()&&!vo){msg('Gerando a voz de “'+p.ti+'”…');await window.__vozAuto()}}catch(e){}
+try{if(window.__auditaFotos&&localStorage.getItem('ev-confere')!=='0'){const k=await window.__auditaFotos(m=>msg(m));if(k&&window.__maqLog&&window.__maqOn&&window.__maqOn())window.__maqLog('🎯 '+k+' foto(s) fora do assunto trocadas por imagem feita para a frase.')}}catch(e){}
 try{if(window.__esperaImagens)await window.__esperaImagens(window.__maqOn&&window.__maqOn()?480000:150000,m=>msg(m+' (“'+p.ti+'”)'))}catch(e){}
-try{if(window.__maqOn&&window.__maqOn()&&window.__esperaQual){let ul=0;const ok=await window.__esperaQual(50*60e3,m=>{msg(m);if(Date.now()-ul>300000){ul=Date.now();try{window.__maqLog&&window.__maqLog(m)}catch(e){}}});if(!ok)try{window.__maqLog&&window.__maqLog('⚠️ Os acervos de fotos seguiram bloqueados por 50 min; exportei assim mesmo. Para não depender deles, coloque a chave grátis do Pixabay ou do Pexels em ✨ Extras.')}catch(e){}}}catch(e){}
+try{if(window.__auditaFotos&&localStorage.getItem('ev-confere')!=='0'){const k=await window.__auditaFotos(m=>msg(m));if(k&&window.__maqLog&&window.__maqOn&&window.__maqOn())window.__maqLog('🎯 '+k+' foto(s) fora do assunto trocadas por imagem feita para a frase.')}}catch(e){}
+try{if(!(window.__maqOn&&window.__maqOn())&&window.__semCartao){const n=window.__semCartao();if(n)msg('🧩 '+n+' cena(s) sem foto ganharam plano de detalhe de uma foto real do vídeo.')}}catch(e){}
+try{if(window.__maqOn&&window.__maqOn()&&window.__esperaQual){let ul=0;const ok=await window.__esperaQual(50*60e3,m=>{msg(m);if(Date.now()-ul>300000){ul=Date.now();try{window.__maqLog&&window.__maqLog(m)}catch(e){}}});if(!ok)try{window.__maqLog&&window.__maqLog('⚠️ Nenhuma fonte de imagem respondeu por 50 min; exportei assim mesmo. Para não depender deles, coloque a chave grátis do Pixabay ou do Pexels em ✨ Extras.')}catch(e){}}}catch(e){}
 try{if(window.__musAuto){msg('Compondo a música de “'+p.ti+'”…');await window.__musAuto(p.es)}}catch(e){}
 window.__expName=nm(p.ti);
 await exportV();if($('#o-done').hidden)throw'A exportação de “'+p.ti+'” não terminou.';const __b=window.__expName;
@@ -7218,9 +7221,9 @@ function busca(chunk,tema){try{const k=window.__pKw?window.__pKw(chunk):null;if(
 let NET=null,FALHA=0,NETt=0;/* NET=false vale só 40 s: um bloqueio curto de um acervo não deixa o resto do vídeo sem fotos */const FCACHE=new Map();
 const tFetch=(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||7000);return fetch(u,{signal:c.signal,mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'}).finally(()=>clearTimeout(t))};
 async function lista(q){if(FCACHE.has(q))return FCACHE.get(q);let r=[],erro=0;
- try{const j=await(await tFetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&page_size=12&mature=false')).json();r=(j.results||[]).filter(x=>x.thumbnail&&(x.width||600)>=400).map(x=>({u:x.thumbnail,w:x.width,h:x.height,cred:(x.creator?x.creator+' · ':'')+(x.license?('CC '+String(x.license).toUpperCase()+' '+(x.license_version||'')).trim():'')+' · Openverse'}))}catch(e){erro++}
+ try{const j=await(await tFetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&page_size=12&mature=false')).json();r=(j.results||[]).filter(x=>x.thumbnail&&(x.width||600)>=400).map(x=>({t:String(x.title||'').toLowerCase()+' '+(x.tags||[]).map(g=>g.name).join(' ').toLowerCase(),u:x.thumbnail,w:x.width,h:x.height,cred:(x.creator?x.creator+' · ':'')+(x.license?('CC '+String(x.license).toUpperCase()+' '+(x.license_version||'')).trim():'')+' · Openverse'}))}catch(e){erro++}
  if(!r.length){try{const j=await(await tFetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=960&iiextmetadatafilter=LicenseShortName|Artist')).json();
-  r=Object.values((j.query&&j.query.pages)||{}).map(p=>{const ii=(p.imageinfo||[])[0]||{},em=ii.extmetadata||{};return{u:ii.thumburl,w:ii.thumbwidth,h:ii.thumbheight,cred:String((em.Artist&&em.Artist.value)||'').replace(/<[^>]*>/g,'').trim().slice(0,60)+' · '+((em.LicenseShortName&&em.LicenseShortName.value)||'')+' · Wikimedia Commons'}}).filter(x=>x.u&&(x.w||0)>=400)}catch(e){erro++}}
+  r=Object.values((j.query&&j.query.pages)||{}).map(p=>{const ii=(p.imageinfo||[])[0]||{},em=ii.extmetadata||{};return{t:String(p.title||'').replace(/^File:/,'').toLowerCase(),u:ii.thumburl,w:ii.thumbwidth,h:ii.thumbheight,cred:String((em.Artist&&em.Artist.value)||'').replace(/<[^>]*>/g,'').trim().slice(0,60)+' · '+((em.LicenseShortName&&em.LicenseShortName.value)||'')+' · Wikimedia Commons'}}).filter(x=>x.u&&(x.w||0)>=400)}catch(e){erro++}}
  /* acervos livres sem chave: animais (iNaturalist, só licenças que permitem uso comercial), fotos de época (Biblioteca do Congresso dos EUA) e arte antiga (Art Institute of Chicago) */
  try{const ex=await livres(q);if(ex.pri)r=ex.l.concat(r);else r=r.concat(ex.l)}catch(e){}
  /* NASA: fotos de domínio público, sem chave; só quando o assunto é espaço (antes entrava em qualquer tema e trazia antena e foguete para história de avião) */
@@ -7348,7 +7351,7 @@ async function fotoPara(chunk,tema,W,H,usadas){if(window.__refVid&&window.__refV
   const pkey=lsG('ev-pexels','')||lsG('ev-pixabay','');
   if(nome||(b0&&!b0.tema&&!FRACO.test(b0.q))||((pkey||ESPF.test(chunk+' '+tema+' '+String(window.__proTag||''))||espVid())&&window.__temAssunto(chunk)&&qNat(chunk,tema))){const pt=qNat(chunk,tema)||'',en=b0&&!FRACO.test(b0.q)?b0.q:'';if(pt||en)try{const rv=await window.__refVid.busca(pt+(en?'||'+en:''),W,H,usadas);if(rv){rv.q=pt;return rv}}catch(e){}}}
  const b=busca(chunk,tema),qs=[b&&b.q,...assuntos().map(a=>a.q)].filter((x,i,a)=>x&&a.indexOf(x)===i);
- for(const q of qs){const L=await lista(q);for(const x of L){if(usadas.has(x.u))continue;try{const img=await carrega(x.u);usadas.add(x.u);return{im:enquadra(img,W,H),cred:x.cred,q}}catch(e){}}}return null}
+ for(const q of qs){const L=await lista(q);for(const x of L){if(usadas.has(x.u))continue;try{const img=await carrega(x.u);usadas.add(x.u);return{im:enquadra(img,W,H),cred:x.cred,q,t:x.t||''}}catch(e){}}}return null}
 /* ---------- banco de mídia: as fotos do próprio usuário, encaixadas pela palavra do nome do arquivo ou pelas etiquetas do Claude ---------- */
 const BK={db:null,it:[]};
 function bdb(){return BK.db||(BK.db=new Promise((ok,no)=>{const r=indexedDB.open('evbanco',1);r.onupgradeneeded=()=>r.result.createObjectStore('m',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))}
@@ -7429,7 +7432,7 @@ async function proCortar(cl,P,op){op=op||{};try{if(window.claude&&!window.claude
     const novo=nome&&!NN(pv&&pv.nar||'').includes(NN(nome));
     if(cont&&!m&&pv&&pv.bv&&pv.fg===n.fg&&!novo&&((pv.bvRun||pv.b||0)+(n.b||0))<=7.5){n.bv=pv.bv;n.bvOff=(pv.bvOff||0)+(pv.b||0);n.bvRun=(pv.bvRun||pv.b||0)+(n.b||0);n.im=pv.im;n.th=pv.th;n.photo=true;n.pf=1;n.ai=false;n.cred=pv.cred;n.mo=pv.mo;delete n.svg;delete n.ans;feito=true}}
    if(m){try{n.im=await bImg(m,W,H);n.th=thumb(n.im);n.photo=true;n.pf=1;n.ai=false;delete n.svg;delete n.ans;usM.add(m.id);nB++;feito=true}catch(e){}}
-   if(!feito&&fotosOn&&(j>0||!c.ai||c.loc||(window.__AJ&&window.__AJ.visual))&&!(window.__LIGA_&&window.__LIGA_.test(String(frs[j]||t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()))){const f=await fotoPara(window.__temAssunto&&window.__temAssunto(t)?(frs[j]&&frs[j]!==t?t+' · '+frs[j]:t):(frs[j]||t),tema,W,H,usadas);if(f){if(f.v)n.bv=f.v;n.im=f.im;n.th=thumb(f.im);n.photo=true;n.pf=1;n.ai=false;n.cred=f.cred;delete n.svg;delete n.ans;creds.push(f.cred);nF++;feito=true}}
+   if(!feito&&fotosOn&&(j>0||!c.ai||c.loc||(window.__AJ&&window.__AJ.visual))&&!(window.__LIGA_&&window.__LIGA_.test(String(frs[j]||t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()))){const f=await fotoPara(window.__temAssunto&&window.__temAssunto(t)?(frs[j]&&frs[j]!==t?t+' · '+frs[j]:t):(frs[j]||t),tema,W,H,usadas);if(f){if(f.v)n.bv=f.v;n.im=f.im;n.th=thumb(f.im);n.photo=true;n.pf=1;n.ai=false;n.cred=f.cred;n.__fq=f.q||'';n.__ft=f.t||'';delete n.svg;delete n.ans;creds.push(f.cred);nF++;feito=true}}
    if(!feito&&window.__webFoto&&(j>0||!c.ai||c.loc)){try{const f=await window.__webFoto(t,tema,W,H);if(f){n.im=f.im;n.th=thumb(f.im);n.photo=true;n.pf=1;n.ai=false;n.cred=f.cred;delete n.svg;delete n.ans;if(f.cred)creds.push(f.cred);nF++;feito=true}}catch(e){}}
    if(feito&&n.pf&&window.__mgOn&&window.__mgOn()&&window.__mgCap){n.mgc=1;n.mg={kw:window.__mgDestaque(t),i:gi,es,tema:TAG};n.tx=''}
    /* motion design profissional: texto animado no ritmo da fala no lugar da ilustração */
@@ -7454,7 +7457,7 @@ window.__proEnquadra=enquadra;window.__proBPut=async(blob,nome,tags)=>{await bPu
   const c=elig()[0];if(!c)return 20000;if(!(await redeOk())||Date.now()<locPausa)return 20000;
   const grp=clips.filter(q=>q===c||(c.fg&&q.fg===c.fg&&!q.photo&&!q.mgc)),fr=grp.map(q=>q.nar).join(' '),[W,H]=aspect;
   const us=new Set(clips.map(q=>q.__fu).filter(Boolean)),n0=us.size;let r=null;try{r=await fotoPara(fr,String(window.__proTag||''),W,H,us)}catch(e){}
-  if(r&&r.im&&!r.bv&&clips.includes(c)){const u=us.size>n0?[...us].pop():'';for(const q of grp){q.im=r.im;q.th=thumb(r.im);q.photo=true;q.pf=1;q.mgc=1;q.cred=r.cred||'acervo';q.__fu=u}try{render();draw()}catch(e){}return 3000}
+  if(r&&r.im&&!r.bv&&clips.includes(c)){const u=us.size>n0?[...us].pop():'';for(const q of grp){q.im=r.im;q.th=thumb(r.im);q.photo=true;q.pf=1;q.mgc=1;q.cred=r.cred||'acervo';q.__fu=u;q.__fq=r.q||'';q.__ft=r.t||''}try{render();draw()}catch(e){}return 3000}
   if(NET!==false&&Date.now()>=locPausa)grp.forEach(q=>q.__fx=(q.__fx||0)+1);return 20000}catch(e){return 20000}};
  const loop=async()=>{const d=await passo();setTimeout(loop,d)};setTimeout(loop,20000)}window.__proPartes=partes;window.__proBusca=busca;window.__proOn=PRO.on;window.__proFotosOn=PRO.fotos;
 /* ---------- no editor: aplicar a edição profissional ao vídeo aberto ---------- */
@@ -8302,12 +8305,38 @@ setInterval(()=>{iaFila().catch(()=>{})},1500);
 window.__esperaImagens=async(max,say)=>{const iaOk=()=>IA.on()&&NOCLAUDE()&&Date.now()>=iaPausa;const n=()=>(window.__fotoPend?window.__fotoPend():0)+(iaOk()?iaPend().length+iaPendFoto().length:0);
  let k=n();if(!k)return;const t0=Date.now();let tu=Date.now();
  while(k&&Date.now()-t0<max&&Date.now()-tu<110000){try{say&&say('🖼️ Trocando '+k+' cena(s) sem foto por imagem real…')}catch(e){}await new Promise(r=>setTimeout(r,3000));const k2=n();if(k2<k)tu=Date.now();k=k2}};
-/* ✅ controle de qualidade da Máquina: não exporta vídeo com mais de 30% de cenas sem imagem real (cartão). Se os acervos grátis estão bloqueados, espera eles voltarem, tentando de novo a cada poucos minutos */
-window.__esperaQual=async(max,say)=>{const sem=()=>clips.filter(q=>q.pro&&q.mg&&!q.photo&&!q.mgc&&!q.mg.ia&&!q.cta).length,tot=()=>Math.max(1,clips.filter(q=>!q.cta&&String(q.nar||'').trim()).length);
- const fo=window.__proFotosOn?window.__proFotosOn():true;if(typeof clips=='undefined'||!clips.length||!fo||sem()/tot()<=.3)return true;const t0=Date.now();let ur=0;
- while(sem()/tot()>.3&&Date.now()-t0<max){if(Date.now()-ur>300000){ur=Date.now();clips.forEach(q=>{q.__fx=0;if(q.mg)delete q.mg.iaX});iaPausa=0;iaFalhas=0}
-  try{say&&say('✅ Controle de qualidade: '+sem()+' de '+tot()+' cenas ainda sem imagem real. Esperando os acervos de fotos liberarem ('+Math.round((Date.now()-t0)/60000)+' min)…')}catch(e){}await new Promise(r=>setTimeout(r,15000))}
- return sem()/tot()<=.3};
+/* 🎯 conferência das fotos (como um pesquisador de imagens confere cada plano): a foto precisa mostrar o que a fala diz.
+   1) no aparelho: foto cujo título no acervo não tem nenhuma palavra do que foi procurado sai;  2) com a IA: uma leitura de todas as cenas aponta foto de outro assunto, lugar ou época.
+   A cena reprovada vira imagem realista gerada pela IA a partir da própria frase (ou, sem IA de imagem, plano de detalhe da foto certa da cena vizinha). */
+window.__auditaFotos=async(say)=>{if(typeof clips=='undefined'||!clips.length)return 0;const Nn=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const fot=clips.filter(c=>c.photo&&!c.cta&&!c.bv&&!c.reuso&&!(c.mg&&c.mg.ia)&&String(c.nar||'').trim()&&!c.__aud);if(!fot.length)return 0;const ruins=new Set();
+ const STOPW=/^(the|and|with|from|that|this|into|over|photo|image|file|view|jpeg)$/;
+ fot.forEach(c=>{const q=Nn(String(c.__fq||'').split('||').join(' ')),t=Nn(c.__ft||'');if(!q||!t)return;const ws=q.split(/[^a-z0-9]+/).filter(w=>w.length>3&&!STOPW.test(w));if(ws.length&&!ws.some(w=>t.includes(w.replace(/s$/,'').slice(0,Math.max(4,w.length-2)))))ruins.add(c)});
+ let sp=null;try{sp=window.claude&&await window.claude.use('sample')}catch(e){}
+ if(sp&&sp.json){try{say&&say('🎯 Conferindo se cada foto mostra o que a narração diz…');const L=fot.slice(0,80),tema=String(window.__proTag||'');
+  const p='Você é o pesquisador de imagens de um canal documental. Tema do vídeo: '+tema+'.\nPara cada cena há a FALA do narrador e a FOTO escolhida (o que foi procurado e o título da foto no acervo).\nMarque como ERRADA toda foto que não combina com a fala: outro assunto, outro lugar, outra época, objeto trocado, ou que confundiria quem assiste. Na dúvida, marque como errada.\n'+L.map((c,i)=>i+') FALA: "'+String(c.nar).slice(0,160)+'" | FOTO: procurado "'+String(c.__fq||'').slice(0,60)+'", título "'+String(c.__ft||'sem título').slice(0,90)+'"').join('\n')+'\nResponda só em JSON: {"erradas":[números]}';
+  const r=await sp.json(p,{modelTier:'default',cache:false});(r&&Array.isArray(r.erradas)?r.erradas:[]).forEach(i=>{const c=L[+i];if(c)ruins.add(c)})}catch(e){}}
+ fot.forEach(c=>c.__aud=1);
+ for(const c of ruins){const grp=clips.filter(q=>q===c||(c.fg&&q.fg===c.fg&&q.photo&&!q.bv&&!q.reuso));for(const q of grp){q.photo=false;q.pf=0;q.mgc=0;q.mg=q.mg||{kw:'',i:0};delete q.mg.ia;delete q.mg.iaX;q.pro=q.pro||1;q.__fx=9;q.cred='';q.__aud=1}}
+ if(ruins.size)try{say&&say('🎯 '+ruins.size+' foto(s) não mostravam o que a fala diz: vão virar imagem feita para a frase.')}catch(e){}
+ try{render();draw()}catch(e){}return ruins.size};
+/* 🧩 zero cartões: cena que nenhuma fonte cobriu ganha um plano de detalhe (recorte aproximado de outra parte) de uma foto real do mesmo vídeo, como o editor de documentário faz com material de arquivo */
+function detalhe(im,n){const W=im.width,H=im.height,k=document.createElement('canvas');k.width=W;k.height=H;const g=k.getContext('2d'),z=1.45+(n%3)*.12,P=[[.32,.38],[.68,.4],[.5,.62],[.35,.64],[.66,.32],[.5,.45]][n%6],w=W/z,h=H/z;
+ const sx=Math.max(0,Math.min(W-w,P[0]*W-w/2)),sy=Math.max(0,Math.min(H-h,P[1]*H-h/2));g.drawImage(im,sx,sy,w,h,0,0,W,H);return k}
+const semImg=()=>clips.filter(q=>q.pro&&q.mg&&!q.photo&&!q.mgc&&!q.mg.ia&&!q.cta&&String(q.nar||'').trim());
+window.__semCartao=()=>{try{if(typeof clips=='undefined'||!clips.length||!estFoto())return 0;const sem=semImg(),com=clips.filter(q=>q.photo&&q.im&&!q.reuso&&!q.cta);if(!sem.length||!com.length)return 0;const uso=new Map();let n=0;
+ for(const q of sem){const i=clips.indexOf(q);let best=null,bs=1e9;for(const c of com){const j=clips.indexOf(c),d=Math.abs(j-i),sc=(d<2?50:d)+(uso.get(c)||0)*6+(c.sc!=null&&c.sc===q.sc?-3:0);if(sc<bs){bs=sc;best=c}}if(!best)continue;uso.set(best,(uso.get(best)||0)+1);
+  const k=detalhe(best.im,n+i);q.im=k;try{q.th=thumb(k)}catch(e){}q.photo=true;q.pf=1;q.mgc=1;q.reuso=1;q.cred=best.cred||'';q.mo=best.mo==='zi'?'zo':'zi';n++}
+ try{render();draw()}catch(e){}return n}catch(e){return 0}};
+/* ✅ controle de qualidade da Máquina: meta 0% de cenas sem imagem real. Espera fotos reais e imagens de IA enquanto houver progresso; quando já tem fotos suficientes, cobre o resto com planos de detalhe */
+window.__esperaQual=async(max,say)=>{const fo=window.__proFotosOn?window.__proFotosOn():true;if(typeof clips=='undefined'||!clips.length||!fo||!estFoto())return true;
+ const tot=()=>Math.max(1,clips.filter(q=>!q.cta&&String(q.nar||'').trim()).length),com=()=>clips.filter(q=>q.photo&&!q.cta).length;
+ const t0=Date.now();let ur=0,k=semImg().length,tu=Date.now();
+ while(k&&Date.now()-t0<max){/* já tem fotos de sobra e parou de achar novas há 4 min: cobre o resto com planos de detalhe */if(com()/tot()>=.4&&Date.now()-tu>240000)break;
+  if(Date.now()-ur>300000){ur=Date.now();clips.forEach(q=>{q.__fx=0;if(q.mg)delete q.mg.iaX});iaPausa=0;iaFalhas=0}
+  try{say&&say('✅ Controle de qualidade: '+k+' de '+tot()+' cenas ainda sem imagem real. Buscando fotos e imagens ('+Math.round((Date.now()-t0)/60000)+' min)…')}catch(e){}await new Promise(r=>setTimeout(r,15000));try{if(window.__auditaFotos&&localStorage.getItem('ev-confere')!=='0'){const a=await window.__auditaFotos(say);if(a&&window.__maqLog)window.__maqLog('🎯 '+a+' foto(s) fora do assunto trocadas por imagem feita para a frase.')}}catch(e){}const k2=semImg().length;if(k2<k)tu=Date.now();k=k2}
+ const n=window.__semCartao();if(n)try{say&&say('🧩 '+n+' cena(s) ganharam plano de detalhe de uma foto real do vídeo.')}catch(e){}
+ return semImg().length===0};
 window.__refIA={pend:()=>iaPend().length+iaPendFoto().length,promptFoto:iaPromptFoto,est:iaEst,prompt:iaPrompt,gera:iaGera};
 /* imagem da IA com câmera viva: aproximação lenta, troca de enquadramento a cada 2,4 s e "punch" no corte */
 function iaDraw(x,c,t,L,W,H){const im=c.im;if(!im||!im.width)return false;const tc=window.__estCorte?Math.max(1.2,Math.min(3.5,window.__estCorte)):2.4,ci=Math.floor(t/tc),tl=t-ci*tc,q=((c.mg.i||0)+ci)%3;
