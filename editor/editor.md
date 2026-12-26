@@ -1118,6 +1118,21 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
 
+## 🤖 Equipe de IAs grátis, sem chave — 10.1
+Como o Genie: várias IAs trabalhando juntas, cada uma na função em que é melhor, sem você colar chave nenhuma.
+- Como ligar: no aviso que aparece ao abrir o app, toque em "Ligar a equipe", ou vá em Extras → IA e escolha "🤖 Equipe de IAs". Abre a página do Puter: entre de graça (pode ser como visitante) e volte. Fica guardado.
+- Escalação automática, sempre com o modelo mais novo de cada família:
+  - Roteiro: Claude Sonnet
+  - Revisão e crítica: GPT (outra família, para revisar com outros olhos)
+  - Tarefas rápidas e JSON: Gemini Flash
+  - Pesquisa na internet: Perplexity Sonar
+  - Ver imagens: Gemini Flash
+- Se um modelo falhar, entra o próximo (até 4). Sem login ou sem cota, usa a IA grátis reserva (Pollinations); se ela também falhar, o app segue no Modo sem créditos.
+- Voz: "🤖 Equipe de IAs" na aba Voz, voz humana dirigida (OpenAI pelo Puter; reserva ElevenLabs pelo Puter). A voz automática já escolhe essa quando a equipe está ligada.
+- Imagens: opcional (Extras → IA → "Gerar as imagens também pela equipe"); mais rápido que a grátis, mas gasta mais da cota.
+- Limite: o uso sai da cota grátis do Puter. Quando ela acaba, o app avisa e segue sem a equipe até a cota renovar.
+- Dentro do Claude a IA continua sendo o Claude (que já não precisa de chave).
+
 ## Funções que se atropelavam — 10.0
 - "＋ Projeto novo" mandava salvar o projeto e, sem esperar, já limpava o editor: o salvamento falhava ("Não consegui salvar o projeto: erro do navegador") e o projeto anterior se perdia. Agora espera o salvamento terminar e só depois abre o projeto novo. O salvamento automático também copia tudo antes de gravar, para não ser atrapalhado por outra função.
 - "Ilustrar com IA" (trocar imagem da cena) gastava créditos mesmo no Modo sem créditos e, se a IA falhasse, só dizia que não conseguiu. Agora, no Modo sem créditos ou sem IA, desenha a cena no aparelho; se a IA falhar, também desenha no aparelho.

@@ -707,10 +707,87 @@ body.vazio.foco #panel{flex:1;max-height:none}
 </div></div>
 <div id="toast" hidden></div>
 <script>
+/* ===== 🤖 Equipe de IAs grátis, sem chave (Puter) =====
+   Como o Genie: várias IAs, cada uma na função em que é melhor. Você não cola chave nenhuma:
+   entra uma vez numa conta grátis do Puter (ou como visitante) e o Puter cobre o uso dentro da cota grátis dele.
+   Roteiro: Claude · Revisão: GPT (outra família, revisa com outros olhos) · Rápido/JSON: Gemini Flash ·
+   Pesquisa: Perplexity Sonar · Visão: Gemini Flash · Imagens e voz: Puter. Se um modelo falhar, entra o próximo. */
+(function(){const G=window;if(G.__EQ)return;
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const API='https://api.puter.com/puterai/chat/models/details';
+/* famílias por função, da preferida para a reserva; dentro da família vence o modelo mais novo */
+const FAM={
+ escritor:[/^claude-sonnet-\d/,/^gpt-6(\.\d)?-sol$/,/^gemini-4-hydrogen$/,/^kimi-k\d(\.\d)?-pro$/],
+ revisor:[/^gpt-6(\.\d)?-sol$/,/^gemini-4-hydrogen$/,/^claude-sonnet-\d/],
+ rapido:[/^gemini-\d(\.\d)?-flash$/,/^gpt-6-luna$/,/^deepseek-flash$/,/^qwen\d(\.\d)?-flash$/],
+ pesquisa:[/perplexity\/sonar$/,/^gemini-\d(\.\d)?-flash$/],
+ visao:[/^gemini-\d(\.\d)?-flash$/,/^gpt-6-luna$/,/^claude-sonnet-\d/]};
+const NOME={escritor:'Roteiro',revisor:'Revisão e crítica',rapido:'Tarefas rápidas',pesquisa:'Pesquisa na internet',visao:'Ver imagens e vídeos'};
+const RESERVA={escritor:['claude-sonnet-5-6','gpt-6.1-sol','gemini-4-hydrogen'],revisor:['gpt-6.1-sol','gemini-4-hydrogen','claude-sonnet-5-6'],rapido:['gemini-3.8-flash','gpt-6-luna','deepseek-flash'],pesquisa:['openrouter:perplexity/sonar','gemini-3.8-flash'],visao:['gemini-3.8-flash','gpt-6-luna','claude-sonnet-5-6']};
+let ld=null,lista=null,listaP=null;const ruim=new Map();
+const carrega=()=>ld||(ld=new Promise((ok,no)=>{if(G.puter)return ok(G.puter);const s=document.createElement('script');s.src='https://js.puter.com/v2/';s.async=true;
+ s.onload=()=>G.puter?ok(G.puter):no({code:'unavailable',message:'A equipe de IAs não carregou.'});s.onerror=()=>{ld=null;no({code:'unavailable',message:'Não consegui carregar a equipe de IAs. Confira a internet.'})};document.head.append(s)}));
+const logado=()=>{try{return!!(G.puter&&G.puter.auth&&G.puter.auth.isSignedIn())}catch(e){return false}};
+async function modelos(){if(lista)return lista;if(!listaP)listaP=(async()=>{try{const r=await fetch(API);const j=await r.json();lista=(j.models||[]).filter(m=>m&&m.id&&!m.subscriberOnly);LS('ev-eq-mods',JSON.stringify(lista.map(m=>[m.id,m.release_date||''])))}catch(e){try{lista=(JSON.parse(LS('ev-eq-mods')||'[]')||[]).map(([id,d])=>({id,release_date:d}))}catch(_){lista=[]}}return lista})();return listaP}
+/* ordem de modelos para uma função: um de cada família, do preferido para a reserva */
+async function fila(papel){const L=await modelos(),out=[];for(const rx of FAM[papel]||FAM.rapido){const c=L.filter(m=>rx.test(m.id)&&!/preview|code|robotics|lite|-fast$/.test(m.id)).sort((a,b)=>String(b.release_date||'').localeCompare(String(a.release_date||'')));if(c[0])out.push(c[0].id)}
+ (RESERVA[papel]||[]).forEach(id=>{if(!out.includes(id))out.push(id)});return out.filter(id=>{const t=ruim.get(id);return!(t&&Date.now()-t<15*60e3)})}
+function papelDe(prompt,o){if(o&&o.webSearch)return'pesquisa';if(o&&Array.isArray(o.images)&&o.images.length)return'visao';const t=String(o&&o.modelTier||'');
+ if(t==='complex')return/crític|critic|revis|avali|nota de|confira|aprove/i.test(String(prompt).slice(0,600))?'revisor':'escritor';return'rapido'}
+const texto=r=>{if(typeof r==='string')return r;const m=r&&r.message;if(m){if(typeof m.content==='string')return m.content;if(Array.isArray(m.content))return m.content.map(x=>x&&(x.text||'')).join('')}try{return String(r)}catch(e){return''}};
+const b64=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(String(f.result));f.onerror=no;f.readAsDataURL(b)});
+async function chat(prompt,o={}){await carrega();if(!logado())throw{code:'unauthorized_eq',message:'Entre na equipe de IAs (grátis, sem chave) em Extras → IA.'};
+ const papel=papelDe(prompt,o),F=await fila(papel);let ultimo=null;
+ const imgs=Array.isArray(o.images)?await Promise.all(o.images.slice(0,4).map(x=>typeof x==='string'?x:b64(x))):[];
+ for(const model of F.slice(0,4)){if(o.signal&&o.signal.aborted)throw{code:'aborted',message:'Cancelado.'};
+  try{const opt={model};const r=imgs.length?await G.puter.ai.chat(String(prompt),imgs,false,opt):await G.puter.ai.chat(String(prompt),opt);const t=texto(r);if(t&&t.trim()){EQ.ult={papel,model,t:Date.now()};return{text:t,sources:[]}}ultimo={message:'resposta vazia'}}
+  catch(e){ultimo=e;const m=String((e&&(e.message||e.error&&e.error.message))||e||'');if(/insufficient|funds|credit|limit|quota|402/i.test(m)){EQ.semCota=Date.now();throw{code:'rate_limited',message:'A cota grátis da equipe de IAs acabou por enquanto. O app segue no Modo sem créditos (e volta a usar a equipe quando a cota renovar).'}}ruim.set(model,Date.now())}}
+ throw{code:'unavailable',message:'A equipe de IAs não respondeu ('+String((ultimo&&(ultimo.message||ultimo.error))||'erro').slice(0,120)+').'}}
+/* reserva sem login: a IA grátis da Pollinations (um modelo só) */
+async function pol(prompt,o={}){const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',signal:o.signal,headers:{'content-type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'user',content:String(prompt)}],...(o.json?{response_format:{type:'json_object'}}:{})})});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:r.status===429||r.status===402?'rate_limited':'unavailable',message:'A IA grátis reserva não respondeu ('+r.status+').'};return{text:(((j.choices||[])[0]||{}).message||{}).content||'',sources:[]}}
+async function entrar(){await carrega();if(logado())return true;await G.puter.auth.signIn({attempt_temp_user_creation:true});EQ.semCota=0;return logado()}
+async function sair(){try{await carrega();await G.puter.auth.signOut()}catch(e){}}
+/* imagem: só quando ligada (gasta mais da cota grátis que o texto) */
+async function img(prompt,W,H){await carrega();if(!logado())throw'equipe fora';const r=await G.puter.ai.txt2img(String(prompt).slice(0,1500),{ratio:H>W?{w:9,h:16}:{w:16,h:9}});const src=r&&(r.src||r.url||(typeof r==='string'?r:''));if(!src)throw'imagem vazia';return src}
+/* voz: narração humana (OpenAI pelo Puter; se falhar, ElevenLabs pelo Puter) */
+async function voz(t,op={}){await carrega();if(!logado())throw'Entre na equipe de IAs (grátis) em Extras → IA para usar esta voz.';
+ const tenta=async o=>{const r=await G.puter.ai.txt2speech(String(t).slice(0,2900),o);if(r instanceof Blob)return await r.arrayBuffer();const s=r&&(r.src||r.currentSrc);if(!s)throw'voz vazia';return await(await fetch(s)).arrayBuffer()};
+ try{return await tenta({provider:'openai',model:'gpt-4o-mini-tts',voice:op.voice||'ash',instructions:op.instructions||'Português do Brasil, sotaque brasileiro natural, narrador humano.'})}
+ catch(e){const m=String((e&&(e.message||e.error))||e||'');if(/insufficient|funds|credit|limit|quota|402/i.test(m))throw'A cota grátis da equipe de IAs acabou por enquanto.';return await tenta({provider:'elevenlabs',model:'eleven_multilingual_v2'})}}
+const ativa=()=>{try{const c=JSON.parse(LS('ia-prov')||'{}');return c.p==='equipe'}catch(e){return false}};
+/* painel: botão de entrar e a equipe escalada */
+function painel(box,on){let d=box.querySelector('#eq-box');if(!on){if(d)d.remove();return}if(!d){d=document.createElement('div');d.id='eq-box';d.className='ind-f';d.style.cssText='border:1px solid #6b4cff55;border-radius:10px;padding:10px;margin:6px 0';box.querySelector('select')?box.querySelector('select').after(d):box.append(d)}setTimeout(()=>{const s=box.querySelector('select');if(s&&d.previousElementSibling!==s)s.after(d)},0);
+ const p=(t,s)=>{const e=document.createElement('p');e.className='ind-m';e.textContent=t;if(s)e.style.cssText=s;return e},b=(t,f)=>{const e=document.createElement('button');e.type='button';e.textContent=t;e.onclick=f;return e};
+ const desenha=async()=>{d.replaceChildren(p('🤖 Equipe de IAs: várias IAs (Claude, GPT, Gemini, Perplexity…), cada uma na sua função, sem chave. Você só entra uma vez no Puter, de graça (pode ser como visitante). O uso sai da cota grátis do Puter; quando ela acaba, o app segue no Modo sem créditos.','font-weight:600'),p('Carregando…'));
+  try{await carrega()}catch(e){d.replaceChildren(p(e.message||'Sem internet.'));return}
+  const st=p('');const L=[];if(logado()){st.textContent='✅ Conectado. Escalação de agora:';for(const k of Object.keys(FAM)){const f=await fila(k);L.push(p('• '+NOME[k]+': '+(f[0]||'—').replace(/^[a-z]+:/,''),'margin:2px 0'))}}else st.textContent='Ainda não conectado.';
+  const ig=document.createElement('label');ig.style.cssText='display:flex;gap:8px;align-items:center';const ck=document.createElement('input');ck.type='checkbox';ck.checked=LS('ev-eq-img')==='1';ck.onchange=()=>LS('ev-eq-img',ck.checked?'1':'0');ig.append(ck,'Gerar as imagens também pela equipe (mais rápido que a grátis, mas gasta mais da cota)');
+  const msg=p('');
+  d.replaceChildren(d.firstChild,st,...L,logado()?b('Sair da equipe',async()=>{await sair();desenha()}):b('🔑 Entrar grátis (sem chave)',async()=>{msg.textContent='Abrindo o Puter… termine lá e volte.';try{await entrar();desenha()}catch(e){msg.textContent=e&&e.error==='popup_blocked'?'O navegador bloqueou a janela. Libere janelas para este site e tente de novo.':'Não terminou a entrada ('+String(e&&(e.msg||e.message||e.error)||'cancelado')+').'}}),ig,msg)};
+ desenha()}
+const EQ={chat,pol,entrar,sair,logado,img,voz,ativa,painel,fila,carrega,imgOn:()=>ativa()&&LS('ev-eq-img')==='1'&&logado(),ult:null,semCota:0};
+G.__EQ=EQ;
+/* já carrega o Puter quando a equipe é a IA escolhida (o login fica guardado pelo próprio Puter) */
+if(ativa()&&!(G.claude&&!G.claude.__fake))setTimeout(()=>{carrega().catch(()=>{})},800);/* aviso único: liga a equipe com um toque (só no app/site independente, fora do Claude e fora do editor embutido) */
+setTimeout(()=>{try{if(!G.__EV_STANDALONE||(G.claude&&!G.claude.__fake)||ativa()||LS('ev-eq-aviso')==='1')return;let emb=false;try{emb=G.parent!==G}catch(e){emb=true}if(emb)return;
+ const d=document.createElement('div');d.style.cssText='position:fixed;left:10px;right:10px;bottom:12px;z-index:99999;background:#1b1530;color:#fff;border:1px solid #7a5cff;border-radius:14px;padding:12px 14px;box-shadow:0 8px 30px #0008;font:14px/1.4 system-ui,sans-serif;max-width:620px;margin:0 auto';
+ const t=document.createElement('div');t.innerHTML='<b>🤖 Novo: Equipe de IAs grátis, sem chave</b><br>Claude escreve o roteiro, GPT revisa, Gemini faz o rápido, Perplexity pesquisa, e a voz sai humana. Você só entra uma vez no Puter (grátis, pode ser como visitante).';
+ const r=document.createElement('div');r.style.cssText='display:flex;gap:8px;margin-top:10px;flex-wrap:wrap';const m=document.createElement('div');m.style.cssText='font-size:12px;opacity:.85;margin-top:6px';
+ const b1=document.createElement('button');b1.type='button';b1.textContent='Ligar a equipe';b1.style.cssText='background:#7a5cff;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700';
+ const b2=document.createElement('button');b2.type='button';b2.textContent='Agora não';b2.style.cssText='background:transparent;color:#fff;border:1px solid #fff5;border-radius:10px;padding:10px 14px';
+ b2.onclick=()=>{LS('ev-eq-aviso','1');d.remove()};
+ b1.onclick=async()=>{b1.disabled=true;m.textContent='Abrindo o Puter… termine lá e volte para cá.';try{const ok=await entrar();if(!ok)throw{};let c={};try{c=JSON.parse(LS('ia-prov')||'{}')||{}}catch(e){}LS('ia-prov',JSON.stringify({...c,p:'equipe'}));LS('ev-free','0');LS('ag-free','0');LS('ev-eq-aviso','1');m.textContent='✅ Equipe ligada. Recarregando…';setTimeout(()=>location.reload(),900)}catch(e){b1.disabled=false;m.textContent=e&&e.error==='popup_blocked'?'A janela foi bloqueada. Libere janelas para este site e tente de novo.':'Não terminou a entrada. Tente de novo quando quiser (Extras → IA).'}};
+ r.append(b1,b2);d.append(t,r,m);document.body.append(d)}catch(e){}},3500);
+})();
+
+</script>
+<script>
 /* ===== App independente: provedores de IA, downloads e cópia do app ===== */
 (()=>{const K='ia-prov',G=window;
 const cfg=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}};
 const PRE={
+ equipe:{n:'🤖 Equipe de IAs — grátis, sem chave (Claude, GPT, Gemini…)',t:'pu',url:'',m:'',k:0,img:1,web:1},
  openai:{n:'OpenAI (ChatGPT)',t:'oa',url:'https://api.openai.com/v1',m:'gpt-4.1-mini',img:1,k:1},
  anthropic:{n:'Anthropic (Claude por API)',t:'an',url:'https://api.anthropic.com/v1',m:'claude-sonnet-5-6',img:1,web:1,k:1},
  gemini:{n:'Google Gemini',t:'ge',url:'https://generativelanguage.googleapis.com/v1beta',m:'gemini-2.5-flash',img:1,web:1,k:1},
@@ -722,7 +799,10 @@ const PRE={
  lmstudio:{n:'LM Studio (no seu computador, grátis)',t:'oa',url:'http://localhost:1234/v1',m:'',k:0},
  outro:{n:'Outro compatível com OpenAI',t:'oa',url:'',m:'',k:1}};
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=no;r.readAsDataURL(b)});
-async function call(prompt,o={}){const c=cfg(),p=PRE[c.p]||(c.semGratis?null:PRE.pollinations);if(!p)throw{code:'unavailable',message:'Nenhuma IA configurada.'};const own=!!PRE[c.p];
+async function call(prompt,o={}){const c0=cfg();if(c0.p==='equipe'&&G.__EQ){const EQ=G.__EQ;/* equipe de IAs (Puter); sem login ou sem cota, a IA grátis reserva (Pollinations); se as duas falharem, o app segue no aparelho */
+ if(!(EQ.semCota&&Date.now()-EQ.semCota<3600e3)){try{return await EQ.chat(prompt,o)}catch(e){if(e&&e.code==='aborted')throw e;try{return await EQ.pol(prompt,o)}catch(e2){throw e&&e.code==='unauthorized_eq'?e2:e}}}return EQ.pol(prompt,o)}
+ return callBase(prompt,o)}
+async function callBase(prompt,o={}){const c=cfg(),p=PRE[c.p]||(c.semGratis?null:PRE.pollinations);if(!p)throw{code:'unavailable',message:'Nenhuma IA configurada.'};const own=!!PRE[c.p];
  const url=((own&&c.url)||p.url).replace(/\/+$/,''),m=(own&&c.m)||p.m,key=(own&&c.key)||(p===PRE.pollinations?(localStorage.getItem('ev-pollkey')||''):''),imgs=Array.isArray(o.images)?o.images.slice(0,6):[];
  if(p.k&&!key)throw{code:'unauthorized',message:'Falta a chave da API.'};
  const ims=await Promise.all(imgs.map(async x=>{const d=typeof x==='string'?x:await b64(x);const mm=/^data:([^;]+);base64,(.*)$/.exec(d)||[];return{d,mt:mm[1]||'image/jpeg',b:mm[2]||''}}));
@@ -4461,6 +4541,7 @@ const VOZES=[
 VOZES.unshift({id:'x:auto',n:'Automática: a melhor voz humana disponível',g:'Escolhe sozinha: Google do aparelho, ElevenLabs, Gemini ou OpenAI (com as chaves que você já tiver); sem nenhuma, usa a offline do estilo',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'auto',mb:0},{id:'x:android',n:'Google neural (do aparelho)',g:'Humana, sem custo — app Android',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'android',mb:0},
  {id:'x:eleven',n:'ElevenLabs',g:'A mais humana — precisa da sua chave',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'eleven',mb:0},
  {id:'x:gemini',n:'Google Gemini (voz dirigida)',g:'Humana e dirigível — usa a sua chave do Gemini',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'gemini',mb:0},
+ {id:'x:equipe',n:'Equipe de IAs (voz humana, sem chave)',g:'Humana e dirigida — entra grátis no Puter, sem chave',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'equipe',mb:0},
  {id:'x:openai',n:'OpenAI natural',g:'Humana — usa a sua chave da OpenAI (a OpenAI desliga esta voz em 6/1/2027)',l:'Português (Brasil)',e:'x',lang:'pt-br',x:'openai',mb:0});
 let cfg={v:'x:auto',vel:.92,auto:true,leg:false,am:1,pers:true,vm:1};try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(VOZES.some(x=>x.id===s.v))cfg.v=s.v;if(VOZES.some(x=>x.id===s.vOff))cfg.vOff=s.vOff;/* ativação automática da voz humana (uma vez): quem estava numa voz offline passa para a automática; a offline fica de reserva */if(!s.va){if(!s.v||/^(k|p):/.test(s.v)){if(s.v)cfg.vOff=s.v;cfg.v='x:auto'}cfg.va=1}else cfg.va=1;if(+s.vel>=.6&&+s.vel<=1.6)cfg.vel=+s.vel;/* narração mais calma por padrão: quem estava na velocidade normal (1) passa para 0,92 uma única vez */if(!s.vm&&(s.vel==null||+s.vel===1))cfg.vel=.92;cfg.auto=s.am?!!s.auto:true;cfg.leg=!!s.leg;if(typeof s.pers=='boolean')cfg.pers=s.pers;cfg.est=s.est!==false;cfg.amb=s.amb!==false;cfg.ent=s.ent!==false;cfg.sfx=s.sfx!==false}catch(e){}
 const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
@@ -4472,7 +4553,7 @@ const XC=new Map(),XR=new Map();let xSeq=0;
 window.__evVozR=(id,d)=>{const f=XR.get(id);if(f){XR.delete(id);f(d||'')}};
 function xOaKey(){try{const c=JSON.parse(localStorage.getItem('ia-prov')||'{}');if(c.p==='openai'&&c.key)return c.key}catch(e){}return xG('ev-oakey','')}
 function xPronto(V){if(V.x==='auto'){const a=autoVoz();return a.e==='x'?true:'Nenhuma voz humana disponível ainda: a automática usa a voz offline '+a.n+'. Para soar humano, cole uma chave (ElevenLabs, Gemini ou OpenAI) ou use o app Android.'}if(V.x==='android')return!!(window.EVAndroid&&typeof window.EVAndroid.vozFalar=='function')||'A voz neural do Google só existe no app Android.';
-if(V.x==='gemini')return!!gemKey()||'Configure o Gemini em “IA própria” ou cole a chave do Gemini em Extras → Voz humana.';
+if(V.x==='equipe')return!!(window.__EQ&&window.__EQ.ativa()&&window.__EQ.logado()&&!(window.__EQ.semCota&&Date.now()-window.__EQ.semCota<3600e3))||'Ligue a Equipe de IAs (grátis, sem chave) em Extras → IA e toque em Entrar.';if(V.x==='gemini')return!!gemKey()||'Configure o Gemini em “IA própria” ou cole a chave do Gemini em Extras → Voz humana.';
  if(V.x==='eleven')return!!xG('ev-11key','')||'Cole a sua chave da ElevenLabs em Extras → Voz humana.';if(V.x==='openai')return!!xOaKey()||'Configure a OpenAI em “IA própria” ou cole a chave em Extras → Voz humana.';return'voz'}
 async function xDecod(ab){const t=new(window.AudioContext||window.webkitAudioContext)();try{const b=await t.decodeAudioData(ab);return{d:b.getChannelData(0).slice(),sr:b.sampleRate}}finally{try{t.close()}catch(e){}}}
 function xApara(a){/* tira o silêncio das pontas e normaliza o volume */const d=a.d,th=.012;let i=0,j=d.length-1;while(i<j&&Math.abs(d[i])<th)i++;while(j>i&&Math.abs(d[j])<th)j--;i=Math.max(0,i-Math.round(a.sr*.03));j=Math.min(d.length,j+Math.round(a.sr*.08));
@@ -4528,7 +4609,7 @@ function tag3(texto,EM,P,id){const n=NRM(texto),w=n.split(/\s+/).length;if(/\?\s
  if(id==='mist'&&REVELA.test(n)&&w<=9)return'[whispers] '+texto;if(/!\s*$/.test(texto)&&(id==='cur'||id==='inf'||id==='motiv'))return'[excited] '+texto;return texto}
 const OAFIM=Date.UTC(2027,0,6);
 /* ---------- ativação automática da voz humana ---------- */
-const AUTOC=['x:android','x:eleven','x:gemini','x:openai'],FALHOU=new Map();
+const AUTOC=['x:equipe','x:android','x:eleven','x:gemini','x:openai'],FALHOU=new Map();
 function vozOff(){const o=VOZES.find(x=>x.id===cfg.vOff&&x.e!=='x');if(o)return o;let d='hist';try{d=dirVozId()}catch(e){}return VOZES.find(x=>x.id===(/doc|mist|not/.test(d)?'k:pm_santa':'k:pf_dora'))||VOZES.find(x=>x.e==='k')}
 function autoVoz(){for(const id of AUTOC){const t=FALHOU.get(id);if(t&&Date.now()-t<10*60e3)continue;if(id==='x:openai'&&Date.now()>=OAFIM&&!gemKey())continue;const V=VOZES.find(x=>x.id===id);try{if(V&&xPronto(V)===true)return V}catch(e){}}return vozOff()}
 function proxVoz(V){FALHOU.set(V.id,Date.now());return autoVoz()}
@@ -4542,6 +4623,7 @@ async function falaX(V,texto,vel,sg){const EM=emoFrase(texto),CX=window.__vozCtx
  else if(V.x==='eleven'){const v3=!v3off&&xG('ev-11mod','v3')!=='v2';const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(xG('ev-11voz','')||'pNInz6obpgDQGcFmaJgB')+'?output_format=mp3_44100_128',{method:'POST',signal:sg,headers:{'xi-api-key':xG('ev-11key',''),'content-type':'application/json'},body:JSON.stringify(v3?{text:tag3(texto,EM,P,PI),model_id:'eleven_v3',voice_settings:{stability:.5,similarity_boost:.8,use_speaker_boost:true}}:{text:texto,model_id:'eleven_multilingual_v2',...(CX.p?{previous_text:String(CX.p).slice(-400)}:{}),...(CX.n?{next_text:String(CX.n).slice(0,400)}:{}),voice_settings:{stability:P.stab,similarity_boost:.8,style:P.sty,use_speaker_boost:true,speed:Math.max(.8,Math.min(1.15,+vel||1))}})});
   if(!r.ok&&v3&&r.status!=401){v3off=true;return falaX(V,texto,vel,sg)}
   if(!r.ok)throw'A ElevenLabs recusou ('+r.status+'): confira a chave e os créditos.';ab=await r.arrayBuffer()}
+ else if(V.x==='equipe'){ab=await window.__EQ.voz(texto,{voice:xG('ev-oavoz','')||P.ov,instructions:'Idioma: português do Brasil, sotaque brasileiro natural.\nPersonagem: '+P.p+'\nMomento: '+arc+'\nEmoção: '+EM.dir+(kw?'\nÊnfase: leve destaque na palavra "'+kw+'".':'')+'\nRitmo: '+((+vel||1)<.97?'calmo':'natural')+'. Pausas humanas nas vírgulas e pontos.'})}
  else if(V.x==='gemini'){a0=await gemTTS(texto,P,arc,EM,kw,CX,sg)}
  else{const r=await fetch('https://api.openai.com/v1/audio/speech',{method:'POST',signal:sg,headers:{authorization:'Bearer '+xOaKey(),'content-type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini-tts',voice:xG('ev-oavoz','')||P.ov,input:texto,response_format:'wav',instructions:'Idioma: português do Brasil, sotaque brasileiro natural.\nPersonagem: '+P.p+'\nMomento: '+arc+'\nEmoção: '+EM.dir+(kw?'\nÊnfase: um leve destaque na palavra "'+kw+'" (um pouco mais de peso e uma micro pausa antes), sem exagero.':'')+'\nRitmo: '+((+vel||1)<.97?'calmo':'natural')+'. Pausas humanas nas vírgulas e nos pontos; reticências viram pausa de suspense.'+(CX.p?'\nFrase anterior (só para dar continuidade, não leia): "'+String(CX.p).slice(-200)+'".':'')+'\nNunca soe robótico, nem como quem lê uma lista, nem como locutor de propaganda.'})});
   if(!r.ok&&(r.status==404||r.status==410||r.status==400)&&gemKey()){a0=await gemTTS(texto,P,arc,EM,kw,CX,sg)}
@@ -6200,7 +6282,7 @@ I.painel=(o)=>{const c=I.cfg(),host=!!window.claude&&!window.claude.__fake,box=E
  const sel=E('select',{id:o.id+'-p'});sel.append(E('option',{value:'',textContent:host?'Claude (padrão aqui)':'Nenhuma: Modo sem créditos'}),...Object.entries(I.PRE).map(([k,p])=>E('option',{value:k,textContent:p.n,selected:c.p===k})));
  const url=E('input',{type:'text',placeholder:'Endereço da API',value:c.url||''}),mod=E('input',{type:'text',placeholder:'Modelo',value:c.m||''}),key=E('input',{type:'password',placeholder:'Chave da API (fica só neste aparelho)',value:c.key||'',autocomplete:'off'});
  const res=E('p',{className:'ind-m'}),ex=E('div',{className:'ind-f'},url,mod,key);
- const ref=()=>{const p=I.PRE[sel.value];ex.hidden=!p;if(p){url.placeholder='Endereço: '+(p.url||'https://…/v1');mod.placeholder='Modelo: '+(p.m||'nome do modelo');key.hidden=!p.k}};
+ const ref=()=>{const p=I.PRE[sel.value];ex.hidden=!p||p.t==='pu';try{window.__EQ&&window.__EQ.painel(box,!!p&&p.t==='pu')}catch(e){}if(p){url.placeholder='Endereço: '+(p.url||'https://…/v1');mod.placeholder='Modelo: '+(p.m||'nome do modelo');key.hidden=!p.k}};
  const grava=()=>{I.set({p:sel.value,url:url.value.trim(),m:mod.value.trim(),key:key.value.trim()});ref()};
  sel.onchange=()=>{grava();if(!host)try{['ev-free','ag-free'].forEach(k=>localStorage.setItem(k,sel.value?'0':'1'))}catch(e){};res.textContent=host&&sel.value?'Guardado. Dentro do Claude a IA continua sendo o Claude, que bloqueia conexões externas; esta IA passa a valer no app baixado.':sel.value?'Guardado. O Modo sem créditos foi desligado: recarregue a página para usar esta IA.':!host?'Sem IA: o Modo sem créditos foi ligado e faz tudo no aparelho.':''};[url,mod,key].forEach(e=>e.onchange=grava);
  const tb=E('button',{type:'button',textContent:'Testar a IA',className:o.btn||''});tb.onclick=async()=>{grava();if(!sel.value)return res.textContent='Escolha uma IA primeiro.';res.textContent='Testando…';try{const t=await I.test();res.textContent='Funcionou: '+String(t).slice(0,60)}catch(e){res.textContent=(e&&e.message)||'Não funcionou.'}};
@@ -8323,7 +8405,8 @@ function iaProv(){let c={};try{c=JSON.parse(localStorage.getItem('ia-prov')||'{}
 const IAR=new Map();let iaSeq=0,iaUlt=0;window.__evIaR=(id,d)=>{const f=IAR.get(id);if(f){IAR.delete(id);f(d)}};
 const carregaIm=src=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=src});
 async function iaGera(prompt,W,H,seed){const pv=iaProv();let src='';
- if(pv.t==='openai'){const r=await fetch(pv.url+'/images/generations',{method:'POST',headers:{authorization:'Bearer '+pv.key,'content-type':'application/json'},body:JSON.stringify({model:'gpt-image-1',prompt,size:H>W?'1024x1536':'1536x1024',quality:'medium',n:1})});if(!r.ok)throw'openai '+r.status;const j=await r.json();src='data:image/png;base64,'+j.data[0].b64_json}
+ /* 🤖 equipe de IAs (sem chave), quando ligada para imagens; se falhar, segue para as outras */if(pv.t!=='openai'&&pv.t!=='gemini'&&window.__EQ&&window.__EQ.imgOn()){try{src=await window.__EQ.img(prompt,W,H)}catch(e){src=''}}
+ if(src){}else if(pv.t==='openai'){const r=await fetch(pv.url+'/images/generations',{method:'POST',headers:{authorization:'Bearer '+pv.key,'content-type':'application/json'},body:JSON.stringify({model:'gpt-image-1',prompt,size:H>W?'1024x1536':'1536x1024',quality:'medium',n:1})});if(!r.ok)throw'openai '+r.status;const j=await r.json();src='data:image/png;base64,'+j.data[0].b64_json}
  else if(pv.t==='gemini'){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent',{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':pv.key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:['IMAGE'],imageConfig:{aspectRatio:H>W?'9:16':'16:9'}}})});if(!r.ok)throw'gemini '+r.status;const j=await r.json();const pt=((((j.candidates||[])[0]||{}).content||{}).parts||[]).find(q=>q.inlineData);if(!pt)throw'gemini vazio';src='data:'+(pt.inlineData.mimeType||'image/png')+';base64,'+pt.inlineData.data}
  else{/* Pollinations: grátis (1 imagem a cada 45 s por rede) ou sem limite com a chave */if(!pv.key){const esp=iaUlt+46000-Date.now();if(esp>0)await new Promise(r=>setTimeout(r,esp))}iaUlt=Date.now();
   const u='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width='+(H>W?720:1280)+'&height='+(H>W?1280:720)+'&seed='+seed+'&nologo=true&model=flux'+(pv.key?'&token='+encodeURIComponent(pv.key):'');
@@ -8567,7 +8650,7 @@ function caixa(){const d=mk('div',{className:'pro-box',id:'ref-box'});d.append(m
  d.append(h2,chave('ref-ia','ev-ia','Cada cena sem foto vira uma ilustração feita por IA (no estilo escolhido, com os mesmos personagens). Usa a OpenAI ou o Gemini se estiverem em “IA própria”; senão, o Pollinations grátis','1'),es,pl,ist);
  /* voz humana */
  const h3=mk('h4',{textContent:'🗣️ Voz humana'});h3.style.marginTop='12px';const vs=mk('select');vs.style.cssText='width:100%;margin:4px 0';
- [['x:auto','⚡ Automática: a melhor voz humana disponível (recomendada)'],['x:android','Google neural do aparelho (grátis, app Android)'],['x:eleven','ElevenLabs (a mais humana, com a sua chave)'],['x:gemini','Google Gemini: voz dirigida como um dublador (com a sua chave)'],['x:openai','OpenAI natural (com a sua chave; a OpenAI desliga em 6/1/2027)'],['k:pf_dora','Dora (offline, mais robótica)'],['p:faber','Faber (offline, mais robótica)']].forEach(([v,t])=>vs.append(mk('option',{value:v,textContent:t})));
+ [['x:auto','⚡ Automática: a melhor voz humana disponível (recomendada)'],['x:equipe','🤖 Equipe de IAs: voz humana dirigida, sem chave (Puter)'],['x:android','Google neural do aparelho (grátis, app Android)'],['x:eleven','ElevenLabs (a mais humana, com a sua chave)'],['x:gemini','Google Gemini: voz dirigida como um dublador (com a sua chave)'],['x:openai','OpenAI natural (com a sua chave; a OpenAI desliga em 6/1/2027)'],['k:pf_dora','Dora (offline, mais robótica)'],['p:faber','Faber (offline, mais robótica)']].forEach(([v,t])=>vs.append(mk('option',{value:v,textContent:t})));
  try{const c0=JSON.parse(localStorage.getItem('ev-vozia')||'{}');if(c0.v)vs.value=c0.v}catch(e){}
  vs.onchange=()=>{try{window.__vozSet&&window.__vozSet({id:vs.value,usr:true})}catch(e){}};
  const av=mk('select');av.style.cssText='width:100%;margin:4px 0';av.append(mk('option',{value:'',textContent:'Voz do Google: a melhor automática'}));av.onchange=()=>lsS('ev-andvoz',av.value);
