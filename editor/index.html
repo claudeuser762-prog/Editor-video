@@ -1387,8 +1387,12 @@ $('#cr-x').onclick=()=>{if(CR.run&&CR.ctl)CR.ctl.abort();$('#crs').hidden=true;d
 /* trocar imagem de uma cena */
 $('#sw1').onclick=()=>$('#swim').click();
 $('#swim').onchange=async e=>{const f=e.target.files[0];e.target.value='';const c=C();if(!f||!c||!c.im)return;try{const k=await fileRaster(f);c.im=k;c.th=thumb(k);c.ai=false;c.svg='';c.photo=true;draw();render()}catch(er){toast('Não consegui abrir essa foto.')}};
-$('#sw2').onclick=async()=>{const c=C();if(!c||!c.im)return;if(!smp){toast('A IA do Claude não está disponível aqui.');return}if(CR.run)return;crBusy(true);const ctl=CR.ctl=new AbortController();toast('Ilustrando a cena…');
-const r=await ilustrar([c],ctl.signal,CR.q);crBusy(false);toast(r.ok?'Nova ilustração pronta.':'Não consegui ilustrar agora.')};
+/* desenha a cena no aparelho: usado no Modo sem créditos, sem IA, ou quando a IA falha (antes o botão gastava créditos no modo sem créditos e só dizia que não conseguiu) */
+const swLocal=async c=>{if(!window.__ilLocal)return false;try{const[W,H]=aspect;c.seed=(c.seed||0)+1;const sv=window.__ilLocal(sceneOf(c),W,H,CR.st,(c.sc||0)+c.seed,(proj&&proj.txt||'').slice(0,200));c.im=await svgCanvas(sv,W,H);c.th=thumb(c.im);c.ai=true;c.svg=sv;c.loc=1;c.photo=false;draw();render();return true}catch(e){return false}};
+$('#sw2').onclick=async()=>{const c=C();if(!c||!c.im)return;if(CR.run)return;const livre=!smp||(window.__evFree&&window.__evFree());
+if(livre){toast(await swLocal(c)?'Nova ilustração desenhada no aparelho (Modo sem créditos).':'Não consegui desenhar esta cena.');return}
+crBusy(true);const ctl=CR.ctl=new AbortController();toast('Ilustrando a cena…');let r={};try{r=await ilustrar([c],ctl.signal,CR.q)||{}}catch(e){}crBusy(false);
+if(r.ok)toast('Nova ilustração pronta.');else toast(await swLocal(c)?'A IA não respondeu; desenhei a cena no aparelho.':'Não consegui ilustrar agora.')};
 $('#sw3').onclick=()=>{const c=C();if(!c||!c.im)return;const[W,H]=aspect;c.seed=(c.seed||0)+1;c.im=cardIm(sceneOf(c),c.sc||0,W,H,c.seed);c.th=thumb(c.im);c.ai=false;c.svg='';c.photo=false;draw();render()};
 /* remodelar */
 async function remodelar(){
@@ -6464,7 +6468,7 @@ async function salvar(manual){if(saving||!clips.length)return;const s=sig();if(!
  try{const im=clips.some(c=>c.im),d=im?pjData({fotos:true}):null,vids=clips.map((c,i)=>c.im?null:{i,f:c.f,s:c.s,e:c.e,sp:c.sp,vol:c.vol,fl:c.fl,tx:c.tx,pos:c.pos,sz:c.sz,col:c.col,bx:c.bx,ctr:c.ctr,sat:c.sat,ce:c.ce||null}).filter(q=>q&&q.f instanceof Blob);
   if(!pid){pid='p'+Date.now().toString(36);pnome=(proj.txt||'').trim().split(/\s+/).slice(0,6).join(' ')||('Projeto '+new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}
   let th='';try{const t=document.createElement('canvas');t.width=120;t.height=Math.round(120*aspect[1]/aspect[0]);t.getContext('2d').drawImage(cv,0,0,t.width,t.height);th=t.toDataURL('image/jpeg',.6)}catch(e){}
-  await tx('readwrite',s2=>s2.put({id:pid,nome:pnome,t:Date.now(),th,dur:total(),n:clips.length,asp:aspect.join('x'),d,vids,ly:LY,fit}));lastSig=s;if(manual)tst('Projeto salvo no aparelho.');prUi()}
+  /* tudo é copiado antes de esperar o banco: outra função (Projeto novo, abrir projeto) pode limpar o editor enquanto salva */const rec={id:pid,nome:pnome,t:Date.now(),th,dur:total(),n:clips.length,asp:aspect.join('x'),d,vids,ly:LY.map(o=>({...o})),fit};await tx('readwrite',s2=>s2.put(rec));lastSig=s;if(manual)tst('Projeto salvo no aparelho.');prUi()}
  catch(e){if(manual)tst('Não consegui salvar o projeto: '+(e&&e.name==='QuotaExceededError'?'falta espaço no aparelho.':'erro do navegador.'))}finally{saving=false}}
 setInterval(()=>{if(autoOn()&&!playing&&!(typeof exporting!=='undefined'&&exporting))salvar(false)},15000);
 const autoOn=()=>localStorage.getItem('ev-pjauto')!=='0';
@@ -6473,7 +6477,7 @@ async function abrir(id){const r=await tx('readonly',s=>s.get(id));if(!r)return 
   for(const q of (r.vids||[]).sort((a,b)=>a.i-b.i)){const u=URL.createObjectURL(q.f);try{const m=await meta(u);const c={u,f:q.f,d:m.d,th:m.th,s:N(q.s,0,m.d,0),e:N(q.e,0,m.d,m.d),sp:N(q.sp,.1,16,1),vol:N(q.vol,0,4,1),fl:q.fl||'none',tx:q.tx||'',pos:q.pos||'b',sz:q.sz||7,col:q.col||'#ffffff',uid:++UID};if(q.bx)c.bx=q.bx;if(q.ctr)c.ctr=q.ctr;if(q.sat)c.sat=q.sat;if(q.ce)c.ce=ceOk(q.ce);clips.splice(Math.min(q.i,clips.length),0,c)}catch(e){}}
   if(r.fit)fit=r.fit;window.__lySet(r.ly);pid=r.id;pnome=r.nome;v.dataset.u='';sel=cur=-1;if(clips.length){await load(0)}draw();upd();render();lastSig=sig();tst('Projeto aberto: '+r.nome)}
  catch(e){tst('Não consegui abrir: '+(e&&e.message||'erro'))}}
-const novoProj=()=>{if(clips.length)salvar(true);try{stop()}catch(e){}clips=[];sel=cur=-1;pid=null;pnome='';proj.txt='';proj.scenes=[];window.__lySet([]);v.removeAttribute('src');v.dataset.u='';draw();upd();render();tst('Projeto novo. O anterior ficou salvo em Projetos.')};
+const novoProj=async()=>{if(clips.length){for(let i=0;saving&&i<100;i++)await new Promise(r=>setTimeout(r,100));await salvar(true)}try{stop()}catch(e){}clips=[];sel=cur=-1;pid=null;pnome='';proj.txt='';proj.scenes=[];window.__lySet([]);v.removeAttribute('src');v.dataset.u='';draw();upd();render();tst('Projeto novo. O anterior ficou salvo em Projetos.')};
 /* ---------------- painel ---------------- */
 const bar=$('#tabs'),mkTab=(t,k)=>{const b=document.createElement('button');b.textContent=t;b.dataset.t=k;const ref=bar.querySelector('[data-t="voz"]');bar.insertBefore(b,ref);const p=document.createElement('section');p.className='pn';p.id='p-'+k;p.hidden=true;$('#p-cut').after(p);
  b.onclick=()=>{$$('#tabs button').forEach(o=>o.classList.toggle('on',o===b));$$('.pn').forEach(q=>q.hidden=q!==p);$('#panel').classList.add('tall');p.__ui&&p.__ui();redraw()};return p};
@@ -9995,7 +9999,7 @@ async function copiar(file,txt,say){const r=await medir(file,txt,say);window.__c
 window.__copiaEstilo=copiar;
 
 /* usa o estilo: fixa no editor (e no Estúdio), com o ritmo medido */
-function usa(e){lsx('ev-estativo','');registra(e);try{window.__estVSet&&window.__estVSet(e.id)}catch(_){}try{ligaVoz(e)}catch(_){}
+function usa(e,carga){/* escolhido pela pessoa: o modelo copiado manda no ritmo e desliga a fórmula aprendida (e limpa o que ela deixou na memória). Ao abrir o editor, não desliga a fórmula que a pessoa ligou depois */if(!carga){lsx('ev-estativo','');try{window.__yt&&window.__yt.aplicaEstilo&&window.__yt.aplicaEstilo()}catch(_){}}registra(e);try{window.__estVSet&&window.__estVSet(e.id)}catch(_){}try{ligaVoz(e)}catch(_){}
  try{if(e.copia&&e.copia.S&&e.copia.S.musica===false)lsx('ev-musauto','0');else lsx('ev-musauto','1')}catch(_){}
  try{const M=window.__maq;if(M){M.vis='estilo';}}catch(_){}}
 window.__copiaUsa=usa;
@@ -10058,7 +10062,7 @@ function enxuto(e){const c=e.copia||{};return{...e,fixo:fixo()===e.id,copia:{I:c
 function envia(e){try{window.__evEmit&&window.__evEmit({t:'modelo',modelo:enxuto(e)})}catch(_){}}
 window.__copiaEnviaTodos=()=>{lista().forEach(envia)};
 /* aplica o modelo fixo quando o app abre (se você não escolheu outro estilo à mão) */
-setTimeout(()=>{try{const id=fixo();if(!id)return;const e=lista().find(x=>x.id===id);if(!e){lsx(FXK,'');return}const v=lgx('ev-estv','');if(v!==id&&(!v||v==='auto'||v==='nenhum')){usa(e)}try{const M=window.__maq;if(M&&M.vis!=='estilo'&&lgx('ev-estv','')===id){M.vis='estilo';window.__maqSv&&window.__maqSv()}}catch(_){}envia(e)}catch(_){}},1500);
+setTimeout(()=>{try{const id=fixo();if(!id)return;const e=lista().find(x=>x.id===id);if(!e){lsx(FXK,'');return}const v=lgx('ev-estv','');if(v!==id&&(!v||v==='auto'||v==='nenhum')){usa(e,1)}try{const M=window.__maq;if(M&&M.vis!=='estilo'&&lgx('ev-estv','')===id){M.vis='estilo';window.__maqSv&&window.__maqSv()}}catch(_){}envia(e)}catch(_){}},1500);
 
 /* ---------- o modelo evolui: cada vídeo novo que você ensina entra na média ---------- */
 const avgN=a=>{a=a.map(Number).filter(x=>isFinite(x));return a.length?a.reduce((s,x)=>s+x,0)/a.length:0};

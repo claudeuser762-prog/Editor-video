@@ -1118,6 +1118,12 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
 
+## Funções que se atropelavam — 10.0
+- "＋ Projeto novo" mandava salvar o projeto e, sem esperar, já limpava o editor: o salvamento falhava ("Não consegui salvar o projeto: erro do navegador") e o projeto anterior se perdia. Agora espera o salvamento terminar e só depois abre o projeto novo. O salvamento automático também copia tudo antes de gravar, para não ser atrapalhado por outra função.
+- "Ilustrar com IA" (trocar imagem da cena) gastava créditos mesmo no Modo sem créditos e, se a IA falhasse, só dizia que não conseguiu. Agora, no Modo sem créditos ou sem IA, desenha a cena no aparelho; se a IA falhar, também desenha no aparelho.
+- Modelo copiado × fórmula de vídeo viral: ao escolher um modelo copiado, a fórmula aprendida é desligada de verdade (antes o ritmo e o resumo dela continuavam na memória e se misturavam com o modelo). Ao abrir o editor, o modelo fixo não desliga mais a fórmula que você ligou depois de fixá-lo.
+- Varredura: 838 botões do editor (com um vídeo montado) e 245 da Agência clicados um por um, sem erro.
+
 ## Editor e Agência unidos — 9.9
 - Modo sem créditos: ligar ou desligar no editor vale também para a Agência, e o contrário (antes cada um gravava num lugar).
 - A voz escolhida no editor (automática, ElevenLabs, OpenAI, Gemini ou a voz copiada de um vídeo) não é mais trocada pela voz padrão que vem da Agência.
