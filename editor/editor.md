@@ -1118,6 +1118,20 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
 
+## 🎯 Qualidade acima de quantidade (app único) — 11.0
+O editor agora é um app só, com um foco: **vídeo dark longo 16:9** (8 a 20 min), narrado, com fotos e vídeos reais e edição de documentário. O que gerava quantidade sem qualidade saiu.
+
+**Um caminho só** (aba 🎬 Novo vídeo): escreva o tema (ou cole um roteiro), escolha a duração e o estilo e toque em **🎬 Fazer o vídeo**. Tudo passa pelo Estúdio de Qualidade: roteiro escrito para a duração, revisão até a nota 9, visual com fotos e vídeos reais, voz humana, conferência de cada cena, nota final e entrega (vídeo, capa e texto de publicação). Tema vazio: o Estúdio acha o viral dark de maior sucesso e faz um vídeo original em cima dele. Em "📼 Partir de um vídeo que já existe" ficam Copiar estilo, edição e voz e a Remodelagem.
+
+**Descartado**
+- Produção em massa: a quantidade é sempre 1. Lote, "vários vídeos" e "começar o próximo sozinho" saíram, e a Central e as abas Auto e Montagem foram escondidas (o motor continua por baixo do Estúdio).
+- Animações e desenhos: a produção não desenha cenas (nem por IA nem no aparelho). Personagens ilustrados, quadrinho de meme, 3D e o estilo Shorts saíram. Onde faltar foto, entra imagem realista de IA.
+- Excesso de estilos: de 47 ficaram 6, todos dark longos com fotos reais (Iceberg explicado, Relato em 1ª pessoa, Desastres e falhas explicados, Documentário, Mistério e casos reais, Lugares abandonados), além do Automático pelo tema e dos modelos que você copiar. Todos são 16:9.
+
+**Mantido, em lugar secundário:** Mais › 💼 Negócio (clientes, trabalhos, propostas, cobranças e financeiro, que vieram da Agência), Mais › GitHub, gerador de prompts e virais em Publicar › Canal, Extras e o relatório.
+
+**Agência:** ficou dentro do editor. A produção, os canais e a postagem são do editor, e o negócio fica em 💼 Negócio. O app separado da Agência não precisa mais ser instalado.
+
 ## 🤖 Equipe de IAs grátis, sem chave — 10.1
 Como o Genie: várias IAs trabalhando juntas, cada uma na função em que é melhor, sem você colar chave nenhuma.
 - Como ligar: no aviso que aparece ao abrir o app, toque em "Ligar a equipe", ou vá em Extras → IA e escolha "🤖 Equipe de IAs". Abre a página do Puter: entre de graça (pode ser como visitante) e volte. Fica guardado.
