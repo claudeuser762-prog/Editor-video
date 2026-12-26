@@ -1118,6 +1118,16 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
 
+## 🎭 História animada “E se?” (o modelo do seu vídeo) — 11.2
+O seu vídeo de referência foi medido: 84 s, cerca de 41 cortes (um a cada ~2 s), narração em 2ª pessoa ("E se você renascesse…"), falas curtas dos personagens com outras vozes, rótulos de tempo ("10 meses") e personagens 2D de traço grosso dentro de cenários 3D com luz quente.
+
+Agora isso é um formato do app: em 🎬 Novo vídeo, escolha **Formato › 🎭 História animada**, escreva o tema e toque em Fazer o vídeo (também fica em Criar › 🎭 História animada). Os passos são:
+1. **Roteiro:** gancho "E se…?", narração em "você", frases curtas com humor seco, 10% a 20% de falas dos personagens, saltos de tempo com rótulo e uma virada em cada parte. Você pode corrigir qualquer fala.
+2. **Elenco fixo:** cada personagem e cada cenário é desenhado uma vez. Essas fichas vão como referência em todas as cenas, para o rosto, a roupa e o lugar não mudarem. Você refaz o que não gostar antes de seguir.
+3. **Vídeo:** uma cena nova a cada ~6 palavras, reenquadramentos (close, médio, aberto, detalhe, visão em 1ª pessoa), fusões raras, uma voz para o narrador e outra para cada personagem, rótulos e MP4.
+
+**Sem chave:** tudo roda pela 🤖 Equipe de IAs (conta grátis da Puter, um toque): o Claude escreve, o Gemini/GPT desenha com as fichas de referência e as vozes da OpenAI dão voz a cada personagem. Sem entrar, só o roteiro sai, pela IA grátis, e as cenas não mantêm o mesmo personagem. Chaves próprias (Gemini, OpenAI, ElevenLabs) continuam opcionais na engrenagem.
+
 ## 🧠 IA ligada e imagens sem marca d'água — 11.1
 - **IA sempre ligada.** O app começava no "modo livre sem IA". Agora ele sai desse modo uma vez e liga a IA grátis sem chave (Pollinations). Se você entrar na 🤖 Equipe de IAs (✨ Extras, um toque, conta grátis da Puter), ela assume com Claude, GPT e Gemini, e a Pollinations fica de reserva.
 - **Sem marca d'água.** Sem chave, a Pollinations ignora o pedido de "sem logo" e carimba "pollinations.ai" no rodapé. O editor pede a imagem 12% mais alta e corta essa faixa antes de usar, então nem as cenas nem a capa ficam com marca.
