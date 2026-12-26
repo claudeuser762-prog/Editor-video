@@ -1118,6 +1118,11 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
 
+## 🧠 IA ligada e imagens sem marca d'água — 11.1
+- **IA sempre ligada.** O app começava no "modo livre sem IA". Agora ele sai desse modo uma vez e liga a IA grátis sem chave (Pollinations). Se você entrar na 🤖 Equipe de IAs (✨ Extras, um toque, conta grátis da Puter), ela assume com Claude, GPT e Gemini, e a Pollinations fica de reserva.
+- **Sem marca d'água.** Sem chave, a Pollinations ignora o pedido de "sem logo" e carimba "pollinations.ai" no rodapé. O editor pede a imagem 12% mais alta e corta essa faixa antes de usar, então nem as cenas nem a capa ficam com marca.
+- **Seu tema não se perde.** Se a IA não escrever o roteiro (por exemplo, quando acabam as 100 respostas grátis do dia na sua rede), o Estúdio guarda o tema e para com o motivo. Antes ele trocava de assunto ou caía no gerador genérico.
+
 ## 🎯 Qualidade acima de quantidade (app único) — 11.0
 O editor agora é um app só, com um foco: **vídeo dark longo 16:9** (8 a 20 min), narrado, com fotos e vídeos reais e edição de documentário. O que gerava quantidade sem qualidade saiu.
 

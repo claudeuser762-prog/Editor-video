@@ -715,6 +715,9 @@ window.__FOCO=1;(function(){try{const L=localStorage,s=(k,v)=>L.setItem(k,v),g=k
  let e={};try{e=JSON.parse(g('ev-estudio')||'{}')||{}}catch(_){}e.fmt='longo';e.seguir=false;if(!e.dmin)e.dmin=10;s('ev-estudio',JSON.stringify(e));
  let c={};try{c=JSON.parse(g('evcen-set')||'{}')||{}}catch(_){}c.as='1280x720';if(!c.dur||c.dur<480)c.dur=600;s('evcen-set',JSON.stringify(c));
  s('evcen-exauto','1');
+ /* 🧠 IA sempre ligada: no modo foco a qualidade vem antes de economizar. Sai do "modo livre sem IA" uma vez e liga a IA grátis
+    (Pollinations, sem chave); com a 🤖 Equipe de IAs entrando, ela assume (Claude, GPT, Gemini) e a Pollinations fica de reserva. */
+ if(!g('ev-foco-ia')){s('ev-free','0');s('ag-free','0');let c={};try{c=JSON.parse(g('ia-prov')||'{}')||{}}catch(_){}if(c.semGratis){delete c.semGratis;s('ia-prov',JSON.stringify(c))}s('ev-foco-ia','1')}
 }catch(e){}
 /* tira das telas o que foi descartado (personagens, Shorts, animação) sem quebrar o resto */
 const TIRA=/Personagens ilustrados|Estilo viral profissional|Edição profissional \(estilo Shorts\)|Clipes animados|Animação 2D/i;
@@ -5256,7 +5259,9 @@ async function qUm(){const hoje=new Date().toDateString();window.__forceLivre=fa
    mqLog('✍️ Escrevendo o roteiro de “'+tema.slice(0,60)+'” ('+min+' min)…');
    const PR='Você é roteirista-chefe de um canal dark do YouTube (vídeo narrado, sem rosto, com fotos e vídeos reais) em português do Brasil.\nTema: '+tema+'\n'+(ctx?ctx+'\n':'')+'Escreva o roteiro completo de um vídeo de cerca de '+min+' minutos ('+pal+' palavras de narração).\nComo os melhores canais dark: gancho forte nos 5 primeiros segundos (um fato ou imagem perturbadora, sem "olá" nem "neste vídeo"); promessa clara do que a pessoa vai descobrir; a história em ordem, com tensão crescente; a cada 60 a 90 segundos um novo gancho ou revelação que segura até o fim; detalhes concretos (datas, lugares, nomes, números, sons); só fatos verdadeiros e verificáveis (quando for lenda ou hipótese, diga que é); final com a revelação mais forte e uma frase que fica na cabeça.\nTexto só de narração: um parágrafo por cena (cada parágrafo vira uma imagem), sem títulos, marcações ou indicações de câmera.\nResponda SOMENTE com JSON: {"titulo":"título forte até 70 caracteres, sem enganar","roteiro":"o roteiro completo"}';
    try{const j=await sp.json(PR,{modelTier:'complex'});if(j&&j.roteiro&&String(j.roteiro).length>300){rot={roteiro:String(j.roteiro),titulo:String(j.titulo||tema).slice(0,120)};o.ti=rot.titulo;mqLog('✍️ Roteiro escrito: '+String(j.roteiro).split(/\s+/).length+' palavras.')}}
-   catch(e){mqLog('🧠 A IA não respondeu ('+String(e&&e.message||e).slice(0,80)+'). Sigo com o gerador do aparelho.')}}}}
+   catch(e){o.iaErr=String(e&&e.message||e).slice(0,160)}}
+   if(!rot){/* sem roteiro da IA para o SEU tema: não troca de assunto nem cai no gerador genérico. Guarda o tema e para, explicando. */
+    MQ.direto=tema;MQ.on=false;mqEt('');mqLog('⏸️ A IA não escreveu o roteiro'+(o.iaErr?' ('+o.iaErr+')':'')+'. Guardei o seu tema: toque em 🎬 Fazer o vídeo de novo mais tarde. Para não depender da IA grátis (100 respostas por dia), entre na 🤖 Equipe de IAs (Claude, GPT, Gemini, grátis) em ✨ Extras.');mqSv();try{mqNat()}catch(_){}return}}}
  else{const R=await qPesquisa();if(!R.v){mqLog('🌐 Não achei virais agora (internet?). Tento de novo em 2 min.');MQ.espera=Date.now()+120e3;return}
   const v=R.v;o={id:v.id,ti:v.ti,vti:v.ti,vviews:v.views||0,nicho:R.nicho,tit:[]};MQ.feitos.push(v.id);
   mqEt('estudo');const sp=await IAQ_();
@@ -8442,15 +8447,16 @@ function iaPendFoto(){if(!estFoto())return[];return clips.filter(c=>c.pro&&c.mg&
 function iaProv(){let c={};try{c=JSON.parse(localStorage.getItem('ia-prov')||'{}')}catch(e){}if(c.p==='openai'&&c.key)return{t:'openai',key:c.key,url:(c.url||'https://api.openai.com/v1').replace(/\/+$/,'')};if(c.p==='gemini'&&c.key)return{t:'gemini',key:c.key};return{t:'poll',key:lsG('ev-pollkey','')}}
 const IAR=new Map();let iaSeq=0,iaUlt=0;window.__evIaR=(id,d)=>{const f=IAR.get(id);if(f){IAR.delete(id);f(d)}};
 const carregaIm=src=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=src});
-async function iaGera(prompt,W,H,seed){const pv=iaProv();let src='';
+async function iaGera(prompt,W,H,seed){const pv=iaProv();let src='',rod=0;
  /* 🤖 equipe de IAs (sem chave), quando ligada para imagens; se falhar, segue para as outras */if(pv.t!=='openai'&&pv.t!=='gemini'&&window.__EQ&&window.__EQ.imgOn()){try{src=await window.__EQ.img(prompt,W,H)}catch(e){src=''}}
  if(src){}else if(pv.t==='openai'){const r=await fetch(pv.url+'/images/generations',{method:'POST',headers:{authorization:'Bearer '+pv.key,'content-type':'application/json'},body:JSON.stringify({model:'gpt-image-1',prompt,size:H>W?'1024x1536':'1536x1024',quality:'medium',n:1})});if(!r.ok)throw'openai '+r.status;const j=await r.json();src='data:image/png;base64,'+j.data[0].b64_json}
  else if(pv.t==='gemini'){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent',{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':pv.key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:['IMAGE'],imageConfig:{aspectRatio:H>W?'9:16':'16:9'}}})});if(!r.ok)throw'gemini '+r.status;const j=await r.json();const pt=((((j.candidates||[])[0]||{}).content||{}).parts||[]).find(q=>q.inlineData);if(!pt)throw'gemini vazio';src='data:'+(pt.inlineData.mimeType||'image/png')+';base64,'+pt.inlineData.data}
  else{/* Pollinations: grátis (1 imagem a cada 45 s por rede) ou sem limite com a chave */if(!pv.key){const esp=iaUlt+46000-Date.now();if(esp>0)await new Promise(r=>setTimeout(r,esp))}iaUlt=Date.now();
-  const u='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width='+(H>W?720:1280)+'&height='+(H>W?1280:720)+'&seed='+seed+'&nologo=true&model=flux'+(pv.key?'&token='+encodeURIComponent(pv.key):'');
+  /* sem chave a Pollinations ignora nologo e carimba a marca no rodapé: pede a imagem 12% mais alta e corta essa faixa */if(!pv.key)rod=0.12;
+  const u='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width='+(H>W?720:1280)+'&height='+Math.round((H>W?1280:720)*(1+rod))+'&seed='+seed+'&nologo=true&model=flux'+(pv.key?'&token='+encodeURIComponent(pv.key):'');
   if(window.EVAndroid&&typeof window.EVAndroid.gerarImagem=='function'){const d=await new Promise(res=>{const id='i'+(++iaSeq);IAR.set(id,res);setTimeout(()=>{if(IAR.has(id)){IAR.delete(id);res('erro:t')}},150000);try{window.EVAndroid.gerarImagem(id,u,pv.key)}catch(e){IAR.delete(id);res('erro:x')}});if(!d||d.startsWith('erro:'))throw'pollinations '+d;src=d}
   else{const r=await fetch(u,pv.key?{headers:{authorization:'Bearer '+pv.key}}:{});if(!r.ok)throw'pollinations '+r.status;src=URL.createObjectURL(await r.blob())}}
- const im=await carregaIm(src);const en=window.__proEnquadra;return en?en(im,W,H):(()=>{const k=document.createElement('canvas');k.width=W;k.height=H;const g=k.getContext('2d'),sc=Math.max(W/im.width,H/im.height);g.drawImage(im,(W-im.width*sc)/2,(H-im.height*sc)/2,im.width*sc,im.height*sc);return k})()}
+ let im=await carregaIm(src);if(rod){const k=document.createElement('canvas'),h=Math.round(im.height/(1+rod));k.width=im.width;k.height=h;k.getContext('2d').drawImage(im,0,0,im.width,h,0,0,im.width,h);im=k}const en=window.__proEnquadra;return en?en(im,W,H):(()=>{const k=document.createElement('canvas');k.width=W;k.height=H;const g=k.getContext('2d'),sc=Math.max(W/im.width,H/im.height);g.drawImage(im,(W-im.width*sc)/2,(H-im.height*sc)/2,im.width*sc,im.height*sc);return k})()}
 let IARUN=false,iaFalhas=0,iaPausa=0;const iaEst={feitas:0,erro:''};
 function iaPend(){return clips.filter(c=>c.pro&&c.mg&&!c.mgc&&!c.mg.ia&&!c.mg.iaX&&usaCena(c)&&String(c.nar||'').trim())}
 async function iaFila(){if(IARUN||!(REF.on()||estFoto())||!IA.on()||!NOCLAUDE()||Date.now()<iaPausa)return;if(typeof exporting!='undefined'&&exporting)return;try{if(typeof CR!='undefined'&&CR.run&&!clips.some(c=>c.cta))return}catch(e){}
