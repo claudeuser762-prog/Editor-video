@@ -5430,15 +5430,15 @@ nvEs.onfocus=nvEsUp;setTimeout(nvEsUp,1500);setTimeout(nvEsUp,5000);document.que
 const nvPr=E('input',{id:'nv-pr',maxLength:300,placeholder:'Ex.: rapaz de cabeça redonda, moletom laranja e tênis branco',value:localStorage.getItem('ev-prota')||''});nvPr.style.cssText='width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);color:var(--tx)';
 nvPr.onchange=()=>{try{localStorage.setItem('ev-prota',nvPr.value.trim())}catch(e){}};
 const nvPrB=E('div',{hidden:true},E('label',{htmlFor:'nv-pr',className:'lb',textContent:'🤔 Protagonista do seu canal (aparece igual em todas as cenas; descreva em português ou inglês, vazio = personagem padrão)'}),nvPr);
-const nvPrUp=()=>{nvPrB.hidden=nvEs.value!=='ese'};nvEs.addEventListener('change',nvPrUp);setTimeout(nvPrUp,1600);
+const nvPrUp=()=>{};nvEs.addEventListener('change',nvPrUp);setTimeout(nvPrUp,1600);
 const nvF=sel('nv-f',[['doc','🎬 Documentário dark (fotos e vídeos reais)'],['his','🎭 História animada “E se?” (o modelo do seu vídeo)']],localStorage.getItem('ev-nvf')||'doc');
 const nvGo=E('button',{type:'button',className:'pri big',textContent:'🎬 Fazer o vídeo'});nvGo.style.cssText='width:100%;margin:8px 0';
 const nvM=E('p',{className:'lb'});
-nvGo.onclick=()=>{const t=nvT.value.trim();if(nvF.value==='his'){if(!t){nvM.textContent='Escreva o tema da história (ex.: E se você renascesse com todas as suas memórias?).';return}window.__hisAbre&&window.__hisAbre(t,Math.min(10,+nvD.value));nvM.textContent='🎭 Abri a História animada com o seu tema.';return}const ok=window.__estudioDireto(t,+nvD.value,nvEs.value);nvM.textContent=ok?(t?'🎬 Começou. Acompanhe as etapas logo abaixo; no fim o vídeo, a capa e o texto de publicação são baixados sozinhos.':'🔎 Começou: o Estúdio vai achar o viral dark de maior sucesso e fazer um vídeo original. Acompanhe abaixo.'):'⏳ O Estúdio está terminando outro vídeo; este entra logo depois.';try{window.__maqUi&&window.__maqUi()}catch(e){}};
+nvGo.onclick=()=>{const t=nvT.value.trim();if(nvF.value==='doc'&&/^\s*(e se|o que aconteceria se)\b/i.test(t)&&!nvGo.dataset.av){nvGo.dataset.av=1;nvM.textContent='💡 Tema “E se…?” combina com o formato 🎭 História animada (o modelo do seu vídeo). Troque o Formato acima, ou toque de novo para fazer como documentário.';return}delete nvGo.dataset.av;if(nvF.value==='his'){if(!t){nvM.textContent='Escreva o tema da história (ex.: E se você renascesse com todas as suas memórias?).';return}window.__hisAbre&&window.__hisAbre(t,Math.min(10,+nvD.value));nvM.textContent='🎭 Abri a História animada com o seu tema.';return}const ok=window.__estudioDireto(t,+nvD.value,nvEs.value);nvM.textContent=ok?(t?'🎬 Começou. Acompanhe as etapas logo abaixo; no fim o vídeo, a capa e o texto de publicação são baixados sozinhos.':'🔎 Começou: o Estúdio vai achar o viral dark de maior sucesso e fazer um vídeo original. Acompanhe abaixo.'):'⏳ O Estúdio está terminando outro vídeo; este entra logo depois.';try{window.__maqUi&&window.__maqUi()}catch(e){}};
 const nvCard=E('div',{className:'ucd',style:'padding:12px;border:1px solid var(--ln);border-radius:12px;margin:8px 0'},
  E('label',{htmlFor:'nv-t',className:'lb',textContent:'Sobre o que é o vídeo?'}),nvT,
- fld('Formato',nvF),E('div',{className:'ucop'},fld('Duração',nvD),fld('Estilo',nvEs)),nvPrB,nvGo,nvM);
-nvF.onchange=()=>{localStorage.setItem('ev-nvf',nvF.value);const h=nvF.value==='his';nvEs.parentNode.hidden=h;if(h)nvPrB.hidden=true;else nvPrUp()};setTimeout(()=>nvF.onchange(),1700);
+ fld('Formato',nvF),E('div',{className:'ucop'},fld('Duração',nvD),fld('Estilo',nvEs)),nvGo,nvM);
+nvF.onchange=()=>{localStorage.setItem('ev-nvf',nvF.value);nvEs.parentNode.hidden=nvF.value==='his'};setTimeout(()=>nvF.onchange(),1700);
 const cpB=E('button',{type:'button',textContent:'🎬 Copiar o estilo, a edição e a voz de um vídeo'});cpB.onclick=()=>{try{window.__copiaAbre&&window.__copiaAbre()}catch(e){}};
 const ptD=E('details',{className:'ucd'});ptD.append(E('summary',{textContent:'📼 Partir de um vídeo que já existe',style:'font-weight:700'}),E('p',{className:'lb',textContent:'Copie o estilo de um vídeo que você baixou (vira o modelo dos próximos) ou remodele um viral sem plágio.'}),cpB,rmD);
 const velho=E('div',{hidden:true},frL,frH,E('label',{htmlFor:'uc-t',id:'uc-tl',textContent:'Tema'}),tema,rotL,grid,gmore,E('div',{className:'ucop'},fld('Quantidade',qt),fld('Formato',fo),fld('Duração',du),fld('Voz',vz)),inf,E('div',{className:'row ucgo'},go,rnd),msg,auD,iaD);
@@ -9100,7 +9100,7 @@ const DES='Desenho 2D',FOT='Fotos e vídeos reais',MOT='Texto animado',MIX='Dese
 const B2D={vis:DES,fotos:0,ref:1,ia:0,mg:1,bv:0,med:0,src:'card',as:'1280x720',dur:480,sx:1};
 const BFO={vis:FOT,fotos:1,ref:0,ia:1,mg:1,bv:1,med:0,src:'ai',sx:1,masc:'auto'};
 const BSH={vis:FOT,fotos:1,ref:1,ia:1,mg:1,bv:1,med:0,src:'ai',as:'720x1280',dur:50,sx:1,masc:'auto'};
-const G=[['vi','🔥 Dark que dá views (inclui “E se…?” ilustrado)'],['lg','🎬 Documentário dark']];
+const G=[['vi','🔥 Dark que dá views'],['lg','🎬 Documentário dark']];
 const EV=[
 
 /* ---- 🔥 formatos comprovados: tirados dos canais sem rosto que mais crescem e dos vídeos "fora da curva" (3x a 10x a média do próprio canal).
@@ -9264,7 +9264,7 @@ EV.unshift({...EV.find(e=>e.id==='doc'),g:EV[0].g,id:'auto',e:'🧭',n:'Automát
  d:'O editor lê o tema e escolhe o estilo que mais prende para aquele tipo de conteúdo. Fatos reais (história, biografia, casos reais, ciência, animais, espaço) saem como documentário, com vídeos, fotos de época e mapas reais. O que não tem imagem real (terror, hipóteses “e se…”, histórias de personagens, infantil, comédia) sai em animação. Você ainda pode fixar qualquer estilo.'});
 window.__ESTV=EV;
 /* 🎯 modo foco: só os estilos de vídeo dark longo, com fotos e vídeos reais */
-{const FOCO=['auto','ese','doc','mist','v_relato','aband','v_iceberg','v_falha'];for(let i=EV.length-1;i>=0;i--)if(!FOCO.includes(EV[i].id))EV.splice(i,1);
+{const FOCO=['auto','doc','mist','v_relato','aband','v_iceberg','v_falha'];for(let i=EV.length-1;i>=0;i--)if(!FOCO.includes(EV[i].id))EV.splice(i,1);
  EV.forEach(e=>{e.as='1280x720';if(!e.dur||e.dur<480)e.dur=600;e.ref=0;e.fotos=1;e.ia=1;if(e.vis!==FOT)e.vis=FOT});
  /* 🤔 "E se…" ilustrado: o único estilo desenhado que fica, refeito no nível dos outros. Cada frase vira uma cena ilustrada pela IA
     (quadrinho digital rico, cores vivas, protagonista original que se repete em todo o vídeo), sem fotos de banco e sem cartões. */

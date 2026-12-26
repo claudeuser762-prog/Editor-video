@@ -1126,6 +1126,8 @@ Agora isso é um formato do app: em 🎬 Novo vídeo, escolha **Formato › 🎭
 2. **Elenco fixo:** cada personagem e cada cenário é desenhado uma vez. Essas fichas vão como referência em todas as cenas, para o rosto, a roupa e o lugar não mudarem. Você refaz o que não gostar antes de seguir.
 3. **Vídeo:** uma cena nova a cada ~6 palavras, reenquadramentos (close, médio, aberto, detalhe, visão em 1ª pessoa), fusões raras, uma voz para o narrador e outra para cada personagem, rótulos e MP4.
 
+**Um caminho só para "E se":** o estilo "“E se…?” ilustrado" (visual de quadrinho) saiu dos Estilos. Agora "E se" é só a História animada. Se você escrever um tema "E se…" no formato Documentário, o app sugere trocar para a História animada.
+
 **Sem chave:** tudo roda pela 🤖 Equipe de IAs (conta grátis da Puter, um toque): o Claude escreve, o Gemini/GPT desenha com as fichas de referência e as vozes da OpenAI dão voz a cada personagem. Sem entrar, só o roteiro sai, pela IA grátis, e as cenas não mantêm o mesmo personagem. Chaves próprias (Gemini, OpenAI, ElevenLabs) continuam opcionais na engrenagem.
 
 ## 🧠 IA ligada e imagens sem marca d'água — 11.1
