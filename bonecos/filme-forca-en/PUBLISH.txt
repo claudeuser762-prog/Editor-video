@@ -1,0 +1,44 @@
+=== TITLE ===
+What If Your STRENGTH Doubled Every Day?
+
+Backup titles (swap if clicks are low):
+Your Strength Doubles Every Day. Then Comes Day 78.
+You'd Be Too Strong in 30 Days
+
+=== DESCRIPTION ===
+Day 1, you can lift 100 pounds. Day 10, a city bus. Day 78, the entire Earth. But there's one thing you can't hold anymore.
+
+What would you lift first? Tell me in the comments.
+
+0:00 The bus
+0:20 Day 3: The doorknob
+0:40 Day 6: The landlord's car
+1:02 Day 10: Twenty-five tons
+1:11 The part nobody warns you about
+1:31 Day 13: The blue whale
+1:42 Day 20: No more hugs
+2:01 Day 30: Four pyramids
+2:10 312 eggs
+2:35 Day 78: The Earth
+
+The math: 100 lb on day 1, doubling every day. Day 10: about 25 tons. Day 20: about 26,000 tons. Day 30: about 26 million tons (the Great Pyramid is roughly 6 million). Numbers are rounded. US tons. It's a story, not a study.
+
+#WhatIf #Animation #Superpowers
+
+=== TAGS ===
+what if, what if your strength doubled every day, super strength, what if animation, animated story, superpowers, funny animation, it escalates
+
+=== PINNED COMMENT ===
+If today was your day one, what would you lift first? (The landlord's car is taken.)
+
+=== CHANNEL ===
+Name: It Escalates
+Handle (if available): @ItEscalates
+Description: What if your strength doubled every day? What if nobody ever slept again? We take one "what if" and follow it all the way to the end, one impossible day at a time. Animated stories, bad decisions, real math.
+
+=== CONFIGURACAO NO YOUTUBE STUDIO (para voce) ===
+- Idioma do video: ingles. Idioma do titulo e da descricao: ingles.
+- Legenda: envie captions.srt como "ingles".
+- Pais do canal: deixe o seu pais real; isso nao impede o alcance nos EUA.
+- Tela final: comece em 2:50 e coloque o elemento "video" no quadro vazio, em cima, a direita.
+- Capa B: use no teste A/B de miniaturas.
