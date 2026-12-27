@@ -25,7 +25,40 @@
 7. **Final rápido:** terminar na piada ou na imagem final, sem despedida. No longo, a tela final vem logo em seguida.
 8. **Capa de contraste:** antes contra depois (DAY 1 x DAY 78), entendida em um segundo. Texto curto, rosto e corpo livres, proporção natural, margem nas bordas.
 
-Antes de entregar, conferir os 8 itens um a um e dizer ao dono se algum ficou de fora e por quê.
+### Atrair (antes do clique e nos primeiros segundos)
+
+9. **Ideia antes do roteiro:** o tema tem de caber em uma frase "What if..." que qualquer pessoa entende e quer responder. Se precisa de explicação, trocar o tema.
+10. **Título e capa primeiro:** escrever 3 títulos e 2 capas antes do roteiro. A capa não repete o título: um pergunta, o outro mostra.
+11. **Promessa cumprida logo:** o que a capa e o título prometem aparece na tela nos primeiros 5 s (short: no primeiro segundo). Nunca prometer o que o vídeo não mostra.
+
+### Reter (meio do vídeo)
+
+12. **Pergunta central aberta:** plantar no começo uma dúvida que só o final responde. No longo, abrir outra menor antes de fechar a anterior.
+13. **"Mas" e "por isso", não "e depois":** cada cena acontece por causa da anterior. Cena que pode sair sem fazer falta sai.
+14. **Custo crescente:** todo ganho traz um problema novo e mais pessoal. Só ficar maior não basta.
+15. **Quebra de padrão:** no longo, a cada 45 a 60 s mudar algo de verdade (lugar, música, tom, silêncio, formato da cena). No short, pelo menos duas vezes.
+16. **Contraste de ritmo:** pausa curta antes da piada e silêncio antes do momento emocional. Não acelerar tudo.
+17. **Som com função:** efeito no instante da ação e música que muda na virada. Nunca encobrir a voz.
+18. **Piada recorrente:** um detalhe que volta 3 vezes e muda na última (a escova número 11, o ovo 312).
+
+### Prender até o fim
+
+19. **Melhor cena guardada:** a imagem mais absurda fica nos últimos 15%, e o começo dá só uma pista dela.
+20. **Sem sinal de fim:** nada de "so, in the end" ou resumo. A última informação importante vem na última fala.
+21. **Final que volta ao começo:** no short, a última cena combina com a primeira, para repetir bem. No longo, o final responde à pergunta central.
+22. **Próximo passo:** no longo, a tela final indica um vídeo ligado ao tema. No short, usar "Vídeo relacionado". No comentário fixado, uma pergunta fácil de responder.
+
+### Aprender com os números
+
+23. **Um teste por vez:** mudar só uma coisa entre vídeos (duração, abertura ou capa) e anotar aqui o resultado. Primeiro teste sugerido: short de 30 a 40 s contra o de 59 s.
+24. **Ler a queda:** com os dados do Studio, achar o segundo em que a curva cai, ver que cena é e escrever aqui o que evitar.
+
+### Limites
+
+- Sem isca falsa, pedido de inscrição no meio da história ou suspense que não se resolve.
+- Se uma regra atrapalhar a história ou deixar o vídeo acelerado, vale a história.
+
+Antes de entregar, conferir todos os itens um a um e dizer ao dono se algum ficou de fora e por quê.
 São práticas conhecidas, não garantia de resultado: quando houver dados do YouTube Studio, eles mandam mais que esta lista.
 
 ## Shorts
