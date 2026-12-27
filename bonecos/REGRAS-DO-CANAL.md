@@ -18,12 +18,12 @@
 
 1. **Gancho imediato:** abrir com a pergunta e a imagem mais forte já na tela. Sem introdução, logo ou saudação.
 2. **Escalada:** cada etapa maior que a anterior, com contador na tela (dia, peso, noite), até o extremo.
-3. **Virada:** quando a fórmula começaria a cansar, uma frase muda o rumo ("there's one part nobody warns you about"). No short, perto de um terço; no longo, antes da metade.
+3. **Virada:** quando a fórmula começaria a cansar, uma frase muda o rumo (ex. já usado, não repetir: "there's one part nobody warns you about"). No short, perto de um terço; no longo, antes da metade.
 4. **Emoção:** um personagem querido e um objeto simples (a irmã, o ovo) dão motivo para se importar, além da piada.
 5. **Troca visual frequente:** no short, cena nova a cada ~3 s em média. No vídeo longo vale o ritmo de 4 a 7 s acima, com movimento dentro do plano.
 6. **Legendas grandes:** no short, palavra falada em destaque, fora da área dos botões, sem cobrir rosto. No longo, arquivo `.srt`.
 7. **Final rápido:** terminar na piada ou na imagem final, sem despedida. No longo, a tela final vem logo em seguida.
-8. **Capa de contraste:** antes contra depois (DAY 1 x DAY 78), entendida em um segundo. Texto curto, rosto e corpo livres, proporção natural, margem nas bordas.
+8. **Capa de contraste:** duas ideias opostas (como DAY 1 x DAY 78, já usada), entendida em um segundo. Texto curto, rosto e corpo livres, proporção natural, margem nas bordas.
 
 ### Atrair (antes do clique e nos primeiros segundos)
 
@@ -60,6 +60,27 @@
 
 Antes de entregar, conferir todos os itens um a um e dizer ao dono se algum ficou de fora e por quê.
 São práticas conhecidas, não garantia de resultado: quando houver dados do YouTube Studio, eles mandam mais que esta lista.
+
+## Sem repetição (pedido pelo dono)
+
+"Eu também não quero repetição, logo, a cada vídeo; adicione algo novo."
+
+**Fica igual (identidade):** estilo do desenho, elenco principal, inglês, humor, voz do narrador, padrão de retenção.
+
+**Novo em todo vídeo longo, no mínimo:**
+- 1 cenário inédito e 1 personagem ou papel inédito.
+- 1 recurso visual ou de câmera que o canal nunca usou.
+- 1 formato de cena novo (exemplos: falso noticiário, mapa, tela dividida, plano único, ponto de vista, manual ilustrado).
+- Estrutura diferente do vídeo anterior: outra forma de abrir, de virar e de terminar.
+- Outro conflito emocional: não repetir o mesmo problema com a mesma pessoa.
+- Música com tema próprio e composição de capa diferente da anterior.
+
+**Novo no short:** gancho e final diferentes do short anterior, e capa com outra composição.
+
+O padrão de retenção diz a função (gancho, virada, emoção), não a forma: a frase, a piada e a cena mudam sempre.
+Antes do roteiro, comparar com o "Já usado" do diário. Se bater, trocar. Ao entregar, dizer ao dono o que é novo e atualizar a lista.
+A novidade tem de servir à história; não entra só para cumprir a lista.
+Dentro do mesmo vídeo, piada que volta mudando é permitida (regra 18); reaproveitar cena ou fala de outro vídeo, não.
 
 ## Shorts
 

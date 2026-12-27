@@ -46,10 +46,30 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 - Título e capa prontos antes do roteiro.
 - Hipótese a testar no short: 30 a 40 s retém melhor que 59 s.
 
+## Já usado (não repetir; atualizar a cada entrega)
+
+| | Força | Sono |
+|---|---|---|
+| Abertura | pergunta "What if" com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias |
+| Contador | Day N + peso | Night N + lista de 100 itens |
+| Virada | "one part nobody warns you about" | "nobody warned you about the nights" |
+| Conflito | medo de machucar a irmã | não ter tempo para a irmã |
+| Objeto símbolo | ovo | casa na árvore, a lista |
+| Piada recorrente | escova número 11, ovo 312 | travesseiro no médico |
+| Final | levanta a Terra: "Oh no." | a irmã faz o mesmo pedido |
+| Lição | gentileza vale mais que força | com quem você passa o tempo |
+| Última pergunta | o que levantaria primeiro? | o que faria primeiro? |
+| Capa | tela dividida DAY 1 x DAY 78 | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 |
+| Cenários | rua, quarto, cozinha, academia, campo, deserto, espaço | cidade de noite, telhado, quarto, cozinha, academia, sonho |
+
+**Repetições já notadas entre os dois:** a virada usa quase a mesma frase; a emoção é sempre com a irmã; a última pergunta tem a mesma forma ("... first?"); as duas capas usam antes e depois.
+**Então, no próximo:** outra frase e outro tipo de virada, emoção com outro personagem, outra pergunta final, capa sem antes e depois numerado.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
 - Metas de melhoria (1 a 3) e como conferir:
+- O que é novo (cenário, personagem, recurso visual, formato, estrutura, conflito, música, capa):
 - Funcionou:
 - Ponto fraco:
 - Dono disse:
