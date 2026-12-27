@@ -1,0 +1,1 @@
+set -e; cd /home/user/filme; cat base.js gente.js mundo.js direcao.js $(ls arte.js 2>/dev/null) > tudo.js; echo 'window.pronto=1;' >> tudo.js; npx esbuild tudo.js --bundle --minify-whitespace --outfile=tudo.min.js --log-level=error
