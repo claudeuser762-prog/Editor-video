@@ -42,6 +42,8 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 - Números: ainda não temos.
 
 ### Próximo vídeo: metas
+- Dono disse: não quer repetição; cada vídeo com algo novo, mantendo o personagem principal e a família.
+- Ponto fraco achado: Força e Sono têm a mesma espinha (poder novo, contagem de dias, afasta a Mia, reconcilia, piada final). O próximo precisa de outro conflito central, que não seja "a Mia fica magoada".
 - Aplicar o padrão de retenção completo desde a escolha do tema (é o primeiro com ele).
 - Título e capa prontos antes do roteiro.
 - Dono pediu: "não quero repetição"; algo novo em cada vídeo. Escolher 1 novidade grande e 2 menores antes do roteiro.
@@ -92,10 +94,26 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 - Mundo inteiro afetado, e não só o personagem principal.
 - Lugar inédito: fundo do mar, cidade no futuro, passado, dentro de um objeto.
 
+## Já usado (não repetir como novidade)
+
+| | Força | Sono |
+|---|---|---|
+| Premissa | força dobra todo dia | nunca mais dormir |
+| Origem | sem explicação | pedido à estrela cadente |
+| Contador | dias e peso | noites e lista de 100 itens |
+| Conflito | medo de machucar a Mia | promessa adiada à Mia |
+| Virada | "one part nobody warns you about" | "nobody warned you about the nights" |
+| Objeto | ovo, maçaneta, pote, celular, escova | lista, casa na árvore, violão, lagosta, xadrez |
+| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore |
+| Personagens | mãe, Mia, George, treinador | mãe, Mia, George, treinador |
+| Piada recorrente | "Good morning", ovo 312 | travesseiro no médico, "tomorrow" |
+| Final | está de pé na Terra que levantou | a Mia fez o mesmo pedido |
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
 - Metas de melhoria (1 a 3) e como conferir:
+- Novidades (lugar, personagem, recurso visual, conflito ou final):
 - O que é novo (cenário, personagem, recurso visual, formato, estrutura, conflito, música, capa):
 - Funcionou:
 - Ponto fraco:

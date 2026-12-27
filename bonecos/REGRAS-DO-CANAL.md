@@ -103,3 +103,22 @@ O YouTube não promete alcance por novidade. O motivo real: não cansar quem vol
 - 1080x1920, menos de 60 s, enquadramento refeito em pé (não recortar o vídeo deitado).
 - Um short por vídeo, com a história inteira condensada: escolher cenas, nunca acelerar as falas.
 - Capa vertical junto, também nos últimos 0,6 s do vídeo. Base: `shorts-forca/`.
+
+## Novidade em todo vídeo (pedido pelo dono)
+
+**Não muda:** o personagem principal, a família dele (mãe e Mia), o estilo de desenho e o humor. São a marca do canal.
+
+**Muda sempre.** Cada vídeo novo traz, no mínimo:
+1. Um lugar nunca usado.
+2. Um personagem novo ou um lado novo de alguém da família (o que a mãe quer, do que a Mia tem medo).
+3. Um recurso visual ou de edição inédito no canal.
+4. Um tipo de conflito ou de final diferente dos dois vídeos anteriores.
+5. Piadas novas. Piada antiga só volta como referência rápida, nunca como base da cena.
+
+**Como evitar repetição**
+- Antes do roteiro, consultar "Já usado" no diário e escrever quais são as novidades do vídeo.
+- Cenário antigo só volta com motivo na história e com algo diferente nele.
+- O padrão de retenção é a estrutura, não o texto: não repetir frases como "one part nobody warns you about" nem a mesma ordem de cenas.
+- Depois de entregar, acrescentar em "Já usado" o que entrou.
+
+A novidade deve servir à história. Não colocar mudança solta só para cumprir a lista.
