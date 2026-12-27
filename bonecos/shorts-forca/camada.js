@@ -19,5 +19,5 @@ window.capa=()=>{K=VW/720;J={x:0,y:0,w:720,h:1280};c.setTransform(K,0,0,K,0,0);c
  c.save();c.beginPath();c.moveTo(0,0);c.lineTo(720,0);c.lineTo(720,400);c.lineTo(0,490);c.clip();raios(225,250,'#ff8a5c','#b3303a',16);mostra('halter',205,104,165,0,1.5,[0,0,.05]);bon('voce',205,582,1.53,{E:{p:[-60,-305],m:[-92,-190],punho:1,fr:1},D:{p:[60,-315],m:[92,-190],punho:1,fr:1},f:{lid:1,fixo:1,bh:[-5,-5],ba:[.42,-.42],o:.24,w:17,k:0,cora:.8},fim:()=>suor(6,58,-215,1.2)},1.2);c.restore();
  c.save();c.beginPath();c.moveTo(0,490);c.lineTo(720,400);c.lineTo(720,1280);c.lineTo(0,1280);c.clip();raios(462,600,'#7a4fd0','#150b3d');estrelas(90);const g=c.createRadialGradient(462,600,120,462,600,430);g.addColorStop(0,'rgba(255,205,90,.95)');g.addColorStop(1,'rgba(255,205,90,0)');c.fillStyle=g;c.fillRect(0,0,720,1280);c.restore();
  linha(new Path2D('M-20 492 L740 398'),16,'#fff');
- terraC(462,590,188);bon('voce',240,1322,1.87,{D:{p:[116,-296],m:[128,-180],palma:1,fr:1},E:cint(-1),f:{lid:.46,gx:.2,bh:[0,9],ba:[.1,-.16],k:5,w:14}});
- txt('DAY 1',535,300,104,'#fff','center',30);txt('DAY 78',360,1130,158,'#ffc62e','center',42);return cv.toDataURL('image/png')};
+ terraC(462,598,200);bon('voce',192,1440,2.3,{D:{p:[117,-283],m:[126,-176],palma:1,fr:1},E:cint(-1),f:{lid:.46,gx:.2,bh:[0,9],ba:[.1,-.16],k:5,w:14}});
+ txt('DAY 1',535,300,104,'#fff','center',30);txt('DAY 78',499,1160,102,'#ffc62e','center',30);return cv.toDataURL('image/png')};
