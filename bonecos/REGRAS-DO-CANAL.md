@@ -61,64 +61,34 @@
 Antes de entregar, conferir todos os itens um a um e dizer ao dono se algum ficou de fora e por quê.
 São práticas conhecidas, não garantia de resultado: quando houver dados do YouTube Studio, eles mandam mais que esta lista.
 
-## Sem repetição (pedido pelo dono)
+## Sem repetição: algo novo em cada vídeo (pedido pelo dono)
 
 "Eu também não quero repetição, logo, a cada vídeo; adicione algo novo."
 
-**Fica igual (identidade):** estilo do desenho, elenco principal, inglês, humor, voz do narrador, padrão de retenção.
+**Não muda (identidade do canal):**
+- Personagem principal: o garoto moreno de cabelo espetado e moletom amarelo.
+- Família: o pai, a mãe e a irmã (Mia). O pai ainda não apareceu: criar no próximo vídeo e manter igual depois.
+- Traço, humor, inglês, voz do narrador e padrão de retenção.
+- George (guarda-noturno) e o treinador não são da família: entram só se servirem à história.
 
-**Novo em todo vídeo longo, no mínimo:**
-- 1 cenário inédito e 1 personagem ou papel inédito.
-- 1 recurso visual ou de câmera que o canal nunca usou.
-- 1 formato de cena novo (exemplos: falso noticiário, mapa, tela dividida, plano único, ponto de vista, manual ilustrado).
-- Estrutura diferente do vídeo anterior: outra forma de abrir, de virar e de terminar.
-- Outro conflito emocional: não repetir o mesmo problema com a mesma pessoa.
-- Música com tema próprio e composição de capa diferente da anterior.
+**Muda sempre. Cada vídeo longo traz, no mínimo:**
+1. Uma **novidade grande**, que o público percebe: mundo novo, personagem importante novo, formato de história diferente ou recurso visual inédito.
+2. Duas **novidades menores**: formato de cena (falso noticiário, mapa, plano único, ponto de vista), câmera, efeito, objeto ou jeito de mostrar o contador.
+3. Um **lugar inédito** e um **lado novo** de alguém da família (o que quer, do que tem medo).
+4. **Conflito, abertura, virada e final** diferentes dos dois vídeos anteriores.
+5. **Piadas e frases novas.** Antiga só volta como referência curta e proposital. Dentro do mesmo vídeo, a piada que volta mudando continua valendo (regra 18).
+6. **Música** com tema próprio e **capa** com outra composição e outra cor dominante.
 
-**Novo no short:** gancho e final diferentes do short anterior, e capa com outra composição.
-
-O padrão de retenção diz a função (gancho, virada, emoção), não a forma: a frase, a piada e a cena mudam sempre.
-Antes do roteiro, comparar com o "Já usado" do diário. Se bater, trocar. Ao entregar, dizer ao dono o que é novo e atualizar a lista.
-A novidade tem de servir à história; não entra só para cumprir a lista.
-Dentro do mesmo vídeo, piada que volta mudando é permitida (regra 18); reaproveitar cena ou fala de outro vídeo, não.
-
-## Sem repetição: algo novo em cada vídeo (pedido pelo dono)
-
-**Fica igual (é a cara do canal):** o traço dos personagens, a qualidade, o tipo de humor, o idioma e as regras acima.
-
-**Muda sempre.** Cada vídeo traz no mínimo:
-1. Uma **novidade grande**, que o público percebe: personagem novo importante, mundo novo, formato de história diferente ou recurso visual inédito.
-2. Duas **novidades menores**: cenário, tipo de câmera, efeito, música, objeto, jeito de mostrar o contador.
-3. **Abertura, virada e final** diferentes dos dois vídeos anteriores.
-4. **Capa** com outra composição e outra cor dominante. Não repetir "DAY 1 x DAY 78" em seguida.
-5. **Nenhuma piada, frase de efeito ou cena reaproveitada**, salvo referência curta e proposital a outro vídeo.
-
-**Antes do roteiro:** comparar a ideia com o "Inventário do que já foi usado" no diário. Se trocar só o poder e a história continuar a mesma, refazer a ideia.
-**Depois de entregar:** acrescentar ao inventário o que foi usado.
-A novidade tem de servir à história. Não enfeitar por enfeitar nem mudar tudo ao mesmo tempo.
-O YouTube não promete alcance por novidade. O motivo real: não cansar quem volta e não parecer conteúdo repetitivo ou em massa, que pode perder a monetização.
+**Como garantir**
+- Antes do roteiro, comparar com "Já usado" no diário e escrever as novidades. Se só o poder mudou e a história é a mesma, refazer a ideia.
+- O padrão de retenção diz a função (gancho, virada, emoção), não a forma.
+- Ao entregar, dizer ao dono o que é novo e atualizar a tabela.
+- A novidade serve à história; não entra só para cumprir a lista.
+- O YouTube não promete alcance por novidade. O motivo: não cansar quem volta e não parecer conteúdo repetitivo ou em massa, que pode perder a monetização.
 
 ## Shorts
 
 - 1080x1920, menos de 60 s, enquadramento refeito em pé (não recortar o vídeo deitado).
 - Um short por vídeo, com a história inteira condensada: escolher cenas, nunca acelerar as falas.
 - Capa vertical junto, também nos últimos 0,6 s do vídeo. Base: `shorts-forca/`.
-
-## Novidade em todo vídeo (pedido pelo dono)
-
-**Não muda:** o personagem principal, a família dele (mãe e Mia), o estilo de desenho e o humor. São a marca do canal.
-
-**Muda sempre.** Cada vídeo novo traz, no mínimo:
-1. Um lugar nunca usado.
-2. Um personagem novo ou um lado novo de alguém da família (o que a mãe quer, do que a Mia tem medo).
-3. Um recurso visual ou de edição inédito no canal.
-4. Um tipo de conflito ou de final diferente dos dois vídeos anteriores.
-5. Piadas novas. Piada antiga só volta como referência rápida, nunca como base da cena.
-
-**Como evitar repetição**
-- Antes do roteiro, consultar "Já usado" no diário e escrever quais são as novidades do vídeo.
-- Cenário antigo só volta com motivo na história e com algo diferente nele.
-- O padrão de retenção é a estrutura, não o texto: não repetir frases como "one part nobody warns you about" nem a mesma ordem de cenas.
-- Depois de entregar, acrescentar em "Já usado" o que entrou.
-
-A novidade deve servir à história. Não colocar mudança solta só para cumprir a lista.
+- Gancho, final e composição da capa diferentes do short anterior.

@@ -46,68 +46,35 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 - Ponto fraco achado: Força e Sono têm a mesma espinha (poder novo, contagem de dias, afasta a Mia, reconcilia, piada final). O próximo precisa de outro conflito central, que não seja "a Mia fica magoada".
 - Aplicar o padrão de retenção completo desde a escolha do tema (é o primeiro com ele).
 - Título e capa prontos antes do roteiro.
-- Dono pediu: "não quero repetição"; algo novo em cada vídeo. Escolher 1 novidade grande e 2 menores antes do roteiro.
+- Escolher 1 novidade grande e 2 menores antes do roteiro e comparar com a tabela "Já usado".
+- Dono pediu a família completa, com o pai. O pai ainda não existe nos vídeos: criar o personagem.
 - Hipótese a testar no short: 30 a 40 s retém melhor que 59 s.
 
 ## Já usado (não repetir; atualizar a cada entrega)
 
 | | Força | Sono |
 |---|---|---|
-| Abertura | pergunta "What if" com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias |
+| Premissa | força dobra todo dia | pedido de nunca mais dormir |
+| Abertura | pergunta com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias |
 | Contador | Day N + peso | Night N + lista de 100 itens |
+| Conflito | medo de machucar a irmã | promessa adiada à irmã, noites sozinho |
 | Virada | "one part nobody warns you about" | "nobody warned you about the nights" |
-| Conflito | medo de machucar a irmã | não ter tempo para a irmã |
-| Objeto símbolo | ovo | casa na árvore, a lista |
-| Piada recorrente | escova número 11, ovo 312 | travesseiro no médico |
-| Final | levanta a Terra: "Oh no." | a irmã faz o mesmo pedido |
+| Solução | treino com ovos, segurar a mão | outra estrela cadente, construir a casa na árvore |
 | Lição | gentileza vale mais que força | com quem você passa o tempo |
+| Objetos | ovo, maçaneta, pote, celular, ônibus, carro, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista, casa na árvore, violão, lagosta, xadrez, robô, baleia |
+| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore, sonho |
+| Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida |
+| Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido |
 | Última pergunta | o que levantaria primeiro? | o que faria primeiro? |
-| Capa | tela dividida DAY 1 x DAY 78 | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 |
-| Cenários | rua, quarto, cozinha, academia, campo, deserto, espaço | cidade de noite, telhado, quarto, cozinha, academia, sonho |
+| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 |
 
-**Repetições já notadas entre os dois:** a virada usa quase a mesma frase; a emoção é sempre com a irmã; a última pergunta tem a mesma forma ("... first?"); as duas capas usam antes e depois.
-**Então, no próximo:** outra frase e outro tipo de virada, emoção com outro personagem, outra pergunta final, capa sem antes e depois numerado.
+**Já virou fórmula, evitar no próximo:** ganha poder, se isola e se acerta com a irmã; "nobody warns you" como virada; baleia; capa de antes e depois com números; pergunta final "... first?".
 
-## Inventário do que já foi usado (não repetir)
-
-| | Força | Sono |
-|---|---|---|
-| Ideia | poder que dobra todo dia | desejo de nunca mais dormir |
-| Abertura | pergunta com ônibus erguido | três da manhã, "everyone, except you", depois volta 200 dias |
-| Contador | Day e peso | Night |
-| Problema | medo de machucar a irmã | promessa adiada à irmã, noites sozinho |
-| Virada | "one part nobody warns you about" | "nobody warned you about the nights" |
-| Solução | treino com ovos, segurar a mão | segunda estrela cadente, casa na árvore |
-| Final | levanta a Terra, "Oh no." e pergunta | a irmã fez o mesmo desejo, e pergunta |
-| Piadas | maçaneta, 11 escovas, banido da academia | travesseiro no médico, lagosta, mãe escondendo comida |
-| Objetos | ônibus, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista de 100 itens, violão, escada, robô, baleia |
-| Capa | DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 |
-
-**Já virou fórmula, evitar no próximo:**
-- Ganha poder → fica isolado → se acerta com a irmã. Os dois vídeos fazem isso.
-- "Nobody warns you" como virada, baleia, capa de antes e depois com números e pergunta falada no final.
-
-**Ideias de novidade para sortear:**
-- Emoção com outro personagem no centro: a mãe, Jorge ou alguém novo.
+**Ideias de novidade:**
+- Emoção com outro familiar no centro: o pai (inédito) ou a mãe.
 - História contada por quem sofre as consequências, ou de trás para a frente.
-- Um rival com o mesmo poder; uma escolha entre dois caminhos.
-- Mundo inteiro afetado, e não só o personagem principal.
+- Um rival com o mesmo poder; uma escolha entre dois caminhos; a família inteira afetada.
 - Lugar inédito: fundo do mar, cidade no futuro, passado, dentro de um objeto.
-
-## Já usado (não repetir como novidade)
-
-| | Força | Sono |
-|---|---|---|
-| Premissa | força dobra todo dia | nunca mais dormir |
-| Origem | sem explicação | pedido à estrela cadente |
-| Contador | dias e peso | noites e lista de 100 itens |
-| Conflito | medo de machucar a Mia | promessa adiada à Mia |
-| Virada | "one part nobody warns you about" | "nobody warned you about the nights" |
-| Objeto | ovo, maçaneta, pote, celular, escova | lista, casa na árvore, violão, lagosta, xadrez |
-| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore |
-| Personagens | mãe, Mia, George, treinador | mãe, Mia, George, treinador |
-| Piada recorrente | "Good morning", ovo 312 | travesseiro no médico, "tomorrow" |
-| Final | está de pé na Terra que levantou | a Mia fez o mesmo pedido |
 
 ## Modelo de ficha
 
