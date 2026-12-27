@@ -1,0 +1,1 @@
+const R=Object.fromEntries(require("/home/user/filme_en/roteiro.js").map(x=>[x[0],x]));const O={"f1": {"pos": 0.7}};module.exports=["g1", "a1", "a2", "a3", "b1", "b2", "b3", "b4", "c1", "c2", "c3", "c4", "d1", "d2", "d3", "d4", "e1", "e2", "e3", "e4", "e5", "f1"].map(i=>[i,R[i][1],{...R[i][2],...(O[i]||{})}]);
