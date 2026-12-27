@@ -1,0 +1,44 @@
+=== TITLE ===
+What If You Never Had to Sleep Again?
+
+Backup titles (swap if clicks are low):
+You Haven't Slept in 200 Days
+You Get 8 Extra Hours Every Night. Forever.
+
+=== DESCRIPTION ===
+Everyone in the city is asleep. Everyone, except you. You just got 26 extra years of life, and a list of one hundred things to do. So why is number one still not checked?
+
+What is number one on your list? Tell me in the comments.
+
+0:00 Night 200
+0:20 The wish
+1:02 26 extra years
+1:24 The teenager who really tried it
+1:51 Night 3: The list
+2:23 Night 35: The whale
+2:38 One hundred things
+3:11 Night 72: One in the morning
+3:36 Night 100: The other one awake
+4:38 Day 120: Mia's dream
+5:15 Night 150: Only one left
+6:03 Night 200: The roof
+6:50 Number one
+7:38 One small problem
+
+The math: 8 hours a night is one third of your life. If you live to 80, that is more than 26 years asleep.
+The true story: in the winter of 1963-64, 17-year-old Randy Gardner stayed awake for 264 hours (11 days) for a school science project. Please don't try this. Sleep is not optional outside of cartoons.
+
+#WhatIf #Animation #Sleep
+
+=== TAGS ===
+what if, what if you never had to sleep again, what if you never slept, no sleep, sleep, what if animation, animated story, funny animation, randy gardner, it escalates
+
+=== PINNED COMMENT ===
+You have 8 extra hours tonight. What's the first thing you do?
+
+=== CONFIGURACAO NO YOUTUBE STUDIO (para voce) ===
+- Idioma do video, do titulo e da descricao: ingles. Legenda: envie captions.srt como "ingles".
+- Tela final: comece em 8:00 e coloque o elemento "video" no quadro vazio, em cima, a direita. Aponte para o video da forca.
+- No video da forca, aponte a tela final para este.
+- Anuncio no meio (so depois de o canal ser monetizado; o video passa de 8 minutos): 3:11 e 5:15 sao trocas de cena naturais.
+- Capa A primeiro; capa B no teste A/B de miniaturas.

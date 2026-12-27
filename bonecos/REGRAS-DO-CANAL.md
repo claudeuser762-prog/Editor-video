@@ -10,3 +10,6 @@
   - Mais história: um objetivo, um problema que cresce, relações entre os personagens, virada e final que fecha o começo.
   - Uma pergunta em aberto a cada ~60 s, para dar vontade de continuar.
 - Nenhuma fala entra sem passar em `audita.py` (conferência palavra por palavra na mixagem final).
+- Vídeo 2 (`filme-sono`, 8:08, 106 planos, média 4,6 s): primeiro feito com estas regras. Falta o retorno do dono.
+- Objetos (papel, relógio, balão, escada) não podem cobrir o rosto de quem está em cena; conferir na folha de quadros.
+- A pálpebra acompanha a sobrancelha (`ba`): use `ba` negativo na esquerda para tristeza, positivo para raiva.

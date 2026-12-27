@@ -1,0 +1,6 @@
+const {chromium}=require('playwright'),fs=require('fs');const [,,dir,lista,K='1']=process.argv;
+(async()=>{fs.mkdirSync(dir,{recursive:true});const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage();p.on('pageerror',e=>console.log('ERRO',e.message));
+await p.setContent('<body></body>');await p.addScriptTag({content:`window.__K=${K};window.__T=`+fs.readFileSync('tempo_f.json')});await p.addScriptTag({path:'filme.min.js'});await p.waitForFunction('window.pronto',{timeout:20000});
+const T=JSON.parse(fs.readFileSync('tempo_f.json'));let q;if(/^\d+:\d+$/.test(lista)){const[a,z]=lista.split(':').map(Number);q=[];for(let i=a;i<z;i++)q.push(i)}else q=lista.split(',').map(x=>{const[id,f]=x.split('@');const s=T.sh.find(s=>s.id==id);return Math.round((s.t+s.d*(+f))*25)});
+const t0=Date.now();let n=0;for(const i of q){const F=`${dir}/${String(i).padStart(5,'0')}.jpg`;if(/:/.test(lista)&&fs.existsSync(F))continue;try{const d=await p.evaluate(i=>window.quadro(i/25),i);fs.writeFileSync(F+'.t',Buffer.from(d.slice(23),'base64'));fs.renameSync(F+'.t',F);n++}catch(e){console.log('quadro',i,String(e).slice(0,220));if(!/:/.test(lista))continue;process.exit(1)}}
+console.log(n,'quadros',((Date.now()-t0)/1000).toFixed(0)+'s');await b.close()})()
