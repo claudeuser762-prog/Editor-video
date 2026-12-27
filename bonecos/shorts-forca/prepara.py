@@ -1,8 +1,8 @@
 import subprocess,os,json,sys
 B='/home/user/filme_en/'
 # --- roteiros
-S={1:'g1 a1 a2 a3 b1 b2 b3 b4 c1 c2 c3 c4 d1 d2 d3 d4 e1 e2 e3 e4 e5 f1',2:'f1 f3 h1 h2 h3 h4 h5 h6 h7 i1 i2 i3 i4 j1 j2 j3 j4 j5 j6 j7',3:'k1 k2 k3 l1 l2 l3 l4 m1 m2 m3 m4 n1 n2 n3 o1'}
-OP={(1,'f1'):{'pos':.7},(2,'f1'):{'mus':'comica'},(2,'j7'):{'min':2.6},(3,'o1'):{'pos':.7}}
+S={1:'g1 a1 a2 a3 b1 b2 b3 b4 c1 c2 c3 c4 d1 d2 d3 d4 e1 e2 e3 e4 e5 f1',2:'f1 f3 h1 h2 h3 h4 h5 h6 h7 i1 i2 i3 i4 j1 j2 j3 j4 j5 j6 j7',3:'k1 k2 k3 l1 l2 l3 l4 m1 m2 m3 m4 n1 n2 n3 o1',4:'g1 a1 b1 c1 c2 f1 h1 h3 j2 j5 j6 k1 k3 l1 l4 m1 m2 n2 n3'}
+OP={(1,'f1'):{'pos':.7},(2,'f1'):{'mus':'comica'},(2,'j7'):{'min':2.6},(3,'o1'):{'pos':.7},(4,'f1'):{'pos':.5},(4,'j2'):{'mus':'triste','pre':.4},(4,'l4'):{'pos':1.4},(4,'m2'):{'pre':.7,'pos':.75},(4,'n2'):{'mus':'espaco','pre':.35}}
 for n,l in S.items():
     d=f's{n}';os.makedirs(d,exist_ok=True)
     if not os.path.exists(d+'/audio'):
@@ -11,7 +11,7 @@ for n,l in S.items():
             if f[0] in 'abcdefghijklmno' and f[1].isdigit():os.symlink(B+'audio/'+f,f'{d}/audio/{f}')
     open(d+'/roteiro.js','w').write('const R=Object.fromEntries(require("%sroteiro.js").map(x=>[x[0],x]));const O=%s;module.exports=%s.map(i=>[i,R[i][1],{...R[i][2],...(O[i]||{})}]);'%(B,json.dumps({i:o for (m,i),o in OP.items() if m==n}),json.dumps(l.split())))
 # --- motor vertical
-s=''.join(open(B+f).read()+'\n' for f in('base.js','gente.js','mundo.js','direcao.js'))
+s=''.join(open(B+f).read()+'\n' for f in('base.js','gente.js','mundo.js','arte.js','direcao.js'))
 def Q(a,b,n=1):
     global s
     assert s.count(a)>=1 and (n==0 or s.count(a)==n),(a,s.count(a));s=s.replace(a,b)
@@ -25,6 +25,8 @@ Q("c.setTransform(K,0,0,K,0,0)","c.setTransform(K,0,0,K,-J.x*K,-J.y*K)",0)
 Q("fillRect(0,0,W,H)","fillRect(J.x-30,J.y-30,J.w+60,J.h+60)",0)
 Q("const x=rr()*W,y=rr()*H","const x=J.x+rr()*J.w,y=J.y+rr()*J.h")
 Q("c.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,W*.68)","c.createRadialGradient(J.x+J.w/2,J.y+J.h/2,J.h*.34,J.x+J.w/2,J.y+J.h/2,J.h*.66)")
+Q("c.arc(rr()*W,rr()*H,1+rr()*2.2,0,7)","c.arc(J.x+rr()*J.w,J.y+rr()*J.h,1+rr()*2.2,0,7)")
+Q("cam.rotation.set(0,0,0);cam.updateProjectionMatrix()","cam.rotation.set(0,0,0);cam.setViewOffset(W,H,J.x,J.y,J.w,J.h);cam.updateProjectionMatrix()")
 Q("cam.lookAt(ax,ay,0);","cam.lookAt(ax,ay,0);cam.setViewOffset(W,H,J.x,J.y,J.w,J.h);")
 Q("c.translate(46,62);c.scale(k,k)","c.translate(360,176);c.scale(k,k)")
 Q("const p=new Path2D();p.roundRect(0,-34,w1+w2","c.translate(-(w1+w2)/2,0);const p=new Path2D();p.roundRect(0,-34,w1+w2")
