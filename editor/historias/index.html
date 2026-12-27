@@ -48,8 +48,8 @@ dialog{background:var(--c);color:var(--t);border:0;border-radius:14px;width:min(
  <div class="row"><button id="bfc">Fechar</button><button class="p" id="bsv" style="margin:0">Salvar</button></div></dialog>
 <dialog id="deq"><h2>🤖 Equipe de IAs, sem chave</h2>
  <p>Para desenhar o elenco sempre igual em todas as cenas e dar uma voz diferente para cada personagem, entre uma vez na Equipe de IAs (Claude, GPT e Gemini pela Puter). A conta é grátis e não precisa de chave nem de cartão.</p>
- <p class="m">Sem entrar, o roteiro sai pela IA grátis, mas as cenas não mantêm o mesmo personagem e não há vozes.</p>
- <button class="p" id="beq2">Entrar (conta grátis)</button><p class="m" id="meq"></p><div class="row"><button id="beqf">Fechar</button></div></dialog>
+ <p class="m">⚠️ Sem entrar, o vídeo sai, mas não neste estilo: a IA de imagem grátis faz um visual semirrealista, muda a roupa dos personagens e erra ações. Também é lenta (1 imagem a cada 45 s ou mais). As vozes são as do aparelho.</p>
+ <button class="p" id="beq2">Entrar (conta grátis)</button><p class="m" id="meq"></p><div class="row"><button id="beqf">Fechar</button><button id="beqs">Seguir sem entrar</button></div></dialog>
 <script>/* ---- node_modules/mp4-muxer/build/mp4-muxer.js ---- */
 "use strict";
 var Mp4Muxer = (() => {
@@ -1984,6 +1984,7 @@ H.ESTILO={
  musicaDb:-26, legenda:false, rotulos:true,
  W:1280, H:720, fps:25,
  visual:'Still frame from a polished hybrid 2D/3D animated YouTube story: flat hand-drawn 2D cartoon characters with clean bold dark-navy outlines and flat cel colors, composited into softly lit, detailed 3D-rendered miniature environments (rooms, streets, hospitals) with warm cinematic lighting, gentle depth of field and a slightly blurred background. Clean, cute, expressive, high production value, 16:9 composition.',
+ visualCurto:'hybrid 2D/3D cartoon: flat 2D characters with bold dark-navy outlines inside a soft warm-lit 3D rendered set, shallow depth of field, cute, 16:9',
  personagem:'House character design (original): simple rounded 2D cartoon people with large smooth oval heads, minimal faces (small dark oval eyes or half-closed sleepy eyes, thick expressive eyebrows, tiny mouth), rosy cheeks, rounded soft bodies and hands, flat-colored clothes with one accent color, bold dark-navy outline around every character.',
  negativo:'No text, no letters, no numbers, no captions, no watermark, no logo, no speech bubbles.',
  camera:{close:'close-up on the face, filling most of the frame',medio:'medium shot, waist up',aberto:'wide shot showing the whole room or place',detalhe:'extreme close-up of an object or hands',pov:'first-person point of view, as seen through the protagonist\'s eyes'}
@@ -2039,7 +2040,7 @@ if(typeof module!=='undefined')module.exports=H;
 /* IA de texto e de imagem: Gemini ou OpenAI, com a chave do próprio usuário. "mock" serve só para os testes automáticos. */
 var H=globalThis.H||(globalThis.H={});
 (function(){
-const u=H.u;
+const u=H.u,GL=globalThis;
 const PADRAO={gemini:{texto:'gemini-2.5-flash',imagem:'gemini-2.5-flash-image'},openai:{texto:'gpt-4.1-mini',imagem:'gpt-image-1'}};
 class ErroIA extends Error{constructor(m,fatal){super(m);this.fatal=!!fatal}}
 function msgHttp(st,corpo,quem){
@@ -2075,12 +2076,38 @@ const O={
   const j=await r.json();const b=j.data?.[0]?.b64_json;if(!b)throw new ErroIA('OpenAI não devolveu imagem.');return u.deB64(b,'image/png')}
 };
 /* 🤖 sem chave: Equipe de IAs (Puter) e, sem entrar nela, a Pollinations (texto e imagem grátis; a imagem vem sem referência e com a marca cortada) */
-async function polTexto(p,json){const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'user',content:p}],temperature:.9,...(json?{response_format:{type:'json_object'}}:{})})});
- if(r.status===402)throw new ErroIA('A IA grátis chegou ao limite de 100 respostas de hoje nesta rede. Entre na 🤖 Equipe de IAs (grátis, um toque) para não depender dela.',true);if(!r.ok)throw msgHttp(r.status,await r.text().catch(()=>''),'IA grátis');
- const j=await r.json();return j.choices?.[0]?.message?.content||''}
-async function polImagem(p){const W=1344,Hh=768,R=1.12,u2='https://image.pollinations.ai/prompt/'+encodeURIComponent(String(p).slice(0,1800))+'?width='+W+'&height='+Math.round(Hh*R)+'&seed='+(parseInt(H.u.hash(p),36)%99999)+'&nologo=true&model=flux';
- const r=await pede(u2,{},'Imagem grátis');const b=await r.blob();const im=await createImageBitmap(b);const cv=document.createElement('canvas');cv.width=im.width;cv.height=Math.round(im.height/R);cv.getContext('2d').drawImage(im,0,0);
- return await new Promise(res=>cv.toBlob(res,'image/jpeg',.92))}
+/* texto grátis: 1 resposta a cada 45 s por rede — fila única e espera o tempo pedido */
+let txUlt=0,txFila=Promise.resolve();
+function polTexto(p,json){const vez=txFila.then(()=>polTextoUm(p,json));txFila=vez.catch(()=>{});return vez}
+async function polTextoUm(p,json){let ult;
+ for(let t=0;t<8;t++){const esp=txUlt+46000-Date.now();if(esp>0&&t>0)await H.u.esperar(esp);txUlt=Date.now();let r;
+  try{r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'user',content:p}],temperature:.9,...(json?{response_format:{type:'json_object'}}:{})})})}catch(e){ult=new ErroIA('IA grátis: sem conexão.');await H.u.esperar(3000);continue}
+  if(r.ok){const j=await r.json();return j.choices?.[0]?.message?.content||''}
+  const tx=await r.text().catch(()=>'');if(r.status===400&&json){json=false;continue}
+  const m=tx.match(/Retry after (\d+)\s*s/i);if((r.status===402||r.status===429)&&m&&!/day|dia/i.test(tx)){txUlt=Date.now()-46000+(+m[1]+2)*1000;ult=new ErroIA('IA grátis ocupada');continue}
+  if(r.status===402)throw new ErroIA('A IA grátis chegou ao limite desta rede. Entre na 🤖 Equipe de IAs (grátis, um toque) para não depender dela.',true);
+  ult=msgHttp(r.status,tx,'IA grátis');if(r.status<500)throw ult;await H.u.esperar(3000)}
+ throw ult}
+/* sem chave a Pollinations dá 1 imagem a cada 45 s por rede: fila única, espaçada, e espera o tempo que ela pedir */
+let polUlt=0,polFila=Promise.resolve();
+/* a IA grátis só lê o começo de um pedido longo: o que a cena mostra vai primeiro, com o estilo em versão curta no fim */
+function polPrompt(p){const E=H.ESTILO;let t=String(p);if(E&&E.visual)t=t.split(E.visual).join(' ');if(E&&E.personagem)t=t.split(E.personagem).join(' outlined flat 2D cartoon characters with big oval heads and minimal faces.');if(E&&E.negativo)t=t.split(E.negativo).join(' ');
+ t=t.replace(/\(match the place reference image[^)]*\)/g,'').replace(/Keep each character EXACTLY like their reference image[^.]*\./g,'').replace(/\s+/g,' ').trim();
+ return(t.slice(0,820)+'. Style: '+(E&&E.visualCurto||'')+'. No text, no watermark.').slice(0,1000)}
+function polImagem(p){p=polPrompt(p);const vez=polFila.then(()=>polUma(p));polFila=vez.catch(()=>{});return vez}
+async function polUma(p){const W=1344,Hh=768,R=1.12,sd=(H.semente||parseInt(H.u.hash(p),36))%99999;
+ const u2='https://image.pollinations.ai/prompt/'+encodeURIComponent(String(p).slice(0,1800))+'?width='+W+'&height='+Math.round(Hh*R)+'&seed='+sd+'&nologo=true&model=flux';let ult;
+ for(let t=0;t<6;t++){const esp=polUlt+46000-Date.now();if(esp>0)await H.u.esperar(esp);polUlt=Date.now();let r;
+  /* o limite conta a partir do FIM da imagem anterior; um erro dela vem sem CORS (o fetch falha), então espera mais um pouco */
+  /* no app Android: baixa pelo próprio Android (sem o cabeçalho de origem do WebView) */
+  const nat=(()=>{try{return(GL.parent&&GL.parent!==GL&&GL.parent.__imgNativa)||GL.__imgNativa||null}catch(e){return null}})();
+  if(nat){const pr=nat(u2,'');if(pr){try{const d=await pr;polUlt=Date.now();const b=await(await fetch(d)).blob();const im=await createImageBitmap(b);const cv=document.createElement('canvas');cv.width=im.width;cv.height=Math.round(im.height/R);cv.getContext('2d').drawImage(im,0,0);return await new Promise(res=>cv.toBlob(res,'image/jpeg',.92))}
+   catch(e){polUlt=Date.now();ult=new ErroIA('Imagem grátis: '+(/402/.test(e.message)?'limite da rede (1 imagem a cada 45 s)':'falhou ('+e.message.slice(0,40)+')'));continue}}}
+  try{r=await fetch(u2)}catch(e){polUlt=Date.now()+15000;ult=new ErroIA('Imagem grátis: a rede recusou (limite de 1 imagem a cada 45 s).');continue}polUlt=Date.now();
+  if(r.ok&&/image/.test(r.headers.get('content-type')||'')){const b=await r.blob();polUlt=Date.now();const im=await createImageBitmap(b);const cv=document.createElement('canvas');cv.width=im.width;cv.height=Math.round(im.height/R);cv.getContext('2d').drawImage(im,0,0);return await new Promise(res=>cv.toBlob(res,'image/jpeg',.92))}
+  const tx=await r.text().catch(()=>'');const m=tx.match(/Retry after (\d+)\s*s/i);if(m)polUlt=Date.now()-46000+(+m[1]+2)*1000;ult=new ErroIA('Imagem grátis: '+(r.status===402?'limite da rede':'erro '+r.status));
+  if(/day|dia|daily/i.test(tx)&&r.status===402)throw new ErroIA('A IA grátis de imagens chegou ao limite de hoje nesta rede. Entre na 🤖 Equipe de IAs para seguir.',true)}
+ throw ult}
 const EQ={
  async texto(c,p,json){if(H.eq&&H.eq.logado()){try{return await H.eq.texto(p,json)}catch(e){}}return polTexto(p,json)},
  async imagem(c,p,refs){if(H.eq&&H.eq.logado()){try{return await H.eq.imagem(p,refs)}catch(e){if(/cota|quota|insufficient|funds/i.test(e.message))throw new ErroIA(e.message,true);H.avisa&&H.avisa('Uma cena saiu sem referência ('+e.message.slice(0,80)+').')}}
@@ -2234,12 +2261,19 @@ function escolhe(vozes,elenco){const lab=v=>Object.values(v.labels||{}).join(' '
  const n=pega(null,true);if(n)r.narrador={id:n.voice_id,nome:n.name};
  for(const c of elenco){const v=pega(quer(c.voz+' '+c.papel+' '+c.nome),false);if(v)r[c.id]={id:v.voice_id,nome:v.name}}return r}
 
+/* vozes neurais do próprio aparelho (as do editor): usadas quando a pessoa não entrou na Equipe de IAs */
+const LOCAL=()=>{try{if(G.__falaLocal)return G.__falaLocal;if(G.parent&&G.parent!==G&&G.parent.__falaLocal)return G.parent.__falaLocal}catch(e){}return null};
+const VLOCAL=[{voice_id:'k:pm_alex',name:'Alex',labels:{gender:'male',age:'middle young',use_case:'narration storyteller'}},{voice_id:'k:pm_santa',name:'Santa',labels:{gender:'male',age:'old mature'}},{voice_id:'k:pf_dora',name:'Dora',labels:{gender:'female',age:'middle young child kid'}},{voice_id:'p:faber',name:'Faber',labels:{gender:'male',age:'young child kid'}},{voice_id:'p:cadu',name:'Cadu',labels:{gender:'male',age:'middle'}}];
 H.voz={
  escolhe,
- async lista(c){if(c.prov11==='equipe')return H.eq.VOZES.slice();if(c.prov11==='mock')return[{voice_id:'m1',name:'Narrador',labels:{use_case:'narration'}},{voice_id:'m2',name:'Vovô',labels:{age:'old',gender:'male'}},{voice_id:'m3',name:'Menina',labels:{age:'young',gender:'female'}}];
+ async lista(c){if(c.prov11==='equipe'&&!H.eq.logado()&&LOCAL())return VLOCAL.slice();if(c.prov11==='equipe')return H.eq.VOZES.slice();if(c.prov11==='mock')return[{voice_id:'m1',name:'Narrador',labels:{use_case:'narration'}},{voice_id:'m2',name:'Vovô',labels:{age:'old',gender:'male'}},{voice_id:'m3',name:'Menina',labels:{age:'young',gender:'female'}}];
   const r=await el(c,'/voices');const j=await r.json();return(j.voices||[]).map(v=>({voice_id:v.voice_id,name:v.name,labels:v.labels,description:v.description,category:v.category}))},
  /* gera uma fala: volta {audio(Blob), inicioPalavras:[s], dur} */
  async fala(c,vozId,texto,ant,prox,personagem){
+  if(c.prov11==='equipe'&&String(vozId).includes(':')&&LOCAL()){/* vozes do aparelho (sem internet e sem conta), pelo editor */
+   const r=await LOCAL()(vozId,texto,personagem?1.0:1.06);const dur=r.d.length/r.sr;const audio=wav(r.d,r.sr);
+   const p=u.pal(texto),tot=p.reduce((s,w)=>s+w.length+1,0)||1,ini=[];let a=0;const off=Math.min(.12,dur*.04),uti=Math.max(.1,dur-off*2);for(const w of p){ini.push(off+uti*a/tot);a+=w.length+1}
+   return{audio,inicioPalavras:ini,dur}}
   if(c.prov11==='equipe'){/* a Puter não devolve o tempo de cada palavra: mede a duração do áudio e reparte pelas letras */
    const instr=personagem?'Português do Brasil, sotaque brasileiro natural. Você é um personagem de desenho animado ('+personagem+'). Atue a fala com emoção verdadeira, natural, como dublador brasileiro de animação.'
     :'Português do Brasil, sotaque brasileiro natural. Narrador de histórias do YouTube: voz próxima e calorosa, falando direto com quem assiste (você), ritmo ágil de contador de história, humor seco nas piadas, emoção contida nos momentos tocantes, pausas curtas.';
@@ -2372,13 +2406,13 @@ class Producao{
  /* imagem com cache no aparelho e até 3 tentativas */
  async imagem(chave,prompt,refs){const k='img:'+this.cfg.prov+':'+chave;const g=await H.guarda.get(k);if(g)return g;let ult;
   for(let t=0;t<3;t++){this.checa();try{const b=await H.ia.imagem(this.cfg,prompt,refs);this.gasto.imagens++;await H.guarda.put(k,b);return b}catch(e){ult=e;if(e.fatal)throw e;await u.esperar(1500*(t+1))}}throw ult}
- async elenco(P,refazer){const b=P.biblia;P.fichas=P.fichas||{};P.cenarioImg=P.cenarioImg||{};const tarefas=[];
+ async elenco(P,refazer){const b=P.biblia;H.semente=parseInt(u.hash(b.titulo||'x'),36);P.fichas=P.fichas||{};P.cenarioImg=P.cenarioImg||{};const tarefas=[];
   for(const c of b.elenco)if(!P.fichas[c.id]||(refazer&&refazer.includes(c.id)))tarefas.push({t:'f',c});
   for(const s of b.cenarios)if(!P.cenarioImg[s.id]||(refazer&&refazer.includes(s.id)))tarefas.push({t:'c',c:s});
   let n=0;await u.pool(tarefas,2,async x=>{const pr=x.t==='f'?EL.promptFicha(x.c):EL.promptCenario(x.c);P.ref=P.ref||{};if(refazer&&refazer.includes(x.c.id))P.ref[x.c.id]=Date.now().toString(36);const ch=u.hash(pr)+(P.ref[x.c.id]?':'+P.ref[x.c.id]:'');
    this.diz('elenco',(x.t==='f'?'Desenhando '+x.c.nome:'Montando o cenário '+x.c.id)+'…',n/tarefas.length);
    const img=await this.imagem(ch,pr,[]);if(x.t==='f')P.fichas[x.c.id]=img;else P.cenarioImg[x.c.id]=img;n++});return P}
- async imagens(P){const b=P.biblia;P.imgs=P.imgs||{};const planos=[];
+ async imagens(P){const b=P.biblia;H.semente=parseInt(u.hash(b.titulo||'x'),36);P.imgs=P.imgs||{};const planos=[];
   P.falas.forEach(f=>f.planos.forEach(p=>{p.chave=EL.chavePlano(p,b,P.ref);if(!P.imgs[p.chave]&&!planos.some(q=>q.chave===p.chave))planos.push(p)}));
   let n=0,falhas=0;const t0=Date.now();
   await u.pool(planos,3,async p=>{this.checa();this.diz('imagens','Desenhando as cenas: '+n+' de '+planos.length,n/Math.max(1,planos.length));
@@ -2412,10 +2446,11 @@ const cfg=()=>{if(TESTE)return{prov:'mock',prov11:'mock'};let c={};try{c=JSON.pa
 let P=null,prod=null;
 const salvaP=()=>{try{if(!P)return localStorage.removeItem('hs-proj');const c={biblia:P.biblia,falas:P.falas.map(f=>({quem:f.quem,texto:f.texto,rotulo:f.rotulo,planos:f.planos})),tema:P.tema,minutos:P.minutos,idioma:P.idioma,ref:P.ref||{},etapa:P.etapa};localStorage.setItem('hs-proj',JSON.stringify(c))}catch(e){}};
 const mostra=n=>{$('s2').hidden=!(n===2||n===3);$('s3').hidden=n!==3;$('s4').hidden=n!==4;$('s5').hidden=n!==5;setTimeout(()=>$('s'+n).scrollIntoView({behavior:'smooth',block:'start'}),50)};
-const temCfg=(precisaEq)=>{const c=cfg();if(c.prov==='mock')return true;if(precisaEq&&(c.prov==='equipe'||c.prov11==='equipe')&&!(H.eq&&H.eq.logado())){$('deq').showModal();return false}return true};
+const temCfg=(precisaEq)=>{const c=cfg();if(c.prov==='mock')return true;if(precisaEq&&(c.prov==='equipe'||c.prov11==='equipe')&&!(H.eq&&H.eq.logado())&&!sessaoSemEq){$('deq').showModal();return false}return true};
+let sessaoSemEq=false;
 const eqUi=()=>{const b=$('beq');if(!b)return;const on=H.eq&&H.eq.logado();b.textContent=on?'🤖 Equipe ligada':'🤖 Entrar na Equipe de IAs';b.classList.toggle('on',!!on)};
 const entra=async(m)=>{try{m&&(m.textContent='Abrindo o login da Puter (conta grátis)…');const ok=await H.eq.entrar();eqUi();if(m)m.textContent=ok?'✅ Equipe ligada: Claude, GPT e Gemini escrevem, desenham e dão voz, sem chave.':'Não entrou. Tente de novo.';return ok}catch(e){if(m)m.textContent='⚠️ '+(e&&e.message||'Não consegui abrir o login.');return false}};
-$('beq').onclick=()=>{if(H.eq.logado())return;$('deq').showModal()};$('beq2').onclick=async()=>{if(await entra($('meq')))setTimeout(()=>$('deq').close(),1200)};$('beqf').onclick=()=>$('deq').close();
+$('beq').onclick=()=>{if(H.eq.logado())return;$('deq').showModal()};$('beq2').onclick=async()=>{if(await entra($('meq')))setTimeout(()=>$('deq').close(),1200)};$('beqf').onclick=()=>$('deq').close();$('beqs').onclick=()=>{sessaoSemEq=true;$('deq').close();$('meq').textContent=''};
 if(!TESTE&&location.protocol!=='file:'){H.eq.carrega().then(eqUi).catch(()=>{});setInterval(eqUi,4000)}
 const erro=(el,e)=>{el.innerHTML='';const s=document.createElement('span');s.className='er';s.textContent='⚠️ '+(e&&e.message||e);el.append(s)};
 const salvar=async(nome,blob)=>{const a=G.EVAndroid;if(a&&a.begin){const id=a.begin(nome,blob.type);if(!id||/^ERR:/.test(id))throw new Error('O app não conseguiu criar o arquivo.');const T=1<<20;

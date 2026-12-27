@@ -1118,6 +1118,11 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
 
+## Consertos na História animada — 11.4
+- **Vozes do aparelho:** sem a Equipe de IAs, a produção parava na hora das vozes. Agora elas são carregadas antes da primeira frase.
+- **Imagem grátis:** no Android, a imagem é baixada pelo próprio aparelho e a espera de 45 s conta do fim da imagem anterior. Antes quase todos os pedidos eram recusados.
+- **Limite conhecido:** a imagem grátis não faz o estilo do vídeo de referência (sai semirrealista e o personagem muda entre as cenas). O app avisa. Para o estilo certo é preciso a Equipe de IAs ou uma chave própria.
+
 ## 🎭 História animada “E se?” (o modelo do seu vídeo) — 11.2
 O seu vídeo de referência foi medido: 84 s, cerca de 41 cortes (um a cada ~2 s), narração em 2ª pessoa ("E se você renascesse…"), falas curtas dos personagens com outras vozes, rótulos de tempo ("10 meses") e personagens 2D de traço grosso dentro de cenários 3D com luz quente.
 
