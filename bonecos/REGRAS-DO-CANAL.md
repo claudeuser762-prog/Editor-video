@@ -82,6 +82,22 @@ Antes do roteiro, comparar com o "Já usado" do diário. Se bater, trocar. Ao en
 A novidade tem de servir à história; não entra só para cumprir a lista.
 Dentro do mesmo vídeo, piada que volta mudando é permitida (regra 18); reaproveitar cena ou fala de outro vídeo, não.
 
+## Sem repetição: algo novo em cada vídeo (pedido pelo dono)
+
+**Fica igual (é a cara do canal):** o traço dos personagens, a qualidade, o tipo de humor, o idioma e as regras acima.
+
+**Muda sempre.** Cada vídeo traz no mínimo:
+1. Uma **novidade grande**, que o público percebe: personagem novo importante, mundo novo, formato de história diferente ou recurso visual inédito.
+2. Duas **novidades menores**: cenário, tipo de câmera, efeito, música, objeto, jeito de mostrar o contador.
+3. **Abertura, virada e final** diferentes dos dois vídeos anteriores.
+4. **Capa** com outra composição e outra cor dominante. Não repetir "DAY 1 x DAY 78" em seguida.
+5. **Nenhuma piada, frase de efeito ou cena reaproveitada**, salvo referência curta e proposital a outro vídeo.
+
+**Antes do roteiro:** comparar a ideia com o "Inventário do que já foi usado" no diário. Se trocar só o poder e a história continuar a mesma, refazer a ideia.
+**Depois de entregar:** acrescentar ao inventário o que foi usado.
+A novidade tem de servir à história. Não enfeitar por enfeitar nem mudar tudo ao mesmo tempo.
+O YouTube não promete alcance por novidade. O motivo real: não cansar quem volta e não parecer conteúdo repetitivo ou em massa, que pode perder a monetização.
+
 ## Shorts
 
 - 1080x1920, menos de 60 s, enquadramento refeito em pé (não recortar o vídeo deitado).

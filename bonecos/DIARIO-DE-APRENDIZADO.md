@@ -44,6 +44,7 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 ### Próximo vídeo: metas
 - Aplicar o padrão de retenção completo desde a escolha do tema (é o primeiro com ele).
 - Título e capa prontos antes do roteiro.
+- Dono pediu: "não quero repetição"; algo novo em cada vídeo. Escolher 1 novidade grande e 2 menores antes do roteiro.
 - Hipótese a testar no short: 30 a 40 s retém melhor que 59 s.
 
 ## Já usado (não repetir; atualizar a cada entrega)
@@ -64,6 +65,32 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 
 **Repetições já notadas entre os dois:** a virada usa quase a mesma frase; a emoção é sempre com a irmã; a última pergunta tem a mesma forma ("... first?"); as duas capas usam antes e depois.
 **Então, no próximo:** outra frase e outro tipo de virada, emoção com outro personagem, outra pergunta final, capa sem antes e depois numerado.
+
+## Inventário do que já foi usado (não repetir)
+
+| | Força | Sono |
+|---|---|---|
+| Ideia | poder que dobra todo dia | desejo de nunca mais dormir |
+| Abertura | pergunta com ônibus erguido | três da manhã, "everyone, except you", depois volta 200 dias |
+| Contador | Day e peso | Night |
+| Problema | medo de machucar a irmã | promessa adiada à irmã, noites sozinho |
+| Virada | "one part nobody warns you about" | "nobody warned you about the nights" |
+| Solução | treino com ovos, segurar a mão | segunda estrela cadente, casa na árvore |
+| Final | levanta a Terra, "Oh no." e pergunta | a irmã fez o mesmo desejo, e pergunta |
+| Piadas | maçaneta, 11 escovas, banido da academia | travesseiro no médico, lagosta, mãe escondendo comida |
+| Objetos | ônibus, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista de 100 itens, violão, escada, robô, baleia |
+| Capa | DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 |
+
+**Já virou fórmula, evitar no próximo:**
+- Ganha poder → fica isolado → se acerta com a irmã. Os dois vídeos fazem isso.
+- "Nobody warns you" como virada, baleia, capa de antes e depois com números e pergunta falada no final.
+
+**Ideias de novidade para sortear:**
+- Emoção com outro personagem no centro: a mãe, Jorge ou alguém novo.
+- História contada por quem sofre as consequências, ou de trás para a frente.
+- Um rival com o mesmo poder; uma escolha entre dois caminhos.
+- Mundo inteiro afetado, e não só o personagem principal.
+- Lugar inédito: fundo do mar, cidade no futuro, passado, dentro de um objeto.
 
 ## Modelo de ficha
 
