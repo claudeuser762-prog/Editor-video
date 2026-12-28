@@ -242,6 +242,7 @@ Pergunta para "você" → teste pequeno → alguém entende errado em público �
 - Os anos passam no mesmo enquadramento ou no mesmo tipo de imagem.
 - Uma pista ou frase do começo volta no fim com outro sentido.
 - O último quadro combina com o primeiro.
+- O dono gostou também do **clima natalino** do `short-frio` ("Eu gostei desse tipo aqui que você fez do tema natalino"): neve, noite azul, casaco vermelho e luz quente. Usar esse clima nas histórias de inverno, com história e objeto novos.
 - O modelo é a forma. História, gesto, objeto, lugar e tipo de final mudam sempre. Não usar duas vezes seguidas "o pai ou a mãe se sacrifica": o próximo parte de outra relação ou de outra emoção.
 
 - 1080x1920, menos de 60 s, enquadramento refeito em pé (não recortar o vídeo deitado).

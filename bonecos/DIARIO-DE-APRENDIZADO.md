@@ -190,6 +190,7 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - Erros corrigidos: boca aberta não parece sorriso (para sorrir: `o:0`, `k` alto, `w` largo); família apertada escondia o pai; páginas do álbum em branco; dedão pequeno demais no celular (aproximei a imagem); som 3 pontos abaixo do short anterior por causa do clique da câmera (medir sempre contra o último entregue).
 - Técnica: `fotos_gera.js` desenha as cenas uma vez e `fotos_cola.py` as transforma em imagens para reusar.
 - Comparar em 24 h: continuaram assistindo contra 63,3% (força) e contra o short do pai.
+- Correção: depois desta entrega o dono reenviou o short do pai e explicou que gostou dele "do tema natalino". Eu tinha entendido só o formato sem narração. Quando o dono elogiar um vídeo, separar o que agradou: tema, formato ou visual.
 - Dono disse: pendente.
 
 ## Modelo de ficha
