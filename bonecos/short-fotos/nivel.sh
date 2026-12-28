@@ -1,0 +1,3 @@
+cd /home/user/fotos; M(){ ffmpeg -hide_banner -nostats -i $1 -af ebur128=framelog=quiet -f null - 2>&1 | grep " I:" | grep -oE "\-[0-9.]+"; }
+G=12; for k in 1 2 3; do ffmpeg -v error -y -i audio/mix.wav -af "volume=${G}dB,aresample=192000,alimiter=limit=0.75:attack=1:release=50:level=disabled,aresample=48000" -ar 48000 -ac 2 audio/final.wav; L=$(M audio/final.wav); echo "ganho $G -> $L"; G=$(python3 -c "print(round($G+(-15.3-($L)),2))"); done
+ffmpeg -hide_banner -nostats -i audio/final.wav -af "ebur128=peak=true:framelog=quiet,silencedetect=n=-50dB:d=0.08" -f null - 2>&1 | grep -E "silence_|  I:|Peak:"

@@ -236,6 +236,14 @@ Pergunta para "você" → teste pequeno → alguém entende errado em público �
 
 ## Shorts
 
+**Modelo aprovado pelo dono (28/12/2026, "Eu gostei desse tipo aqui"): `short-frio`**
+- Sem narração. Balões curtos, no máximo 4 palavras. 25 a 30 s.
+- Uma emoção, um gesto e um objeto que carregam a história. Título na tela no primeiro quadro.
+- Os anos passam no mesmo enquadramento ou no mesmo tipo de imagem.
+- Uma pista ou frase do começo volta no fim com outro sentido.
+- O último quadro combina com o primeiro.
+- O modelo é a forma. História, gesto, objeto, lugar e tipo de final mudam sempre. Não usar duas vezes seguidas "o pai ou a mãe se sacrifica": o próximo parte de outra relação ou de outra emoção.
+
 - 1080x1920, menos de 60 s, enquadramento refeito em pé (não recortar o vídeo deitado).
 - Um short por vídeo, com a história inteira condensada: escolher cenas, nunca acelerar as falas.
 - Capa vertical junto, também nos últimos 0,6 s do vídeo. Base: `shorts-forca/`.
