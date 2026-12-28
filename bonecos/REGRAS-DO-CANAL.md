@@ -23,9 +23,9 @@
 3. **Virada:** quando a fórmula começaria a cansar, uma frase muda o rumo (ex. já usado, não repetir: "there's one part nobody warns you about"). No short, perto de um terço; no longo, antes da metade.
 4. **Emoção:** um personagem querido e um objeto simples (a irmã, o ovo) dão motivo para se importar, além da piada.
 5. **Troca visual frequente:** no short, cena nova a cada ~3 s em média. No vídeo longo vale o ritmo de 4 a 7 s acima, com movimento dentro do plano.
-6. **Legendas grandes:** no short, palavra falada em destaque, fora da área dos botões, sem cobrir rosto. No longo, arquivo `.srt`.
+6. **Legendas grandes:** no short, palavra falada em destaque, fora da área dos botões, sem cobrir rosto. No longo também (pedido pelo dono): legenda queimada embaixo, uma linha, palavra falada em amarelo (`filme-nao/leg.py` e `leg_ass.py`), mais o `.srt`. Placas e textos da cena não podem ficar nessa faixa nem ir para cima dos rostos.
 7. **Final rápido:** terminar na piada ou na imagem final, sem despedida. No longo, a tela final vem logo em seguida.
-8. **Capa de contraste:** duas ideias opostas (como DAY 1 x DAY 78, já usada), entendida em um segundo. Texto curto, rosto e corpo livres, proporção natural, margem nas bordas.
+8. **Capa de contraste:** duas ideias opostas (como DAY 1 x DAY 78, já usada), entendida em um segundo. Rosto grande com emoção forte, texto curto, sem cobrir o rosto por acidente, proporção natural, margem nas bordas.
 
 ### Atrair (antes do clique e nos primeiros segundos)
 

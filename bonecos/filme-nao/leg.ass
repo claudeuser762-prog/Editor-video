@@ -1,0 +1,965 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: L,Inter Black,108,&H00FFFFFF,&H00FFFFFF,&H0040141C,&H8040141C,0,0,0,0,100,100,0,0,1,10,3,5,40,40,40,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.21,0:00:00.36,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Can{\c&HFFFFFF&} you hold this for one second?
+Dialogue: 0,0:00:00.36,0:00:00.50,L,,0,0,0,,{\pos(960,972)}Can {\c&H3CD2FF&}you{\c&HFFFFFF&} hold this for one second?
+Dialogue: 0,0:00:00.50,0:00:00.76,L,,0,0,0,,{\pos(960,972)}Can you {\c&H3CD2FF&}hold{\c&HFFFFFF&} this for one second?
+Dialogue: 0,0:00:00.76,0:00:00.96,L,,0,0,0,,{\pos(960,972)}Can you hold {\c&H3CD2FF&}this{\c&HFFFFFF&} for one second?
+Dialogue: 0,0:00:00.96,0:00:01.16,L,,0,0,0,,{\pos(960,972)}Can you hold this {\c&H3CD2FF&}for{\c&HFFFFFF&} one second?
+Dialogue: 0,0:00:01.16,0:00:01.38,L,,0,0,0,,{\pos(960,972)}Can you hold this for {\c&H3CD2FF&}one{\c&HFFFFFF&} second?
+Dialogue: 0,0:00:01.38,0:00:02.31,L,,0,0,0,,{\pos(960,972)}Can you hold this for one {\c&H3CD2FF&}second?{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.31,0:00:03.62,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:00:03.99,0:00:04.16,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}That{\c&HFFFFFF&} was ten years ago.
+Dialogue: 0,0:00:04.16,0:00:04.36,L,,0,0,0,,{\pos(960,972)}That {\c&H3CD2FF&}was{\c&HFFFFFF&} ten years ago.
+Dialogue: 0,0:00:04.36,0:00:04.56,L,,0,0,0,,{\pos(960,972)}That was {\c&H3CD2FF&}ten{\c&HFFFFFF&} years ago.
+Dialogue: 0,0:00:04.56,0:00:04.78,L,,0,0,0,,{\pos(960,972)}That was ten {\c&H3CD2FF&}years{\c&HFFFFFF&} ago.
+Dialogue: 0,0:00:04.78,0:00:06.01,L,,0,0,0,,{\pos(960,972)}That was ten years {\c&H3CD2FF&}ago.{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.73,0:00:06.90,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} are still holding it.
+Dialogue: 0,0:00:06.90,0:00:07.04,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}are{\c&HFFFFFF&} still holding it.
+Dialogue: 0,0:00:07.04,0:00:07.28,L,,0,0,0,,{\pos(960,972)}You are {\c&H3CD2FF&}still{\c&HFFFFFF&} holding it.
+Dialogue: 0,0:00:07.28,0:00:07.66,L,,0,0,0,,{\pos(960,972)}You are still {\c&H3CD2FF&}holding{\c&HFFFFFF&} it.
+Dialogue: 0,0:00:07.66,0:00:08.79,L,,0,0,0,,{\pos(960,972)}You are still holding {\c&H3CD2FF&}it.{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.53,0:00:09.70,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} are also holding a piano,
+Dialogue: 0,0:00:09.70,0:00:09.86,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}are{\c&HFFFFFF&} also holding a piano,
+Dialogue: 0,0:00:09.86,0:00:10.22,L,,0,0,0,,{\pos(960,972)}You are {\c&H3CD2FF&}also{\c&HFFFFFF&} holding a piano,
+Dialogue: 0,0:00:10.22,0:00:10.60,L,,0,0,0,,{\pos(960,972)}You are also {\c&H3CD2FF&}holding{\c&HFFFFFF&} a piano,
+Dialogue: 0,0:00:10.60,0:00:10.80,L,,0,0,0,,{\pos(960,972)}You are also holding {\c&H3CD2FF&}a{\c&HFFFFFF&} piano,
+Dialogue: 0,0:00:10.80,0:00:11.67,L,,0,0,0,,{\pos(960,972)}You are also holding a {\c&H3CD2FF&}piano,{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.67,0:00:11.80,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}two{\c&HFFFFFF&} refrigerators,
+Dialogue: 0,0:00:11.80,0:00:12.95,L,,0,0,0,,{\pos(960,972)}two {\c&H3CD2FF&}refrigerators,{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.95,0:00:13.01,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}a{\c&HFFFFFF&} canoe, and a goat.
+Dialogue: 0,0:00:13.01,0:00:13.66,L,,0,0,0,,{\pos(960,972)}a {\c&H3CD2FF&}canoe,{\c&HFFFFFF&} and a goat.
+Dialogue: 0,0:00:13.66,0:00:13.74,L,,0,0,0,,{\pos(960,972)}a canoe, {\c&H3CD2FF&}and{\c&HFFFFFF&} a goat.
+Dialogue: 0,0:00:13.74,0:00:13.84,L,,0,0,0,,{\pos(960,972)}a canoe, and {\c&H3CD2FF&}a{\c&HFFFFFF&} goat.
+Dialogue: 0,0:00:13.84,0:00:15.09,L,,0,0,0,,{\pos(960,972)}a canoe, and a {\c&H3CD2FF&}goat.{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.98,0:00:16.23,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}None{\c&HFFFFFF&} of them are yours.
+Dialogue: 0,0:00:16.23,0:00:16.35,L,,0,0,0,,{\pos(960,972)}None {\c&H3CD2FF&}of{\c&HFFFFFF&} them are yours.
+Dialogue: 0,0:00:16.35,0:00:16.49,L,,0,0,0,,{\pos(960,972)}None of {\c&H3CD2FF&}them{\c&HFFFFFF&} are yours.
+Dialogue: 0,0:00:16.49,0:00:16.71,L,,0,0,0,,{\pos(960,972)}None of them {\c&H3CD2FF&}are{\c&HFFFFFF&} yours.
+Dialogue: 0,0:00:16.71,0:00:18.06,L,,0,0,0,,{\pos(960,972)}None of them are {\c&H3CD2FF&}yours.{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.97,0:00:19.18,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You're{\c&HFFFFFF&} not that strong.
+Dialogue: 0,0:00:19.18,0:00:19.34,L,,0,0,0,,{\pos(960,972)}You're {\c&H3CD2FF&}not{\c&HFFFFFF&} that strong.
+Dialogue: 0,0:00:19.34,0:00:19.54,L,,0,0,0,,{\pos(960,972)}You're not {\c&H3CD2FF&}that{\c&HFFFFFF&} strong.
+Dialogue: 0,0:00:19.54,0:00:20.27,L,,0,0,0,,{\pos(960,972)}You're not that {\c&H3CD2FF&}strong.{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.27,0:00:20.36,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You're{\c&HFFFFFF&} not even that nice.
+Dialogue: 0,0:00:20.36,0:00:20.48,L,,0,0,0,,{\pos(960,972)}You're {\c&H3CD2FF&}not{\c&HFFFFFF&} even that nice.
+Dialogue: 0,0:00:20.48,0:00:20.74,L,,0,0,0,,{\pos(960,972)}You're not {\c&H3CD2FF&}even{\c&HFFFFFF&} that nice.
+Dialogue: 0,0:00:20.74,0:00:20.98,L,,0,0,0,,{\pos(960,972)}You're not even {\c&H3CD2FF&}that{\c&HFFFFFF&} nice.
+Dialogue: 0,0:00:20.98,0:00:21.73,L,,0,0,0,,{\pos(960,972)}You're not even that {\c&H3CD2FF&}nice.{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.73,0:00:21.90,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You're{\c&HFFFFFF&} just missing one word.
+Dialogue: 0,0:00:21.90,0:00:22.08,L,,0,0,0,,{\pos(960,972)}You're {\c&H3CD2FF&}just{\c&HFFFFFF&} missing one word.
+Dialogue: 0,0:00:22.08,0:00:22.42,L,,0,0,0,,{\pos(960,972)}You're just {\c&H3CD2FF&}missing{\c&HFFFFFF&} one word.
+Dialogue: 0,0:00:22.42,0:00:22.70,L,,0,0,0,,{\pos(960,972)}You're just missing {\c&H3CD2FF&}one{\c&HFFFFFF&} word.
+Dialogue: 0,0:00:22.70,0:00:23.92,L,,0,0,0,,{\pos(960,972)}You're just missing one {\c&H3CD2FF&}word.{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.02,0:00:25.29,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}This{\c&HFFFFFF&} is the inside of your head.
+Dialogue: 0,0:00:25.29,0:00:25.49,L,,0,0,0,,{\pos(960,972)}This {\c&H3CD2FF&}is{\c&HFFFFFF&} the inside of your head.
+Dialogue: 0,0:00:25.49,0:00:25.67,L,,0,0,0,,{\pos(960,972)}This is {\c&H3CD2FF&}the{\c&HFFFFFF&} inside of your head.
+Dialogue: 0,0:00:25.67,0:00:26.13,L,,0,0,0,,{\pos(960,972)}This is the {\c&H3CD2FF&}inside{\c&HFFFFFF&} of your head.
+Dialogue: 0,0:00:26.13,0:00:26.37,L,,0,0,0,,{\pos(960,972)}This is the inside {\c&H3CD2FF&}of{\c&HFFFFFF&} your head.
+Dialogue: 0,0:00:26.37,0:00:26.47,L,,0,0,0,,{\pos(960,972)}This is the inside of {\c&H3CD2FF&}your{\c&HFFFFFF&} head.
+Dialogue: 0,0:00:26.47,0:00:27.16,L,,0,0,0,,{\pos(960,972)}This is the inside of your {\c&H3CD2FF&}head.{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.16,0:00:27.27,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Two{\c&HFFFFFF&} words live here.
+Dialogue: 0,0:00:27.27,0:00:27.61,L,,0,0,0,,{\pos(960,972)}Two {\c&H3CD2FF&}words{\c&HFFFFFF&} live here.
+Dialogue: 0,0:00:27.61,0:00:27.85,L,,0,0,0,,{\pos(960,972)}Two words {\c&H3CD2FF&}live{\c&HFFFFFF&} here.
+Dialogue: 0,0:00:27.85,0:00:29.04,L,,0,0,0,,{\pos(960,972)}Two words live {\c&H3CD2FF&}here.{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.77,0:00:30.12,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Yes{\c&HFFFFFF&} is cheerful.
+Dialogue: 0,0:00:30.12,0:00:30.40,L,,0,0,0,,{\pos(960,972)}Yes {\c&H3CD2FF&}is{\c&HFFFFFF&} cheerful.
+Dialogue: 0,0:00:30.40,0:00:31.17,L,,0,0,0,,{\pos(960,972)}Yes is {\c&H3CD2FF&}cheerful.{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.17,0:00:31.48,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Everybody{\c&HFFFFFF&} loves Yes.
+Dialogue: 0,0:00:31.48,0:00:31.92,L,,0,0,0,,{\pos(960,972)}Everybody {\c&H3CD2FF&}loves{\c&HFFFFFF&} Yes.
+Dialogue: 0,0:00:31.92,0:00:32.87,L,,0,0,0,,{\pos(960,972)}Everybody loves {\c&H3CD2FF&}Yes.{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.87,0:00:33.08,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Nobody{\c&HFFFFFF&} is ever happy to see No.
+Dialogue: 0,0:00:33.08,0:00:33.38,L,,0,0,0,,{\pos(960,972)}Nobody {\c&H3CD2FF&}is{\c&HFFFFFF&} ever happy to see No.
+Dialogue: 0,0:00:33.38,0:00:33.72,L,,0,0,0,,{\pos(960,972)}Nobody is {\c&H3CD2FF&}ever{\c&HFFFFFF&} happy to see No.
+Dialogue: 0,0:00:33.72,0:00:34.08,L,,0,0,0,,{\pos(960,972)}Nobody is ever {\c&H3CD2FF&}happy{\c&HFFFFFF&} to see No.
+Dialogue: 0,0:00:34.08,0:00:34.30,L,,0,0,0,,{\pos(960,972)}Nobody is ever happy {\c&H3CD2FF&}to{\c&HFFFFFF&} see No.
+Dialogue: 0,0:00:34.30,0:00:34.50,L,,0,0,0,,{\pos(960,972)}Nobody is ever happy to {\c&H3CD2FF&}see{\c&HFFFFFF&} No.
+Dialogue: 0,0:00:34.50,0:00:35.70,L,,0,0,0,,{\pos(960,972)}Nobody is ever happy to see {\c&H3CD2FF&}No.{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.53,0:00:36.72,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}So{\c&HFFFFFF&} one night, while you're asleep,
+Dialogue: 0,0:00:36.72,0:00:36.94,L,,0,0,0,,{\pos(960,972)}So {\c&H3CD2FF&}one{\c&HFFFFFF&} night, while you're asleep,
+Dialogue: 0,0:00:36.94,0:00:37.18,L,,0,0,0,,{\pos(960,972)}So one {\c&H3CD2FF&}night,{\c&HFFFFFF&} while you're asleep,
+Dialogue: 0,0:00:37.18,0:00:37.44,L,,0,0,0,,{\pos(960,972)}So one night, {\c&H3CD2FF&}while{\c&HFFFFFF&} you're asleep,
+Dialogue: 0,0:00:37.44,0:00:37.66,L,,0,0,0,,{\pos(960,972)}So one night, while {\c&H3CD2FF&}you're{\c&HFFFFFF&} asleep,
+Dialogue: 0,0:00:37.66,0:00:37.93,L,,0,0,0,,{\pos(960,972)}So one night, while you're {\c&H3CD2FF&}asleep,{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.93,0:00:38.20,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}No{\c&HFFFFFF&} packs a suitcase.
+Dialogue: 0,0:00:38.20,0:00:38.44,L,,0,0,0,,{\pos(960,972)}No {\c&H3CD2FF&}packs{\c&HFFFFFF&} a suitcase.
+Dialogue: 0,0:00:38.44,0:00:38.58,L,,0,0,0,,{\pos(960,972)}No packs {\c&H3CD2FF&}a{\c&HFFFFFF&} suitcase.
+Dialogue: 0,0:00:38.58,0:00:39.97,L,,0,0,0,,{\pos(960,972)}No packs a {\c&H3CD2FF&}suitcase.{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.76,0:00:41.99,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} it leaves.
+Dialogue: 0,0:00:41.99,0:00:42.11,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}it{\c&HFFFFFF&} leaves.
+Dialogue: 0,0:00:42.11,0:00:43.45,L,,0,0,0,,{\pos(960,972)}And it {\c&H3CD2FF&}leaves.{\c&HFFFFFF&}
+Dialogue: 0,0:00:44.89,0:00:45.04,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} don't notice anything.
+Dialogue: 0,0:00:45.04,0:00:45.26,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}don't{\c&HFFFFFF&} notice anything.
+Dialogue: 0,0:00:45.26,0:00:45.48,L,,0,0,0,,{\pos(960,972)}You don't {\c&H3CD2FF&}notice{\c&HFFFFFF&} anything.
+Dialogue: 0,0:00:45.48,0:00:45.93,L,,0,0,0,,{\pos(960,972)}You don't notice {\c&H3CD2FF&}anything.{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.93,0:00:46.44,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Until{\c&HFFFFFF&} breakfast.
+Dialogue: 0,0:00:46.44,0:00:47.94,L,,0,0,0,,{\pos(960,972)}Until {\c&H3CD2FF&}breakfast.{\c&HFFFFFF&}
+Dialogue: 0,0:00:48.37,0:00:48.50,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Do{\c&HFFFFFF&} you want more broccoli?
+Dialogue: 0,0:00:48.50,0:00:48.62,L,,0,0,0,,{\pos(960,972)}Do {\c&H3CD2FF&}you{\c&HFFFFFF&} want more broccoli?
+Dialogue: 0,0:00:48.62,0:00:48.80,L,,0,0,0,,{\pos(960,972)}Do you {\c&H3CD2FF&}want{\c&HFFFFFF&} more broccoli?
+Dialogue: 0,0:00:48.80,0:00:48.98,L,,0,0,0,,{\pos(960,972)}Do you want {\c&H3CD2FF&}more{\c&HFFFFFF&} broccoli?
+Dialogue: 0,0:00:48.98,0:00:50.33,L,,0,0,0,,{\pos(960,972)}Do you want more {\c&H3CD2FF&}broccoli?{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.77,0:00:50.96,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} hate broccoli.
+Dialogue: 0,0:00:50.96,0:00:51.20,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}hate{\c&HFFFFFF&} broccoli.
+Dialogue: 0,0:00:51.20,0:00:52.03,L,,0,0,0,,{\pos(960,972)}You hate {\c&H3CD2FF&}broccoli.{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.03,0:00:52.20,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}So{\c&HFFFFFF&} you open your mouth,
+Dialogue: 0,0:00:52.20,0:00:52.34,L,,0,0,0,,{\pos(960,972)}So {\c&H3CD2FF&}you{\c&HFFFFFF&} open your mouth,
+Dialogue: 0,0:00:52.34,0:00:52.62,L,,0,0,0,,{\pos(960,972)}So you {\c&H3CD2FF&}open{\c&HFFFFFF&} your mouth,
+Dialogue: 0,0:00:52.62,0:00:52.82,L,,0,0,0,,{\pos(960,972)}So you open {\c&H3CD2FF&}your{\c&HFFFFFF&} mouth,
+Dialogue: 0,0:00:52.82,0:00:53.09,L,,0,0,0,,{\pos(960,972)}So you open your {\c&H3CD2FF&}mouth,{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.09,0:00:53.34,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}and{\c&HFFFFFF&} you say it.
+Dialogue: 0,0:00:53.34,0:00:53.48,L,,0,0,0,,{\pos(960,972)}and {\c&H3CD2FF&}you{\c&HFFFFFF&} say it.
+Dialogue: 0,0:00:53.48,0:00:53.72,L,,0,0,0,,{\pos(960,972)}and you {\c&H3CD2FF&}say{\c&HFFFFFF&} it.
+Dialogue: 0,0:00:53.72,0:00:54.69,L,,0,0,0,,{\pos(960,972)}and you say {\c&H3CD2FF&}it.{\c&HFFFFFF&}
+Dialogue: 0,0:00:54.69,0:00:56.01,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:00:56.93,0:00:57.97,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}More?
+Dialogue: 0,0:00:57.97,0:00:59.04,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:00:59.04,0:00:59.31,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Even{\c&HFFFFFF&} more?
+Dialogue: 0,0:00:59.31,0:01:00.25,L,,0,0,0,,{\pos(960,972)}Even {\c&H3CD2FF&}more?{\c&HFFFFFF&}
+Dialogue: 0,0:01:00.25,0:01:01.57,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:01:02.41,0:01:02.66,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Then{\c&HFFFFFF&} your dad runs in.
+Dialogue: 0,0:01:02.66,0:01:02.86,L,,0,0,0,,{\pos(960,972)}Then {\c&H3CD2FF&}your{\c&HFFFFFF&} dad runs in.
+Dialogue: 0,0:01:02.86,0:01:03.24,L,,0,0,0,,{\pos(960,972)}Then your {\c&H3CD2FF&}dad{\c&HFFFFFF&} runs in.
+Dialogue: 0,0:01:03.24,0:01:03.60,L,,0,0,0,,{\pos(960,972)}Then your dad {\c&H3CD2FF&}runs{\c&HFFFFFF&} in.
+Dialogue: 0,0:01:03.60,0:01:04.29,L,,0,0,0,,{\pos(960,972)}Then your dad runs {\c&H3CD2FF&}in.{\c&HFFFFFF&}
+Dialogue: 0,0:01:04.29,0:01:04.54,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}He's{\c&HFFFFFF&} late for work.
+Dialogue: 0,0:01:04.54,0:01:04.72,L,,0,0,0,,{\pos(960,972)}He's {\c&H3CD2FF&}late{\c&HFFFFFF&} for work.
+Dialogue: 0,0:01:04.72,0:01:04.98,L,,0,0,0,,{\pos(960,972)}He's late {\c&H3CD2FF&}for{\c&HFFFFFF&} work.
+Dialogue: 0,0:01:04.98,0:01:05.45,L,,0,0,0,,{\pos(960,972)}He's late for {\c&H3CD2FF&}work.{\c&HFFFFFF&}
+Dialogue: 0,0:01:05.45,0:01:05.56,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}He{\c&HFFFFFF&} is always late for work.
+Dialogue: 0,0:01:05.56,0:01:05.68,L,,0,0,0,,{\pos(960,972)}He {\c&H3CD2FF&}is{\c&HFFFFFF&} always late for work.
+Dialogue: 0,0:01:05.68,0:01:06.06,L,,0,0,0,,{\pos(960,972)}He is {\c&H3CD2FF&}always{\c&HFFFFFF&} late for work.
+Dialogue: 0,0:01:06.06,0:01:06.38,L,,0,0,0,,{\pos(960,972)}He is always {\c&H3CD2FF&}late{\c&HFFFFFF&} for work.
+Dialogue: 0,0:01:06.38,0:01:06.62,L,,0,0,0,,{\pos(960,972)}He is always late {\c&H3CD2FF&}for{\c&HFFFFFF&} work.
+Dialogue: 0,0:01:06.62,0:01:07.80,L,,0,0,0,,{\pos(960,972)}He is always late for {\c&H3CD2FF&}work.{\c&HFFFFFF&}
+Dialogue: 0,0:01:08.30,0:01:08.45,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Can{\c&HFFFFFF&} you hold this for one second?
+Dialogue: 0,0:01:08.45,0:01:08.59,L,,0,0,0,,{\pos(960,972)}Can {\c&H3CD2FF&}you{\c&HFFFFFF&} hold this for one second?
+Dialogue: 0,0:01:08.59,0:01:08.85,L,,0,0,0,,{\pos(960,972)}Can you {\c&H3CD2FF&}hold{\c&HFFFFFF&} this for one second?
+Dialogue: 0,0:01:08.85,0:01:09.05,L,,0,0,0,,{\pos(960,972)}Can you hold {\c&H3CD2FF&}this{\c&HFFFFFF&} for one second?
+Dialogue: 0,0:01:09.05,0:01:09.25,L,,0,0,0,,{\pos(960,972)}Can you hold this {\c&H3CD2FF&}for{\c&HFFFFFF&} one second?
+Dialogue: 0,0:01:09.25,0:01:09.47,L,,0,0,0,,{\pos(960,972)}Can you hold this for {\c&H3CD2FF&}one{\c&HFFFFFF&} second?
+Dialogue: 0,0:01:09.47,0:01:10.54,L,,0,0,0,,{\pos(960,972)}Can you hold this for one {\c&H3CD2FF&}second?{\c&HFFFFFF&}
+Dialogue: 0,0:01:10.54,0:01:11.86,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:01:12.49,0:01:12.64,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} he's gone.
+Dialogue: 0,0:01:12.64,0:01:12.88,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}he's{\c&HFFFFFF&} gone.
+Dialogue: 0,0:01:12.88,0:01:13.39,L,,0,0,0,,{\pos(960,972)}And he's {\c&H3CD2FF&}gone.{\c&HFFFFFF&}
+Dialogue: 0,0:01:13.39,0:01:13.50,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}He{\c&HFFFFFF&} said one second.
+Dialogue: 0,0:01:13.50,0:01:13.66,L,,0,0,0,,{\pos(960,972)}He {\c&H3CD2FF&}said{\c&HFFFFFF&} one second.
+Dialogue: 0,0:01:13.66,0:01:13.90,L,,0,0,0,,{\pos(960,972)}He said {\c&H3CD2FF&}one{\c&HFFFFFF&} second.
+Dialogue: 0,0:01:13.90,0:01:14.15,L,,0,0,0,,{\pos(960,972)}He said one {\c&H3CD2FF&}second.{\c&HFFFFFF&}
+Dialogue: 0,0:01:14.15,0:01:14.46,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}So{\c&HFFFFFF&} you wait.
+Dialogue: 0,0:01:14.46,0:01:14.62,L,,0,0,0,,{\pos(960,972)}So {\c&H3CD2FF&}you{\c&HFFFFFF&} wait.
+Dialogue: 0,0:01:14.62,0:01:15.77,L,,0,0,0,,{\pos(960,972)}So you {\c&H3CD2FF&}wait.{\c&HFFFFFF&}
+Dialogue: 0,0:01:16.49,0:01:16.64,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} wait all day.
+Dialogue: 0,0:01:16.64,0:01:16.82,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}wait{\c&HFFFFFF&} all day.
+Dialogue: 0,0:01:16.82,0:01:17.04,L,,0,0,0,,{\pos(960,972)}You wait {\c&H3CD2FF&}all{\c&HFFFFFF&} day.
+Dialogue: 0,0:01:17.04,0:01:17.53,L,,0,0,0,,{\pos(960,972)}You wait all {\c&H3CD2FF&}day.{\c&HFFFFFF&}
+Dialogue: 0,0:01:17.53,0:01:17.68,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Nobody{\c&HFFFFFF&} tells you to stop.
+Dialogue: 0,0:01:17.68,0:01:18.02,L,,0,0,0,,{\pos(960,972)}Nobody {\c&H3CD2FF&}tells{\c&HFFFFFF&} you to stop.
+Dialogue: 0,0:01:18.02,0:01:18.20,L,,0,0,0,,{\pos(960,972)}Nobody tells {\c&H3CD2FF&}you{\c&HFFFFFF&} to stop.
+Dialogue: 0,0:01:18.20,0:01:18.32,L,,0,0,0,,{\pos(960,972)}Nobody tells you {\c&H3CD2FF&}to{\c&HFFFFFF&} stop.
+Dialogue: 0,0:01:18.32,0:01:19.52,L,,0,0,0,,{\pos(960,972)}Nobody tells you to {\c&H3CD2FF&}stop.{\c&HFFFFFF&}
+Dialogue: 0,0:01:20.58,0:01:20.71,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}The{\c&HFFFFFF&} next morning,
+Dialogue: 0,0:01:20.71,0:01:20.93,L,,0,0,0,,{\pos(960,972)}The {\c&H3CD2FF&}next{\c&HFFFFFF&} morning,
+Dialogue: 0,0:01:20.93,0:01:21.28,L,,0,0,0,,{\pos(960,972)}The next {\c&H3CD2FF&}morning,{\c&HFFFFFF&}
+Dialogue: 0,0:01:21.28,0:01:21.57,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}you{\c&HFFFFFF&} try everything.
+Dialogue: 0,0:01:21.57,0:01:21.87,L,,0,0,0,,{\pos(960,972)}you {\c&H3CD2FF&}try{\c&HFFFFFF&} everything.
+Dialogue: 0,0:01:21.87,0:01:22.38,L,,0,0,0,,{\pos(960,972)}you try {\c&H3CD2FF&}everything.{\c&HFFFFFF&}
+Dialogue: 0,0:01:22.38,0:01:22.89,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} try to shake your head.
+Dialogue: 0,0:01:22.89,0:01:23.13,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}try{\c&HFFFFFF&} to shake your head.
+Dialogue: 0,0:01:23.13,0:01:23.29,L,,0,0,0,,{\pos(960,972)}You try {\c&H3CD2FF&}to{\c&HFFFFFF&} shake your head.
+Dialogue: 0,0:01:23.29,0:01:23.47,L,,0,0,0,,{\pos(960,972)}You try to {\c&H3CD2FF&}shake{\c&HFFFFFF&} your head.
+Dialogue: 0,0:01:23.47,0:01:23.67,L,,0,0,0,,{\pos(960,972)}You try to shake {\c&H3CD2FF&}your{\c&HFFFFFF&} head.
+Dialogue: 0,0:01:23.67,0:01:24.86,L,,0,0,0,,{\pos(960,972)}You try to shake your {\c&H3CD2FF&}head.{\c&HFFFFFF&}
+Dialogue: 0,0:01:26.09,0:01:26.22,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} try to write it down.
+Dialogue: 0,0:01:26.22,0:01:26.44,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}try{\c&HFFFFFF&} to write it down.
+Dialogue: 0,0:01:26.44,0:01:26.58,L,,0,0,0,,{\pos(960,972)}You try {\c&H3CD2FF&}to{\c&HFFFFFF&} write it down.
+Dialogue: 0,0:01:26.58,0:01:26.72,L,,0,0,0,,{\pos(960,972)}You try to {\c&H3CD2FF&}write{\c&HFFFFFF&} it down.
+Dialogue: 0,0:01:26.72,0:01:26.86,L,,0,0,0,,{\pos(960,972)}You try to write {\c&H3CD2FF&}it{\c&HFFFFFF&} down.
+Dialogue: 0,0:01:26.86,0:01:28.07,L,,0,0,0,,{\pos(960,972)}You try to write it {\c&H3CD2FF&}down.{\c&HFFFFFF&}
+Dialogue: 0,0:01:29.61,0:01:29.76,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}So{\c&HFFFFFF&} you buy a sign.
+Dialogue: 0,0:01:29.76,0:01:29.92,L,,0,0,0,,{\pos(960,972)}So {\c&H3CD2FF&}you{\c&HFFFFFF&} buy a sign.
+Dialogue: 0,0:01:29.92,0:01:30.10,L,,0,0,0,,{\pos(960,972)}So you {\c&H3CD2FF&}buy{\c&HFFFFFF&} a sign.
+Dialogue: 0,0:01:30.10,0:01:30.28,L,,0,0,0,,{\pos(960,972)}So you buy {\c&H3CD2FF&}a{\c&HFFFFFF&} sign.
+Dialogue: 0,0:01:30.28,0:01:30.55,L,,0,0,0,,{\pos(960,972)}So you buy a {\c&H3CD2FF&}sign.{\c&HFFFFFF&}
+Dialogue: 0,0:01:30.55,0:01:30.82,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} it works.
+Dialogue: 0,0:01:30.82,0:01:30.92,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}it{\c&HFFFFFF&} works.
+Dialogue: 0,0:01:30.92,0:01:31.13,L,,0,0,0,,{\pos(960,972)}And it {\c&H3CD2FF&}works.{\c&HFFFFFF&}
+Dialogue: 0,0:01:31.13,0:01:31.54,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}For{\c&HFFFFFF&} almost an entire day.
+Dialogue: 0,0:01:31.54,0:01:31.82,L,,0,0,0,,{\pos(960,972)}For {\c&H3CD2FF&}almost{\c&HFFFFFF&} an entire day.
+Dialogue: 0,0:01:31.82,0:01:32.04,L,,0,0,0,,{\pos(960,972)}For almost {\c&H3CD2FF&}an{\c&HFFFFFF&} entire day.
+Dialogue: 0,0:01:32.04,0:01:32.42,L,,0,0,0,,{\pos(960,972)}For almost an {\c&H3CD2FF&}entire{\c&HFFFFFF&} day.
+Dialogue: 0,0:01:32.42,0:01:33.66,L,,0,0,0,,{\pos(960,972)}For almost an entire {\c&H3CD2FF&}day.{\c&HFFFFFF&}
+Dialogue: 0,0:01:34.29,0:01:34.48,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Can{\c&HFFFFFF&} you watch my goat?
+Dialogue: 0,0:01:34.48,0:01:34.64,L,,0,0,0,,{\pos(960,972)}Can {\c&H3CD2FF&}you{\c&HFFFFFF&} watch my goat?
+Dialogue: 0,0:01:34.64,0:01:34.90,L,,0,0,0,,{\pos(960,972)}Can you {\c&H3CD2FF&}watch{\c&HFFFFFF&} my goat?
+Dialogue: 0,0:01:34.90,0:01:35.12,L,,0,0,0,,{\pos(960,972)}Can you watch {\c&H3CD2FF&}my{\c&HFFFFFF&} goat?
+Dialogue: 0,0:01:35.12,0:01:35.39,L,,0,0,0,,{\pos(960,972)}Can you watch my {\c&H3CD2FF&}goat?{\c&HFFFFFF&}
+Dialogue: 0,0:01:35.39,0:01:35.90,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Just{\c&HFFFFFF&} for the weekend.
+Dialogue: 0,0:01:35.90,0:01:36.12,L,,0,0,0,,{\pos(960,972)}Just {\c&H3CD2FF&}for{\c&HFFFFFF&} the weekend.
+Dialogue: 0,0:01:36.12,0:01:36.24,L,,0,0,0,,{\pos(960,972)}Just for {\c&H3CD2FF&}the{\c&HFFFFFF&} weekend.
+Dialogue: 0,0:01:36.24,0:01:37.58,L,,0,0,0,,{\pos(960,972)}Just for the {\c&H3CD2FF&}weekend.{\c&HFFFFFF&}
+Dialogue: 0,0:01:41.78,0:01:43.10,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:01:43.81,0:01:43.96,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Her{\c&HFFFFFF&} name is Brenda.
+Dialogue: 0,0:01:43.96,0:01:44.18,L,,0,0,0,,{\pos(960,972)}Her {\c&H3CD2FF&}name{\c&HFFFFFF&} is Brenda.
+Dialogue: 0,0:01:44.18,0:01:44.42,L,,0,0,0,,{\pos(960,972)}Her name {\c&H3CD2FF&}is{\c&HFFFFFF&} Brenda.
+Dialogue: 0,0:01:44.42,0:01:45.15,L,,0,0,0,,{\pos(960,972)}Her name is {\c&H3CD2FF&}Brenda.{\c&HFFFFFF&}
+Dialogue: 0,0:01:45.15,0:01:45.28,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}The{\c&HFFFFFF&} lady never says which weekend.
+Dialogue: 0,0:01:45.28,0:01:45.48,L,,0,0,0,,{\pos(960,972)}The {\c&H3CD2FF&}lady{\c&HFFFFFF&} never says which weekend.
+Dialogue: 0,0:01:45.48,0:01:45.86,L,,0,0,0,,{\pos(960,972)}The lady {\c&H3CD2FF&}never{\c&HFFFFFF&} says which weekend.
+Dialogue: 0,0:01:45.86,0:01:46.20,L,,0,0,0,,{\pos(960,972)}The lady never {\c&H3CD2FF&}says{\c&HFFFFFF&} which weekend.
+Dialogue: 0,0:01:46.20,0:01:46.46,L,,0,0,0,,{\pos(960,972)}The lady never says {\c&H3CD2FF&}which{\c&HFFFFFF&} weekend.
+Dialogue: 0,0:01:46.46,0:01:47.90,L,,0,0,0,,{\pos(960,972)}The lady never says which {\c&H3CD2FF&}weekend.{\c&HFFFFFF&}
+Dialogue: 0,0:01:48.98,0:01:49.15,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} then, word gets out.
+Dialogue: 0,0:01:49.15,0:01:49.29,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}then,{\c&HFFFFFF&} word gets out.
+Dialogue: 0,0:01:49.29,0:01:49.53,L,,0,0,0,,{\pos(960,972)}And then, {\c&H3CD2FF&}word{\c&HFFFFFF&} gets out.
+Dialogue: 0,0:01:49.53,0:01:49.79,L,,0,0,0,,{\pos(960,972)}And then, word {\c&H3CD2FF&}gets{\c&HFFFFFF&} out.
+Dialogue: 0,0:01:49.79,0:01:51.02,L,,0,0,0,,{\pos(960,972)}And then, word gets {\c&H3CD2FF&}out.{\c&HFFFFFF&}
+Dialogue: 0,0:01:51.85,0:01:52.00,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Can{\c&HFFFFFF&} you hold my piano?
+Dialogue: 0,0:01:52.00,0:01:52.12,L,,0,0,0,,{\pos(960,972)}Can {\c&H3CD2FF&}you{\c&HFFFFFF&} hold my piano?
+Dialogue: 0,0:01:52.12,0:01:52.34,L,,0,0,0,,{\pos(960,972)}Can you {\c&H3CD2FF&}hold{\c&HFFFFFF&} my piano?
+Dialogue: 0,0:01:52.34,0:01:52.52,L,,0,0,0,,{\pos(960,972)}Can you hold {\c&H3CD2FF&}my{\c&HFFFFFF&} piano?
+Dialogue: 0,0:01:52.52,0:01:53.21,L,,0,0,0,,{\pos(960,972)}Can you hold my {\c&H3CD2FF&}piano?{\c&HFFFFFF&}
+Dialogue: 0,0:01:53.21,0:01:53.28,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}I'll{\c&HFFFFFF&} be right back.
+Dialogue: 0,0:01:53.28,0:01:53.40,L,,0,0,0,,{\pos(960,972)}I'll {\c&H3CD2FF&}be{\c&HFFFFFF&} right back.
+Dialogue: 0,0:01:53.40,0:01:53.56,L,,0,0,0,,{\pos(960,972)}I'll be {\c&H3CD2FF&}right{\c&HFFFFFF&} back.
+Dialogue: 0,0:01:53.56,0:01:54.52,L,,0,0,0,,{\pos(960,972)}I'll be right {\c&H3CD2FF&}back.{\c&HFFFFFF&}
+Dialogue: 0,0:01:54.52,0:01:55.83,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:01:56.37,0:01:56.54,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}He{\c&HFFFFFF&} is not right back.
+Dialogue: 0,0:01:56.54,0:01:56.68,L,,0,0,0,,{\pos(960,972)}He {\c&H3CD2FF&}is{\c&HFFFFFF&} not right back.
+Dialogue: 0,0:01:56.68,0:01:56.90,L,,0,0,0,,{\pos(960,972)}He is {\c&H3CD2FF&}not{\c&HFFFFFF&} right back.
+Dialogue: 0,0:01:56.90,0:01:57.12,L,,0,0,0,,{\pos(960,972)}He is not {\c&H3CD2FF&}right{\c&HFFFFFF&} back.
+Dialogue: 0,0:01:57.12,0:01:57.77,L,,0,0,0,,{\pos(960,972)}He is not right {\c&H3CD2FF&}back.{\c&HFFFFFF&}
+Dialogue: 0,0:01:57.77,0:01:57.86,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}None{\c&HFFFFFF&} of them are.
+Dialogue: 0,0:01:57.86,0:01:57.98,L,,0,0,0,,{\pos(960,972)}None {\c&H3CD2FF&}of{\c&HFFFFFF&} them are.
+Dialogue: 0,0:01:57.98,0:01:58.12,L,,0,0,0,,{\pos(960,972)}None of {\c&H3CD2FF&}them{\c&HFFFFFF&} are.
+Dialogue: 0,0:01:58.12,0:01:59.30,L,,0,0,0,,{\pos(960,972)}None of them {\c&H3CD2FF&}are.{\c&HFFFFFF&}
+Dialogue: 0,0:02:00.13,0:02:00.26,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Would{\c&HFFFFFF&} you like to hear about
+Dialogue: 0,0:02:00.26,0:02:00.40,L,,0,0,0,,{\pos(960,972)}Would {\c&H3CD2FF&}you{\c&HFFFFFF&} like to hear about
+Dialogue: 0,0:02:00.40,0:02:00.58,L,,0,0,0,,{\pos(960,972)}Would you {\c&H3CD2FF&}like{\c&HFFFFFF&} to hear about
+Dialogue: 0,0:02:00.58,0:02:00.76,L,,0,0,0,,{\pos(960,972)}Would you like {\c&H3CD2FF&}to{\c&HFFFFFF&} hear about
+Dialogue: 0,0:02:00.76,0:02:01.00,L,,0,0,0,,{\pos(960,972)}Would you like to {\c&H3CD2FF&}hear{\c&HFFFFFF&} about
+Dialogue: 0,0:02:01.00,0:02:01.29,L,,0,0,0,,{\pos(960,972)}Would you like to hear {\c&H3CD2FF&}about{\c&HFFFFFF&}
+Dialogue: 0,0:02:01.29,0:02:01.46,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}our{\c&HFFFFFF&} premium phone plan?
+Dialogue: 0,0:02:01.46,0:02:01.76,L,,0,0,0,,{\pos(960,972)}our {\c&H3CD2FF&}premium{\c&HFFFFFF&} phone plan?
+Dialogue: 0,0:02:01.76,0:02:02.26,L,,0,0,0,,{\pos(960,972)}our premium {\c&H3CD2FF&}phone{\c&HFFFFFF&} plan?
+Dialogue: 0,0:02:02.26,0:02:03.38,L,,0,0,0,,{\pos(960,972)}our premium phone {\c&H3CD2FF&}plan?{\c&HFFFFFF&}
+Dialogue: 0,0:02:03.38,0:02:04.45,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:02:04.45,0:02:04.70,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}All{\c&HFFFFFF&} nine of them?
+Dialogue: 0,0:02:04.70,0:02:05.04,L,,0,0,0,,{\pos(960,972)}All {\c&H3CD2FF&}nine{\c&HFFFFFF&} of them?
+Dialogue: 0,0:02:05.04,0:02:05.26,L,,0,0,0,,{\pos(960,972)}All nine {\c&H3CD2FF&}of{\c&HFFFFFF&} them?
+Dialogue: 0,0:02:05.26,0:02:06.26,L,,0,0,0,,{\pos(960,972)}All nine of {\c&H3CD2FF&}them?{\c&HFFFFFF&}
+Dialogue: 0,0:02:06.26,0:02:07.58,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:02:08.29,0:02:08.44,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}By{\c&HFFFFFF&} the end of year one, you've
+Dialogue: 0,0:02:08.44,0:02:08.54,L,,0,0,0,,{\pos(960,972)}By {\c&H3CD2FF&}the{\c&HFFFFFF&} end of year one, you've
+Dialogue: 0,0:02:08.54,0:02:08.74,L,,0,0,0,,{\pos(960,972)}By the {\c&H3CD2FF&}end{\c&HFFFFFF&} of year one, you've
+Dialogue: 0,0:02:08.74,0:02:08.90,L,,0,0,0,,{\pos(960,972)}By the end {\c&H3CD2FF&}of{\c&HFFFFFF&} year one, you've
+Dialogue: 0,0:02:08.90,0:02:09.02,L,,0,0,0,,{\pos(960,972)}By the end of {\c&H3CD2FF&}year{\c&HFFFFFF&} one, you've
+Dialogue: 0,0:02:09.02,0:02:09.58,L,,0,0,0,,{\pos(960,972)}By the end of year {\c&H3CD2FF&}one,{\c&HFFFFFF&} you've
+Dialogue: 0,0:02:09.58,0:02:09.69,L,,0,0,0,,{\pos(960,972)}By the end of year one, {\c&H3CD2FF&}you've{\c&HFFFFFF&}
+Dialogue: 0,0:02:09.69,0:02:09.88,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}said{\c&HFFFFFF&} yes forty thousand times.
+Dialogue: 0,0:02:09.88,0:02:10.16,L,,0,0,0,,{\pos(960,972)}said {\c&H3CD2FF&}yes{\c&HFFFFFF&} forty thousand times.
+Dialogue: 0,0:02:10.16,0:02:10.56,L,,0,0,0,,{\pos(960,972)}said yes {\c&H3CD2FF&}forty{\c&HFFFFFF&} thousand times.
+Dialogue: 0,0:02:10.56,0:02:11.12,L,,0,0,0,,{\pos(960,972)}said yes forty {\c&H3CD2FF&}thousand{\c&HFFFFFF&} times.
+Dialogue: 0,0:02:11.12,0:02:12.11,L,,0,0,0,,{\pos(960,972)}said yes forty thousand {\c&H3CD2FF&}times.{\c&HFFFFFF&}
+Dialogue: 0,0:02:12.11,0:02:12.18,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} have eleven phone plans,
+Dialogue: 0,0:02:12.18,0:02:12.40,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}have{\c&HFFFFFF&} eleven phone plans,
+Dialogue: 0,0:02:12.40,0:02:12.70,L,,0,0,0,,{\pos(960,972)}You have {\c&H3CD2FF&}eleven{\c&HFFFFFF&} phone plans,
+Dialogue: 0,0:02:12.70,0:02:13.16,L,,0,0,0,,{\pos(960,972)}You have eleven {\c&H3CD2FF&}phone{\c&HFFFFFF&} plans,
+Dialogue: 0,0:02:13.16,0:02:13.91,L,,0,0,0,,{\pos(960,972)}You have eleven phone {\c&H3CD2FF&}plans,{\c&HFFFFFF&}
+Dialogue: 0,0:02:13.91,0:02:14.24,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}six{\c&HFFFFFF&} gym memberships,
+Dialogue: 0,0:02:14.24,0:02:14.60,L,,0,0,0,,{\pos(960,972)}six {\c&H3CD2FF&}gym{\c&HFFFFFF&} memberships,
+Dialogue: 0,0:02:14.60,0:02:15.17,L,,0,0,0,,{\pos(960,972)}six gym {\c&H3CD2FF&}memberships,{\c&HFFFFFF&}
+Dialogue: 0,0:02:15.17,0:02:15.38,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}and{\c&HFFFFFF&} somebody's wedding cake.
+Dialogue: 0,0:02:15.38,0:02:15.96,L,,0,0,0,,{\pos(960,972)}and {\c&H3CD2FF&}somebody's{\c&HFFFFFF&} wedding cake.
+Dialogue: 0,0:02:15.96,0:02:16.16,L,,0,0,0,,{\pos(960,972)}and somebody's {\c&H3CD2FF&}wedding{\c&HFFFFFF&} cake.
+Dialogue: 0,0:02:16.16,0:02:17.48,L,,0,0,0,,{\pos(960,972)}and somebody's wedding {\c&H3CD2FF&}cake.{\c&HFFFFFF&}
+Dialogue: 0,0:02:18.38,0:02:18.85,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Honey,{\c&HFFFFFF&} are you okay?
+Dialogue: 0,0:02:18.85,0:02:18.93,L,,0,0,0,,{\pos(960,972)}Honey, {\c&H3CD2FF&}are{\c&HFFFFFF&} you okay?
+Dialogue: 0,0:02:18.93,0:02:19.05,L,,0,0,0,,{\pos(960,972)}Honey, are {\c&H3CD2FF&}you{\c&HFFFFFF&} okay?
+Dialogue: 0,0:02:19.05,0:02:20.25,L,,0,0,0,,{\pos(960,972)}Honey, are you {\c&H3CD2FF&}okay?{\c&HFFFFFF&}
+Dialogue: 0,0:02:20.31,0:02:21.63,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:02:22.45,0:02:22.82,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}That's{\c&HFFFFFF&} the problem
+Dialogue: 0,0:02:22.82,0:02:22.92,L,,0,0,0,,{\pos(960,972)}That's {\c&H3CD2FF&}the{\c&HFFFFFF&} problem
+Dialogue: 0,0:02:22.92,0:02:23.21,L,,0,0,0,,{\pos(960,972)}That's the {\c&H3CD2FF&}problem{\c&HFFFFFF&}
+Dialogue: 0,0:02:23.21,0:02:23.52,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}with{\c&HFFFFFF&} only having one answer.
+Dialogue: 0,0:02:23.52,0:02:23.80,L,,0,0,0,,{\pos(960,972)}with {\c&H3CD2FF&}only{\c&HFFFFFF&} having one answer.
+Dialogue: 0,0:02:23.80,0:02:24.14,L,,0,0,0,,{\pos(960,972)}with only {\c&H3CD2FF&}having{\c&HFFFFFF&} one answer.
+Dialogue: 0,0:02:24.14,0:02:24.48,L,,0,0,0,,{\pos(960,972)}with only having {\c&H3CD2FF&}one{\c&HFFFFFF&} answer.
+Dialogue: 0,0:02:24.48,0:02:25.27,L,,0,0,0,,{\pos(960,972)}with only having one {\c&H3CD2FF&}answer.{\c&HFFFFFF&}
+Dialogue: 0,0:02:25.27,0:02:25.36,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}It{\c&HFFFFFF&} always sounds fine.
+Dialogue: 0,0:02:25.36,0:02:25.68,L,,0,0,0,,{\pos(960,972)}It {\c&H3CD2FF&}always{\c&HFFFFFF&} sounds fine.
+Dialogue: 0,0:02:25.68,0:02:26.08,L,,0,0,0,,{\pos(960,972)}It always {\c&H3CD2FF&}sounds{\c&HFFFFFF&} fine.
+Dialogue: 0,0:02:26.08,0:02:27.40,L,,0,0,0,,{\pos(960,972)}It always sounds {\c&H3CD2FF&}fine.{\c&HFFFFFF&}
+Dialogue: 0,0:02:28.36,0:02:28.71,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Then,{\c&HFFFFFF&} a postcard
+Dialogue: 0,0:02:28.71,0:02:28.77,L,,0,0,0,,{\pos(960,972)}Then, {\c&H3CD2FF&}a{\c&HFFFFFF&} postcard
+Dialogue: 0,0:02:28.77,0:02:29.26,L,,0,0,0,,{\pos(960,972)}Then, a {\c&H3CD2FF&}postcard{\c&HFFFFFF&}
+Dialogue: 0,0:02:29.26,0:02:29.55,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}comes{\c&HFFFFFF&} in the mail.
+Dialogue: 0,0:02:29.55,0:02:29.73,L,,0,0,0,,{\pos(960,972)}comes {\c&H3CD2FF&}in{\c&HFFFFFF&} the mail.
+Dialogue: 0,0:02:29.73,0:02:29.83,L,,0,0,0,,{\pos(960,972)}comes in {\c&H3CD2FF&}the{\c&HFFFFFF&} mail.
+Dialogue: 0,0:02:29.83,0:02:30.66,L,,0,0,0,,{\pos(960,972)}comes in the {\c&H3CD2FF&}mail.{\c&HFFFFFF&}
+Dialogue: 0,0:02:30.66,0:02:30.72,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}No{\c&HFFFFFF&} is having a great time.
+Dialogue: 0,0:02:30.72,0:02:30.89,L,,0,0,0,,{\pos(960,972)}No {\c&H3CD2FF&}is{\c&HFFFFFF&} having a great time.
+Dialogue: 0,0:02:30.89,0:02:31.13,L,,0,0,0,,{\pos(960,972)}No is {\c&H3CD2FF&}having{\c&HFFFFFF&} a great time.
+Dialogue: 0,0:02:31.13,0:02:31.33,L,,0,0,0,,{\pos(960,972)}No is having {\c&H3CD2FF&}a{\c&HFFFFFF&} great time.
+Dialogue: 0,0:02:31.33,0:02:31.49,L,,0,0,0,,{\pos(960,972)}No is having a {\c&H3CD2FF&}great{\c&HFFFFFF&} time.
+Dialogue: 0,0:02:31.49,0:02:32.81,L,,0,0,0,,{\pos(960,972)}No is having a great {\c&H3CD2FF&}time.{\c&HFFFFFF&}
+Dialogue: 0,0:02:33.93,0:02:34.25,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Year{\c&HFFFFFF&} three.
+Dialogue: 0,0:02:34.25,0:02:34.85,L,,0,0,0,,{\pos(960,972)}Year {\c&H3CD2FF&}three.{\c&HFFFFFF&}
+Dialogue: 0,0:02:34.85,0:02:34.96,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}If{\c&HFFFFFF&} you say yes to everything,
+Dialogue: 0,0:02:34.96,0:02:35.12,L,,0,0,0,,{\pos(960,972)}If {\c&H3CD2FF&}you{\c&HFFFFFF&} say yes to everything,
+Dialogue: 0,0:02:35.12,0:02:35.38,L,,0,0,0,,{\pos(960,972)}If you {\c&H3CD2FF&}say{\c&HFFFFFF&} yes to everything,
+Dialogue: 0,0:02:35.38,0:02:35.68,L,,0,0,0,,{\pos(960,972)}If you say {\c&H3CD2FF&}yes{\c&HFFFFFF&} to everything,
+Dialogue: 0,0:02:35.68,0:02:35.88,L,,0,0,0,,{\pos(960,972)}If you say yes {\c&H3CD2FF&}to{\c&HFFFFFF&} everything,
+Dialogue: 0,0:02:35.88,0:02:36.67,L,,0,0,0,,{\pos(960,972)}If you say yes to {\c&H3CD2FF&}everything,{\c&HFFFFFF&}
+Dialogue: 0,0:02:36.67,0:02:36.92,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}something{\c&HFFFFFF&} strange happens.
+Dialogue: 0,0:02:36.92,0:02:37.44,L,,0,0,0,,{\pos(960,972)}something {\c&H3CD2FF&}strange{\c&HFFFFFF&} happens.
+Dialogue: 0,0:02:37.44,0:02:38.61,L,,0,0,0,,{\pos(960,972)}something strange {\c&H3CD2FF&}happens.{\c&HFFFFFF&}
+Dialogue: 0,0:02:38.61,0:02:38.74,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} get good at everything.
+Dialogue: 0,0:02:38.74,0:02:38.90,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}get{\c&HFFFFFF&} good at everything.
+Dialogue: 0,0:02:38.90,0:02:39.16,L,,0,0,0,,{\pos(960,972)}You get {\c&H3CD2FF&}good{\c&HFFFFFF&} at everything.
+Dialogue: 0,0:02:39.16,0:02:39.34,L,,0,0,0,,{\pos(960,972)}You get good {\c&H3CD2FF&}at{\c&HFFFFFF&} everything.
+Dialogue: 0,0:02:39.34,0:02:40.87,L,,0,0,0,,{\pos(960,972)}You get good at {\c&H3CD2FF&}everything.{\c&HFFFFFF&}
+Dialogue: 0,0:02:41.29,0:02:41.50,L,,0,0,0,,{\pos(960,1020)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Can{\c&HFFFFFF&} you fix a roof?
+Dialogue: 0,0:02:41.50,0:02:41.68,L,,0,0,0,,{\pos(960,1020)}Can {\c&H3CD2FF&}you{\c&HFFFFFF&} fix a roof?
+Dialogue: 0,0:02:41.68,0:02:41.88,L,,0,0,0,,{\pos(960,1020)}Can you {\c&H3CD2FF&}fix{\c&HFFFFFF&} a roof?
+Dialogue: 0,0:02:41.88,0:02:42.12,L,,0,0,0,,{\pos(960,1020)}Can you fix {\c&H3CD2FF&}a{\c&HFFFFFF&} roof?
+Dialogue: 0,0:02:42.12,0:02:42.75,L,,0,0,0,,{\pos(960,1020)}Can you fix a {\c&H3CD2FF&}roof?{\c&HFFFFFF&}
+Dialogue: 0,0:02:42.75,0:02:43.23,L,,0,0,0,,{\pos(960,1020)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:02:43.23,0:02:43.29,L,,0,0,0,,{\pos(960,1020)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Can{\c&HFFFFFF&} you cook for two
+Dialogue: 0,0:02:43.29,0:02:43.42,L,,0,0,0,,{\pos(960,1020)}Can {\c&H3CD2FF&}you{\c&HFFFFFF&} cook for two
+Dialogue: 0,0:02:43.42,0:02:43.62,L,,0,0,0,,{\pos(960,1020)}Can you {\c&H3CD2FF&}cook{\c&HFFFFFF&} for two
+Dialogue: 0,0:02:43.62,0:02:43.77,L,,0,0,0,,{\pos(960,1020)}Can you cook {\c&H3CD2FF&}for{\c&HFFFFFF&} two
+Dialogue: 0,0:02:43.77,0:02:43.92,L,,0,0,0,,{\pos(960,1020)}Can you cook for {\c&H3CD2FF&}two{\c&HFFFFFF&}
+Dialogue: 0,0:02:43.92,0:02:44.20,L,,0,0,0,,{\pos(960,1020)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}hundred{\c&HFFFFFF&} people?
+Dialogue: 0,0:02:44.20,0:02:45.15,L,,0,0,0,,{\pos(960,1020)}hundred {\c&H3CD2FF&}people?{\c&HFFFFFF&}
+Dialogue: 0,0:02:45.15,0:02:45.63,L,,0,0,0,,{\pos(960,1020)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:02:45.63,0:02:45.70,L,,0,0,0,,{\pos(960,1020)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Can{\c&HFFFFFF&} you teach a cat to swim?
+Dialogue: 0,0:02:45.70,0:02:45.88,L,,0,0,0,,{\pos(960,1020)}Can {\c&H3CD2FF&}you{\c&HFFFFFF&} teach a cat to swim?
+Dialogue: 0,0:02:45.88,0:02:46.12,L,,0,0,0,,{\pos(960,1020)}Can you {\c&H3CD2FF&}teach{\c&HFFFFFF&} a cat to swim?
+Dialogue: 0,0:02:46.12,0:02:46.30,L,,0,0,0,,{\pos(960,1020)}Can you teach {\c&H3CD2FF&}a{\c&HFFFFFF&} cat to swim?
+Dialogue: 0,0:02:46.30,0:02:46.54,L,,0,0,0,,{\pos(960,1020)}Can you teach a {\c&H3CD2FF&}cat{\c&HFFFFFF&} to swim?
+Dialogue: 0,0:02:46.54,0:02:46.78,L,,0,0,0,,{\pos(960,1020)}Can you teach a cat {\c&H3CD2FF&}to{\c&HFFFFFF&} swim?
+Dialogue: 0,0:02:46.78,0:02:47.73,L,,0,0,0,,{\pos(960,1020)}Can you teach a cat to {\c&H3CD2FF&}swim?{\c&HFFFFFF&}
+Dialogue: 0,0:02:47.73,0:02:48.00,L,,0,0,0,,{\pos(960,1020)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Also{\c&HFFFFFF&} yes.
+Dialogue: 0,0:02:48.00,0:02:49.13,L,,0,0,0,,{\pos(960,1020)}Also {\c&H3CD2FF&}yes.{\c&HFFFFFF&}
+Dialogue: 0,0:02:50.12,0:02:50.35,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Is{\c&HFFFFFF&} there a doctor on board?
+Dialogue: 0,0:02:50.35,0:02:50.51,L,,0,0,0,,{\pos(960,972)}Is {\c&H3CD2FF&}there{\c&HFFFFFF&} a doctor on board?
+Dialogue: 0,0:02:50.51,0:02:50.67,L,,0,0,0,,{\pos(960,972)}Is there {\c&H3CD2FF&}a{\c&HFFFFFF&} doctor on board?
+Dialogue: 0,0:02:50.67,0:02:50.91,L,,0,0,0,,{\pos(960,972)}Is there a {\c&H3CD2FF&}doctor{\c&HFFFFFF&} on board?
+Dialogue: 0,0:02:50.91,0:02:51.17,L,,0,0,0,,{\pos(960,972)}Is there a doctor {\c&H3CD2FF&}on{\c&HFFFFFF&} board?
+Dialogue: 0,0:02:51.17,0:02:52.39,L,,0,0,0,,{\pos(960,972)}Is there a doctor on {\c&H3CD2FF&}board?{\c&HFFFFFF&}
+Dialogue: 0,0:02:52.39,0:02:53.71,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:02:54.25,0:02:54.56,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Thank{\c&HFFFFFF&} goodness!
+Dialogue: 0,0:02:54.56,0:02:54.93,L,,0,0,0,,{\pos(960,972)}Thank {\c&H3CD2FF&}goodness!{\c&HFFFFFF&}
+Dialogue: 0,0:02:54.93,0:02:55.22,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Can{\c&HFFFFFF&} you also fly the plane?
+Dialogue: 0,0:02:55.22,0:02:55.36,L,,0,0,0,,{\pos(960,972)}Can {\c&H3CD2FF&}you{\c&HFFFFFF&} also fly the plane?
+Dialogue: 0,0:02:55.36,0:02:55.64,L,,0,0,0,,{\pos(960,972)}Can you {\c&H3CD2FF&}also{\c&HFFFFFF&} fly the plane?
+Dialogue: 0,0:02:55.64,0:02:55.86,L,,0,0,0,,{\pos(960,972)}Can you also {\c&H3CD2FF&}fly{\c&HFFFFFF&} the plane?
+Dialogue: 0,0:02:55.86,0:02:56.02,L,,0,0,0,,{\pos(960,972)}Can you also fly {\c&H3CD2FF&}the{\c&HFFFFFF&} plane?
+Dialogue: 0,0:02:56.02,0:02:57.33,L,,0,0,0,,{\pos(960,972)}Can you also fly the {\c&H3CD2FF&}plane?{\c&HFFFFFF&}
+Dialogue: 0,0:02:57.39,0:02:58.71,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:02:59.33,0:02:59.46,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}The{\c&HFFFFFF&} scary part is that,
+Dialogue: 0,0:02:59.46,0:02:59.68,L,,0,0,0,,{\pos(960,972)}The {\c&H3CD2FF&}scary{\c&HFFFFFF&} part is that,
+Dialogue: 0,0:02:59.68,0:02:59.98,L,,0,0,0,,{\pos(960,972)}The scary {\c&H3CD2FF&}part{\c&HFFFFFF&} is that,
+Dialogue: 0,0:02:59.98,0:03:00.16,L,,0,0,0,,{\pos(960,972)}The scary part {\c&H3CD2FF&}is{\c&HFFFFFF&} that,
+Dialogue: 0,0:03:00.16,0:03:00.37,L,,0,0,0,,{\pos(960,972)}The scary part is {\c&H3CD2FF&}that,{\c&HFFFFFF&}
+Dialogue: 0,0:03:00.37,0:03:00.54,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}by{\c&HFFFFFF&} now, both of those are true.
+Dialogue: 0,0:03:00.54,0:03:00.84,L,,0,0,0,,{\pos(960,972)}by {\c&H3CD2FF&}now,{\c&HFFFFFF&} both of those are true.
+Dialogue: 0,0:03:00.84,0:03:01.12,L,,0,0,0,,{\pos(960,972)}by now, {\c&H3CD2FF&}both{\c&HFFFFFF&} of those are true.
+Dialogue: 0,0:03:01.12,0:03:01.32,L,,0,0,0,,{\pos(960,972)}by now, both {\c&H3CD2FF&}of{\c&HFFFFFF&} those are true.
+Dialogue: 0,0:03:01.32,0:03:01.48,L,,0,0,0,,{\pos(960,972)}by now, both of {\c&H3CD2FF&}those{\c&HFFFFFF&} are true.
+Dialogue: 0,0:03:01.48,0:03:01.68,L,,0,0,0,,{\pos(960,972)}by now, both of those {\c&H3CD2FF&}are{\c&HFFFFFF&} true.
+Dialogue: 0,0:03:01.68,0:03:02.88,L,,0,0,0,,{\pos(960,972)}by now, both of those are {\c&H3CD2FF&}true.{\c&HFFFFFF&}
+Dialogue: 0,0:03:04.18,0:03:04.49,L,,0,0,0,,{\pos(960,747)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Breaking{\c&HFFFFFF&} news!
+Dialogue: 0,0:03:04.49,0:03:05.20,L,,0,0,0,,{\pos(960,747)}Breaking {\c&H3CD2FF&}news!{\c&HFFFFFF&}
+Dialogue: 0,0:03:05.20,0:03:05.26,L,,0,0,0,,{\pos(960,747)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}The{\c&HFFFFFF&} most helpful person
+Dialogue: 0,0:03:05.26,0:03:05.43,L,,0,0,0,,{\pos(960,747)}The {\c&H3CD2FF&}most{\c&HFFFFFF&} helpful person
+Dialogue: 0,0:03:05.43,0:03:05.85,L,,0,0,0,,{\pos(960,747)}The most {\c&H3CD2FF&}helpful{\c&HFFFFFF&} person
+Dialogue: 0,0:03:05.85,0:03:06.34,L,,0,0,0,,{\pos(960,747)}The most helpful {\c&H3CD2FF&}person{\c&HFFFFFF&}
+Dialogue: 0,0:03:06.34,0:03:06.55,L,,0,0,0,,{\pos(960,747)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}in{\c&HFFFFFF&} the world lives right here,
+Dialogue: 0,0:03:06.55,0:03:06.65,L,,0,0,0,,{\pos(960,747)}in {\c&H3CD2FF&}the{\c&HFFFFFF&} world lives right here,
+Dialogue: 0,0:03:06.65,0:03:06.91,L,,0,0,0,,{\pos(960,747)}in the {\c&H3CD2FF&}world{\c&HFFFFFF&} lives right here,
+Dialogue: 0,0:03:06.91,0:03:07.25,L,,0,0,0,,{\pos(960,747)}in the world {\c&H3CD2FF&}lives{\c&HFFFFFF&} right here,
+Dialogue: 0,0:03:07.25,0:03:07.53,L,,0,0,0,,{\pos(960,747)}in the world lives {\c&H3CD2FF&}right{\c&HFFFFFF&} here,
+Dialogue: 0,0:03:07.53,0:03:07.84,L,,0,0,0,,{\pos(960,747)}in the world lives right {\c&H3CD2FF&}here,{\c&HFFFFFF&}
+Dialogue: 0,0:03:07.84,0:03:08.09,L,,0,0,0,,{\pos(960,747)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}in{\c&HFFFFFF&} our town.
+Dialogue: 0,0:03:08.09,0:03:08.25,L,,0,0,0,,{\pos(960,747)}in {\c&H3CD2FF&}our{\c&HFFFFFF&} town.
+Dialogue: 0,0:03:08.25,0:03:09.56,L,,0,0,0,,{\pos(960,747)}in our {\c&H3CD2FF&}town.{\c&HFFFFFF&}
+Dialogue: 0,0:03:09.97,0:03:10.16,L,,0,0,0,,{\pos(960,747)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Is{\c&HFFFFFF&} it true that you will
+Dialogue: 0,0:03:10.16,0:03:10.30,L,,0,0,0,,{\pos(960,747)}Is {\c&H3CD2FF&}it{\c&HFFFFFF&} true that you will
+Dialogue: 0,0:03:10.30,0:03:10.58,L,,0,0,0,,{\pos(960,747)}Is it {\c&H3CD2FF&}true{\c&HFFFFFF&} that you will
+Dialogue: 0,0:03:10.58,0:03:10.80,L,,0,0,0,,{\pos(960,747)}Is it true {\c&H3CD2FF&}that{\c&HFFFFFF&} you will
+Dialogue: 0,0:03:10.80,0:03:10.98,L,,0,0,0,,{\pos(960,747)}Is it true that {\c&H3CD2FF&}you{\c&HFFFFFF&} will
+Dialogue: 0,0:03:10.98,0:03:11.13,L,,0,0,0,,{\pos(960,747)}Is it true that you {\c&H3CD2FF&}will{\c&HFFFFFF&}
+Dialogue: 0,0:03:11.13,0:03:11.38,L,,0,0,0,,{\pos(960,747)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}help{\c&HFFFFFF&} anybody, with anything?
+Dialogue: 0,0:03:11.38,0:03:11.82,L,,0,0,0,,{\pos(960,747)}help {\c&H3CD2FF&}anybody,{\c&HFFFFFF&} with anything?
+Dialogue: 0,0:03:11.82,0:03:12.16,L,,0,0,0,,{\pos(960,747)}help anybody, {\c&H3CD2FF&}with{\c&HFFFFFF&} anything?
+Dialogue: 0,0:03:12.16,0:03:13.52,L,,0,0,0,,{\pos(960,747)}help anybody, with {\c&H3CD2FF&}anything?{\c&HFFFFFF&}
+Dialogue: 0,0:03:13.52,0:03:14.84,L,,0,0,0,,{\pos(960,747)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:03:15.84,0:03:16.09,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}That{\c&HFFFFFF&} was a mistake.
+Dialogue: 0,0:03:16.09,0:03:16.23,L,,0,0,0,,{\pos(960,972)}That {\c&H3CD2FF&}was{\c&HFFFFFF&} a mistake.
+Dialogue: 0,0:03:16.23,0:03:16.35,L,,0,0,0,,{\pos(960,972)}That was {\c&H3CD2FF&}a{\c&HFFFFFF&} mistake.
+Dialogue: 0,0:03:16.35,0:03:17.73,L,,0,0,0,,{\pos(960,972)}That was a {\c&H3CD2FF&}mistake.{\c&HFFFFFF&}
+Dialogue: 0,0:03:19.37,0:03:19.71,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Year{\c&HFFFFFF&} five.
+Dialogue: 0,0:03:19.71,0:03:20.29,L,,0,0,0,,{\pos(960,1023)}Year {\c&H3CD2FF&}five.{\c&HFFFFFF&}
+Dialogue: 0,0:03:20.29,0:03:20.48,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Somebody{\c&HFFFFFF&} asks
+Dialogue: 0,0:03:20.48,0:03:20.85,L,,0,0,0,,{\pos(960,1023)}Somebody {\c&H3CD2FF&}asks{\c&HFFFFFF&}
+Dialogue: 0,0:03:20.85,0:03:21.14,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}you{\c&HFFFFFF&} to run for mayor.
+Dialogue: 0,0:03:21.14,0:03:21.30,L,,0,0,0,,{\pos(960,1023)}you {\c&H3CD2FF&}to{\c&HFFFFFF&} run for mayor.
+Dialogue: 0,0:03:21.30,0:03:21.46,L,,0,0,0,,{\pos(960,1023)}you to {\c&H3CD2FF&}run{\c&HFFFFFF&} for mayor.
+Dialogue: 0,0:03:21.46,0:03:21.68,L,,0,0,0,,{\pos(960,1023)}you to run {\c&H3CD2FF&}for{\c&HFFFFFF&} mayor.
+Dialogue: 0,0:03:21.68,0:03:22.39,L,,0,0,0,,{\pos(960,1023)}you to run for {\c&H3CD2FF&}mayor.{\c&HFFFFFF&}
+Dialogue: 0,0:03:22.39,0:03:22.60,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Somebody{\c&HFFFFFF&} else asks
+Dialogue: 0,0:03:22.60,0:03:22.90,L,,0,0,0,,{\pos(960,1023)}Somebody {\c&H3CD2FF&}else{\c&HFFFFFF&} asks
+Dialogue: 0,0:03:22.90,0:03:23.29,L,,0,0,0,,{\pos(960,1023)}Somebody else {\c&H3CD2FF&}asks{\c&HFFFFFF&}
+Dialogue: 0,0:03:23.29,0:03:23.56,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}you{\c&HFFFFFF&} to run against him.
+Dialogue: 0,0:03:23.56,0:03:23.72,L,,0,0,0,,{\pos(960,1023)}you {\c&H3CD2FF&}to{\c&HFFFFFF&} run against him.
+Dialogue: 0,0:03:23.72,0:03:23.90,L,,0,0,0,,{\pos(960,1023)}you to {\c&H3CD2FF&}run{\c&HFFFFFF&} against him.
+Dialogue: 0,0:03:23.90,0:03:24.20,L,,0,0,0,,{\pos(960,1023)}you to run {\c&H3CD2FF&}against{\c&HFFFFFF&} him.
+Dialogue: 0,0:03:24.20,0:03:25.32,L,,0,0,0,,{\pos(960,1023)}you to run against {\c&H3CD2FF&}him.{\c&HFFFFFF&}
+Dialogue: 0,0:03:25.85,0:03:26.00,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}It's{\c&HFFFFFF&} a very close race.
+Dialogue: 0,0:03:26.00,0:03:26.08,L,,0,0,0,,{\pos(960,1023)}It's {\c&H3CD2FF&}a{\c&HFFFFFF&} very close race.
+Dialogue: 0,0:03:26.08,0:03:26.30,L,,0,0,0,,{\pos(960,1023)}It's a {\c&H3CD2FF&}very{\c&HFFFFFF&} close race.
+Dialogue: 0,0:03:26.30,0:03:26.60,L,,0,0,0,,{\pos(960,1023)}It's a very {\c&H3CD2FF&}close{\c&HFFFFFF&} race.
+Dialogue: 0,0:03:26.60,0:03:27.21,L,,0,0,0,,{\pos(960,1023)}It's a very close {\c&H3CD2FF&}race.{\c&HFFFFFF&}
+Dialogue: 0,0:03:27.21,0:03:27.28,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} win.
+Dialogue: 0,0:03:27.28,0:03:27.49,L,,0,0,0,,{\pos(960,1023)}You {\c&H3CD2FF&}win.{\c&HFFFFFF&}
+Dialogue: 0,0:03:27.49,0:03:27.74,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} you lose.
+Dialogue: 0,0:03:27.74,0:03:27.90,L,,0,0,0,,{\pos(960,1023)}And {\c&H3CD2FF&}you{\c&HFFFFFF&} lose.
+Dialogue: 0,0:03:27.90,0:03:29.11,L,,0,0,0,,{\pos(960,1023)}And you {\c&H3CD2FF&}lose.{\c&HFFFFFF&}
+Dialogue: 0,0:03:30.58,0:03:30.77,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Does{\c&HFFFFFF&} anybody here
+Dialogue: 0,0:03:30.77,0:03:31.27,L,,0,0,0,,{\pos(960,972)}Does {\c&H3CD2FF&}anybody{\c&HFFFFFF&} here
+Dialogue: 0,0:03:31.27,0:03:31.76,L,,0,0,0,,{\pos(960,972)}Does anybody {\c&H3CD2FF&}here{\c&HFFFFFF&}
+Dialogue: 0,0:03:31.76,0:03:32.35,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}object{\c&HFFFFFF&} to this wedding?
+Dialogue: 0,0:03:32.35,0:03:32.77,L,,0,0,0,,{\pos(960,972)}object {\c&H3CD2FF&}to{\c&HFFFFFF&} this wedding?
+Dialogue: 0,0:03:32.77,0:03:32.95,L,,0,0,0,,{\pos(960,972)}object to {\c&H3CD2FF&}this{\c&HFFFFFF&} wedding?
+Dialogue: 0,0:03:32.95,0:03:34.36,L,,0,0,0,,{\pos(960,972)}object to this {\c&H3CD2FF&}wedding?{\c&HFFFFFF&}
+Dialogue: 0,0:03:34.62,0:03:35.94,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:03:37.52,0:03:37.69,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Did{\c&HFFFFFF&} you rob this bank?
+Dialogue: 0,0:03:37.69,0:03:37.87,L,,0,0,0,,{\pos(960,972)}Did {\c&H3CD2FF&}you{\c&HFFFFFF&} rob this bank?
+Dialogue: 0,0:03:37.87,0:03:38.21,L,,0,0,0,,{\pos(960,972)}Did you {\c&H3CD2FF&}rob{\c&HFFFFFF&} this bank?
+Dialogue: 0,0:03:38.21,0:03:38.51,L,,0,0,0,,{\pos(960,972)}Did you rob {\c&H3CD2FF&}this{\c&HFFFFFF&} bank?
+Dialogue: 0,0:03:38.51,0:03:39.89,L,,0,0,0,,{\pos(960,972)}Did you rob this {\c&H3CD2FF&}bank?{\c&HFFFFFF&}
+Dialogue: 0,0:03:39.89,0:03:41.21,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:03:41.98,0:03:42.11,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Do{\c&HFFFFFF&} you want to go home?
+Dialogue: 0,0:03:42.11,0:03:42.23,L,,0,0,0,,{\pos(960,972)}Do {\c&H3CD2FF&}you{\c&HFFFFFF&} want to go home?
+Dialogue: 0,0:03:42.23,0:03:42.35,L,,0,0,0,,{\pos(960,972)}Do you {\c&H3CD2FF&}want{\c&HFFFFFF&} to go home?
+Dialogue: 0,0:03:42.35,0:03:42.47,L,,0,0,0,,{\pos(960,972)}Do you want {\c&H3CD2FF&}to{\c&HFFFFFF&} go home?
+Dialogue: 0,0:03:42.47,0:03:42.63,L,,0,0,0,,{\pos(960,972)}Do you want to {\c&H3CD2FF&}go{\c&HFFFFFF&} home?
+Dialogue: 0,0:03:42.63,0:03:43.96,L,,0,0,0,,{\pos(960,972)}Do you want to go {\c&H3CD2FF&}home?{\c&HFFFFFF&}
+Dialogue: 0,0:03:44.02,0:03:45.34,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:03:45.40,0:03:46.93,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Okay.
+Dialogue: 0,0:03:47.45,0:03:47.58,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}It{\c&HFFFFFF&} is not a very good jail.
+Dialogue: 0,0:03:47.58,0:03:47.70,L,,0,0,0,,{\pos(960,972)}It {\c&H3CD2FF&}is{\c&HFFFFFF&} not a very good jail.
+Dialogue: 0,0:03:47.70,0:03:47.90,L,,0,0,0,,{\pos(960,972)}It is {\c&H3CD2FF&}not{\c&HFFFFFF&} a very good jail.
+Dialogue: 0,0:03:47.90,0:03:48.02,L,,0,0,0,,{\pos(960,972)}It is not {\c&H3CD2FF&}a{\c&HFFFFFF&} very good jail.
+Dialogue: 0,0:03:48.02,0:03:48.22,L,,0,0,0,,{\pos(960,972)}It is not a {\c&H3CD2FF&}very{\c&HFFFFFF&} good jail.
+Dialogue: 0,0:03:48.22,0:03:48.44,L,,0,0,0,,{\pos(960,972)}It is not a very {\c&H3CD2FF&}good{\c&HFFFFFF&} jail.
+Dialogue: 0,0:03:48.44,0:03:49.67,L,,0,0,0,,{\pos(960,972)}It is not a very good {\c&H3CD2FF&}jail.{\c&HFFFFFF&}
+Dialogue: 0,0:03:50.41,0:03:51.06,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Meanwhile,{\c&HFFFFFF&} inside your head,
+Dialogue: 0,0:03:51.06,0:03:51.34,L,,0,0,0,,{\pos(960,972)}Meanwhile, {\c&H3CD2FF&}inside{\c&HFFFFFF&} your head,
+Dialogue: 0,0:03:51.34,0:03:51.58,L,,0,0,0,,{\pos(960,972)}Meanwhile, inside {\c&H3CD2FF&}your{\c&HFFFFFF&} head,
+Dialogue: 0,0:03:51.58,0:03:52.19,L,,0,0,0,,{\pos(960,972)}Meanwhile, inside your {\c&H3CD2FF&}head,{\c&HFFFFFF&}
+Dialogue: 0,0:03:52.19,0:03:52.25,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Yes{\c&HFFFFFF&} is not doing so well.
+Dialogue: 0,0:03:52.25,0:03:52.44,L,,0,0,0,,{\pos(960,972)}Yes {\c&H3CD2FF&}is{\c&HFFFFFF&} not doing so well.
+Dialogue: 0,0:03:52.44,0:03:52.66,L,,0,0,0,,{\pos(960,972)}Yes is {\c&H3CD2FF&}not{\c&HFFFFFF&} doing so well.
+Dialogue: 0,0:03:52.66,0:03:52.90,L,,0,0,0,,{\pos(960,972)}Yes is not {\c&H3CD2FF&}doing{\c&HFFFFFF&} so well.
+Dialogue: 0,0:03:52.90,0:03:53.18,L,,0,0,0,,{\pos(960,972)}Yes is not doing {\c&H3CD2FF&}so{\c&HFFFFFF&} well.
+Dialogue: 0,0:03:53.18,0:03:54.35,L,,0,0,0,,{\pos(960,972)}Yes is not doing so {\c&H3CD2FF&}well.{\c&HFFFFFF&}
+Dialogue: 0,0:03:55.89,0:03:56.16,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Mia{\c&HFFFFFF&} is eleven now.
+Dialogue: 0,0:03:56.16,0:03:56.37,L,,0,0,0,,{\pos(960,972)}Mia {\c&H3CD2FF&}is{\c&HFFFFFF&} eleven now.
+Dialogue: 0,0:03:56.37,0:03:56.78,L,,0,0,0,,{\pos(960,972)}Mia is {\c&H3CD2FF&}eleven{\c&HFFFFFF&} now.
+Dialogue: 0,0:03:56.78,0:03:57.53,L,,0,0,0,,{\pos(960,972)}Mia is eleven {\c&H3CD2FF&}now.{\c&HFFFFFF&}
+Dialogue: 0,0:03:57.53,0:03:57.60,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} she's the first
+Dialogue: 0,0:03:57.60,0:03:57.88,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}she's{\c&HFFFFFF&} the first
+Dialogue: 0,0:03:57.88,0:03:57.98,L,,0,0,0,,{\pos(960,972)}And she's {\c&H3CD2FF&}the{\c&HFFFFFF&} first
+Dialogue: 0,0:03:57.98,0:03:58.29,L,,0,0,0,,{\pos(960,972)}And she's the {\c&H3CD2FF&}first{\c&HFFFFFF&}
+Dialogue: 0,0:03:58.29,0:03:58.52,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}one{\c&HFFFFFF&} to find a loophole.
+Dialogue: 0,0:03:58.52,0:03:58.66,L,,0,0,0,,{\pos(960,972)}one {\c&H3CD2FF&}to{\c&HFFFFFF&} find a loophole.
+Dialogue: 0,0:03:58.66,0:03:58.90,L,,0,0,0,,{\pos(960,972)}one to {\c&H3CD2FF&}find{\c&HFFFFFF&} a loophole.
+Dialogue: 0,0:03:58.90,0:03:59.04,L,,0,0,0,,{\pos(960,972)}one to find {\c&H3CD2FF&}a{\c&HFFFFFF&} loophole.
+Dialogue: 0,0:03:59.04,0:04:00.32,L,,0,0,0,,{\pos(960,972)}one to find a {\c&H3CD2FF&}loophole.{\c&HFFFFFF&}
+Dialogue: 0,0:04:00.93,0:04:01.06,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Do{\c&HFFFFFF&} you want me to tell
+Dialogue: 0,0:04:01.06,0:04:01.18,L,,0,0,0,,{\pos(960,972)}Do {\c&H3CD2FF&}you{\c&HFFFFFF&} want me to tell
+Dialogue: 0,0:04:01.18,0:04:01.30,L,,0,0,0,,{\pos(960,972)}Do you {\c&H3CD2FF&}want{\c&HFFFFFF&} me to tell
+Dialogue: 0,0:04:01.30,0:04:01.40,L,,0,0,0,,{\pos(960,972)}Do you want {\c&H3CD2FF&}me{\c&HFFFFFF&} to tell
+Dialogue: 0,0:04:01.40,0:04:01.50,L,,0,0,0,,{\pos(960,972)}Do you want me {\c&H3CD2FF&}to{\c&HFFFFFF&} tell
+Dialogue: 0,0:04:01.50,0:04:01.63,L,,0,0,0,,{\pos(960,972)}Do you want me to {\c&H3CD2FF&}tell{\c&HFFFFFF&}
+Dialogue: 0,0:04:01.63,0:04:01.82,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}them{\c&HFFFFFF&} to go away?
+Dialogue: 0,0:04:01.82,0:04:02.00,L,,0,0,0,,{\pos(960,972)}them {\c&H3CD2FF&}to{\c&HFFFFFF&} go away?
+Dialogue: 0,0:04:02.00,0:04:02.14,L,,0,0,0,,{\pos(960,972)}them to {\c&H3CD2FF&}go{\c&HFFFFFF&} away?
+Dialogue: 0,0:04:02.14,0:04:03.09,L,,0,0,0,,{\pos(960,972)}them to go {\c&H3CD2FF&}away?{\c&HFFFFFF&}
+Dialogue: 0,0:04:03.09,0:04:04.41,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes!
+Dialogue: 0,0:04:05.18,0:04:05.49,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}He's{\c&HFFFFFF&} busy.
+Dialogue: 0,0:04:05.49,0:04:05.72,L,,0,0,0,,{\pos(960,1023)}He's {\c&H3CD2FF&}busy.{\c&HFFFFFF&}
+Dialogue: 0,0:04:05.72,0:04:07.07,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Next!
+Dialogue: 0,0:04:07.07,0:04:07.22,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}For{\c&HFFFFFF&} two beautiful weeks, your
+Dialogue: 0,0:04:07.22,0:04:07.48,L,,0,0,0,,{\pos(960,1023)}For {\c&H3CD2FF&}two{\c&HFFFFFF&} beautiful weeks, your
+Dialogue: 0,0:04:07.48,0:04:07.88,L,,0,0,0,,{\pos(960,1023)}For two {\c&H3CD2FF&}beautiful{\c&HFFFFFF&} weeks, your
+Dialogue: 0,0:04:07.88,0:04:08.56,L,,0,0,0,,{\pos(960,1023)}For two beautiful {\c&H3CD2FF&}weeks,{\c&HFFFFFF&} your
+Dialogue: 0,0:04:08.56,0:04:08.63,L,,0,0,0,,{\pos(960,1023)}For two beautiful weeks, {\c&H3CD2FF&}your{\c&HFFFFFF&}
+Dialogue: 0,0:04:08.63,0:04:08.86,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}little{\c&HFFFFFF&} sister is your bodyguard.
+Dialogue: 0,0:04:08.86,0:04:09.22,L,,0,0,0,,{\pos(960,1023)}little {\c&H3CD2FF&}sister{\c&HFFFFFF&} is your bodyguard.
+Dialogue: 0,0:04:09.22,0:04:09.46,L,,0,0,0,,{\pos(960,1023)}little sister {\c&H3CD2FF&}is{\c&HFFFFFF&} your bodyguard.
+Dialogue: 0,0:04:09.46,0:04:09.62,L,,0,0,0,,{\pos(960,1023)}little sister is {\c&H3CD2FF&}your{\c&HFFFFFF&} bodyguard.
+Dialogue: 0,0:04:09.62,0:04:11.08,L,,0,0,0,,{\pos(960,1023)}little sister is your {\c&H3CD2FF&}bodyguard.{\c&HFFFFFF&}
+Dialogue: 0,0:04:11.69,0:04:11.98,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}So,{\c&HFFFFFF&} do I get paid?
+Dialogue: 0,0:04:11.98,0:04:12.12,L,,0,0,0,,{\pos(960,972)}So, {\c&H3CD2FF&}do{\c&HFFFFFF&} I get paid?
+Dialogue: 0,0:04:12.12,0:04:12.22,L,,0,0,0,,{\pos(960,972)}So, do {\c&H3CD2FF&}I{\c&HFFFFFF&} get paid?
+Dialogue: 0,0:04:12.22,0:04:12.38,L,,0,0,0,,{\pos(960,972)}So, do I {\c&H3CD2FF&}get{\c&HFFFFFF&} paid?
+Dialogue: 0,0:04:12.38,0:04:13.46,L,,0,0,0,,{\pos(960,972)}So, do I get {\c&H3CD2FF&}paid?{\c&HFFFFFF&}
+Dialogue: 0,0:04:13.46,0:04:14.54,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:04:14.54,0:04:14.71,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Do{\c&HFFFFFF&} I get half?
+Dialogue: 0,0:04:14.71,0:04:14.81,L,,0,0,0,,{\pos(960,972)}Do {\c&H3CD2FF&}I{\c&HFFFFFF&} get half?
+Dialogue: 0,0:04:14.81,0:04:14.93,L,,0,0,0,,{\pos(960,972)}Do I {\c&H3CD2FF&}get{\c&HFFFFFF&} half?
+Dialogue: 0,0:04:14.93,0:04:15.95,L,,0,0,0,,{\pos(960,972)}Do I get {\c&H3CD2FF&}half?{\c&HFFFFFF&}
+Dialogue: 0,0:04:15.95,0:04:17.02,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:04:17.02,0:04:17.15,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Do{\c&HFFFFFF&} I get your room?
+Dialogue: 0,0:04:17.15,0:04:17.25,L,,0,0,0,,{\pos(960,972)}Do {\c&H3CD2FF&}I{\c&HFFFFFF&} get your room?
+Dialogue: 0,0:04:17.25,0:04:17.39,L,,0,0,0,,{\pos(960,972)}Do I {\c&H3CD2FF&}get{\c&HFFFFFF&} your room?
+Dialogue: 0,0:04:17.39,0:04:17.55,L,,0,0,0,,{\pos(960,972)}Do I get {\c&H3CD2FF&}your{\c&HFFFFFF&} room?
+Dialogue: 0,0:04:17.55,0:04:18.74,L,,0,0,0,,{\pos(960,972)}Do I get your {\c&H3CD2FF&}room?{\c&HFFFFFF&}
+Dialogue: 0,0:04:19.62,0:04:19.87,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Now{\c&HFFFFFF&} Mia has two rooms.
+Dialogue: 0,0:04:19.87,0:04:20.09,L,,0,0,0,,{\pos(960,972)}Now {\c&H3CD2FF&}Mia{\c&HFFFFFF&} has two rooms.
+Dialogue: 0,0:04:20.09,0:04:20.31,L,,0,0,0,,{\pos(960,972)}Now Mia {\c&H3CD2FF&}has{\c&HFFFFFF&} two rooms.
+Dialogue: 0,0:04:20.31,0:04:20.53,L,,0,0,0,,{\pos(960,972)}Now Mia has {\c&H3CD2FF&}two{\c&HFFFFFF&} rooms.
+Dialogue: 0,0:04:20.53,0:04:21.20,L,,0,0,0,,{\pos(960,972)}Now Mia has two {\c&H3CD2FF&}rooms.{\c&HFFFFFF&}
+Dialogue: 0,0:04:21.20,0:04:21.31,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} you sleep standing up.
+Dialogue: 0,0:04:21.31,0:04:21.45,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}you{\c&HFFFFFF&} sleep standing up.
+Dialogue: 0,0:04:21.45,0:04:21.69,L,,0,0,0,,{\pos(960,972)}And you {\c&H3CD2FF&}sleep{\c&HFFFFFF&} standing up.
+Dialogue: 0,0:04:21.69,0:04:22.09,L,,0,0,0,,{\pos(960,972)}And you sleep {\c&H3CD2FF&}standing{\c&HFFFFFF&} up.
+Dialogue: 0,0:04:22.09,0:04:23.28,L,,0,0,0,,{\pos(960,972)}And you sleep standing {\c&H3CD2FF&}up.{\c&HFFFFFF&}
+Dialogue: 0,0:04:24.64,0:04:24.85,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Year{\c&HFFFFFF&} eight.
+Dialogue: 0,0:04:24.85,0:04:25.24,L,,0,0,0,,{\pos(960,972)}Year {\c&H3CD2FF&}eight.{\c&HFFFFFF&}
+Dialogue: 0,0:04:25.24,0:04:25.33,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}It's{\c&HFFFFFF&} your birthday.
+Dialogue: 0,0:04:25.33,0:04:25.43,L,,0,0,0,,{\pos(960,972)}It's {\c&H3CD2FF&}your{\c&HFFFFFF&} birthday.
+Dialogue: 0,0:04:25.43,0:04:26.84,L,,0,0,0,,{\pos(960,972)}It's your {\c&H3CD2FF&}birthday.{\c&HFFFFFF&}
+Dialogue: 0,0:04:27.57,0:04:27.80,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Your{\c&HFFFFFF&} mom baked a cake.
+Dialogue: 0,0:04:27.80,0:04:28.08,L,,0,0,0,,{\pos(960,972)}Your {\c&H3CD2FF&}mom{\c&HFFFFFF&} baked a cake.
+Dialogue: 0,0:04:28.08,0:04:28.42,L,,0,0,0,,{\pos(960,972)}Your mom {\c&H3CD2FF&}baked{\c&HFFFFFF&} a cake.
+Dialogue: 0,0:04:28.42,0:04:28.58,L,,0,0,0,,{\pos(960,972)}Your mom baked {\c&H3CD2FF&}a{\c&HFFFFFF&} cake.
+Dialogue: 0,0:04:28.58,0:04:29.25,L,,0,0,0,,{\pos(960,972)}Your mom baked a {\c&H3CD2FF&}cake.{\c&HFFFFFF&}
+Dialogue: 0,0:04:29.25,0:04:29.32,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Mia{\c&HFFFFFF&} painted a sign.
+Dialogue: 0,0:04:29.32,0:04:29.66,L,,0,0,0,,{\pos(960,972)}Mia {\c&H3CD2FF&}painted{\c&HFFFFFF&} a sign.
+Dialogue: 0,0:04:29.66,0:04:29.88,L,,0,0,0,,{\pos(960,972)}Mia painted {\c&H3CD2FF&}a{\c&HFFFFFF&} sign.
+Dialogue: 0,0:04:29.88,0:04:30.23,L,,0,0,0,,{\pos(960,972)}Mia painted a {\c&H3CD2FF&}sign.{\c&HFFFFFF&}
+Dialogue: 0,0:04:30.23,0:04:30.52,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} there are four chairs.
+Dialogue: 0,0:04:30.52,0:04:30.66,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}there{\c&HFFFFFF&} are four chairs.
+Dialogue: 0,0:04:30.66,0:04:30.80,L,,0,0,0,,{\pos(960,972)}And there {\c&H3CD2FF&}are{\c&HFFFFFF&} four chairs.
+Dialogue: 0,0:04:30.80,0:04:31.08,L,,0,0,0,,{\pos(960,972)}And there are {\c&H3CD2FF&}four{\c&HFFFFFF&} chairs.
+Dialogue: 0,0:04:31.08,0:04:32.60,L,,0,0,0,,{\pos(960,972)}And there are four {\c&H3CD2FF&}chairs.{\c&HFFFFFF&}
+Dialogue: 0,0:04:33.41,0:04:33.72,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}One{\c&HFFFFFF&} of them is your dad's.
+Dialogue: 0,0:04:33.72,0:04:33.86,L,,0,0,0,,{\pos(960,972)}One {\c&H3CD2FF&}of{\c&HFFFFFF&} them is your dad's.
+Dialogue: 0,0:04:33.86,0:04:34.04,L,,0,0,0,,{\pos(960,972)}One of {\c&H3CD2FF&}them{\c&HFFFFFF&} is your dad's.
+Dialogue: 0,0:04:34.04,0:04:34.36,L,,0,0,0,,{\pos(960,972)}One of them {\c&H3CD2FF&}is{\c&HFFFFFF&} your dad's.
+Dialogue: 0,0:04:34.36,0:04:34.54,L,,0,0,0,,{\pos(960,972)}One of them is {\c&H3CD2FF&}your{\c&HFFFFFF&} dad's.
+Dialogue: 0,0:04:34.54,0:04:35.19,L,,0,0,0,,{\pos(960,972)}One of them is your {\c&H3CD2FF&}dad's.{\c&HFFFFFF&}
+Dialogue: 0,0:04:35.19,0:04:35.42,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}He{\c&HFFFFFF&} called from the office.
+Dialogue: 0,0:04:35.42,0:04:35.78,L,,0,0,0,,{\pos(960,972)}He {\c&H3CD2FF&}called{\c&HFFFFFF&} from the office.
+Dialogue: 0,0:04:35.78,0:04:36.04,L,,0,0,0,,{\pos(960,972)}He called {\c&H3CD2FF&}from{\c&HFFFFFF&} the office.
+Dialogue: 0,0:04:36.04,0:04:36.20,L,,0,0,0,,{\pos(960,972)}He called from {\c&H3CD2FF&}the{\c&HFFFFFF&} office.
+Dialogue: 0,0:04:36.20,0:04:37.13,L,,0,0,0,,{\pos(960,972)}He called from the {\c&H3CD2FF&}office.{\c&HFFFFFF&}
+Dialogue: 0,0:04:37.13,0:04:37.22,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}He{\c&HFFFFFF&} just needs one more second.
+Dialogue: 0,0:04:37.22,0:04:37.38,L,,0,0,0,,{\pos(960,972)}He {\c&H3CD2FF&}just{\c&HFFFFFF&} needs one more second.
+Dialogue: 0,0:04:37.38,0:04:37.68,L,,0,0,0,,{\pos(960,972)}He just {\c&H3CD2FF&}needs{\c&HFFFFFF&} one more second.
+Dialogue: 0,0:04:37.68,0:04:38.00,L,,0,0,0,,{\pos(960,972)}He just needs {\c&H3CD2FF&}one{\c&HFFFFFF&} more second.
+Dialogue: 0,0:04:38.00,0:04:38.22,L,,0,0,0,,{\pos(960,972)}He just needs one {\c&H3CD2FF&}more{\c&HFFFFFF&} second.
+Dialogue: 0,0:04:38.22,0:04:39.62,L,,0,0,0,,{\pos(960,972)}He just needs one more {\c&H3CD2FF&}second.{\c&HFFFFFF&}
+Dialogue: 0,0:04:40.78,0:04:41.14,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Hey!
+Dialogue: 0,0:04:41.14,0:04:41.23,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Can{\c&HFFFFFF&} you help me move?
+Dialogue: 0,0:04:41.23,0:04:41.33,L,,0,0,0,,{\pos(960,972)}Can {\c&H3CD2FF&}you{\c&HFFFFFF&} help me move?
+Dialogue: 0,0:04:41.33,0:04:41.49,L,,0,0,0,,{\pos(960,972)}Can you {\c&H3CD2FF&}help{\c&HFFFFFF&} me move?
+Dialogue: 0,0:04:41.49,0:04:41.67,L,,0,0,0,,{\pos(960,972)}Can you help {\c&H3CD2FF&}me{\c&HFFFFFF&} move?
+Dialogue: 0,0:04:41.67,0:04:41.94,L,,0,0,0,,{\pos(960,972)}Can you help me {\c&H3CD2FF&}move?{\c&HFFFFFF&}
+Dialogue: 0,0:04:41.94,0:04:42.29,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Right{\c&HFFFFFF&} now?
+Dialogue: 0,0:04:42.29,0:04:43.51,L,,0,0,0,,{\pos(960,972)}Right {\c&H3CD2FF&}now?{\c&HFFFFFF&}
+Dialogue: 0,0:04:43.77,0:04:45.09,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:04:46.46,0:04:46.63,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} now there are
+Dialogue: 0,0:04:46.63,0:04:46.81,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}now{\c&HFFFFFF&} there are
+Dialogue: 0,0:04:46.81,0:04:46.97,L,,0,0,0,,{\pos(960,972)}And now {\c&H3CD2FF&}there{\c&HFFFFFF&} are
+Dialogue: 0,0:04:46.97,0:04:47.10,L,,0,0,0,,{\pos(960,972)}And now there {\c&H3CD2FF&}are{\c&HFFFFFF&}
+Dialogue: 0,0:04:47.10,0:04:47.33,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}two{\c&HFFFFFF&} empty chairs.
+Dialogue: 0,0:04:47.33,0:04:47.71,L,,0,0,0,,{\pos(960,972)}two {\c&H3CD2FF&}empty{\c&HFFFFFF&} chairs.
+Dialogue: 0,0:04:47.71,0:04:49.13,L,,0,0,0,,{\pos(960,972)}two empty {\c&H3CD2FF&}chairs.{\c&HFFFFFF&}
+Dialogue: 0,0:04:50.92,0:04:51.25,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}He's{\c&HFFFFFF&} just like his father.
+Dialogue: 0,0:04:51.25,0:04:51.39,L,,0,0,0,,{\pos(960,972)}He's {\c&H3CD2FF&}just{\c&HFFFFFF&} like his father.
+Dialogue: 0,0:04:51.39,0:04:51.61,L,,0,0,0,,{\pos(960,972)}He's just {\c&H3CD2FF&}like{\c&HFFFFFF&} his father.
+Dialogue: 0,0:04:51.61,0:04:51.77,L,,0,0,0,,{\pos(960,972)}He's just like {\c&H3CD2FF&}his{\c&HFFFFFF&} father.
+Dialogue: 0,0:04:51.77,0:04:52.97,L,,0,0,0,,{\pos(960,972)}He's just like his {\c&H3CD2FF&}father.{\c&HFFFFFF&}
+Dialogue: 0,0:04:54.41,0:04:54.60,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} carry somebody else's
+Dialogue: 0,0:04:54.60,0:04:54.94,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}carry{\c&HFFFFFF&} somebody else's
+Dialogue: 0,0:04:54.94,0:04:55.40,L,,0,0,0,,{\pos(960,972)}You carry {\c&H3CD2FF&}somebody{\c&HFFFFFF&} else's
+Dialogue: 0,0:04:55.40,0:04:55.97,L,,0,0,0,,{\pos(960,972)}You carry somebody {\c&H3CD2FF&}else's{\c&HFFFFFF&}
+Dialogue: 0,0:04:55.97,0:04:56.30,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}sofa{\c&HFFFFFF&} through the rain.
+Dialogue: 0,0:04:56.30,0:04:56.68,L,,0,0,0,,{\pos(960,972)}sofa {\c&H3CD2FF&}through{\c&HFFFFFF&} the rain.
+Dialogue: 0,0:04:56.68,0:04:56.86,L,,0,0,0,,{\pos(960,972)}sofa through {\c&H3CD2FF&}the{\c&HFFFFFF&} rain.
+Dialogue: 0,0:04:56.86,0:04:57.21,L,,0,0,0,,{\pos(960,972)}sofa through the {\c&H3CD2FF&}rain.{\c&HFFFFFF&}
+Dialogue: 0,0:04:57.21,0:04:57.76,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} everyone you pass
+Dialogue: 0,0:04:57.76,0:04:58.30,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}everyone{\c&HFFFFFF&} you pass
+Dialogue: 0,0:04:58.30,0:04:58.54,L,,0,0,0,,{\pos(960,972)}And everyone {\c&H3CD2FF&}you{\c&HFFFFFF&} pass
+Dialogue: 0,0:04:58.54,0:04:58.87,L,,0,0,0,,{\pos(960,972)}And everyone you {\c&H3CD2FF&}pass{\c&HFFFFFF&}
+Dialogue: 0,0:04:58.87,0:04:59.42,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}asks{\c&HFFFFFF&} if you're okay.
+Dialogue: 0,0:04:59.42,0:04:59.72,L,,0,0,0,,{\pos(960,972)}asks {\c&H3CD2FF&}if{\c&HFFFFFF&} you're okay.
+Dialogue: 0,0:04:59.72,0:04:59.94,L,,0,0,0,,{\pos(960,972)}asks if {\c&H3CD2FF&}you're{\c&HFFFFFF&} okay.
+Dialogue: 0,0:04:59.94,0:05:01.35,L,,0,0,0,,{\pos(960,972)}asks if you're {\c&H3CD2FF&}okay.{\c&HFFFFFF&}
+Dialogue: 0,0:05:01.74,0:05:03.06,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:05:03.17,0:05:04.48,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:05:04.59,0:05:05.91,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:05:06.78,0:05:07.01,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Your{\c&HFFFFFF&} mouth always answers first.
+Dialogue: 0,0:05:07.01,0:05:07.31,L,,0,0,0,,{\pos(960,972)}Your {\c&H3CD2FF&}mouth{\c&HFFFFFF&} always answers first.
+Dialogue: 0,0:05:07.31,0:05:07.79,L,,0,0,0,,{\pos(960,972)}Your mouth {\c&H3CD2FF&}always{\c&HFFFFFF&} answers first.
+Dialogue: 0,0:05:07.79,0:05:08.27,L,,0,0,0,,{\pos(960,972)}Your mouth always {\c&H3CD2FF&}answers{\c&HFFFFFF&} first.
+Dialogue: 0,0:05:08.27,0:05:09.14,L,,0,0,0,,{\pos(960,972)}Your mouth always answers {\c&H3CD2FF&}first.{\c&HFFFFFF&}
+Dialogue: 0,0:05:09.14,0:05:09.29,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} nobody ever asks twice.
+Dialogue: 0,0:05:09.29,0:05:09.59,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}nobody{\c&HFFFFFF&} ever asks twice.
+Dialogue: 0,0:05:09.59,0:05:10.01,L,,0,0,0,,{\pos(960,972)}And nobody {\c&H3CD2FF&}ever{\c&HFFFFFF&} asks twice.
+Dialogue: 0,0:05:10.01,0:05:10.39,L,,0,0,0,,{\pos(960,972)}And nobody ever {\c&H3CD2FF&}asks{\c&HFFFFFF&} twice.
+Dialogue: 0,0:05:10.39,0:05:11.85,L,,0,0,0,,{\pos(960,972)}And nobody ever asks {\c&H3CD2FF&}twice.{\c&HFFFFFF&}
+Dialogue: 0,0:05:13.42,0:05:13.55,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}A{\c&HFFFFFF&} new postcard.
+Dialogue: 0,0:05:13.55,0:05:13.73,L,,0,0,0,,{\pos(960,972)}A {\c&H3CD2FF&}new{\c&HFFFFFF&} postcard.
+Dialogue: 0,0:05:13.73,0:05:14.58,L,,0,0,0,,{\pos(960,972)}A new {\c&H3CD2FF&}postcard.{\c&HFFFFFF&}
+Dialogue: 0,0:05:14.58,0:05:14.65,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}No{\c&HFFFFFF&} has learned how to surf.
+Dialogue: 0,0:05:14.65,0:05:14.89,L,,0,0,0,,{\pos(960,972)}No {\c&H3CD2FF&}has{\c&HFFFFFF&} learned how to surf.
+Dialogue: 0,0:05:14.89,0:05:15.11,L,,0,0,0,,{\pos(960,972)}No has {\c&H3CD2FF&}learned{\c&HFFFFFF&} how to surf.
+Dialogue: 0,0:05:15.11,0:05:15.31,L,,0,0,0,,{\pos(960,972)}No has learned {\c&H3CD2FF&}how{\c&HFFFFFF&} to surf.
+Dialogue: 0,0:05:15.31,0:05:15.45,L,,0,0,0,,{\pos(960,972)}No has learned how {\c&H3CD2FF&}to{\c&HFFFFFF&} surf.
+Dialogue: 0,0:05:15.45,0:05:16.64,L,,0,0,0,,{\pos(960,972)}No has learned how to {\c&H3CD2FF&}surf.{\c&HFFFFFF&}
+Dialogue: 0,0:05:17.57,0:05:17.88,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Year{\c&HFFFFFF&} ten.
+Dialogue: 0,0:05:17.88,0:05:18.38,L,,0,0,0,,{\pos(960,972)}Year {\c&H3CD2FF&}ten.{\c&HFFFFFF&}
+Dialogue: 0,0:05:18.38,0:05:18.64,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}One{\c&HFFFFFF&} million yeses.
+Dialogue: 0,0:05:18.64,0:05:19.06,L,,0,0,0,,{\pos(960,972)}One {\c&H3CD2FF&}million{\c&HFFFFFF&} yeses.
+Dialogue: 0,0:05:19.06,0:05:20.13,L,,0,0,0,,{\pos(960,972)}One million {\c&H3CD2FF&}yeses.{\c&HFFFFFF&}
+Dialogue: 0,0:05:20.13,0:05:20.24,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Your{\c&HFFFFFF&} pile is so tall
+Dialogue: 0,0:05:20.24,0:05:20.58,L,,0,0,0,,{\pos(960,972)}Your {\c&H3CD2FF&}pile{\c&HFFFFFF&} is so tall
+Dialogue: 0,0:05:20.58,0:05:20.82,L,,0,0,0,,{\pos(960,972)}Your pile {\c&H3CD2FF&}is{\c&HFFFFFF&} so tall
+Dialogue: 0,0:05:20.82,0:05:21.12,L,,0,0,0,,{\pos(960,972)}Your pile is {\c&H3CD2FF&}so{\c&HFFFFFF&} tall
+Dialogue: 0,0:05:21.12,0:05:21.57,L,,0,0,0,,{\pos(960,972)}Your pile is so {\c&H3CD2FF&}tall{\c&HFFFFFF&}
+Dialogue: 0,0:05:21.57,0:05:21.78,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}that{\c&HFFFFFF&} it has its own weather.
+Dialogue: 0,0:05:21.78,0:05:21.90,L,,0,0,0,,{\pos(960,972)}that {\c&H3CD2FF&}it{\c&HFFFFFF&} has its own weather.
+Dialogue: 0,0:05:21.90,0:05:22.12,L,,0,0,0,,{\pos(960,972)}that it {\c&H3CD2FF&}has{\c&HFFFFFF&} its own weather.
+Dialogue: 0,0:05:22.12,0:05:22.32,L,,0,0,0,,{\pos(960,972)}that it has {\c&H3CD2FF&}its{\c&HFFFFFF&} own weather.
+Dialogue: 0,0:05:22.32,0:05:22.60,L,,0,0,0,,{\pos(960,972)}that it has its {\c&H3CD2FF&}own{\c&HFFFFFF&} weather.
+Dialogue: 0,0:05:22.60,0:05:23.85,L,,0,0,0,,{\pos(960,972)}that it has its own {\c&H3CD2FF&}weather.{\c&HFFFFFF&}
+Dialogue: 0,0:05:24.89,0:05:25.02,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Can{\c&HFFFFFF&} you take
+Dialogue: 0,0:05:25.02,0:05:25.16,L,,0,0,0,,{\pos(960,972)}Can {\c&H3CD2FF&}you{\c&HFFFFFF&} take
+Dialogue: 0,0:05:25.16,0:05:25.35,L,,0,0,0,,{\pos(960,972)}Can you {\c&H3CD2FF&}take{\c&HFFFFFF&}
+Dialogue: 0,0:05:25.35,0:05:25.58,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}this{\c&HFFFFFF&} to the fortieth floor?
+Dialogue: 0,0:05:25.58,0:05:25.76,L,,0,0,0,,{\pos(960,972)}this {\c&H3CD2FF&}to{\c&HFFFFFF&} the fortieth floor?
+Dialogue: 0,0:05:25.76,0:05:25.94,L,,0,0,0,,{\pos(960,972)}this to {\c&H3CD2FF&}the{\c&HFFFFFF&} fortieth floor?
+Dialogue: 0,0:05:25.94,0:05:26.30,L,,0,0,0,,{\pos(960,972)}this to the {\c&H3CD2FF&}fortieth{\c&HFFFFFF&} floor?
+Dialogue: 0,0:05:26.30,0:05:27.14,L,,0,0,0,,{\pos(960,972)}this to the fortieth {\c&H3CD2FF&}floor?{\c&HFFFFFF&}
+Dialogue: 0,0:05:27.14,0:05:28.46,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:05:33.46,0:05:33.77,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}It's{\c&HFFFFFF&} nine o'clock at night.
+Dialogue: 0,0:05:33.77,0:05:34.08,L,,0,0,0,,{\pos(960,972)}It's {\c&H3CD2FF&}nine{\c&HFFFFFF&} o'clock at night.
+Dialogue: 0,0:05:34.08,0:05:34.53,L,,0,0,0,,{\pos(960,972)}It's nine {\c&H3CD2FF&}o'clock{\c&HFFFFFF&} at night.
+Dialogue: 0,0:05:34.53,0:05:34.71,L,,0,0,0,,{\pos(960,972)}It's nine o'clock {\c&H3CD2FF&}at{\c&HFFFFFF&} night.
+Dialogue: 0,0:05:34.71,0:05:35.46,L,,0,0,0,,{\pos(960,972)}It's nine o'clock at {\c&H3CD2FF&}night.{\c&HFFFFFF&}
+Dialogue: 0,0:05:35.46,0:05:35.71,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Everybody{\c&HFFFFFF&} has gone home.
+Dialogue: 0,0:05:35.71,0:05:36.09,L,,0,0,0,,{\pos(960,972)}Everybody {\c&H3CD2FF&}has{\c&HFFFFFF&} gone home.
+Dialogue: 0,0:05:36.09,0:05:36.35,L,,0,0,0,,{\pos(960,972)}Everybody has {\c&H3CD2FF&}gone{\c&HFFFFFF&} home.
+Dialogue: 0,0:05:36.35,0:05:36.78,L,,0,0,0,,{\pos(960,972)}Everybody has gone {\c&H3CD2FF&}home.{\c&HFFFFFF&}
+Dialogue: 0,0:05:36.78,0:05:37.27,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Except{\c&HFFFFFF&} for one person.
+Dialogue: 0,0:05:37.27,0:05:37.55,L,,0,0,0,,{\pos(960,972)}Except {\c&H3CD2FF&}for{\c&HFFFFFF&} one person.
+Dialogue: 0,0:05:37.55,0:05:37.77,L,,0,0,0,,{\pos(960,972)}Except for {\c&H3CD2FF&}one{\c&HFFFFFF&} person.
+Dialogue: 0,0:05:37.77,0:05:39.19,L,,0,0,0,,{\pos(960,972)}Except for one {\c&H3CD2FF&}person.{\c&HFFFFFF&}
+Dialogue: 0,0:05:40.01,0:05:40.18,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} can't see his face.
+Dialogue: 0,0:05:40.18,0:05:40.50,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}can't{\c&HFFFFFF&} see his face.
+Dialogue: 0,0:05:40.50,0:05:40.68,L,,0,0,0,,{\pos(960,972)}You can't {\c&H3CD2FF&}see{\c&HFFFFFF&} his face.
+Dialogue: 0,0:05:40.68,0:05:40.84,L,,0,0,0,,{\pos(960,972)}You can't see {\c&H3CD2FF&}his{\c&HFFFFFF&} face.
+Dialogue: 0,0:05:40.84,0:05:41.45,L,,0,0,0,,{\pos(960,972)}You can't see his {\c&H3CD2FF&}face.{\c&HFFFFFF&}
+Dialogue: 0,0:05:41.45,0:05:41.54,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} can only see his pile.
+Dialogue: 0,0:05:41.54,0:05:41.66,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}can{\c&HFFFFFF&} only see his pile.
+Dialogue: 0,0:05:41.66,0:05:41.90,L,,0,0,0,,{\pos(960,972)}You can {\c&H3CD2FF&}only{\c&HFFFFFF&} see his pile.
+Dialogue: 0,0:05:41.90,0:05:42.14,L,,0,0,0,,{\pos(960,972)}You can only {\c&H3CD2FF&}see{\c&HFFFFFF&} his pile.
+Dialogue: 0,0:05:42.14,0:05:42.32,L,,0,0,0,,{\pos(960,972)}You can only see {\c&H3CD2FF&}his{\c&HFFFFFF&} pile.
+Dialogue: 0,0:05:42.32,0:05:43.69,L,,0,0,0,,{\pos(960,972)}You can only see his {\c&H3CD2FF&}pile.{\c&HFFFFFF&}
+Dialogue: 0,0:05:44.81,0:05:44.98,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Can{\c&HFFFFFF&} you finish these tonight?
+Dialogue: 0,0:05:44.98,0:05:45.16,L,,0,0,0,,{\pos(960,972)}Can {\c&H3CD2FF&}you{\c&HFFFFFF&} finish these tonight?
+Dialogue: 0,0:05:45.16,0:05:45.56,L,,0,0,0,,{\pos(960,972)}Can you {\c&H3CD2FF&}finish{\c&HFFFFFF&} these tonight?
+Dialogue: 0,0:05:45.56,0:05:46.02,L,,0,0,0,,{\pos(960,972)}Can you finish {\c&H3CD2FF&}these{\c&HFFFFFF&} tonight?
+Dialogue: 0,0:05:46.02,0:05:47.46,L,,0,0,0,,{\pos(960,972)}Can you finish these {\c&H3CD2FF&}tonight?{\c&HFFFFFF&}
+Dialogue: 0,0:05:47.46,0:05:48.85,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:05:48.85,0:05:49.04,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} can you come in on Sunday?
+Dialogue: 0,0:05:49.04,0:05:49.20,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}can{\c&HFFFFFF&} you come in on Sunday?
+Dialogue: 0,0:05:49.20,0:05:49.36,L,,0,0,0,,{\pos(960,972)}And can {\c&H3CD2FF&}you{\c&HFFFFFF&} come in on Sunday?
+Dialogue: 0,0:05:49.36,0:05:49.60,L,,0,0,0,,{\pos(960,972)}And can you {\c&H3CD2FF&}come{\c&HFFFFFF&} in on Sunday?
+Dialogue: 0,0:05:49.60,0:05:49.84,L,,0,0,0,,{\pos(960,972)}And can you come {\c&H3CD2FF&}in{\c&HFFFFFF&} on Sunday?
+Dialogue: 0,0:05:49.84,0:05:50.12,L,,0,0,0,,{\pos(960,972)}And can you come in {\c&H3CD2FF&}on{\c&HFFFFFF&} Sunday?
+Dialogue: 0,0:05:50.12,0:05:51.54,L,,0,0,0,,{\pos(960,972)}And can you come in on {\c&H3CD2FF&}Sunday?{\c&HFFFFFF&}
+Dialogue: 0,0:05:51.54,0:05:52.97,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:05:53.84,0:05:54.01,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} know that voice.
+Dialogue: 0,0:05:54.01,0:05:54.19,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}know{\c&HFFFFFF&} that voice.
+Dialogue: 0,0:05:54.19,0:05:54.45,L,,0,0,0,,{\pos(960,972)}You know {\c&H3CD2FF&}that{\c&HFFFFFF&} voice.
+Dialogue: 0,0:05:54.45,0:05:55.16,L,,0,0,0,,{\pos(960,972)}You know that {\c&H3CD2FF&}voice.{\c&HFFFFFF&}
+Dialogue: 0,0:05:55.16,0:05:55.25,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} you really know that word.
+Dialogue: 0,0:05:55.25,0:05:55.39,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}you{\c&HFFFFFF&} really know that word.
+Dialogue: 0,0:05:55.39,0:05:55.63,L,,0,0,0,,{\pos(960,972)}And you {\c&H3CD2FF&}really{\c&HFFFFFF&} know that word.
+Dialogue: 0,0:05:55.63,0:05:55.89,L,,0,0,0,,{\pos(960,972)}And you really {\c&H3CD2FF&}know{\c&HFFFFFF&} that word.
+Dialogue: 0,0:05:55.89,0:05:56.13,L,,0,0,0,,{\pos(960,972)}And you really know {\c&H3CD2FF&}that{\c&HFFFFFF&} word.
+Dialogue: 0,0:05:56.13,0:05:57.47,L,,0,0,0,,{\pos(960,972)}And you really know that {\c&H3CD2FF&}word.{\c&HFFFFFF&}
+Dialogue: 0,0:05:58.74,0:05:58.89,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}He{\c&HFFFFFF&} never forgot about the coffee.
+Dialogue: 0,0:05:58.89,0:05:59.13,L,,0,0,0,,{\pos(960,972)}He {\c&H3CD2FF&}never{\c&HFFFFFF&} forgot about the coffee.
+Dialogue: 0,0:05:59.13,0:05:59.53,L,,0,0,0,,{\pos(960,972)}He never {\c&H3CD2FF&}forgot{\c&HFFFFFF&} about the coffee.
+Dialogue: 0,0:05:59.53,0:05:59.77,L,,0,0,0,,{\pos(960,972)}He never forgot {\c&H3CD2FF&}about{\c&HFFFFFF&} the coffee.
+Dialogue: 0,0:05:59.77,0:05:59.93,L,,0,0,0,,{\pos(960,972)}He never forgot about {\c&H3CD2FF&}the{\c&HFFFFFF&} coffee.
+Dialogue: 0,0:05:59.93,0:06:00.48,L,,0,0,0,,{\pos(960,972)}He never forgot about the {\c&H3CD2FF&}coffee.{\c&HFFFFFF&}
+Dialogue: 0,0:06:00.48,0:06:00.61,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}He{\c&HFFFFFF&} just couldn't say no.
+Dialogue: 0,0:06:00.61,0:06:00.77,L,,0,0,0,,{\pos(960,972)}He {\c&H3CD2FF&}just{\c&HFFFFFF&} couldn't say no.
+Dialogue: 0,0:06:00.77,0:06:01.05,L,,0,0,0,,{\pos(960,972)}He just {\c&H3CD2FF&}couldn't{\c&HFFFFFF&} say no.
+Dialogue: 0,0:06:01.05,0:06:01.23,L,,0,0,0,,{\pos(960,972)}He just couldn't {\c&H3CD2FF&}say{\c&HFFFFFF&} no.
+Dialogue: 0,0:06:01.23,0:06:01.74,L,,0,0,0,,{\pos(960,972)}He just couldn't say {\c&H3CD2FF&}no.{\c&HFFFFFF&}
+Dialogue: 0,0:06:01.74,0:06:02.13,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Exactly{\c&HFFFFFF&} like you.
+Dialogue: 0,0:06:02.13,0:06:02.51,L,,0,0,0,,{\pos(960,972)}Exactly {\c&H3CD2FF&}like{\c&HFFFFFF&} you.
+Dialogue: 0,0:06:02.51,0:06:03.64,L,,0,0,0,,{\pos(960,972)}Exactly like {\c&H3CD2FF&}you.{\c&HFFFFFF&}
+Dialogue: 0,0:06:05.62,0:06:05.81,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Is{\c&HFFFFFF&} that my mug?
+Dialogue: 0,0:06:05.81,0:06:06.05,L,,0,0,0,,{\pos(960,972)}Is {\c&H3CD2FF&}that{\c&HFFFFFF&} my mug?
+Dialogue: 0,0:06:06.05,0:06:06.29,L,,0,0,0,,{\pos(960,972)}Is that {\c&H3CD2FF&}my{\c&HFFFFFF&} mug?
+Dialogue: 0,0:06:06.29,0:06:07.67,L,,0,0,0,,{\pos(960,972)}Is that my {\c&H3CD2FF&}mug?{\c&HFFFFFF&}
+Dialogue: 0,0:06:07.73,0:06:09.05,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:06:09.77,0:06:09.98,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You've{\c&HFFFFFF&} been holding
+Dialogue: 0,0:06:09.98,0:06:10.10,L,,0,0,0,,{\pos(960,972)}You've {\c&H3CD2FF&}been{\c&HFFFFFF&} holding
+Dialogue: 0,0:06:10.10,0:06:10.43,L,,0,0,0,,{\pos(960,972)}You've been {\c&H3CD2FF&}holding{\c&HFFFFFF&}
+Dialogue: 0,0:06:10.43,0:06:10.70,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}it{\c&HFFFFFF&} this whole time?
+Dialogue: 0,0:06:10.70,0:06:10.86,L,,0,0,0,,{\pos(960,972)}it {\c&H3CD2FF&}this{\c&HFFFFFF&} whole time?
+Dialogue: 0,0:06:10.86,0:06:11.10,L,,0,0,0,,{\pos(960,972)}it this {\c&H3CD2FF&}whole{\c&HFFFFFF&} time?
+Dialogue: 0,0:06:11.10,0:06:12.47,L,,0,0,0,,{\pos(960,972)}it this whole {\c&H3CD2FF&}time?{\c&HFFFFFF&}
+Dialogue: 0,0:06:12.53,0:06:13.84,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:06:14.84,0:06:15.05,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Are{\c&HFFFFFF&} you okay?
+Dialogue: 0,0:06:15.05,0:06:15.25,L,,0,0,0,,{\pos(960,972)}Are {\c&H3CD2FF&}you{\c&HFFFFFF&} okay?
+Dialogue: 0,0:06:15.25,0:06:16.68,L,,0,0,0,,{\pos(960,972)}Are you {\c&H3CD2FF&}okay?{\c&HFFFFFF&}
+Dialogue: 0,0:06:16.94,0:06:18.26,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:06:19.17,0:06:19.68,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Everybody{\c&HFFFFFF&} believes that yes.
+Dialogue: 0,0:06:19.68,0:06:20.18,L,,0,0,0,,{\pos(960,972)}Everybody {\c&H3CD2FF&}believes{\c&HFFFFFF&} that yes.
+Dialogue: 0,0:06:20.18,0:06:20.70,L,,0,0,0,,{\pos(960,972)}Everybody believes {\c&H3CD2FF&}that{\c&HFFFFFF&} yes.
+Dialogue: 0,0:06:20.70,0:06:21.21,L,,0,0,0,,{\pos(960,972)}Everybody believes that {\c&H3CD2FF&}yes.{\c&HFFFFFF&}
+Dialogue: 0,0:06:21.21,0:06:21.32,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}But{\c&HFFFFFF&} your dad knows it.
+Dialogue: 0,0:06:21.32,0:06:21.50,L,,0,0,0,,{\pos(960,972)}But {\c&H3CD2FF&}your{\c&HFFFFFF&} dad knows it.
+Dialogue: 0,0:06:21.50,0:06:21.90,L,,0,0,0,,{\pos(960,972)}But your {\c&H3CD2FF&}dad{\c&HFFFFFF&} knows it.
+Dialogue: 0,0:06:21.90,0:06:22.24,L,,0,0,0,,{\pos(960,972)}But your dad {\c&H3CD2FF&}knows{\c&HFFFFFF&} it.
+Dialogue: 0,0:06:22.24,0:06:22.83,L,,0,0,0,,{\pos(960,972)}But your dad knows {\c&H3CD2FF&}it.{\c&HFFFFFF&}
+Dialogue: 0,0:06:22.83,0:06:22.94,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}He{\c&HFFFFFF&} uses the same one, every day.
+Dialogue: 0,0:06:22.94,0:06:23.28,L,,0,0,0,,{\pos(960,972)}He {\c&H3CD2FF&}uses{\c&HFFFFFF&} the same one, every day.
+Dialogue: 0,0:06:23.28,0:06:23.58,L,,0,0,0,,{\pos(960,972)}He uses {\c&H3CD2FF&}the{\c&HFFFFFF&} same one, every day.
+Dialogue: 0,0:06:23.58,0:06:23.84,L,,0,0,0,,{\pos(960,972)}He uses the {\c&H3CD2FF&}same{\c&HFFFFFF&} one, every day.
+Dialogue: 0,0:06:23.84,0:06:24.14,L,,0,0,0,,{\pos(960,972)}He uses the same {\c&H3CD2FF&}one,{\c&HFFFFFF&} every day.
+Dialogue: 0,0:06:24.14,0:06:24.52,L,,0,0,0,,{\pos(960,972)}He uses the same one, {\c&H3CD2FF&}every{\c&HFFFFFF&} day.
+Dialogue: 0,0:06:24.52,0:06:25.82,L,,0,0,0,,{\pos(960,972)}He uses the same one, every {\c&H3CD2FF&}day.{\c&HFFFFFF&}
+Dialogue: 0,0:06:27.32,0:06:27.57,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Is{\c&HFFFFFF&} it heavy?
+Dialogue: 0,0:06:27.57,0:06:27.73,L,,0,0,0,,{\pos(960,972)}Is {\c&H3CD2FF&}it{\c&HFFFFFF&} heavy?
+Dialogue: 0,0:06:27.73,0:06:29.08,L,,0,0,0,,{\pos(960,972)}Is it {\c&H3CD2FF&}heavy?{\c&HFFFFFF&}
+Dialogue: 0,0:06:31.14,0:06:32.46,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yes.
+Dialogue: 0,0:06:34.17,0:06:34.44,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}One{\c&HFFFFFF&} million yeses.
+Dialogue: 0,0:06:34.44,0:06:34.84,L,,0,0,0,,{\pos(960,1023)}One {\c&H3CD2FF&}million{\c&HFFFFFF&} yeses.
+Dialogue: 0,0:06:34.84,0:06:35.73,L,,0,0,0,,{\pos(960,1023)}One million {\c&H3CD2FF&}yeses.{\c&HFFFFFF&}
+Dialogue: 0,0:06:35.73,0:06:35.86,L,,0,0,0,,{\pos(960,1023)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} that was the first true one.
+Dialogue: 0,0:06:35.86,0:06:36.04,L,,0,0,0,,{\pos(960,1023)}And {\c&H3CD2FF&}that{\c&HFFFFFF&} was the first true one.
+Dialogue: 0,0:06:36.04,0:06:36.22,L,,0,0,0,,{\pos(960,1023)}And that {\c&H3CD2FF&}was{\c&HFFFFFF&} the first true one.
+Dialogue: 0,0:06:36.22,0:06:36.40,L,,0,0,0,,{\pos(960,1023)}And that was {\c&H3CD2FF&}the{\c&HFFFFFF&} first true one.
+Dialogue: 0,0:06:36.40,0:06:36.66,L,,0,0,0,,{\pos(960,1023)}And that was the {\c&H3CD2FF&}first{\c&HFFFFFF&} true one.
+Dialogue: 0,0:06:36.66,0:06:37.00,L,,0,0,0,,{\pos(960,1023)}And that was the first {\c&H3CD2FF&}true{\c&HFFFFFF&} one.
+Dialogue: 0,0:06:37.00,0:06:38.21,L,,0,0,0,,{\pos(960,1023)}And that was the first true {\c&H3CD2FF&}one.{\c&HFFFFFF&}
+Dialogue: 0,0:06:39.98,0:06:40.46,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Yeah.
+Dialogue: 0,0:06:40.46,0:06:40.53,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Mine{\c&HFFFFFF&} too.
+Dialogue: 0,0:06:40.53,0:06:41.85,L,,0,0,0,,{\pos(960,972)}Mine {\c&H3CD2FF&}too.{\c&HFFFFFF&}
+Dialogue: 0,0:06:44.04,0:06:44.29,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}One{\c&HFFFFFF&} more thing!
+Dialogue: 0,0:06:44.29,0:06:44.53,L,,0,0,0,,{\pos(960,972)}One {\c&H3CD2FF&}more{\c&HFFFFFF&} thing!
+Dialogue: 0,0:06:44.53,0:06:45.04,L,,0,0,0,,{\pos(960,972)}One more {\c&H3CD2FF&}thing!{\c&HFFFFFF&}
+Dialogue: 0,0:06:45.04,0:06:45.13,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Can{\c&HFFFFFF&} you work on Saturday, too?
+Dialogue: 0,0:06:45.13,0:06:45.25,L,,0,0,0,,{\pos(960,972)}Can {\c&H3CD2FF&}you{\c&HFFFFFF&} work on Saturday, too?
+Dialogue: 0,0:06:45.25,0:06:45.45,L,,0,0,0,,{\pos(960,972)}Can you {\c&H3CD2FF&}work{\c&HFFFFFF&} on Saturday, too?
+Dialogue: 0,0:06:45.45,0:06:45.65,L,,0,0,0,,{\pos(960,972)}Can you work {\c&H3CD2FF&}on{\c&HFFFFFF&} Saturday, too?
+Dialogue: 0,0:06:45.65,0:06:46.01,L,,0,0,0,,{\pos(960,972)}Can you work on {\c&H3CD2FF&}Saturday,{\c&HFFFFFF&} too?
+Dialogue: 0,0:06:46.01,0:06:46.94,L,,0,0,0,,{\pos(960,972)}Can you work on Saturday, {\c&H3CD2FF&}too?{\c&HFFFFFF&}
+Dialogue: 0,0:06:46.94,0:06:47.19,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}It'll{\c&HFFFFFF&} only take a second.
+Dialogue: 0,0:06:47.19,0:06:47.45,L,,0,0,0,,{\pos(960,972)}It'll {\c&H3CD2FF&}only{\c&HFFFFFF&} take a second.
+Dialogue: 0,0:06:47.45,0:06:47.71,L,,0,0,0,,{\pos(960,972)}It'll only {\c&H3CD2FF&}take{\c&HFFFFFF&} a second.
+Dialogue: 0,0:06:47.71,0:06:47.89,L,,0,0,0,,{\pos(960,972)}It'll only take {\c&H3CD2FF&}a{\c&HFFFFFF&} second.
+Dialogue: 0,0:06:47.89,0:06:49.11,L,,0,0,0,,{\pos(960,972)}It'll only take a {\c&H3CD2FF&}second.{\c&HFFFFFF&}
+Dialogue: 0,0:06:49.73,0:06:49.92,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Your{\c&HFFFFFF&} dad looks at the phone.
+Dialogue: 0,0:06:49.92,0:06:50.22,L,,0,0,0,,{\pos(960,972)}Your {\c&H3CD2FF&}dad{\c&HFFFFFF&} looks at the phone.
+Dialogue: 0,0:06:50.22,0:06:50.46,L,,0,0,0,,{\pos(960,972)}Your dad {\c&H3CD2FF&}looks{\c&HFFFFFF&} at the phone.
+Dialogue: 0,0:06:50.46,0:06:50.62,L,,0,0,0,,{\pos(960,972)}Your dad looks {\c&H3CD2FF&}at{\c&HFFFFFF&} the phone.
+Dialogue: 0,0:06:50.62,0:06:50.74,L,,0,0,0,,{\pos(960,972)}Your dad looks at {\c&H3CD2FF&}the{\c&HFFFFFF&} phone.
+Dialogue: 0,0:06:50.74,0:06:51.35,L,,0,0,0,,{\pos(960,972)}Your dad looks at the {\c&H3CD2FF&}phone.{\c&HFFFFFF&}
+Dialogue: 0,0:06:51.35,0:06:51.41,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Then{\c&HFFFFFF&} at the mug.
+Dialogue: 0,0:06:51.41,0:06:51.54,L,,0,0,0,,{\pos(960,972)}Then {\c&H3CD2FF&}at{\c&HFFFFFF&} the mug.
+Dialogue: 0,0:06:51.54,0:06:51.66,L,,0,0,0,,{\pos(960,972)}Then at {\c&H3CD2FF&}the{\c&HFFFFFF&} mug.
+Dialogue: 0,0:06:51.66,0:06:52.23,L,,0,0,0,,{\pos(960,972)}Then at the {\c&H3CD2FF&}mug.{\c&HFFFFFF&}
+Dialogue: 0,0:06:52.23,0:06:52.30,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Then{\c&HFFFFFF&} at you.
+Dialogue: 0,0:06:52.30,0:06:52.54,L,,0,0,0,,{\pos(960,972)}Then {\c&H3CD2FF&}at{\c&HFFFFFF&} you.
+Dialogue: 0,0:06:52.54,0:06:53.75,L,,0,0,0,,{\pos(960,972)}Then at {\c&H3CD2FF&}you.{\c&HFFFFFF&}
+Dialogue: 0,0:06:55.82,0:06:57.22,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}No.
+Dialogue: 0,0:06:59.00,0:06:59.23,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}It's{\c&HFFFFFF&} only two letters.
+Dialogue: 0,0:06:59.23,0:06:59.45,L,,0,0,0,,{\pos(960,972)}It's {\c&H3CD2FF&}only{\c&HFFFFFF&} two letters.
+Dialogue: 0,0:06:59.45,0:06:59.77,L,,0,0,0,,{\pos(960,972)}It's only {\c&H3CD2FF&}two{\c&HFFFFFF&} letters.
+Dialogue: 0,0:06:59.77,0:07:00.46,L,,0,0,0,,{\pos(960,972)}It's only two {\c&H3CD2FF&}letters.{\c&HFFFFFF&}
+Dialogue: 0,0:07:00.46,0:07:00.57,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}But{\c&HFFFFFF&} somebody hears it,
+Dialogue: 0,0:07:00.57,0:07:00.95,L,,0,0,0,,{\pos(960,972)}But {\c&H3CD2FF&}somebody{\c&HFFFFFF&} hears it,
+Dialogue: 0,0:07:00.95,0:07:01.29,L,,0,0,0,,{\pos(960,972)}But somebody {\c&H3CD2FF&}hears{\c&HFFFFFF&} it,
+Dialogue: 0,0:07:01.29,0:07:01.54,L,,0,0,0,,{\pos(960,972)}But somebody hears {\c&H3CD2FF&}it,{\c&HFFFFFF&}
+Dialogue: 0,0:07:01.54,0:07:01.73,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}on{\c&HFFFFFF&} the other side of the world.
+Dialogue: 0,0:07:01.73,0:07:01.83,L,,0,0,0,,{\pos(960,972)}on {\c&H3CD2FF&}the{\c&HFFFFFF&} other side of the world.
+Dialogue: 0,0:07:01.83,0:07:02.07,L,,0,0,0,,{\pos(960,972)}on the {\c&H3CD2FF&}other{\c&HFFFFFF&} side of the world.
+Dialogue: 0,0:07:02.07,0:07:02.39,L,,0,0,0,,{\pos(960,972)}on the other {\c&H3CD2FF&}side{\c&HFFFFFF&} of the world.
+Dialogue: 0,0:07:02.39,0:07:02.55,L,,0,0,0,,{\pos(960,972)}on the other side {\c&H3CD2FF&}of{\c&HFFFFFF&} the world.
+Dialogue: 0,0:07:02.55,0:07:02.63,L,,0,0,0,,{\pos(960,972)}on the other side of {\c&H3CD2FF&}the{\c&HFFFFFF&} world.
+Dialogue: 0,0:07:02.63,0:07:03.80,L,,0,0,0,,{\pos(960,972)}on the other side of the {\c&H3CD2FF&}world.{\c&HFFFFFF&}
+Dialogue: 0,0:07:09.13,0:07:09.84,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Outside,{\c&HFFFFFF&} the whole city
+Dialogue: 0,0:07:09.84,0:07:09.89,L,,0,0,0,,{\pos(960,972)}Outside, {\c&H3CD2FF&}the{\c&HFFFFFF&} whole city
+Dialogue: 0,0:07:09.89,0:07:10.04,L,,0,0,0,,{\pos(960,972)}Outside, the {\c&H3CD2FF&}whole{\c&HFFFFFF&} city
+Dialogue: 0,0:07:10.04,0:07:10.25,L,,0,0,0,,{\pos(960,972)}Outside, the whole {\c&H3CD2FF&}city{\c&HFFFFFF&}
+Dialogue: 0,0:07:10.25,0:07:10.52,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}is{\c&HFFFFFF&} waiting for you.
+Dialogue: 0,0:07:10.52,0:07:10.74,L,,0,0,0,,{\pos(960,972)}is {\c&H3CD2FF&}waiting{\c&HFFFFFF&} for you.
+Dialogue: 0,0:07:10.74,0:07:11.02,L,,0,0,0,,{\pos(960,972)}is waiting {\c&H3CD2FF&}for{\c&HFFFFFF&} you.
+Dialogue: 0,0:07:11.02,0:07:12.08,L,,0,0,0,,{\pos(960,972)}is waiting for {\c&H3CD2FF&}you.{\c&HFFFFFF&}
+Dialogue: 0,0:07:12.98,0:07:13.48,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Hey!
+Dialogue: 0,0:07:13.48,0:07:13.57,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Can{\c&HFFFFFF&} you hold this for one second?
+Dialogue: 0,0:07:13.57,0:07:13.69,L,,0,0,0,,{\pos(960,972)}Can {\c&H3CD2FF&}you{\c&HFFFFFF&} hold this for one second?
+Dialogue: 0,0:07:13.69,0:07:13.89,L,,0,0,0,,{\pos(960,972)}Can you {\c&H3CD2FF&}hold{\c&HFFFFFF&} this for one second?
+Dialogue: 0,0:07:13.89,0:07:14.09,L,,0,0,0,,{\pos(960,972)}Can you hold {\c&H3CD2FF&}this{\c&HFFFFFF&} for one second?
+Dialogue: 0,0:07:14.09,0:07:14.29,L,,0,0,0,,{\pos(960,972)}Can you hold this {\c&H3CD2FF&}for{\c&HFFFFFF&} one second?
+Dialogue: 0,0:07:14.29,0:07:14.51,L,,0,0,0,,{\pos(960,972)}Can you hold this for {\c&H3CD2FF&}one{\c&HFFFFFF&} second?
+Dialogue: 0,0:07:14.51,0:07:15.81,L,,0,0,0,,{\pos(960,972)}Can you hold this for one {\c&H3CD2FF&}second?{\c&HFFFFFF&}
+Dialogue: 0,0:07:16.53,0:07:16.76,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} open your mouth.
+Dialogue: 0,0:07:16.76,0:07:17.16,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}open{\c&HFFFFFF&} your mouth.
+Dialogue: 0,0:07:17.16,0:07:17.40,L,,0,0,0,,{\pos(960,972)}You open {\c&H3CD2FF&}your{\c&HFFFFFF&} mouth.
+Dialogue: 0,0:07:17.40,0:07:17.69,L,,0,0,0,,{\pos(960,972)}You open your {\c&H3CD2FF&}mouth.{\c&HFFFFFF&}
+Dialogue: 0,0:07:17.69,0:07:18.18,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} there's something
+Dialogue: 0,0:07:18.18,0:07:18.46,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}there's{\c&HFFFFFF&} something
+Dialogue: 0,0:07:18.46,0:07:18.67,L,,0,0,0,,{\pos(960,972)}And there's {\c&H3CD2FF&}something{\c&HFFFFFF&}
+Dialogue: 0,0:07:18.67,0:07:19.06,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}on{\c&HFFFFFF&} the tip of your tongue.
+Dialogue: 0,0:07:19.06,0:07:19.20,L,,0,0,0,,{\pos(960,972)}on {\c&H3CD2FF&}the{\c&HFFFFFF&} tip of your tongue.
+Dialogue: 0,0:07:19.20,0:07:19.38,L,,0,0,0,,{\pos(960,972)}on the {\c&H3CD2FF&}tip{\c&HFFFFFF&} of your tongue.
+Dialogue: 0,0:07:19.38,0:07:19.58,L,,0,0,0,,{\pos(960,972)}on the tip {\c&H3CD2FF&}of{\c&HFFFFFF&} your tongue.
+Dialogue: 0,0:07:19.58,0:07:19.72,L,,0,0,0,,{\pos(960,972)}on the tip of {\c&H3CD2FF&}your{\c&HFFFFFF&} tongue.
+Dialogue: 0,0:07:19.72,0:07:21.06,L,,0,0,0,,{\pos(960,972)}on the tip of your {\c&H3CD2FF&}tongue.{\c&HFFFFFF&}
+Dialogue: 0,0:07:23.44,0:07:24.92,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}No.
+Dialogue: 0,0:07:32.90,0:07:33.07,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} wait for somebody
+Dialogue: 0,0:07:33.07,0:07:33.27,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}wait{\c&HFFFFFF&} for somebody
+Dialogue: 0,0:07:33.27,0:07:33.49,L,,0,0,0,,{\pos(960,972)}You wait {\c&H3CD2FF&}for{\c&HFFFFFF&} somebody
+Dialogue: 0,0:07:33.49,0:07:33.76,L,,0,0,0,,{\pos(960,972)}You wait for {\c&H3CD2FF&}somebody{\c&HFFFFFF&}
+Dialogue: 0,0:07:33.76,0:07:34.01,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}to{\c&HFFFFFF&} get angry.
+Dialogue: 0,0:07:34.01,0:07:34.17,L,,0,0,0,,{\pos(960,972)}to {\c&H3CD2FF&}get{\c&HFFFFFF&} angry.
+Dialogue: 0,0:07:34.17,0:07:35.59,L,,0,0,0,,{\pos(960,972)}to get {\c&H3CD2FF&}angry.{\c&HFFFFFF&}
+Dialogue: 0,0:07:37.26,0:07:37.62,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Oh.
+Dialogue: 0,0:07:37.62,0:07:38.94,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Okay.
+Dialogue: 0,0:07:38.94,0:07:39.18,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}No{\c&HFFFFFF&} problem!
+Dialogue: 0,0:07:39.18,0:07:40.57,L,,0,0,0,,{\pos(960,972)}No {\c&H3CD2FF&}problem!{\c&HFFFFFF&}
+Dialogue: 0,0:07:41.46,0:07:41.87,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}That's{\c&HFFFFFF&} it.
+Dialogue: 0,0:07:41.87,0:07:42.14,L,,0,0,0,,{\pos(960,972)}That's {\c&H3CD2FF&}it.{\c&HFFFFFF&}
+Dialogue: 0,0:07:42.14,0:07:42.27,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Ten{\c&HFFFFFF&} years of carrying everything.
+Dialogue: 0,0:07:42.27,0:07:42.59,L,,0,0,0,,{\pos(960,972)}Ten {\c&H3CD2FF&}years{\c&HFFFFFF&} of carrying everything.
+Dialogue: 0,0:07:42.59,0:07:42.81,L,,0,0,0,,{\pos(960,972)}Ten years {\c&H3CD2FF&}of{\c&HFFFFFF&} carrying everything.
+Dialogue: 0,0:07:42.81,0:07:43.17,L,,0,0,0,,{\pos(960,972)}Ten years of {\c&H3CD2FF&}carrying{\c&HFFFFFF&} everything.
+Dialogue: 0,0:07:43.17,0:07:44.22,L,,0,0,0,,{\pos(960,972)}Ten years of carrying {\c&H3CD2FF&}everything.{\c&HFFFFFF&}
+Dialogue: 0,0:07:44.22,0:07:44.35,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}And{\c&HFFFFFF&} on the other side of no,
+Dialogue: 0,0:07:44.35,0:07:44.45,L,,0,0,0,,{\pos(960,972)}And {\c&H3CD2FF&}on{\c&HFFFFFF&} the other side of no,
+Dialogue: 0,0:07:44.45,0:07:44.57,L,,0,0,0,,{\pos(960,972)}And on {\c&H3CD2FF&}the{\c&HFFFFFF&} other side of no,
+Dialogue: 0,0:07:44.57,0:07:44.79,L,,0,0,0,,{\pos(960,972)}And on the {\c&H3CD2FF&}other{\c&HFFFFFF&} side of no,
+Dialogue: 0,0:07:44.79,0:07:45.11,L,,0,0,0,,{\pos(960,972)}And on the other {\c&H3CD2FF&}side{\c&HFFFFFF&} of no,
+Dialogue: 0,0:07:45.11,0:07:45.27,L,,0,0,0,,{\pos(960,972)}And on the other side {\c&H3CD2FF&}of{\c&HFFFFFF&} no,
+Dialogue: 0,0:07:45.27,0:07:45.76,L,,0,0,0,,{\pos(960,972)}And on the other side of {\c&H3CD2FF&}no,{\c&HFFFFFF&}
+Dialogue: 0,0:07:45.76,0:07:45.87,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}there{\c&HFFFFFF&} was just an okay.
+Dialogue: 0,0:07:45.87,0:07:46.05,L,,0,0,0,,{\pos(960,972)}there {\c&H3CD2FF&}was{\c&HFFFFFF&} just an okay.
+Dialogue: 0,0:07:46.05,0:07:46.33,L,,0,0,0,,{\pos(960,972)}there was {\c&H3CD2FF&}just{\c&HFFFFFF&} an okay.
+Dialogue: 0,0:07:46.33,0:07:46.55,L,,0,0,0,,{\pos(960,972)}there was just {\c&H3CD2FF&}an{\c&HFFFFFF&} okay.
+Dialogue: 0,0:07:46.55,0:07:48.14,L,,0,0,0,,{\pos(960,972)}there was just an {\c&H3CD2FF&}okay.{\c&HFFFFFF&}
+Dialogue: 0,0:07:49.50,0:07:49.77,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}So,{\c&HFFFFFF&} can I have my goat back?
+Dialogue: 0,0:07:49.77,0:07:49.95,L,,0,0,0,,{\pos(960,972)}So, {\c&H3CD2FF&}can{\c&HFFFFFF&} I have my goat back?
+Dialogue: 0,0:07:49.95,0:07:50.09,L,,0,0,0,,{\pos(960,972)}So, can {\c&H3CD2FF&}I{\c&HFFFFFF&} have my goat back?
+Dialogue: 0,0:07:50.09,0:07:50.25,L,,0,0,0,,{\pos(960,972)}So, can I {\c&H3CD2FF&}have{\c&HFFFFFF&} my goat back?
+Dialogue: 0,0:07:50.25,0:07:50.45,L,,0,0,0,,{\pos(960,972)}So, can I have {\c&H3CD2FF&}my{\c&HFFFFFF&} goat back?
+Dialogue: 0,0:07:50.45,0:07:50.65,L,,0,0,0,,{\pos(960,972)}So, can I have my {\c&H3CD2FF&}goat{\c&HFFFFFF&} back?
+Dialogue: 0,0:07:50.65,0:07:51.93,L,,0,0,0,,{\pos(960,972)}So, can I have my goat {\c&H3CD2FF&}back?{\c&HFFFFFF&}
+Dialogue: 0,0:07:52.09,0:07:53.43,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}No.
+Dialogue: 0,0:07:55.40,0:07:55.65,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}I've{\c&HFFFFFF&} got it.
+Dialogue: 0,0:07:55.65,0:07:55.87,L,,0,0,0,,{\pos(960,972)}I've {\c&H3CD2FF&}got{\c&HFFFFFF&} it.
+Dialogue: 0,0:07:55.87,0:07:56.26,L,,0,0,0,,{\pos(960,972)}I've got {\c&H3CD2FF&}it.{\c&HFFFFFF&}
+Dialogue: 0,0:07:56.26,0:07:57.38,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Thanks.
+Dialogue: 0,0:07:58.41,0:07:58.54,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}It{\c&HFFFFFF&} took him ten years.
+Dialogue: 0,0:07:58.54,0:07:58.70,L,,0,0,0,,{\pos(960,972)}It {\c&H3CD2FF&}took{\c&HFFFFFF&} him ten years.
+Dialogue: 0,0:07:58.70,0:07:58.92,L,,0,0,0,,{\pos(960,972)}It took {\c&H3CD2FF&}him{\c&HFFFFFF&} ten years.
+Dialogue: 0,0:07:58.92,0:07:59.14,L,,0,0,0,,{\pos(960,972)}It took him {\c&H3CD2FF&}ten{\c&HFFFFFF&} years.
+Dialogue: 0,0:07:59.14,0:07:59.65,L,,0,0,0,,{\pos(960,972)}It took him ten {\c&H3CD2FF&}years.{\c&HFFFFFF&}
+Dialogue: 0,0:07:59.65,0:07:59.78,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}But{\c&HFFFFFF&} he came back for it.
+Dialogue: 0,0:07:59.78,0:07:59.92,L,,0,0,0,,{\pos(960,972)}But {\c&H3CD2FF&}he{\c&HFFFFFF&} came back for it.
+Dialogue: 0,0:07:59.92,0:08:00.10,L,,0,0,0,,{\pos(960,972)}But he {\c&H3CD2FF&}came{\c&HFFFFFF&} back for it.
+Dialogue: 0,0:08:00.10,0:08:00.38,L,,0,0,0,,{\pos(960,972)}But he came {\c&H3CD2FF&}back{\c&HFFFFFF&} for it.
+Dialogue: 0,0:08:00.38,0:08:00.62,L,,0,0,0,,{\pos(960,972)}But he came back {\c&H3CD2FF&}for{\c&HFFFFFF&} it.
+Dialogue: 0,0:08:00.62,0:08:01.60,L,,0,0,0,,{\pos(960,972)}But he came back for {\c&H3CD2FF&}it.{\c&HFFFFFF&}
+Dialogue: 0,0:08:02.93,0:08:03.08,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}The{\c&HFFFFFF&} coffee is also ten years old.
+Dialogue: 0,0:08:03.08,0:08:03.44,L,,0,0,0,,{\pos(960,972)}The {\c&H3CD2FF&}coffee{\c&HFFFFFF&} is also ten years old.
+Dialogue: 0,0:08:03.44,0:08:03.66,L,,0,0,0,,{\pos(960,972)}The coffee {\c&H3CD2FF&}is{\c&HFFFFFF&} also ten years old.
+Dialogue: 0,0:08:03.66,0:08:04.00,L,,0,0,0,,{\pos(960,972)}The coffee is {\c&H3CD2FF&}also{\c&HFFFFFF&} ten years old.
+Dialogue: 0,0:08:04.00,0:08:04.28,L,,0,0,0,,{\pos(960,972)}The coffee is also {\c&H3CD2FF&}ten{\c&HFFFFFF&} years old.
+Dialogue: 0,0:08:04.28,0:08:04.48,L,,0,0,0,,{\pos(960,972)}The coffee is also ten {\c&H3CD2FF&}years{\c&HFFFFFF&} old.
+Dialogue: 0,0:08:04.48,0:08:05.76,L,,0,0,0,,{\pos(960,972)}The coffee is also ten years {\c&H3CD2FF&}old.{\c&HFFFFFF&}
+Dialogue: 0,0:08:08.46,0:08:08.79,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Still{\c&HFFFFFF&} better than the one at work.
+Dialogue: 0,0:08:08.79,0:08:09.11,L,,0,0,0,,{\pos(960,972)}Still {\c&H3CD2FF&}better{\c&HFFFFFF&} than the one at work.
+Dialogue: 0,0:08:09.11,0:08:09.37,L,,0,0,0,,{\pos(960,972)}Still better {\c&H3CD2FF&}than{\c&HFFFFFF&} the one at work.
+Dialogue: 0,0:08:09.37,0:08:09.49,L,,0,0,0,,{\pos(960,972)}Still better than {\c&H3CD2FF&}the{\c&HFFFFFF&} one at work.
+Dialogue: 0,0:08:09.49,0:08:09.65,L,,0,0,0,,{\pos(960,972)}Still better than the {\c&H3CD2FF&}one{\c&HFFFFFF&} at work.
+Dialogue: 0,0:08:09.65,0:08:09.83,L,,0,0,0,,{\pos(960,972)}Still better than the one {\c&H3CD2FF&}at{\c&HFFFFFF&} work.
+Dialogue: 0,0:08:09.83,0:08:11.05,L,,0,0,0,,{\pos(960,972)}Still better than the one at {\c&H3CD2FF&}work.{\c&HFFFFFF&}
+Dialogue: 0,0:08:12.02,0:08:12.38,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Hey.
+Dialogue: 0,0:08:12.38,0:08:12.53,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}It's{\c&HFFFFFF&} Sunday.
+Dialogue: 0,0:08:12.53,0:08:13.02,L,,0,0,0,,{\pos(960,972)}It's {\c&H3CD2FF&}Sunday.{\c&HFFFFFF&}
+Dialogue: 0,0:08:13.02,0:08:13.09,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Do{\c&HFFFFFF&} you want to go fishing?
+Dialogue: 0,0:08:13.09,0:08:13.21,L,,0,0,0,,{\pos(960,972)}Do {\c&H3CD2FF&}you{\c&HFFFFFF&} want to go fishing?
+Dialogue: 0,0:08:13.21,0:08:13.31,L,,0,0,0,,{\pos(960,972)}Do you {\c&H3CD2FF&}want{\c&HFFFFFF&} to go fishing?
+Dialogue: 0,0:08:13.31,0:08:13.41,L,,0,0,0,,{\pos(960,972)}Do you want {\c&H3CD2FF&}to{\c&HFFFFFF&} go fishing?
+Dialogue: 0,0:08:13.41,0:08:13.59,L,,0,0,0,,{\pos(960,972)}Do you want to {\c&H3CD2FF&}go{\c&HFFFFFF&} fishing?
+Dialogue: 0,0:08:13.59,0:08:14.12,L,,0,0,0,,{\pos(960,972)}Do you want to go {\c&H3CD2FF&}fishing?{\c&HFFFFFF&}
+Dialogue: 0,0:08:14.12,0:08:14.25,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Just{\c&HFFFFFF&} you and me?
+Dialogue: 0,0:08:14.25,0:08:14.45,L,,0,0,0,,{\pos(960,972)}Just {\c&H3CD2FF&}you{\c&HFFFFFF&} and me?
+Dialogue: 0,0:08:14.45,0:08:14.57,L,,0,0,0,,{\pos(960,972)}Just you {\c&H3CD2FF&}and{\c&HFFFFFF&} me?
+Dialogue: 0,0:08:14.57,0:08:15.59,L,,0,0,0,,{\pos(960,972)}Just you and {\c&H3CD2FF&}me?{\c&HFFFFFF&}
+Dialogue: 0,0:08:16.21,0:08:16.46,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}It's{\c&HFFFFFF&} the easiest
+Dialogue: 0,0:08:16.46,0:08:16.62,L,,0,0,0,,{\pos(960,972)}It's {\c&H3CD2FF&}the{\c&HFFFFFF&} easiest
+Dialogue: 0,0:08:16.62,0:08:17.05,L,,0,0,0,,{\pos(960,972)}It's the {\c&H3CD2FF&}easiest{\c&HFFFFFF&}
+Dialogue: 0,0:08:17.05,0:08:17.38,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}question{\c&HFFFFFF&} in ten years.
+Dialogue: 0,0:08:17.38,0:08:17.66,L,,0,0,0,,{\pos(960,972)}question {\c&H3CD2FF&}in{\c&HFFFFFF&} ten years.
+Dialogue: 0,0:08:17.66,0:08:18.00,L,,0,0,0,,{\pos(960,972)}question in {\c&H3CD2FF&}ten{\c&HFFFFFF&} years.
+Dialogue: 0,0:08:18.00,0:08:18.67,L,,0,0,0,,{\pos(960,972)}question in ten {\c&H3CD2FF&}years.{\c&HFFFFFF&}
+Dialogue: 0,0:08:18.67,0:08:18.78,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}You{\c&HFFFFFF&} open your mouth.
+Dialogue: 0,0:08:18.78,0:08:19.08,L,,0,0,0,,{\pos(960,972)}You {\c&H3CD2FF&}open{\c&HFFFFFF&} your mouth.
+Dialogue: 0,0:08:19.08,0:08:19.26,L,,0,0,0,,{\pos(960,972)}You open {\c&H3CD2FF&}your{\c&HFFFFFF&} mouth.
+Dialogue: 0,0:08:19.26,0:08:20.43,L,,0,0,0,,{\pos(960,972)}You open your {\c&H3CD2FF&}mouth.{\c&HFFFFFF&}
+Dialogue: 0,0:08:20.43,0:08:21.82,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}No.
+Dialogue: 0,0:08:22.80,0:08:23.05,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}No?{\c&HFFFFFF&} No! No, no, no!
+Dialogue: 0,0:08:23.05,0:08:23.23,L,,0,0,0,,{\pos(960,972)}No? {\c&H3CD2FF&}No!{\c&HFFFFFF&} No, no, no!
+Dialogue: 0,0:08:23.23,0:08:23.45,L,,0,0,0,,{\pos(960,972)}No? No! {\c&H3CD2FF&}No,{\c&HFFFFFF&} no, no!
+Dialogue: 0,0:08:23.45,0:08:23.67,L,,0,0,0,,{\pos(960,972)}No? No! No, {\c&H3CD2FF&}no,{\c&HFFFFFF&} no!
+Dialogue: 0,0:08:23.67,0:08:24.87,L,,0,0,0,,{\pos(960,972)}No? No! No, no, {\c&H3CD2FF&}no!{\c&HFFFFFF&}
+Dialogue: 0,0:08:25.66,0:08:25.87,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}In{\c&HFFFFFF&} fairness, Yes has been
+Dialogue: 0,0:08:25.87,0:08:26.71,L,,0,0,0,,{\pos(960,972)}In {\c&H3CD2FF&}fairness,{\c&HFFFFFF&} Yes has been
+Dialogue: 0,0:08:26.71,0:08:26.79,L,,0,0,0,,{\pos(960,972)}In fairness, {\c&H3CD2FF&}Yes{\c&HFFFFFF&} has been
+Dialogue: 0,0:08:26.79,0:08:27.09,L,,0,0,0,,{\pos(960,972)}In fairness, Yes {\c&H3CD2FF&}has{\c&HFFFFFF&} been
+Dialogue: 0,0:08:27.09,0:08:27.28,L,,0,0,0,,{\pos(960,972)}In fairness, Yes has {\c&H3CD2FF&}been{\c&HFFFFFF&}
+Dialogue: 0,0:08:27.28,0:08:27.55,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}working{\c&HFFFFFF&} for ten years straight.
+Dialogue: 0,0:08:27.55,0:08:27.83,L,,0,0,0,,{\pos(960,972)}working {\c&H3CD2FF&}for{\c&HFFFFFF&} ten years straight.
+Dialogue: 0,0:08:27.83,0:08:28.11,L,,0,0,0,,{\pos(960,972)}working for {\c&H3CD2FF&}ten{\c&HFFFFFF&} years straight.
+Dialogue: 0,0:08:28.11,0:08:28.35,L,,0,0,0,,{\pos(960,972)}working for ten {\c&H3CD2FF&}years{\c&HFFFFFF&} straight.
+Dialogue: 0,0:08:28.35,0:08:29.66,L,,0,0,0,,{\pos(960,972)}working for ten years {\c&H3CD2FF&}straight.{\c&HFFFFFF&}
+Dialogue: 0,0:08:31.34,0:08:31.51,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Is{\c&HFFFFFF&} that a yes?
+Dialogue: 0,0:08:31.51,0:08:31.75,L,,0,0,0,,{\pos(960,972)}Is {\c&H3CD2FF&}that{\c&HFFFFFF&} a yes?
+Dialogue: 0,0:08:31.75,0:08:31.91,L,,0,0,0,,{\pos(960,972)}Is that {\c&H3CD2FF&}a{\c&HFFFFFF&} yes?
+Dialogue: 0,0:08:31.91,0:08:33.00,L,,0,0,0,,{\pos(960,972)}Is that a {\c&H3CD2FF&}yes?{\c&HFFFFFF&}
+Dialogue: 0,0:08:33.00,0:08:34.17,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}No!
+Dialogue: 0,0:08:34.17,0:08:34.49,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}Great.
+Dialogue: 0,0:08:34.49,0:08:34.76,L,,0,0,0,,{\pos(960,972)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H3CD2FF&}Get{\c&HFFFFFF&} in the car.
+Dialogue: 0,0:08:34.76,0:08:34.88,L,,0,0,0,,{\pos(960,972)}Get {\c&H3CD2FF&}in{\c&HFFFFFF&} the car.
+Dialogue: 0,0:08:34.88,0:08:34.98,L,,0,0,0,,{\pos(960,972)}Get in {\c&H3CD2FF&}the{\c&HFFFFFF&} car.
+Dialogue: 0,0:08:34.98,0:08:36.22,L,,0,0,0,,{\pos(960,972)}Get in the {\c&H3CD2FF&}car.{\c&HFFFFFF&}

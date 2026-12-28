@@ -49,8 +49,9 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 - Funcionou (minha avaliação, falta o público): a capa sai direto da história; o objeto simples (caneca) segura começo, meio e fim.
 - Erros corrigidos no caminho: mãos, microfone, telefone e placa cobrindo rostos (de novo: conferir em 3 pontos de cada cena, não só no meio); "No." isolado que soava como "Now" (geradas 48 versões e escolhidas as que o transcritor entende); contador em cima de letreiros; sombra cortada em formas largas.
 - Ponto fraco: várias cenas do meio são só "alguém pede, você diz yes". Se a curva cair entre 2:33 e 4:24, encurtar essa parte no próximo.
-- Dono disse: pendente. Números: ainda não temos.
-- Lição para o próximo: palavra isolada precisa de teste próprio de voz; desenhar o objeto longe do rosto desde o começo.
+- Dono disse: "Coloca legenda na tela do vídeo e também faz uma capa melhor e mais chamativa". Números: ainda não temos.
+- Capa refeita: rosto enorme e assustado com a boca tapada por uma fita "YES", mãos empurrando piano, caixa e cabra, "10 YEARS", fundo vermelho. A primeira (pilha com o garoto pequeno e calmo) não chamava atenção. Lição: rosto grande, emoção forte e uma ideia visual que se entende sem ler o título; comparar sempre em 240 px.
+- Lição para o próximo: legenda na tela desde o começo, com espaço reservado na parte de baixo; palavra isolada precisa de teste próprio de voz; desenhar o objeto longe do rosto desde o começo.
 
 ### Mercado: busca "what if you for 10 years" (gravação enviada pelo dono, fim de dezembro de 2026)
 Views e idade lidas na tela; inscritos não aparecem, então não dá para saber quais canais são pequenos.
@@ -100,7 +101,7 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 | Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida | "one second", cabra Brenda, postais do NO |
 | Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido | o "sim" sai de férias; pescaria com o pai |
 | Última pergunta | o que levantaria primeiro? | o que faria primeiro? | um favor que devia ter recusado? |
-| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo |
+| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul |
 
 **Já virou fórmula, evitar no próximo:** ganha poder, se isola e se acerta com a irmã; "nobody warns you" como virada; baleia; capa de antes e depois com números; pergunta final "... first?"; cena que congela na resposta errada ("Yes.") repetida.
 

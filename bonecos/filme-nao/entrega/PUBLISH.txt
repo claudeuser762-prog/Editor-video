@@ -37,7 +37,8 @@ What's a favor you wish you said NO to? (Mine is the goat.)
 === CONFIGURACAO NO YOUTUBE STUDIO (para voce) ===
 - Idioma do video, do titulo e da descricao: ingles. Legenda: envie captions.srt como "ingles".
 - Tela final: comece em 8:37 e coloque o elemento "video" no quadro vazio, em cima, a direita. Aponte para o video da forca ou o do sono.
-- Capa A primeiro; capa B no teste A/B de miniaturas.
+- Capas novas: thumbnail-new-A.jpg primeiro (boca tapada, vermelha); thumbnail-new-B.jpg no teste A/B.
+- O video com legenda ja tem o texto na imagem. Envie captions.srt mesmo assim (ajuda na busca e na traducao); quem ligar a legenda do YouTube vera as duas.
 - Anuncio no meio (so depois de o canal ser monetizado): 3:19 e 5:33 sao trocas de cena naturais. Evite 6:26 a 7:08, que e o momento emocional.
 
 === SHORT ===
