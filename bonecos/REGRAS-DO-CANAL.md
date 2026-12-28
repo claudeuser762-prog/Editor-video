@@ -12,18 +12,20 @@
 - Nenhuma fala entra sem passar em `audita.py` (conferência palavra por palavra na mixagem final).
 - Vídeo 2 (`filme-sono`, 8:08, 106 planos, média 4,6 s): primeiro feito com estas regras. Falta o retorno do dono.
 - Objetos (papel, relógio, balão, escada) não podem cobrir o rosto de quem está em cena; conferir na folha de quadros.
+- Conferir as folhas em três pontos de cada plano (começo, meio e fim), não só no meio.
+- Palavra isolada ("No.", "Yes."): gerar variações de voz e ficar com a que o transcritor entende sozinha.
 - A pálpebra acompanha a sobrancelha (`ba`): use `ba` negativo na esquerda para tristeza, positivo para raiva.
 
 ## Padrão de retenção (pedido pelo dono: vale para todo vídeo e short novo)
 
 1. **Gancho imediato:** abrir com a pergunta e a imagem mais forte já na tela. Sem introdução, logo ou saudação.
 2. **Escalada:** cada etapa maior que a anterior, com contador na tela (dia, peso, noite), até o extremo.
-3. **Virada:** quando a fórmula começaria a cansar, uma frase muda o rumo ("there's one part nobody warns you about"). No short, perto de um terço; no longo, antes da metade.
+3. **Virada:** quando a fórmula começaria a cansar, uma frase muda o rumo (ex. já usado, não repetir: "there's one part nobody warns you about"). No short, perto de um terço; no longo, antes da metade.
 4. **Emoção:** um personagem querido e um objeto simples (a irmã, o ovo) dão motivo para se importar, além da piada.
 5. **Troca visual frequente:** no short, cena nova a cada ~3 s em média. No vídeo longo vale o ritmo de 4 a 7 s acima, com movimento dentro do plano.
-6. **Legendas grandes:** no short, palavra falada em destaque, fora da área dos botões, sem cobrir rosto. No longo, arquivo `.srt`.
+6. **Legendas grandes:** no short, palavra falada em destaque, fora da área dos botões, sem cobrir rosto. No longo também (pedido pelo dono): legenda queimada embaixo, uma linha, palavra falada em amarelo (`filme-nao/leg.py` e `leg_ass.py`), mais o `.srt`. Placas e textos da cena não podem ficar nessa faixa nem ir para cima dos rostos.
 7. **Final rápido:** terminar na piada ou na imagem final, sem despedida. No longo, a tela final vem logo em seguida.
-8. **Capa de contraste:** antes contra depois (DAY 1 x DAY 78), entendida em um segundo. Texto curto, rosto e corpo livres, proporção natural, margem nas bordas.
+8. **Capa de contraste:** duas ideias opostas (como DAY 1 x DAY 78, já usada), entendida em um segundo. Rosto grande com emoção forte, texto curto, sem cobrir o rosto por acidente, proporção natural, margem nas bordas.
 
 ### Atrair (antes do clique e nos primeiros segundos)
 
@@ -61,8 +63,98 @@
 Antes de entregar, conferir todos os itens um a um e dizer ao dono se algum ficou de fora e por quê.
 São práticas conhecidas, não garantia de resultado: quando houver dados do YouTube Studio, eles mandam mais que esta lista.
 
+## O motor do vídeo (referência enviada pelo dono)
+
+Fonte: "Estudei 2.609 Canais Pequenos Que Explodiram e Não Foi Sorte", Lobianco Dark, transcrição enviada pelo dono. Números são os ditos no vídeo, não conferidos.
+
+**O que ele ensina**
+- O assunto é a casca; o **motor** é o que faz clicar. "O que rolava nas obras dos anos 70. Hoje você seria demitido": o motor é "hoje você seria demitido" (425 mil). "50 coisas esquecidas das obras dos anos 70" tem o assunto e não tem motor (15).
+- Quem cresce acha o motor, guarda o motor e troca a **peça**. "E se você nascesse com QI infinito" (817 mil) e depois "com disciplina infinita" (337 mil).
+- Outro motor: uma coisa estranha repetida por anos (moletom com peso, 60 mil; olhos vendados, 275 mil).
+- **Armadilha:** trocar pai por avô e 15 anos por 10 é pintar a mesma peça de outra cor (4 mil contra 96 mil). Quem chega primeiro é lembrado.
+- Concorrência é bom sinal: nicho que ninguém faz pode ser ideia que ninguém quer ver.
+- Não é garantia, é probabilidade. E canal novo leva alguns dias para engrenar.
+
+**Passo a passo antes do roteiro**
+1. **Achar:** pesquisar o tema (pode ser genérico), filtrar por esta semana, abrir o canal e comparar inscritos com views. Canal pequeno com vídeo grande é o que serve.
+2. **Motor:** escrever em uma frase, sem o assunto. O motor tem de aparecer no título.
+3. **Peça:** algo que todo mundo tem e quase ninguém usa direito (ex. dele: a mão esquerda).
+4. **Teste do "já vi":** quem viu o original vai sentir que já viu o nosso? Se sim, trocar a peça. Procurar também se a peça já foi feita.
+5. **Vale gravar?** Três respostas "sim": tem gente querendo ver esse motor; canal pequeno consegue entrar; mais de um canal conseguiu.
+6. **Virar cena:** começar pelo desastre cotidiano e concreto (a pasta de dente vai parar na testa) e só depois mostrar os anos passando.
+7. **Se der certo no nosso canal:** repetir o motor com outra peça logo em seguida, história nova e regras de "Sem repetição" valendo.
+
+Nunca copiar roteiro, frase, personagem ou arte. Views e inscritos: pedir prints ao dono quando não der para ver daqui.
+
+## Os 6 fatores das visualizações (tabela enviada pelo dono)
+
+Usar duas vezes: antes do roteiro (coluna 2) e quando houver números do Studio (coluna 3).
+
+| Fator | Antes de fazer | Se o número vier ruim |
+|---|---|---|
+| Idioma | tudo em inglês, inclusive o idioma marcado no Studio; piada que não dependa do Brasil | público fora do alvo em "Geografia": rever título, tags e idioma marcado |
+| Interesse pelo assunto | passo "Achar" e "Vale gravar?" do motor do vídeo; anotar os vídeos que comprovam | poucas impressões mesmo com clique e retenção bons: trocar o tema, não a edição |
+| Retenção | padrão de retenção, regras 1 a 22 | achar o segundo da queda e a cena (regra 24) |
+| Satisfação | o final responde à pergunta do título; a pessoa sai com uma emoção ou ideia; pergunta fácil no comentário fixado | retenção boa e poucas curtidas ou comentários: melhorar o final e a relação com os personagens |
+| Título e capa | regras 8 a 11; comparar em 240 px | muitas impressões e poucos cliques: trocar só a capa; depois, só o título |
+| Concorrência | pôr a capa ao lado de 5 capas reais do mesmo tema: cor, rosto ou ideia tem de se destacar; dizer em uma frase o que o nosso tem que os outros não têm | clique cai quando o alcance aumenta: rever o que nos diferencia |
+
+Um número ruim sozinho não prova a causa: comparar com os outros vídeos do canal e mudar uma coisa por vez (regra 23).
+
+## Proteger a monetização (segundo vídeo do Lobianco Dark, transcrição enviada pelo dono)
+
+Regras conferidas nas páginas de ajuda do YouTube (políticas de monetização, answer/1311392) em 28/12/2026. Os números do vídeo (265 respostas: 138 repetitivo, 109 insatisfatório, 14 reutilizado) são os ditos por ele, não conferidos.
+
+**O que a regra oficial diz**
+- Repetitivo: parece feito com modelo pronto, ou cansa quem assiste a vários vídeos do canal em seguida. Exemplo proibido: personagens na mesma situação, várias vezes, com o mesmo desfecho.
+- Permitido: mesma abertura e encerramento, desde que a maior parte do conteúdo mude; série em que cada vídeo tem história, foco ou conceito próprio.
+- A revisão olha tema principal, mais vistos, mais novos, maior parte do tempo assistido, títulos, capas, descrições e a seção "Sobre". Conta o conjunto, não um vídeo.
+- Suspensão pode atingir todos os canais da pessoa.
+
+**Teste dos 10 vídeos (obrigatório antes do roteiro e antes de entregar)**
+"Quem assistir a 10 vídeos seguidos viu 10 vídeos ou viu um vídeo 10 vezes?"
+1. Resumir cada vídeo do canal em uma linha: situação, problema, desfecho. Se dois resumos servem um para o outro, mudar a história.
+2. Pôr títulos e capas do canal lado a lado. Daqui em diante, não mais que 2 títulos seguidos com o mesmo começo ("What If You...") nem 2 seguidos com "for 10 Years". O motor pode voltar; a forma do título e a história, não.
+3. Lista de "Sem repetição" cumprida: trocar poder, cenário ou cor não basta.
+
+**Promessa entregue:** o que a capa e o título mostram acontece no vídeo.
+
+**Um idioma por história:** não publicar a mesma história traduzida em outro canal (a força existe em português e em inglês: publicar só a inglesa). Segundo o vídeo, isso derrubou canais; a página oficial não cita tradução. Para outros idiomas, usar as faixas de áudio e a dublagem do próprio YouTube.
+
+**Formatos proibidos aqui:** lista de curiosidades sobre imagem pronta, frase sobre vídeo em loop, compilação, voz lendo post dos outros, resgate encenado, trailer falso, a mesma história com nomes trocados.
+
+**Provas de autoria:** guardar em cada pasta plano, roteiro, desenhos e versões. Suspensão marcada: 7 dias para enviar o vídeo de contestação. Já suspenso: 21 dias para contestar ou 90 para pedir de novo. O dono lê e aprova o roteiro e participa das escolhas: participação verdadeira, nunca simulada.
+
+**Aviso de IA:** desenho claramente irreal não precisa do aviso de conteúdo alterado; imagem ou voz realista que possa enganar precisa.
+
+## Sem repetição: algo novo em cada vídeo (pedido pelo dono)
+
+"Eu também não quero repetição, logo, a cada vídeo; adicione algo novo."
+
+**Não muda (identidade do canal):**
+- Personagem principal: o garoto moreno de cabelo espetado e moletom amarelo.
+- Família: o pai, a mãe e a irmã (Mia). O pai estreou no vídeo do "não" e fica assim: cabelo espetado escuro, óculos redondos marrons, barba por fazer, camisa branca, colete verde e gravata laranja; têmporas grisalhas quando mais velho (`pai` em `filme-nao/gente.js`).
+- Traço, humor, inglês, voz do narrador e padrão de retenção.
+- George (guarda-noturno) e o treinador não são da família: entram só se servirem à história.
+
+**Muda sempre. Cada vídeo longo traz, no mínimo:**
+1. Uma **novidade grande**, que o público percebe: mundo novo, personagem importante novo, formato de história diferente ou recurso visual inédito.
+2. Duas **novidades menores**: formato de cena (falso noticiário, mapa, plano único, ponto de vista), câmera, efeito, objeto ou jeito de mostrar o contador.
+3. Um **lugar inédito** e um **lado novo** de alguém da família (o que quer, do que tem medo).
+4. **Conflito, abertura, virada e final** diferentes dos dois vídeos anteriores.
+5. **Piadas e frases novas.** Antiga só volta como referência curta e proposital. Dentro do mesmo vídeo, a piada que volta mudando continua valendo (regra 18).
+6. **Música** com tema próprio e **capa** com outra composição e outra cor dominante.
+
+**Como garantir**
+- Antes do roteiro, comparar com "Já usado" no diário e escrever as novidades. Se só o poder mudou e a história é a mesma, refazer a ideia.
+- O padrão de retenção diz a função (gancho, virada, emoção), não a forma.
+- Ao entregar, dizer ao dono o que é novo e atualizar a tabela.
+- A novidade serve à história; não entra só para cumprir a lista.
+- O YouTube não promete alcance por novidade. O motivo: não cansar quem volta e não parecer conteúdo repetitivo ou em massa, que pode perder a monetização.
+
 ## Shorts
 
 - 1080x1920, menos de 60 s, enquadramento refeito em pé (não recortar o vídeo deitado).
 - Um short por vídeo, com a história inteira condensada: escolher cenas, nunca acelerar as falas.
 - Capa vertical junto, também nos últimos 0,6 s do vídeo. Base: `shorts-forca/`.
+- Gancho, final e composição da capa diferentes do short anterior.

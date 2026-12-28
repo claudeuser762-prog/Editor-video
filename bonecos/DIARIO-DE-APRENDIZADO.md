@@ -41,15 +41,85 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 - Capa vertical: dono pediu "Ajeita a proporção e o Day 78". O braço estava comprido demais e o texto cobria o corpo. Lição: personagem grande, braço proporcional, texto ao lado do corpo.
 - Números: ainda não temos.
 
+### 5. "Não" (`filme-nao`, 8:47, 103 planos)
+- Metas de melhoria e como conferir: (1) outro conflito, sem poder novo e sem magoar a Mia: comparar com "Já usado"; (2) título e capa antes do roteiro: `PLANO.md`; (3) short de 40 s contra o de 59 s: comparar a retenção quando houver números.
+- O que é novo: o **pai** (estreia, com voz e desenho fixos); as palavras YES e NO como personagens que moram dentro da cabeça; história que já começa no ano 10; dois lados do mesmo problema (pai e filho); telejornal, eleição contra si mesmo, casamento, prisão, avião, escritório à noite, boca por dentro, cartões-postais; trilha própria em valsa; capa turquesa e capa roxa.
+- Motor: "uma coisa estranha repetida por 10 anos". Peça: a palavra "não". Provas na tabela de mercado abaixo.
+- Pergunta central: por que o pai nunca voltou para buscar a caneca? Resposta aos 5:58, resolvida aos 7:54.
+- Funcionou (minha avaliação, falta o público): a capa sai direto da história; o objeto simples (caneca) segura começo, meio e fim.
+- Erros corrigidos no caminho: mãos, microfone, telefone e placa cobrindo rostos (de novo: conferir em 3 pontos de cada cena, não só no meio); "No." isolado que soava como "Now" (geradas 48 versões e escolhidas as que o transcritor entende); contador em cima de letreiros; sombra cortada em formas largas.
+- Ponto fraco: várias cenas do meio são só "alguém pede, você diz yes". Se a curva cair entre 2:33 e 4:24, encurtar essa parte no próximo.
+- Dono disse: "Coloca legenda na tela do vídeo e também faz uma capa melhor e mais chamativa". Números: ainda não temos.
+- Capa refeita: rosto enorme e assustado com a boca tapada por uma fita "YES", mãos empurrando piano, caixa e cabra, "10 YEARS", fundo vermelho. A primeira (pilha com o garoto pequeno e calmo) não chamava atenção. Lição: rosto grande, emoção forte e uma ideia visual que se entende sem ler o título; comparar sempre em 240 px.
+- Dono enviou a tabela dos 6 fatores das visualizações (idioma, interesse, retenção, satisfação, título e capa, concorrência). Neste vídeo, a capa ainda não foi comparada com capas reais do mesmo tema: fazer isso no próximo.
+- Dono enviou o vídeo sobre desmonetização. Teste dos 10 vídeos no canal: força e sono têm história parecida demais (ganha poder, se isola, se acerta com a irmã) e os três títulos começam com "What If"; o "não" já se afasta, com o pai no centro. Próximo: título sem "What If" e sem "for 10 Years", conflito e desfecho de outro tipo.
+- Lição para o próximo: legenda na tela desde o começo, com espaço reservado na parte de baixo; palavra isolada precisa de teste próprio de voz; desenhar o objeto longe do rosto desde o começo.
+
+### Mercado: busca "what if you for 10 years" (gravação enviada pelo dono, fim de dezembro de 2026)
+Views e idade lidas na tela; inscritos não aparecem, então não dá para saber quais canais são pequenos.
+
+| Tema | Views | Idade |
+|---|---|---|
+| Avó/avô ninja em segredo (Hypothetica) | 1,6 mi (leitura incerta) | 4 dias |
+| Mãe treinou você com tarefas (Goldie Guy) | 1,2 mi | 5 dias |
+| Explorar a Área 51 (Raph Explores) | 910 mil | 3 dias |
+| Todos os planetas (IFNation) | 881 mil | 2 dias |
+| 10% de oxigênio (Elyas) | 778 mil | 13 dias |
+| 10% de sono (Elyas) | 637 mil | 11 dias |
+| Carregar 10 toneladas (Would You Have Lived?) | 481 mil | 1 dia |
+| Chuva por anos (Your Other Life) | 2 mi | 1 mês |
+| Nunca parar de andar (Mirage) | 1,7 mil | 5 dias |
+| Sonhos / armadura | 3,8 mil / 2,3 mil | não anotada |
+
+- O motor "por 10 anos" está quente. "A família treinou você em segredo" está cheio: não entrar.
+- Capas que aparecem no topo: objeto enorme, um número e um rosto calmo, com pouco texto em amarelo. A capa A segue essa lógica com desenho próprio.
+- Hipótese: "nunca parar de andar" foi mal por não ter escalada visível.
+
 ### Próximo vídeo: metas
-- Aplicar o padrão de retenção completo desde a escolha do tema (é o primeiro com ele).
-- Título e capa prontos antes do roteiro.
-- Hipótese a testar no short: 30 a 40 s retém melhor que 59 s.
+- Pedir ao dono o retorno do vídeo do "não" e do sono, e os prints do YouTube Studio.
+- Se o "não" for bem: mesmo motor, outra peça, história nova. Se for mal: olhar primeiro a capa (cliques) e depois a retenção em 30 s.
+- Evitar família no centro da emoção pela terceira vez seguida com o mesmo tom; tentar suspense ou aventura.
+
+### Banco de ideias (busca de 28/12/2026)
+
+- Descartadas, já existem: nascer com sorte infinita (vários canais); encolher sem parar (dois vídeos), o que enfraquece "a família encolhe todo dia"; família que treina você em segredo.
+- **Feita (ficha 5):** "What If You Couldn't Say NO for 10 Years?" Motor: coisa estranha repetida por anos. Peça: a palavra "não". Não achei igual. O pai estreia pedindo favores; emoção entre pai e filho.
+- Reserva: "What If You Were Born With Infinite Patience?" (motor: nascer com algo infinito).
+- Reserva: "What If You Only Walked Backwards for 10 Years?" (motor: coisa estranha repetida por anos). Não usar logo depois do vídeo do "não": mesmo "for 10 Years".
+
+## Já usado (não repetir; atualizar a cada entrega)
+
+| | Força | Sono | Não |
+|---|---|---|---|
+| Premissa | força dobra todo dia | pedido de nunca mais dormir | a palavra "não" vai embora por 10 anos |
+| Abertura | pergunta com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias | pai pede "segura um segundo", salta 10 anos |
+| Contador | Day N + peso | Night N + lista de 100 itens | Year N + YES × n |
+| Conflito | medo de machucar a irmã | promessa adiada à irmã, noites sozinho | só consegue dizer sim; o pai tem o mesmo problema |
+| Virada | "one part nobody warns you about" | "nobody warned you about the nights" | o último no escritório é o pai, com pilha igual |
+| Solução | treino com ovos, segurar a mão | outra estrela cadente, construir a casa na árvore | o pai diz não ao chefe; o "não" volta |
+| Lição | gentileza vale mais que força | com quem você passa o tempo | do outro lado do não havia só um "okay" |
+| Objetos | ovo, maçaneta, pote, celular, ônibus, carro, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista, casa na árvore, violão, lagosta, xadrez, robô, baleia | caneca #1 DAD, piano, geladeiras, canoa, cabra, placa NO, postais, sofá |
+| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore, sonho | dentro da cabeça, escritório, avião, prisão, casamento, praia, boca, lago |
+| Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida | "one second", cabra Brenda, postais do NO |
+| Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido | o "sim" sai de férias; pescaria com o pai |
+| Última pergunta | o que levantaria primeiro? | o que faria primeiro? | um favor que devia ter recusado? |
+| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul |
+
+**Já virou fórmula, evitar no próximo:** ganha poder, se isola e se acerta com a irmã; "nobody warns you" como virada; baleia; capa de antes e depois com números; pergunta final "... first?"; cena que congela na resposta errada ("Yes.") repetida.
+
+**Ideias de novidade:**
+- Emoção com outro familiar no centro: a mãe (o pai já foi, no vídeo do "não").
+- História contada por quem sofre as consequências, ou de trás para a frente.
+- Um rival com o mesmo poder; uma escolha entre dois caminhos; a família inteira afetada.
+- Lugar inédito: fundo do mar, cidade no futuro, passado, dentro de um objeto.
 
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
 - Metas de melhoria (1 a 3) e como conferir:
+- Novidades (lugar, personagem, recurso visual, conflito ou final):
+- O que é novo (cenário, personagem, recurso visual, formato, estrutura, conflito, música, capa):
+- Motor (uma frase, sem o assunto) e vídeos que o comprovam:
 - Funcionou:
 - Ponto fraco:
 - Dono disse:
