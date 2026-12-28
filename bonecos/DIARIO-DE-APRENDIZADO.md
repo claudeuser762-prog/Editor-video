@@ -120,10 +120,11 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - Dono disse: pendente. Números: ainda não temos.
 
 ### Primeiros números do canal (ditos pelo dono, 28/12/2026)
-- Longos: não passam de 2 views. Um short: 1.200 views (falta saber qual e em quantos dias).
-- Leitura: 2 views é falta de exibição, não prova de vídeo ruim. Só impressões e cliques mostram a causa. Um short só também não prova que o formato sempre funciona.
+- Print do Studio: longo da força, 28 views e 4 curtidas em 1 dia; short da força, 1,2 mil views e 20 curtidas em 19 h; longo do sono, 2 views e 1 curtida em 58 min. Nenhum comentário.
+- Leitura: cedo demais para julgar os longos; o do sono não tinha nem 1 hora. Só impressões e cliques mostram a causa.
+- Títulos usados pelo dono: "What would happen if my strength were to double for 78 ..." (cortado no celular e quase igual no longo e no short) e "What would happen if I went 200 days without sleeping?". Sugerir curtos, em até cerca de 40 letras. Um short só também não prova que o formato sempre funciona.
 - Falta pedir: impressões, cliques e origem do tráfego do longo; "assistiram x deslizaram", duração média e inscritos do short.
-- Proposta em aberto: short como porta de entrada, longo só da história que o short provar.
+- Aceito pelo dono: começar pelo short da mãe (`short-mae/ROTEIRO.md`), roteiro aguardando aprovação. Plano: short como porta de entrada, longo da história que o short provar.
 
 ## Modelo de ficha
 
