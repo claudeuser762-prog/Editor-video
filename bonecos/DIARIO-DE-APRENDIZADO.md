@@ -103,7 +103,7 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 | Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida | "one second", cabra Brenda, postais do NO | Sol de touca, pai de cabeça para baixo tomando café | "I'm not cold" repetido até trocar de boca |
 | Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido | o "sim" sai de férias; pescaria com o pai | a gravidade falha de novo e liga ao começo | os dois no mesmo casaco; o vento liga ao começo |
 | Última pergunta | o que levantaria primeiro? | o que faria primeiro? | um favor que devia ter recusado? | qual é a número 213 da lista da sua mãe? | o que seu pai dizia que não precisava? |
-| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul | garoto no poste de cabeça para baixo, DAY OFF, verde-água | pai tremendo e garoto quentinho, I'M NOT COLD, azul-noite |
+| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul | garoto no poste de cabeça para baixo, DAY OFF, verde-água | pai batendo os dentes e garoto quentinho, balão I'M NOT COLD com gelo, azul-gelo e vermelho |
 
 **Já virou fórmula, evitar no próximo:** ganha poder, se isola e se acerta com a irmã; "nobody warns you" como virada; baleia; capa de antes e depois com números; pergunta final "... first?"; cena que congela na resposta errada ("Yes.") repetida.
 
@@ -149,9 +149,19 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - Motor: "a mentira de amor que os pais contam, e que o filho repete".
 - Situação, problema, desfecho: o pai esconde o frio; o filho descobre e faz igual; os dois dividem o casaco.
 - Erros corrigidos: neve na cabeça parecia coque; casaco passando na frente do rosto; pai sem o casaco no começo do abraço (comparar o último quadro de um plano com o primeiro do seguinte); buraco de silêncio total na virada (conferir o espectro quando não há narração).
-- Exceção: a capa não entra nos últimos quadros, para o final emendar no começo.
+- A primeira versão saiu sem a capa nos últimos quadros, para emendar. O dono pediu uma capa para usar: versão `-with-cover` com ela nos últimos 0,3 s.
 - Comparar em 24 h: porcentagem que continuou assistindo contra 63,3%; retenção; compartilhamentos.
-- Dono disse: pendente.
+- **Dono disse: "Eu gostei"** (28/12/2026). Formato sem fala aprovado por ele; o público ainda não confirmou.
+- **O que aprendi fazendo este vídeo:**
+  1. Uma história que cabe em um gesto (dar o casaco) dispensa narração. Teste antes de animar: contar tudo só com ações, em seis linhas.
+  2. Um objeto pode ser o contador: o casaco arrasta no chão aos 7 anos e serve aos 30. Mostra o tempo melhor que número.
+  3. Mesma frase, outra boca: "I'm not cold" vale mais quando é o filho quem diz. Repetir para depois inverter.
+  4. Planos gêmeos (mão do pai, mão do filho) fazem o público ligar os pontos sozinho.
+  5. O público sabe o que o personagem não sabe: o pai treme quando o garoto não vê. Isso segura a atenção sem explicar.
+  6. Manter um cenário só deu tempo para caprichar em expressões e continuidade.
+  7. Sem voz, o som carrega a cena: vento, dentes batendo e música na virada. Nunca silêncio digital.
+  8. Capa: a primeira tinha o balão pequeno e fundo cinza-azulado que se misturava com o casaco. A segunda usa texto em duas linhas, azul-gelo contra vermelho, luz quente só no garoto e dentes batendo. Gelo no rosto parecia vampiro: pôr o gelo no balão, nunca na cara.
+- Aplicar no próximo sem repetir: outro gesto, outro objeto, outra relação da família (mãe ou Mia), outro lugar e outro tipo de final.
 
 ## Modelo de ficha
 

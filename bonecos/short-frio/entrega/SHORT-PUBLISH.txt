@@ -11,6 +11,7 @@ One coat. Two people. The same little lie.
 What did your dad always say he didn't need?
 
 === NO YOUTUBE (para voce) ===
-- Capa: escolha o primeiro quadro do video (ele ja tem o titulo na tela). O final emenda no comeco, por isso a capa nao aparece no fim.
-- cover-vertical.jpg serve para TikTok e Reels.
+- Poste o arquivo short-dad-not-cold-with-cover.mp4: a capa aparece nos ultimos 0,3 s.
+- Ao enviar pelo celular, toque no lapis da miniatura e arraste ate o FINAL do video para escolher a capa.
+- cover-vertical.jpg e a mesma capa em imagem (TikTok, Reels ou onde der para enviar imagem).
 - Depois de 24 h, me mande o print da aba Envolvimento. Para comparar: o short da forca teve 63,3% que continuaram assistindo.
