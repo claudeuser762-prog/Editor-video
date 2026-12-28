@@ -151,6 +151,64 @@ Números ditos no vídeo, não conferidos: canal francês de "e se..." com 1 mê
 
 **O que NÃO adotar:** plano novo a cada 1,6 a 1,9 s e 233 palavras por minuto. O dono achou o nosso vídeo de 3 s por plano "muito acelerado"; vale o ritmo de 4 a 7 s nos longos. Também não usar a história da mãe que revive o mesmo dia nem a da avó que treina em segredo: já foram feitas.
 
+## Direção de cena (pacote da TechFireco enviado pelo dono, adaptado ao canal)
+
+Pacote guardado em `referencias/what-if-story-video/`, só para consulta.
+
+**Antes de escrever cada cena, responder**
+1. No que o público acredita agora?
+2. O que o próximo plano mostra que muda essa crença?
+3. Qual ação física, uma só, mostra isso?
+
+Se não houver resposta para a 2, a cena sai.
+
+**Ordem da história (usar só as partes que servirem)**
+Pergunta para "você" → teste pequeno → alguém entende errado em público → prova física → exceção → o mesmo objeto volta com outro significado. Escolher primeiro o objeto-prova e o final.
+
+**Revelação, nesta ordem**
+1. A imagem entra antes da informação: mostrar o objeto cerca de meio segundo (12 a 16 quadros) antes do número ou da palavra.
+2. Um único sinal forte por revelação: ou zoom, ou som, ou texto. Não os três juntos.
+3. A música baixa ou some antes da exceção.
+4. Depois da prova, o rosto: **olhos primeiro, sobrancelhas em seguida, boca por último**. Só então a consequência.
+5. Quando a frase é forte, a voz sozinha faz a piada.
+
+**Atuação**
+- Sobrancelhas fora de sincronia (uma sobe, a outra espera) mostram dúvida.
+- Marcar em separado: piscada, olhar, sobrancelha, fim do sorriso, boca fechando.
+- Movimento só quando a fala ou a ação pede. Vergonha muda a cor do rosto; medo, não.
+
+**Corte e enquadramento**
+- Cortar no fim de uma ideia. A fala pode terminar sobre a imagem seguinte.
+- Plano de objeto pode durar 4 a 5 s se algo muda dentro dele.
+- Dois personagens comparados: plano mais aberto e mais longo.
+- Retorno de cena: mesmo enquadramento do começo, mudando o dono, o resultado ou o tamanho. Repetir igual não vale.
+- Fundo com movimento menor que a frente; contorno do personagem mais forte que o do fundo.
+
+**Som**
+- Efeito por tipo de contato: toque seco, queda com nota descendo, resposta com nota subindo.
+- Música a menos da metade do volume durante a fala. Efeito que cobre o fim da palavra muda de lugar.
+
+**Dublagem (quando houver)**
+- A imagem não muda; a frase é reescrita para o idioma. Traduzir primeiro a piada, não as palavras.
+- Encurtar a frase antes de acelerar a voz.
+
+**Conferência nova, além das que já existem**
+- [ ] Assistir uma vez sem som: a história se entende?
+- [ ] Conferir o som sem imagem: volume, vozes e efeitos no lugar? (Eu meço; o dono ouve.)
+- [ ] Olhar o começo, o meio e o fim de cada piscada, sorriso e toque de mão.
+- [ ] Primeiro e último quadro do arquivo final.
+
+**Ritmo deles, medido por mim nas tabelas do pacote (sem ver os vídeos)**
+
+| História | Duração | Média por plano | Planos com menos de 1 s | Maior plano | Palavras por minuto |
+|---|---|---|---|---|---|
+| Velocidade | 15,7 min | 1,46 s | 23% | 4,0 s | 192 |
+| Idiomas | 15,3 min | 1,64 s | 17% | 4,0 s | 198 |
+| Avó | 20,0 min | 1,77 s | 16% | 4,1 s | 196 |
+
+- O último minuto é mais lento que os primeiros 30 s nas três (1,48 contra 1,35; 1,87 contra 1,54; 2,25 contra 1,73). **Adotar isto:** desacelerar no final emocional.
+- A média de 1,5 a 1,8 s **não** é meta nossa: o dono achou 3 s "muito acelerado". Se a retenção de um vídeo longo cair cedo, testar 3 a 4 s só no primeiro minuto e comparar.
+
 ## Sem repetição: algo novo em cada vídeo (pedido pelo dono)
 
 "Eu também não quero repetição, logo, a cada vídeo; adicione algo novo."

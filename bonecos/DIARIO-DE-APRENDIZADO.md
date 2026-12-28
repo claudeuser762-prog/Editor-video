@@ -168,6 +168,19 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - Primeiro uso: `short-frio/entrega/TRANSLATIONS.txt`, 8 idiomas. Sem fala, o short só precisa do título e da descrição.
 - Medir: em Público > Principais regiões e Idioma, ver se aparecem países dos idiomas traduzidos. Comparar com o short da força, que não tem tradução (outras coisas também mudaram, então é indício, não prova).
 
+### Pacote "What If Story Video" da TechFireco (28/12/2026)
+- O dono pediu para absorver, guardar e anotar. Guardado em `referencias/what-if-story-video/`; regras novas em "Direção de cena" de `REGRAS-DO-CANAL.md`.
+- **O que aprendi, comparando com os nossos vídeos:**
+  1. Cada plano precisa mudar uma crença do público. No vídeo do "não", o trecho de 2:33 a 4:24 repete "alguém pede, você diz yes": a crença não muda, e por isso é o ponto fraco.
+  2. O short do pai já segue a ordem deles: teste pequeno, exceção (a mão tremendo) e o mesmo casaco com outro significado. Manter como modelo de estrutura, não de história.
+  3. Falta aos nossos rostos a ordem olhos, sobrancelhas, boca. Hoje tudo costuma mudar junto. **Aplicar no próximo.**
+  4. Costumamos usar zoom, som e texto juntos na revelação. Escolher um.
+  5. Dar meio segundo de imagem antes do número na tela.
+  6. O final deles é mais lento que o começo.
+- **Limites do pacote:** só 16:9; a demonstração tem 12 s; não traz o filme de 13 minutos citado no vídeo nem o verificador de cores desbotadas. As tabelas têm só tempos e contagem de palavras, estimados por programa.
+- Não executei as cenas deles: o nosso motor já desenha em pé, em 3D e com a família do canal.
+- Próximo teste: aplicar os itens 3, 4 e 5 no próximo short.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
