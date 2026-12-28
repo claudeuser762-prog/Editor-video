@@ -103,13 +103,13 @@ def fatos(ideia, idioma, dadas=''):
     from . import fontes
     if dadas.strip(): fs, aviso = [('Texto enviado por você', '', dadas[:9000])], ''
     else:
-        r = pede('You find encyclopedia articles.', f'Video idea: {ideia}\nGive 4 search phrases, 2 to 4 words each, for encyclopedia articles whose text would contain the real facts needed.' + (' In Portuguese.' if idioma == 'pt' else ''),
+        r = pede('You find encyclopedia articles.', f'Video idea: {ideia}\nGive 4 encyclopedia article titles. The first is the main subject itself, one or two words. The other three are specific articles about that subject and its effects, always with the name of the subject in the title.' + (' In Portuguese.' if idioma == 'pt' else ''),
                  _obj(buscas=_lista(S, 4, 4)), 120, .3)
         try: fs, aviso = fontes.pesquisa(r['buscas'], idioma, [ideia]), ''
         except Exception as e: fs, aviso = [], str(e)[:160]
     texto = '\n\n'.join(f'[{t}]\n{x}' for t, _, x in fs)[:9000]
     if not texto: return [], [], aviso or 'não achei artigos sobre o tema'
-    r = pede('You extract facts exactly as written.', f'SOURCE:\n{texto}\n\nVideo idea: {ideia}\nList the 10 most surprising and useful facts for this video found in SOURCE, one short sentence each, from mild to extreme. Copy numbers exactly. Use nothing from outside SOURCE.',
+    r = pede('You extract facts exactly as written.', f'SOURCE:\n{texto}\n\nVideo idea: {ideia}\nList up to 10 facts found in SOURCE that directly help answer the video idea, preferring concrete effects on people, animals and places over definitions and formulas, one short sentence each, from mild to extreme. Copy numbers exactly. Use nothing from outside SOURCE.',
              _obj(fatos=_lista(S, 3, 10)), 700, .2)
     return [f for f in r['fatos'] if fontes.fiel(f, texto)], [dict(titulo=t, link=u) for t, u, _ in fs], ''
 
