@@ -101,6 +101,32 @@ Usar duas vezes: antes do roteiro (coluna 2) e quando houver números do Studio 
 
 Um número ruim sozinho não prova a causa: comparar com os outros vídeos do canal e mudar uma coisa por vez (regra 23).
 
+## Proteger a monetização (segundo vídeo do Lobianco Dark, transcrição enviada pelo dono)
+
+Regras conferidas nas páginas de ajuda do YouTube (políticas de monetização, answer/1311392) em 28/12/2026. Os números do vídeo (265 respostas: 138 repetitivo, 109 insatisfatório, 14 reutilizado) são os ditos por ele, não conferidos.
+
+**O que a regra oficial diz**
+- Repetitivo: parece feito com modelo pronto, ou cansa quem assiste a vários vídeos do canal em seguida. Exemplo proibido: personagens na mesma situação, várias vezes, com o mesmo desfecho.
+- Permitido: mesma abertura e encerramento, desde que a maior parte do conteúdo mude; série em que cada vídeo tem história, foco ou conceito próprio.
+- A revisão olha tema principal, mais vistos, mais novos, maior parte do tempo assistido, títulos, capas, descrições e a seção "Sobre". Conta o conjunto, não um vídeo.
+- Suspensão pode atingir todos os canais da pessoa.
+
+**Teste dos 10 vídeos (obrigatório antes do roteiro e antes de entregar)**
+"Quem assistir a 10 vídeos seguidos viu 10 vídeos ou viu um vídeo 10 vezes?"
+1. Resumir cada vídeo do canal em uma linha: situação, problema, desfecho. Se dois resumos servem um para o outro, mudar a história.
+2. Pôr títulos e capas do canal lado a lado. Daqui em diante, não mais que 2 títulos seguidos com o mesmo começo ("What If You...") nem 2 seguidos com "for 10 Years". O motor pode voltar; a forma do título e a história, não.
+3. Lista de "Sem repetição" cumprida: trocar poder, cenário ou cor não basta.
+
+**Promessa entregue:** o que a capa e o título mostram acontece no vídeo.
+
+**Um idioma por história:** não publicar a mesma história traduzida em outro canal (a força existe em português e em inglês: publicar só a inglesa). Segundo o vídeo, isso derrubou canais; a página oficial não cita tradução. Para outros idiomas, usar as faixas de áudio e a dublagem do próprio YouTube.
+
+**Formatos proibidos aqui:** lista de curiosidades sobre imagem pronta, frase sobre vídeo em loop, compilação, voz lendo post dos outros, resgate encenado, trailer falso, a mesma história com nomes trocados.
+
+**Provas de autoria:** guardar em cada pasta plano, roteiro, desenhos e versões. Suspensão marcada: 7 dias para enviar o vídeo de contestação. Já suspenso: 21 dias para contestar ou 90 para pedir de novo. O dono lê e aprova o roteiro e participa das escolhas: participação verdadeira, nunca simulada.
+
+**Aviso de IA:** desenho claramente irreal não precisa do aviso de conteúdo alterado; imagem ou voz realista que possa enganar precisa.
+
 ## Sem repetição: algo novo em cada vídeo (pedido pelo dono)
 
 "Eu também não quero repetição, logo, a cada vídeo; adicione algo novo."

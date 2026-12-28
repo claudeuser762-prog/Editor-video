@@ -52,6 +52,7 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 - Dono disse: "Coloca legenda na tela do vídeo e também faz uma capa melhor e mais chamativa". Números: ainda não temos.
 - Capa refeita: rosto enorme e assustado com a boca tapada por uma fita "YES", mãos empurrando piano, caixa e cabra, "10 YEARS", fundo vermelho. A primeira (pilha com o garoto pequeno e calmo) não chamava atenção. Lição: rosto grande, emoção forte e uma ideia visual que se entende sem ler o título; comparar sempre em 240 px.
 - Dono enviou a tabela dos 6 fatores das visualizações (idioma, interesse, retenção, satisfação, título e capa, concorrência). Neste vídeo, a capa ainda não foi comparada com capas reais do mesmo tema: fazer isso no próximo.
+- Dono enviou o vídeo sobre desmonetização. Teste dos 10 vídeos no canal: força e sono têm história parecida demais (ganha poder, se isola, se acerta com a irmã) e os três títulos começam com "What If"; o "não" já se afasta, com o pai no centro. Próximo: título sem "What If" e sem "for 10 Years", conflito e desfecho de outro tipo.
 - Lição para o próximo: legenda na tela desde o começo, com espaço reservado na parte de baixo; palavra isolada precisa de teste próprio de voz; desenhar o objeto longe do rosto desde o começo.
 
 ### Mercado: busca "what if you for 10 years" (gravação enviada pelo dono, fim de dezembro de 2026)
@@ -84,7 +85,7 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - Descartadas, já existem: nascer com sorte infinita (vários canais); encolher sem parar (dois vídeos), o que enfraquece "a família encolhe todo dia"; família que treina você em segredo.
 - **Feita (ficha 5):** "What If You Couldn't Say NO for 10 Years?" Motor: coisa estranha repetida por anos. Peça: a palavra "não". Não achei igual. O pai estreia pedindo favores; emoção entre pai e filho.
 - Reserva: "What If You Were Born With Infinite Patience?" (motor: nascer com algo infinito).
-- Reserva: "What If You Only Walked Backwards for 10 Years?" (motor: coisa estranha repetida por anos).
+- Reserva: "What If You Only Walked Backwards for 10 Years?" (motor: coisa estranha repetida por anos). Não usar logo depois do vídeo do "não": mesmo "for 10 Years".
 
 ## Já usado (não repetir; atualizar a cada entrega)
 
