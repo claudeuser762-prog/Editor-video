@@ -26,8 +26,8 @@ final class Render extends Thread {
     private VirtualDisplay tela; private Presentation palco; private WebView web; private ImageReader leitor; private HandlerThread ht;
     private MediaCodec cod; private Surface entrada; private MediaMuxer mux; private int trilhaV = -1, trilhaA = -1; private boolean aberto; private long ultPts = -1;
     private final List<byte[]> som = new ArrayList<>(); private final List<MediaCodec.BufferInfo> somInfo = new ArrayList<>(); private MediaFormat somFmt; private int somPos;
-    private EGLDisplay ed = EGL14.EGL_NO_DISPLAY; private EGLContext ec; private EGLSurface es; private int prog, tex, vbo;
-    private int[] ant; private int parados, pretos; private final JSONArray avisos = new JSONArray();
+    private EGLDisplay ed = EGL14.EGL_NO_DISPLAY; private EGLContext ec; private EGLSurface es; private int prog, tex, vbo, uSemente, largTex;
+    private ByteBuffer copia; private int[] ant; private int parados, pretos; private final JSONArray avisos = new JSONArray();
 
     Render(Main m, String p, int w, int h, int total, float grao) { super("gravador"); main = m; pasta = p; this.w = w; this.h = h; this.total = total; this.grao = grao; }
     void cancela() { parar = true; chegou.release(); recado.offer("para"); }
@@ -37,7 +37,7 @@ final class Render extends Thread {
         try {
             File dir = Arquivos.resolve(main, pasta); saida = new File(dir, "parcial.mp4"); fim = new File(dir, "video.mp4");
             codificaSom(new File(dir, "mix.wav")); preparaVideo(saida); abreTela();
-            String r = recado.poll(60, TimeUnit.SECONDS); if (parar) throw new InterruptedException(); if (r == null) throw new IOException("a página de render não abriu"); if (!r.equals("ok")) throw new IOException(r);
+            String r = recado.poll(180, TimeUnit.SECONDS); if (parar) throw new InterruptedException(); if (r == null) throw new IOException("a página de render não abriu"); if (!r.equals("ok")) throw new IOException(r);
             long aviso = 0;
             for (int n = 0; n < total; n++) {
                 umQuadro(n); escoa(false);
@@ -81,13 +81,14 @@ final class Render extends Thread {
     }
 
     private void umQuadro(int n) throws Exception {
-        for (int volta = 0; volta < 6; volta++) {
+        for (int volta = 0; volta < 5; volta++) { // aparelho lento: cada nova tentativa espera mais
             ui.post(() -> { if (web != null) web.evaluateJavascript("quadro(" + n + ")", null); });
-            long ate = SystemClock.elapsedRealtime() + 5000;
+            long ate = SystemClock.elapsedRealtime() + (n == 0 ? 20000 : 5000) * (volta + 1);
             while (true) {
                 if (parar) throw new InterruptedException(); if (erroPagina != null) throw new IOException(erroPagina);
-                Image im = leitor.acquireLatestImage();
-                if (im != null) try { if (marca(im) == n + 1) { desenha(im, n); return; } } finally { im.close(); }
+                Image im = leitor.acquireLatestImage(); boolean certo = false;
+                if (im != null) try { int m = marca(im); certo = m == n + 1; if (certo) sobe(im, n); else if (volta > 0) android.util.Log.w("NEXUS", "esperava " + (n + 1) + ", veio " + m); } finally { im.close(); }
+                if (certo) { desenha(n); return; } // só depois de devolver a imagem à tela virtual
                 long falta = ate - SystemClock.elapsedRealtime(); if (falta <= 0) break; chegou.tryAcquire(falta, TimeUnit.MILLISECONDS); chegou.drainPermits();
             }
         }
@@ -116,21 +117,28 @@ final class Render extends Thread {
         ec = EGL14.eglCreateContext(ed, c[0], EGL14.EGL_NO_CONTEXT, new int[]{EGL14.EGL_CONTEXT_CLIENT_VERSION, 3, EGL14.EGL_NONE}, 0); es = EGL14.eglCreateWindowSurface(ed, c[0], entrada, new int[]{EGL14.EGL_NONE}, 0);
         if (!EGL14.eglMakeCurrent(ed, es, es, ec)) throw new IOException("GPU ocupada");
         prog = programa("#version 300 es\nlayout(location=0) in vec2 p; out vec2 u; void main(){u=vec2(p.x*.5+.5,.5-p.y*.5); gl_Position=vec4(p,0.,1.);}",
-            "#version 300 es\nprecision highp float; in vec2 u; out vec4 c; uniform sampler2D t; uniform float s,g; uniform vec2 r;\nfloat h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}\nvoid main(){vec2 k=floor(u*r)+s; c=vec4(clamp(texture(t,u).rgb+(h(k)+h(k+71.3)-1.)*g,0.,1.),1.);}");
+            "#version 300 es\nprecision highp float; in vec2 u; out vec4 c; uniform sampler2D t; uniform float s,g,k; uniform vec2 r;\nfloat h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}\nvoid main(){vec2 q=floor(u*r)+s; c=vec4(clamp(texture(t,vec2(u.x*k,u.y)).rgb+(h(q)+h(q+71.3)-1.)*g,0.,1.),1.);}");
         int[] i = new int[1]; GLES30.glGenTextures(1, i, 0); tex = i[0]; GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, tex); for (int k : new int[]{GLES30.GL_TEXTURE_MIN_FILTER, GLES30.GL_TEXTURE_MAG_FILTER}) GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, k, GLES30.GL_NEAREST);
-        GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE); GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE); GLES30.glTexStorage2D(GLES30.GL_TEXTURE_2D, 1, GLES30.GL_RGBA8, w, h);
+        GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE); GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE);
         FloatBuffer fb = ByteBuffer.allocateDirect(32).order(ByteOrder.nativeOrder()).asFloatBuffer(); fb.put(new float[]{-1, -1, 1, -1, -1, 1, 1, 1}).flip(); GLES30.glGenBuffers(1, i, 0); vbo = i[0]; GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, vbo); GLES30.glBufferData(GLES30.GL_ARRAY_BUFFER, 32, fb, GLES30.GL_STATIC_DRAW); GLES30.glEnableVertexAttribArray(0); GLES30.glVertexAttribPointer(0, 2, GLES30.GL_FLOAT, false, 0, 0);
-        GLES30.glUseProgram(prog); GLES30.glViewport(0, 0, w, h); GLES30.glUniform2f(GLES30.glGetUniformLocation(prog, "r"), w, h); GLES30.glUniform1f(GLES30.glGetUniformLocation(prog, "g"), grao * .4f);
+        GLES30.glUseProgram(prog); uSemente = GLES30.glGetUniformLocation(prog, "s"); GLES30.glViewport(0, 0, w, h); GLES30.glUniform2f(GLES30.glGetUniformLocation(prog, "r"), w, h); GLES30.glUniform1f(GLES30.glGetUniformLocation(prog, "g"), grao * .4f);
     }
     private static int programa(String a, String b) throws IOException {
         int p = GLES30.glCreateProgram(); String[] s = {a, b}; int[] t = {GLES30.GL_VERTEX_SHADER, GLES30.GL_FRAGMENT_SHADER}, ok = new int[1];
         for (int i = 0; i < 2; i++) { int x = GLES30.glCreateShader(t[i]); GLES30.glShaderSource(x, s[i]); GLES30.glCompileShader(x); GLES30.glGetShaderiv(x, GLES30.GL_COMPILE_STATUS, ok, 0); if (ok[0] == 0) throw new IOException(GLES30.glGetShaderInfoLog(x)); GLES30.glAttachShader(p, x); }
         GLES30.glLinkProgram(p); return p;
     }
-    private void desenha(Image im, int n) throws IOException {
-        Image.Plane p = im.getPlanes()[0]; ByteBuffer b = p.getBuffer(); vigia(b, p.getRowStride(), p.getPixelStride(), n); if (n == Math.min(40, total / 3)) capa(b, p.getRowStride() / p.getPixelStride());
-        GLES30.glPixelStorei(GLES30.GL_UNPACK_ROW_LENGTH, p.getRowStride() / p.getPixelStride()); GLES30.glTexSubImage2D(GLES30.GL_TEXTURE_2D, 0, 0, 0, w, h, GLES30.GL_RGBA, GLES30.GL_UNSIGNED_BYTE, b);
-        GLES30.glUniform1f(GLES30.glGetUniformLocation(prog, "s"), n * 17 % 1009); GLES30.glDrawArrays(GLES30.GL_TRIANGLE_STRIP, 0, 4); EGLExt.eglPresentationTimeANDROID(ed, es, n * 1_000_000_000L / FPS); if (!EGL14.eglSwapBuffers(ed, es)) throw new IOException("o gravador parou");
+    private void sobe(Image im, int n) throws IOException {
+        Image.Plane p = im.getPlanes()[0]; ByteBuffer o = p.getBuffer(); o.rewind();
+        // Cópia em memória comum: alguns drivers travam ao ler direto da memória da tela virtual.
+        if (copia == null || copia.capacity() < o.remaining()) copia = ByteBuffer.allocateDirect(p.getRowStride() * (h + FAIXA)); copia.clear(); copia.put(o); copia.rewind(); ByteBuffer b = copia; vigia(b, p.getRowStride(), p.getPixelStride(), n); if (n == Math.min(40, total / 3)) capa(b, p.getRowStride() / p.getPixelStride());
+        // A textura inclui a sobra que o aparelho deixa no fim de cada linha; o shader lê só a parte útil.
+        int larg = p.getRowStride() / p.getPixelStride();
+        if (larg != largTex) { GLES30.glTexImage2D(GLES30.GL_TEXTURE_2D, 0, GLES30.GL_RGBA, larg, h, 0, GLES30.GL_RGBA, GLES30.GL_UNSIGNED_BYTE, null); GLES30.glUniform1f(GLES30.glGetUniformLocation(prog, "k"), (float) w / larg); largTex = larg; }
+        b.rewind(); GLES30.glTexSubImage2D(GLES30.GL_TEXTURE_2D, 0, 0, 0, larg, h, GLES30.GL_RGBA, GLES30.GL_UNSIGNED_BYTE, b);
+    }
+    private void desenha(int n) throws IOException {
+        GLES30.glUniform1f(uSemente, n * 17 % 1009); GLES30.glDrawArrays(GLES30.GL_TRIANGLE_STRIP, 0, 4); int eg = GLES30.glGetError(); if (eg != 0) throw new IOException("GPU: erro " + eg); EGLExt.eglPresentationTimeANDROID(ed, es, n * 1_000_000_000L / FPS); if (!EGL14.eglSwapBuffers(ed, es)) throw new IOException("o gravador parou");
     }
 
     private void capa(ByteBuffer b, int larg) throws IOException {

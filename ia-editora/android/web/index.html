@@ -14,6 +14,7 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#1b1915;borde
 .notas button{flex:1 1 40px;padding:0}.notas .on{background:var(--b);color:#221803}.dica{font-size:14px}.cores{display:inline-flex;gap:4px;vertical-align:middle}.cores i{width:18px;height:18px;border-radius:4px;border:1px solid var(--l)}ul{padding-left:20px;color:var(--s)}.alerta{border:1px solid var(--b);border-radius:10px;padding:12px;margin-top:14px}
 .criando #criar,.criando #aprende{opacity:.45;pointer-events:none}</style><link rel="icon" href="data:,"></head><body><header><h1>NEXUS AI</h1><span>seu editor de vídeo</span></header><main>
 <div id="andamento" hidden><b id="etapa"></b><p id="det"></p><progress id="barra" max="1" value="0"></progress><p class="dica">Deixe o aplicativo aberto na tela até terminar.</p><div class="linha"><button id="cancela">Cancelar</button></div></div>
+<div id="erro" class="alerta" hidden><b>Não deu certo</b><p id="errotxt"></p><div class="linha"><button id="copiaerro">Copiar detalhes</button><button id="fechaerro">Fechar</button></div></div>
 <section id="criar">
  <div id="semvoz" class="alerta" hidden><b id="vozmsg"></b><div class="linha"><button id="instalavoz">Abrir configurações de voz</button><button id="tentavoz">Já instalei</button></div></div>
  <label for="roteiro">Roteiro</label><textarea id="roteiro" placeholder="Cole aqui o texto que a voz vai falar. Uma frase por linha funciona melhor."></textarea>

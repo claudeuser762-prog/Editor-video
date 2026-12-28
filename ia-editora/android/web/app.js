@@ -9,6 +9,8 @@ const pref = Object.assign({formato: 'vertical', idioma: 'en', voz: {}, estilo: 
 const espera = {}; let ocupado = false, cancelado = false, tAviso;
 const avisa = (t) => { $('#aviso').textContent = t; $('#aviso').classList.add('v'); clearTimeout(tAviso); tAviso = setTimeout(() => $('#aviso').classList.remove('v'), 4500); };
 const etapa = (t, d = '', v = 0) => { const p = $('#andamento'), abre = t && p.hidden; p.hidden = !t; document.body.classList.toggle('criando', !!t); if (abre) scrollTo(0, 0); $('#etapa').textContent = t; $('#det').textContent = d; $('#barra').value = v; };
+let detalhe = '';
+const falhou = (e, fase) => { $('#errotxt').textContent = e.message || 'Algo deu errado.'; detalhe = `NEXUS AI 0.3\nEtapa: ${fase}\nErro: ${e.message}\n${(e.stack || '').slice(0, 600)}\n${navigator.userAgent}`; $('#erro').hidden = false; scrollTo(0, 0); };
 const checa = () => { if (cancelado) throw Error('cancelado'); };
 const aba = (t) => { for (const s of ['criar', 'videos', 'aprende']) $('#' + s).hidden = s !== t; document.querySelectorAll('nav button').forEach((b) => (b.dataset.t === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'))); if (t === 'videos') lista(); if (t === 'aprende') aprendizado(); scrollTo(0, 0); };
 
@@ -92,9 +94,9 @@ async function produz(plano, op, pasta, extra = {}) {
   N.apaga(`${pasta}/voz`); N.apaga(`${pasta}/mix.wav`); mem.guardaVideo(v); return v;
 }
 async function trabalha(f) {
-  if (ocupado) return avisa('Já estou criando um vídeo.'); ocupado = true; cancelado = false; $('#gera').disabled = true; let pasta = null;
+  if (ocupado) return avisa('Já estou criando um vídeo.'); ocupado = true; cancelado = false; $('#gera').disabled = true; $('#erro').hidden = true; let pasta = null;
   try { await f((p) => (pasta = p)); pasta = null; etapa(''); aba('videos'); avisa('Vídeo pronto.'); }
-  catch (e) { console.error(e); etapa(''); if (pasta) N.apaga(pasta); avisa(e.message === 'cancelado' ? 'Cancelado.' : e.message || 'Algo deu errado.'); }
+  catch (e) { console.error(e); const fase = $('#etapa').textContent + ' ' + $('#det').textContent; etapa(''); if (pasta) N.apaga(pasta); e.message === 'cancelado' ? avisa('Cancelado.') : falhou(e, fase); }
   ocupado = false; $('#gera').disabled = false;
 }
 const novo = () => 'v' + Date.now().toString(36);
@@ -154,6 +156,7 @@ $('#voz').onchange = (e) => { pref.voz[pref.idioma] = e.target.value; guarda(); 
 $('#midia').onchange = (e) => { const n = e.target.files.length; $('#midiatxt').textContent = n ? `${n} arquivo${n > 1 ? 's' : ''} escolhido${n > 1 ? 's' : ''}` : 'Escolher arquivos'; };
 $('#roteiro').value = localStorage.getItem('rascunho') || ''; $('#roteiro').oninput = (e) => localStorage.setItem('rascunho', e.target.value);
 $('#cancela').onclick = () => { cancelado = true; N.para(); $('#det').textContent = 'Cancelando…'; }; $('#instalavoz').onclick = () => N.instalaVoz(); $('#tentavoz').onclick = () => N.religaVoz();
+$('#fechaerro').onclick = () => ($('#erro').hidden = true); $('#copiaerro').onclick = () => { N.area(detalhe); avisa('Copiado. Cole na conversa.'); };
 $('#copia').onclick = () => {
   const t = $('#tema').value.trim(); if (!t) return avisa('Escreva o tema primeiro.'); const lg = pref.idioma === 'en' ? 'inglês' : 'português do Brasil';
   N.area(`Escreva a narração de um vídeo ${pref.formato === 'vertical' ? 'curto vertical de 30 a 45 segundos' : 'horizontal de 60 a 90 segundos'} em ${lg} sobre: ${t}.
@@ -187,4 +190,4 @@ document.querySelectorAll('nav button').forEach((b) => (b.onclick = () => aba(b.
 // Chamadas que chegam do Android.
 window.nexus = {avisa, vozPronta: vozes, fala: (id, ok, marcas) => espera[id]?.(ok, marcas), volta: () => { if (ocupado) { avisa('Espere terminar ou toque em Cancelar.'); return true; } if ($('#criar').hidden) { aba('criar'); return true; } return false; }, gravado: (ok, erro, avisos, seg) => fimRender?.({ok, erro, avisos, seg}),
   andamento: (p, seg) => { if (cancelado) return; const falta = Math.round((seg / p) * (1 - p)); etapa('Gravando o vídeo', `${Math.round(p * 100)}%${p > 0.04 ? `, faltam ${falta > 90 ? Math.round(falta / 60) + ' min' : falta + ' s'}` : ''}`, 0.25 + 0.75 * p); }, _: {le, normaliza, planeja, mem, analisa, mistura, monta, dirige, preparaVoz}};
-estilos(); vozes();
+estilos(); vozes(); N.arruma?.(mem.d.videos.map((v) => v.id).join(','));

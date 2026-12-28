@@ -74,7 +74,7 @@ public class Main extends Activity {
     @Override protected void onDestroy() { if (render != null) render.cancela(); if (tts != null) tts.shutdown(); fundo.shutdown(); web.destroy(); super.onDestroy(); }
 
     void js(String fn, Object... args) {
-        StringBuilder s = new StringBuilder("nexus." + fn + "(");
+        StringBuilder s = new StringBuilder("window.nexus&&nexus." + fn + "(");
         for (int i = 0; i < args.length; i++) { if (i > 0) s.append(','); Object a = args[i]; s.append(a instanceof String ? JSONObject.quote((String) a) : String.valueOf(a)); }
         runOnUiThread(() -> { if (!isDestroyed()) web.evaluateJavascript(s + ")", null); });
     }
@@ -134,6 +134,10 @@ public class Main extends Activity {
             try { copia(Arquivos.resolve(Main.this, de), Arquivos.resolve(Main.this, para)); return true; } catch (IOException e) { return false; }
         }
         @JavascriptInterface public void apaga(String rel) { try { Arquivos.apaga(Arquivos.resolve(Main.this, rel)); } catch (IOException ignored) {} }
+        /** Apaga sobras de vídeos interrompidos: tudo que não está na lista guardada. */
+        @JavascriptInterface public void arruma(String ids) {
+            fundo.execute(() -> { Set<String> tem = new HashSet<>(Arrays.asList(ids.split(","))); File[] fs = Arquivos.pasta(Main.this).listFiles(); if (fs != null && render == null) for (File f : fs) if (f.getName().startsWith("v") && !tem.contains(f.getName())) Arquivos.apaga(f); });
+        }
         @JavascriptInterface public void grava(String pasta, int w, int h, int total, float grao) {
             runOnUiThread(() -> { getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); if (render != null) render.cancela(); render = new Render(Main.this, pasta, w, h, total, grao); render.start(); });
         }
