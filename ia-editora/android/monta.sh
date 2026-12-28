@@ -20,5 +20,5 @@ javac -nowarn --release 17 -cp "$AJ" -d $F/classes $(find java $F/gen -name '*.j
 "$BT/d8" --release --min-api 29 --lib "$AJ" --output $F/dex $(find $F/classes -name '*.class')
 (cd $F/dex && zip -qj ../base.apk classes.dex)
 "$BT/zipalign" -f -p 4 $F/base.apk $F/alinhado.apk
-"$BT/apksigner" sign --ks "$CHAVE" --ks-pass env:SENHA --out $F/NEXUS-AI.apk $F/alinhado.apk
+"$BT/apksigner" sign --v2-signing-enabled true --v3-signing-enabled true --ks "$CHAVE" --ks-pass env:SENHA --out $F/NEXUS-AI.apk $F/alinhado.apk
 "$BT/apksigner" verify $F/NEXUS-AI.apk && ls -la $F/NEXUS-AI.apk

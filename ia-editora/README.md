@@ -40,6 +40,8 @@ e lê a resposta; não há modelo de linguagem dentro do APK.
 - Precisa de Android 10 ou mais novo e de uma voz instalada. Até 3 minutos por vídeo, com o aplicativo aberto na tela.
 - Montar: `ANDROID_HOME=... CHAVE=chave.jks SENHA=... android/monta.sh`. A chave não vai para o repositório; sem ela não dá para atualizar o aplicativo instalado.
 - Gravação: `Render.java` mostra a cena numa tela virtual e só aceita o quadro cujo número confere com a faixa preta e branca do rodapé.
+- Testado no emulador (Android 15, WebView 124): vídeo de 1080x1920 do roteiro até a galeria. Ainda não foi testado em celular real, nem com vídeos longos.
+- Limite conhecido: a análise de referência acerta os cortes, mas costuma chamar outras transições de corte seco.
 - Testes da lógica: `android/testa.sh`. Ícones: `python android/gera_icones.py`.
 
 ## Limites

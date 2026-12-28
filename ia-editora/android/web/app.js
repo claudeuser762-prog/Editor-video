@@ -58,7 +58,7 @@ async function guardaMidia(arqs, pasta) {
 }
 function espalha(plano, midias) { // primeira frase continua texto; as mídias ficam distribuídas pelo resto
   const livres = plano.cenas.map((c, i) => i).filter((i) => i > 0 || plano.cenas.length === 1), n = Math.min(midias.length, livres.length);
-  for (let k = 0; k < n; k++) { const c = plano.cenas[livres[Math.floor(((k + 0.5) * livres.length) / n)]]; c.tipo = 'midia'; c.midia = midias[k]; c.texto = c.texto.split(' ').slice(-3).join(' ') || c.fala.split(' ').slice(0, 3).join(' '); delete c.cameras; }
+  for (let k = 0; k < n; k++) { const c = plano.cenas[livres[Math.floor(((k + 0.5) * livres.length) / n)]]; c.tipo = 'midia'; c.midia = midias[k]; c.texto = c.forte = c.forte.replace(/[^\p{L}\p{N}'-]/gu, ''); delete c.cameras; }
 }
 
 // ---------- supervisor: mede o texto na página antes de gravar ----------
