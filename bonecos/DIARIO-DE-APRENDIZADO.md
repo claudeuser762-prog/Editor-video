@@ -193,6 +193,13 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - Correção: depois desta entrega o dono reenviou o short do pai e explicou que gostou dele "do tema natalino". Eu tinha entendido só o formato sem narração. Quando o dono elogiar um vídeo, separar o que agradou: tema, formato ou visual.
 - Dono disse: pendente.
 
+### Transcrição do Ranny sobre monetização (28/12/2026)
+- Dono enviou sem texto, logo depois de dizer que gostou do formato do short do pai e que ele fica como modelo.
+- Aprendizado: o short sozinho não soma horas. Cada short deve apontar para um longo ligado ao mesmo tema. Falta ao canal o longo que combine com os shorts de família sem narração.
+- Conta: com 3:12 assistidos por pessoa (40% de 8 min), 8.000 horas pedem cerca de 150 mil views de longos; 4.000 pedem 75 mil.
+- Próximo longo: deixar o espaço da tela final já no desenho e medir o tempo médio assistido, não só views.
+- Regras completas em "Horas e monetização".
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)

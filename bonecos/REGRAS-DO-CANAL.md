@@ -151,6 +151,21 @@ Números ditos no vídeo, não conferidos: canal francês de "e se..." com 1 mê
 
 **O que NÃO adotar:** plano novo a cada 1,6 a 1,9 s e 233 palavras por minuto. O dono achou o nosso vídeo de 3 s por plano "muito acelerado"; vale o ritmo de 4 a 7 s nos longos. Também não usar a história da mãe que revive o mesmo dia nem a da avó que treina em segredo: já foram feitas.
 
+## Horas e monetização (vídeo do Ranny, transcrição enviada pelo dono)
+
+Conferido na ajuda do YouTube em 28/12/2026 (72851, 12843009, 6388789, 6175006, 9228390).
+- **Até 31/01/2027:** 1.000 inscritos e 4.000 horas em 12 meses, ou 10 milhões de views de Shorts em 90 dias.
+- **A partir de 01/02/2027, para canais novos:** 1.000 inscritos e 8.000 horas em 365 dias, ou 20 milhões de views de Shorts em 90 dias. Quem já está no programa não é afetado.
+- Views no feed de Shorts não somam horas. Papel de cada formato: o short traz gente, o longo soma horas.
+- **Longo com 8 minutos ou mais** pode ter anúncio no meio. Só passar de 8 se a história aguentar.
+- **Tempo assistido vale mais que duração.** Os dois exemplos dele: 44 mil views com 2.000 h dão cerca de 2:44 por pessoa em um vídeo de quase 7 min (39%); com 700 h, cerca de 57 s em um de 5 min (19%). A diferença foi a retenção, não os 2 minutos a mais.
+- **Tela final em todo longo:** reservar de 5 a 20 s no fim com espaço livre para o próximo vídeo; o vídeo precisa ter 25 s ou mais. No short, usar "Vídeo relacionado" apontando para o longo.
+- **Tema com procura:** ler comunidades do Reddit sobre família, infância e "what if" para achar sentimentos que se repetem. Usar só o tema. Nunca copiar relato, frase ou história de alguém.
+- **Original sempre:** não copiar vídeo de outro canal.
+- **Live:** não usar agora. No celular pede 50 inscritos, e as contas dele supõem 50 pessoas assistindo o tempo todo. Não colocar vídeo repetido em loop como live.
+- Erro do vídeo: o prazo das horas é de 12 meses, não de 3. Os 90 dias são só para views de Shorts.
+- Não conferido: ganhos dele e os 10% de cliques na tela final.
+
 ## Direção de cena (pacote da TechFireco enviado pelo dono, adaptado ao canal)
 
 Pacote guardado em `referencias/what-if-story-video/`, só para consulta.
