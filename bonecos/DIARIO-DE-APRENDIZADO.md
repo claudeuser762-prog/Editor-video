@@ -200,6 +200,11 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - Próximo longo: deixar o espaço da tela final já no desenho e medir o tempo médio assistido, não só views.
 - Regras completas em "Horas e monetização".
 
+### Capas cortadas no TikTok (28/12/2026)
+- Dono disse: "A capa do vídeo da força está sendo cortada no tiktok". O DAY 78 sumia. As outras cinco capas verticais tinham o mesmo erro.
+- Refeitas as seis em `capas-tiktok/`, conferidas nos dois recortes. A regra "Capa vertical: área segura" vale para todas as próximas.
+- O dono também posta no TikTok: pensar cada short para as duas redes.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)

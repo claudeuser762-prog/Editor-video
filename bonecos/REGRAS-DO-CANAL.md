@@ -249,6 +249,11 @@ Pergunta para "você" → teste pequeno → alguém entende errado em público �
 - A novidade serve à história; não entra só para cumprir a lista.
 - O YouTube não promete alcance por novidade. O motivo: não cansar quem volta e não parecer conteúdo repetitivo ou em massa, que pode perder a monetização.
 
+## Capa vertical: área segura (o dono mostrou a capa cortada no TikTok, 28/12/2026)
+- Toda capa vertical nova é 1080x1920 com **textos, rostos e objeto principal entre y=250 e y=1590** (167 a 1060 em 1280). Fora disso só fundo, pernas e detalhes.
+- Motivo: o TikTok mostra um recorte. No print do dono apareceu de y=158 a 1598; o recorte central 3:4 vai de 240 a 1680.
+- Uma capa só, que serve para YouTube, TikTok e Reels. Antes de entregar, rodar `capas-tiktok/confere_tk.py` e ver os dois recortes.
+
 ## Shorts
 
 **Modelo aprovado pelo dono (28/12/2026, "Eu gostei desse tipo aqui"): `short-frio`**
