@@ -12,6 +12,8 @@
 - Nenhuma fala entra sem passar em `audita.py` (conferência palavra por palavra na mixagem final).
 - Vídeo 2 (`filme-sono`, 8:08, 106 planos, média 4,6 s): primeiro feito com estas regras. Falta o retorno do dono.
 - Objetos (papel, relógio, balão, escada) não podem cobrir o rosto de quem está em cena; conferir na folha de quadros.
+- Conferir as folhas em três pontos de cada plano (começo, meio e fim), não só no meio.
+- Palavra isolada ("No.", "Yes."): gerar variações de voz e ficar com a que o transcritor entende sozinha.
 - A pálpebra acompanha a sobrancelha (`ba`): use `ba` negativo na esquerda para tristeza, positivo para raiva.
 
 ## Padrão de retenção (pedido pelo dono: vale para todo vídeo e short novo)
@@ -90,7 +92,7 @@ Nunca copiar roteiro, frase, personagem ou arte. Views e inscritos: pedir prints
 
 **Não muda (identidade do canal):**
 - Personagem principal: o garoto moreno de cabelo espetado e moletom amarelo.
-- Família: o pai, a mãe e a irmã (Mia). O pai ainda não apareceu: criar no próximo vídeo e manter igual depois.
+- Família: o pai, a mãe e a irmã (Mia). O pai estreou no vídeo do "não" e fica assim: cabelo espetado escuro, óculos redondos marrons, barba por fazer, camisa branca, colete verde e gravata laranja; têmporas grisalhas quando mais velho (`pai` em `filme-nao/gente.js`).
 - Traço, humor, inglês, voz do narrador e padrão de retenção.
 - George (guarda-noturno) e o treinador não são da família: entram só se servirem à história.
 
