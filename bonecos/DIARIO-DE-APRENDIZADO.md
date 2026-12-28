@@ -119,6 +119,12 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - Lição: fala cortada no meio da frase deixa resto da palavra anterior; medir o som e conferir com o transcritor na mixagem final. Chão do cenário precisa ir até embaixo no quadro vertical.
 - Dono disse: pendente. Números: ainda não temos.
 
+### Primeiros números do canal (ditos pelo dono, 28/12/2026)
+- Longos: não passam de 2 views. Um short: 1.200 views (falta saber qual e em quantos dias).
+- Leitura: 2 views é falta de exibição, não prova de vídeo ruim. Só impressões e cliques mostram a causa. Um short só também não prova que o formato sempre funciona.
+- Falta pedir: impressões, cliques e origem do tráfego do longo; "assistiram x deslizaram", duração média e inscritos do short.
+- Proposta em aberto: short como porta de entrada, longo só da história que o short provar.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
