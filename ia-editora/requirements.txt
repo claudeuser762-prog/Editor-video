@@ -1,0 +1,16 @@
+fastapi>=0.115,<1.0
+uvicorn>=0.30,<1.0
+python-multipart
+python-dotenv>=1.0,<2.0
+httpx>=0.27,<1.0
+numpy
+scipy
+opencv-contrib-python-headless
+soundfile
+kokoro-onnx
+faster-whisper
+rapidocr
+onnxruntime
+huggingface_hub
+num2words
+llama-cpp-python

@@ -41,6 +41,13 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 - Capa vertical: dono pediu "Ajeita a proporção e o Day 78". O braço estava comprido demais e o texto cobria o corpo. Lição: personagem grande, braço proporcional, texto ao lado do corpo.
 - Números: ainda não temos.
 
+### 5. NEXUS AI (`ia-editora`): ferramenta de edição, motion gráfico
+- Dono pediu: uma IA própria, na nuvem, que copie a edição de referências, crie, revise e aprenda.
+- Teste: "What if the Moon vanished tonight?", em motion gráfico. Não usa os bonecos nem substitui o estilo aprovado.
+- Erros vistos: tela abria vazia; uma palavra solta por cena; modelo local inventava fatos ("os postes apagariam").
+- Lição: roteiro só com fonte; fala sem apoio nos fatos sai do vídeo; primeira frase já na tela no primeiro quadro.
+- Retorno do dono: pendente. Números: ainda não temos.
+
 ### Próximo vídeo: metas
 - Aplicar o padrão de retenção completo desde a escolha do tema (é o primeiro com ele).
 - Título e capa prontos antes do roteiro.

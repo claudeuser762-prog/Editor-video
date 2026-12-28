@@ -1,0 +1,9 @@
+node_modules/
+motor/publico/
+__pycache__/
+*.py[cod]
+.env
+.venv/
+dados/
+modelos/
+.pytest_cache/

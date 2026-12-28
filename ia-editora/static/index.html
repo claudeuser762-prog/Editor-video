@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161512"><title>NEXUS AI</title>
+<style>
+:root{color-scheme:dark;--bg:#161512;--cx:#211f1b;--li:#3a362f;--tx:#f4eee1;--mu:#b3aa99;--ac:#ff6a3d;--ok:#8fce9b;--er:#ff9d8a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:22px;margin:4px 0 20px}h2{font-size:22px;line-height:1.25;margin:0 0 16px;text-wrap:balance}h3{font-size:16px;margin:28px 0 8px}p{margin:0 0 12px}
+.mu{color:var(--mu);font-size:14px}[hidden]{display:none!important}
+label,legend{display:block;font-size:14px;font-weight:600;margin:0 0 6px;padding:0}.campo{margin:0 0 18px;border:0;padding:0;min-width:0}
+textarea,select,input[type=text],input[type=password],input[type=file]{width:100%;background:var(--cx);color:var(--tx);border:1px solid var(--li);border-radius:10px;padding:12px;font:inherit;font-size:16px}
+textarea{min-height:120px;resize:vertical}.dois{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--li);background:var(--cx);color:var(--tx);padding:12px 16px;min-height:46px}
+button.vai{width:100%;background:var(--ac);border-color:var(--ac);color:#1c0d06;font-weight:700}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
+.op{display:flex;gap:8px}.op label{flex:1;margin:0;font-weight:500;text-align:center;border:1px solid var(--li);border-radius:10px;padding:11px 6px;cursor:pointer}.op input{position:absolute;opacity:0}
+.op label:has(:checked){background:var(--tx);color:var(--bg);border-color:var(--tx)}.op label:has(:focus-visible){outline:3px solid var(--ac);outline-offset:2px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--li);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:240px;border:0;border-radius:0;background:none;color:var(--mu);min-height:58px}nav [aria-current=page]{color:var(--tx);font-weight:700;box-shadow:inset 0 3px var(--ac)}
+.it{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--li);border-radius:0;padding:14px 0}.it b{display:block;overflow-wrap:anywhere}
+progress{width:100%;height:8px;accent-color:var(--ac);display:block;margin:8px 0}video{width:100%;max-height:72vh;background:#000;border-radius:12px;display:block;margin:0 0 14px}
+.bs{display:flex;flex-wrap:wrap;gap:8px}.bs a{color:var(--tx);border:1px solid var(--li);border-radius:10px;padding:11px 14px;text-decoration:none}
+.ok{color:var(--ok)}.er{color:var(--er)}ul{padding-left:20px;margin:0 0 12px}li{margin:4px 0;overflow-wrap:anywhere}.cor{display:inline-block;width:22px;height:22px;border-radius:6px;margin-right:4px;border:1px solid var(--li);vertical-align:middle}
+#aviso{position:fixed;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));max-width:688px;margin:auto;background:var(--tx);color:var(--bg);padding:12px 16px;border-radius:10px}
+</style></head><body><main>
+<h1>NEXUS AI</h1>
+<form id="entrar" hidden><h2>Entrar no estúdio</h2><div class="campo"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required></div><button class="vai">Entrar</button></form>
+<section id="criar" hidden><h2>O que vamos criar?</h2><form id="novo">
+<fieldset class="campo"><legend>Começar por</legend><div class="op"><label><input type="radio" name="modo" value="ideia" checked>Uma ideia</label><label><input type="radio" name="modo" value="roteiro">Meu roteiro</label></div></fieldset>
+<div class="campo"><label for="texto" id="rot">Ideia do vídeo</label><textarea id="texto" required placeholder="What if the Moon vanished tonight?"></textarea></div>
+<div class="dois"><div class="campo" id="cdur"><label for="segundos">Duração</label><select id="segundos"><option value="30">30 segundos</option><option value="40" selected>40 segundos</option><option value="55">55 segundos</option><option value="120">2 minutos</option><option value="300">5 minutos</option><option value="480">8 minutos</option></select></div>
+<div class="campo"><label for="idioma">Idioma da voz</label><select id="idioma"><option value="en">Inglês</option><option value="pt">Português</option></select></div></div>
+<fieldset class="campo"><legend>Formato</legend><div class="op"><label><input type="radio" name="formato" value="vertical" checked>Em pé (Short)</label><label><input type="radio" name="formato" value="horizontal">Deitado</label></div></fieldset>
+<div class="campo"><label for="visual">Estilo da edição</label><select id="visual"></select></div>
+<div class="campo" id="cfon"><label for="fontes">Texto com os fatos (opcional)</label><textarea id="fontes" style="min-height:70px" placeholder="Vazio: ela pesquisa na Wikipédia"></textarea></div>
+<div class="campo"><label for="midia">Suas fotos e vídeos (opcional)</label><input id="midia" type="file" multiple accept="image/jpeg,image/png,image/webp,video/*"></div>
+<button class="vai">Criar vídeo</button></form></section>
+<section id="videos" hidden><h2>Seus vídeos</h2><div id="lista"></div></section>
+<section id="aprender" hidden><h2>O que ela aprendeu</h2>
+<h3>Ensinar com um vídeo de referência</h3><form id="ref"><div class="campo"><label for="rarq">Vídeo</label><input id="rarq" type="file" accept="video/*" required></div><div class="campo"><label for="rnome">Nome do estilo</label><input id="rnome" type="text" maxlength="40" required></div><button class="vai">Analisar edição</button></form>
+<div id="refs"></div><h3>Técnicas</h3><div id="tec"></div><h3>Suas correções</h3><div id="cor"></div></section>
+<section id="um" hidden><button id="volta">← Vídeos</button><div id="det" style="margin-top:16px"></div></section>
+</main><nav id="nav" hidden><button data-v="criar">Criar</button><button data-v="videos">Vídeos</button><button data-v="aprender">Aprendizado</button></nav><div id="aviso" role="status" hidden></div>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let P,vista='criar',aberto,tick,avT;
+const NOMES={impacto:'palavras de impacto',heroi:'objeto 3D',contador:'contador',comparacao:'comparação',lista:'cartões',grafico:'gráfico',fluxo:'causa e efeito',enxame:'multidão',citacao:'frase escrita',midia:'sua mídia',aproxima:'aproximação',afasta:'afastamento',lateral:'câmera lateral',orbita:'órbita',mergulho:'mergulho',grua:'grua',mao:'câmera na mão',corte:'corte seco',atravessar:'atravessar',clarao:'clarão',iris:'íris',persiana:'persiana',varrer:'varredura',glitch:'falha de sinal',chicote:'chicote',queda:'queda'};
+const nm=k=>NOMES[k]||k;
+function avisa(t){$('aviso').textContent=t;$('aviso').hidden=false;clearTimeout(avT);avT=setTimeout(()=>$('aviso').hidden=true,5000)}
+async function api(u,o){const r=await fetch('/api/'+u,o);const d=await r.json().catch(()=>({}));if(r.status===401&&u!=='entrar'){$('nav').hidden=true;for(const s of ['criar','videos','aprender','um'])$(s).hidden=true;$('entrar').hidden=false}
+if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Confira os campos e tente de novo.');return d}
+const js=b=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+function mostra(v){vista=v;for(const s of ['criar','videos','aprender','um'])$(s).hidden=s!==v;for(const b of $('nav').children)b.dataset.v===(v==='um'?'videos':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');scrollTo(0,0);atualiza()}
+const sit=v=>v.situacao==='pronto'?'<span class="ok">Pronto</span>':v.situacao==='erro'?'<span class="er">Parou com erro</span>':v.situacao==='cancelado'?'Cancelado':esc(v.etapa)+` · ${v.progresso||0}%<progress max="100" value="${v.progresso||0}"></progress>`;
+async function atualiza(){clearTimeout(tick);try{P=await api('painel');$('entrar').hidden=true;$('nav').hidden=false;$(vista).hidden=false;
+const vs=$('visual'),a=vs.value;vs.innerHTML='<option value="">Ela escolhe</option>'+(P.referencias.length?'<optgroup label="Aprendidos de referências">'+P.referencias.map(r=>`<option value="r:${esc(r.nome)}">${esc(r.nome)}</option>`).join('')+'</optgroup>':'')+'<optgroup label="Paletas prontas">'+P.estilos.map(e=>`<option value="e:${e}">${e[0].toUpperCase()+e.slice(1)}</option>`).join('')+'</optgroup>';vs.value=a;if(vs.selectedIndex<0)vs.value='';
+$('lista').innerHTML=P.videos.map(v=>`<button class="it" data-id="${v.id}"><b>${esc(v.titulo)}</b><span class="mu">${v.correcao?'Nova versão · ':''}${sit(v)}</span></button>`).join('')||'<p class="mu">Nenhum vídeo ainda. Crie o primeiro na aba Criar.</p>';
+$('refs').innerHTML=P.referencias.map(r=>`<h3>${esc(r.nome)}</h3><p class="mu">${r.cortes} cortes em ${r.duracao}s, um a cada ${r.media}s${r.bpm?` · música perto de ${Math.round(r.bpm)} BPM`:''}<br>Transições: ${Object.entries(r.transicoes).map(([k,v])=>`${nm(k)} ${Math.round(v*100)}%`).join(', ')||'nenhuma'}<br>Câmera: ${Object.entries(r.cameras).map(([k,v])=>`${nm(k)} ${Math.round(v*100)}%`).join(', ')||'parada'}</p>${[...new Set(r.pares.flat())].map(c=>`<span class="cor" style="background:${esc(c)}"></span>`).join('')}`).join('');
+$('tec').innerHTML=P.tecnicas.length?'<ul>'+P.tecnicas.map(t=>`<li>${nm(t.nome)}: peso ${t.nota}, usada em ${t.usos} vídeo${t.usos===1?'':'s'}</li>`).join('')+'</ul>':'<p class="mu">Aparecem aqui depois do primeiro vídeo.</p>';
+$('cor').innerHTML=P.correcoes.length?'<ul>'+P.correcoes.map(c=>`<li>${esc(c)}</li>`).join('')+'</ul>':'<p class="mu">Corrija um vídeo pronto e ela leva isso para os próximos.</p>';
+if(vista==='um')await detalhe();if(P.videos.some(v=>['fila','fazendo'].includes(v.situacao)))tick=setTimeout(atualiza,4000)}catch(e){if($('entrar').hidden){avisa(e.message);tick=setTimeout(atualiza,8000)}}}
+let pintado='';
+async function detalhe(){const v=await api('videos/'+aberto),k=JSON.stringify([v.id,v.situacao,v.etapa,v.progresso]);if(k===pintado)return;pintado=k;const u='/api/videos/'+v.id+'/',r=v.relatorio;let h=`<h2>${esc(v.titulo)}</h2>`;
+if(r){h+=`<video controls playsinline preload="metadata" poster="${u}capa.jpg" src="${u}video.mp4"></video><div class="bs"><a href="${u}video.mp4?baixar=1">Baixar vídeo</a><a href="${u}capa.jpg?baixar=1">Capa</a><a href="${u}legendas.srt?baixar=1">Legendas</a></div>
+<h3>Que nota você dá?</h3><div class="bs">${[1,2,3,4,5].map(n=>`<button data-nota="${n}" aria-label="Nota ${n}">${n}</button>`).join('')}</div>
+<h3>Pedir correção</h3><form id="fc"><div class="campo"><label for="tc">O que mudar?</label><textarea id="tc" required minlength="3" placeholder="Ex.: ficou muito acelerado e a música está alta"></textarea></div><button class="vai">Fazer nova versão</button></form>
+<h3>Revisão da IA</h3><p class="mu">${r.medidas.duracao}s, ${r.medidas.cenas} cenas de ${r.medidas.tipos_diferentes} tipos · ${Math.round(r.medidas.narracao_entendida*100)}% da narração reconhecida · feito em ${Math.ceil(r.tempo_total/60)} min</p>`;
+if(r.corrigido.length)h+='<ul>'+r.corrigido.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';if(r.pendente.length)h+='<p class="er">Ainda precisa do seu olho:</p><ul>'+r.pendente.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+if(r.sem_base.length||r.aviso)h+=`<h3>Sem fonte: confira antes de publicar</h3>${r.aviso?`<p class="er">Não consegui pesquisar: ${esc(r.aviso)}. Todo o roteiro precisa ser conferido.</p>`:''}<ul>${r.sem_base.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;if(r.fontes.length)h+='<h3>Fontes usadas</h3><ul>'+r.fontes.map(x=>`<li>${x.link?`<a style="color:inherit" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.titulo)}</a>`:esc(x.titulo)}</li>`).join('')+'</ul>';if(r.conferir.length)h+='<h3>Números citados</h3><ul>'+r.conferir.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>'}
+else if(v.situacao==='erro')h+=`<p class="er">Parou com erro: ${esc(v.erro)}</p>`;else h+=`<p>${sit(v)}</p>`+(v.situacao==='cancelado'?'':'<p class="mu">Pode fechar o aplicativo. O trabalho continua no servidor.</p><button id="canc">Cancelar</button>');
+if(v.cenas)h+='<h3>Roteiro</h3><ol>'+v.cenas.map(c=>`<li>${esc(c.fala)} <span class="mu">${nm(c.tipo)}</span></li>`).join('')+'</ol>';$('det').innerHTML=h}
+$('nav').onclick=e=>e.target.dataset.v&&mostra(e.target.dataset.v);$('volta').onclick=()=>mostra('videos');
+const abre=id=>{aberto=id;pintado='';$('det').innerHTML='';mostra('um')};
+$('lista').onclick=e=>{const b=e.target.closest('[data-id]');if(b)abre(b.dataset.id)};
+$('det').onclick=async e=>{try{if(e.target.dataset.nota){await api(`videos/${aberto}/nota`,js({nota:+e.target.dataset.nota}));avisa('Nota guardada. As técnicas deste vídeo ganharam ou perderam peso.')}if(e.target.id==='canc'){await api(`videos/${aberto}/cancelar`,js({}));atualiza()}}catch(x){avisa(x.message)}};
+$('det').onsubmit=async e=>{e.preventDefault();try{const v=await api(`videos/${aberto}/corrigir`,js({texto:$('tc').value}));abre(v.id)}catch(x){avisa(x.message)}};
+$('novo').onchange=e=>{if(e.target.name==='modo'){const r=e.target.value==='roteiro';$('rot').textContent=r?'Seu roteiro':'Ideia do vídeo';$('cdur').hidden=$('cfon').hidden=r;$('texto').placeholder=r?'Cole a narração completa. Ela usa as suas palavras sem mudar.':'What if the Moon vanished tonight?'}};
+async function envia(f,t,fn){const b=f.querySelector('.vai'),a=b.textContent;b.disabled=true;b.textContent=t;try{await fn()}catch(x){avisa(x.message)}finally{b.disabled=false;b.textContent=a}}
+$('novo').onsubmit=e=>{e.preventDefault();const f=e.target;envia(f,'Enviando…',async()=>{const d=new FormData();d.append(f.modo.value,$('texto').value);for(const k of ['segundos','idioma','fontes'])d.append(k,$(k).value);d.append('formato',f.formato.value);const s=$('visual').value;if(s)d.append(s[0]==='r'?'referencia':'estilo',s.slice(2));for(const a of $('midia').files)d.append('midia',a);const v=await api('videos',{method:'POST',body:d});$('texto').value='';$('midia').value='';abre(v.id)})};
+$('ref').onsubmit=e=>{e.preventDefault();envia(e.target,'Analisando a edição…',async()=>{const d=new FormData();d.append('nome',$('rnome').value);d.append('arquivo',$('rarq').files[0]);await api('referencias',{method:'POST',body:d});e.target.reset();avisa('Estilo aprendido. Ele já aparece na aba Criar.');await atualiza()})};
+$('entrar').onsubmit=e=>{e.preventDefault();envia(e.target,'Entrando…',async()=>{await api('entrar',js({senha:$('senha').value}));mostra('criar')})};
+mostra('criar');
+</script></body></html>
