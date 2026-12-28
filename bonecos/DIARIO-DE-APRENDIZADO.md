@@ -89,21 +89,21 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 
 ## Já usado (não repetir; atualizar a cada entrega)
 
-| | Força | Sono | Não |
-|---|---|---|---|
-| Premissa | força dobra todo dia | pedido de nunca mais dormir | a palavra "não" vai embora por 10 anos |
-| Abertura | pergunta com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias | pai pede "segura um segundo", salta 10 anos |
-| Contador | Day N + peso | Night N + lista de 100 itens | Year N + YES × n |
-| Conflito | medo de machucar a irmã | promessa adiada à irmã, noites sozinho | só consegue dizer sim; o pai tem o mesmo problema |
-| Virada | "one part nobody warns you about" | "nobody warned you about the nights" | o último no escritório é o pai, com pilha igual |
-| Solução | treino com ovos, segurar a mão | outra estrela cadente, construir a casa na árvore | o pai diz não ao chefe; o "não" volta |
-| Lição | gentileza vale mais que força | com quem você passa o tempo | do outro lado do não havia só um "okay" |
-| Objetos | ovo, maçaneta, pote, celular, ônibus, carro, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista, casa na árvore, violão, lagosta, xadrez, robô, baleia | caneca #1 DAD, piano, geladeiras, canoa, cabra, placa NO, postais, sofá |
-| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore, sonho | dentro da cabeça, escritório, avião, prisão, casamento, praia, boca, lago |
-| Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida | "one second", cabra Brenda, postais do NO |
-| Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido | o "sim" sai de férias; pescaria com o pai |
-| Última pergunta | o que levantaria primeiro? | o que faria primeiro? | um favor que devia ter recusado? |
-| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul |
+| | Força | Sono | Não | Mãe (short) |
+|---|---|---|---|---|
+| Premissa | força dobra todo dia | pedido de nunca mais dormir | a palavra "não" vai embora por 10 anos | a mãe tira um dia de folga e o mundo depende da lista dela |
+| Abertura | pergunta com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias | pai pede "segura um segundo", salta 10 anos | casa voando às 5 da tarde, volta 9 horas |
+| Contador | Day N + peso | Night N + lista de 100 itens | Year N + YES × n | hora do dia + Task N/212 |
+| Conflito | medo de machucar a irmã | promessa adiada à irmã, noites sozinho | só consegue dizer sim; o pai tem o mesmo problema | pular uma tarefa que parecia mentira |
+| Virada | "one part nobody warns you about" | "nobody warned you about the nights" | o último no escritório é o pai, com pilha igual | a última linha está vazia |
+| Solução | treino com ovos, segurar a mão | outra estrela cadente, construir a casa na árvore | o pai diz não ao chefe; o "não" volta | a mãe volta e estala os dedos; ele escreve DAY OFF |
+| Lição | gentileza vale mais que força | com quem você passa o tempo | do outro lado do não havia só um "okay" | quem cuida de tudo não chega a cuidar de si |
+| Objetos | ovo, maçaneta, pote, celular, ônibus, carro, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista, casa na árvore, violão, lagosta, xadrez, robô, baleia | caneca #1 DAD, piano, geladeiras, canoa, cabra, placa NO, postais, sofá | lista de 212, chapéu, mala, panela, poste, sofá, geladeira |
+| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore, sonho | dentro da cabeça, escritório, avião, prisão, casamento, praia, boca, lago | bairro, quarto, cozinha, sala com janelão, topo do planeta |
+| Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida | "one second", cabra Brenda, postais do NO | Sol de touca, pai de cabeça para baixo tomando café |
+| Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido | o "sim" sai de férias; pescaria com o pai | a gravidade falha de novo e liga ao começo |
+| Última pergunta | o que levantaria primeiro? | o que faria primeiro? | um favor que devia ter recusado? | qual é a número 213 da lista da sua mãe? |
+| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul | garoto no poste de cabeça para baixo, DAY OFF, verde-água |
 
 **Já virou fórmula, evitar no próximo:** ganha poder, se isola e se acerta com a irmã; "nobody warns you" como virada; baleia; capa de antes e depois com números; pergunta final "... first?"; cena que congela na resposta errada ("Yes.") repetida.
 
@@ -125,6 +125,15 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - Títulos usados pelo dono: "What would happen if my strength were to double for 78 ..." (cortado no celular e quase igual no longo e no short) e "What would happen if I went 200 days without sleeping?". Sugerir curtos, em até cerca de 40 letras. Um short só também não prova que o formato sempre funciona.
 - Falta pedir: impressões, cliques e origem do tráfego do longo; "assistiram x deslizaram", duração média e inscritos do short.
 - Aceito pelo dono: começar pelo short da mãe (`short-mae/ROTEIRO.md`), roteiro aguardando aprovação. Plano: short como porta de entrada, longo da história que o short provar.
+
+### Short da mãe: Your Mom Took ONE Day Off (`short-mae`, 0:53)
+- Metas de melhoria: (1) contexto entendido nos primeiros 10 s; (2) história feita para o short, e não recorte de longo; (3) final que liga de volta ao começo.
+- O que é novo: a **mãe** no centro; um dia só; lista de 212 tarefas com cartão na tela; o **Sol** como personagem com voz própria; bairro 3D novo com casas que voam; gravidade desligada; trilha em bossa leve; capa verde-água.
+- Motor: "alguém que segurava tudo para por um dia".
+- Dono disse antes de animar: "Tou em dúvida com relação ao contexto". Lição: a premissa precisa de uma frase clara logo depois do gancho ("212 coisas por dia, hoje é a sua vez"), e a culpa do garoto precisa aparecer (ele lê, acha mentira e pula).
+- Erros corrigidos no caminho: papel e panela cobrindo o rosto (de novo: segurar objetos na altura da barriga); cartão sobre o rosto do Sol; objeto preso atrás do letreiro da hora; "Uh-oh" isolado soava como "I owe" e virou "Oh no. Not again.", que também reforça o ciclo.
+- Ponto fraco: 53 s, acima da meta de 45. Se cair no meio, encurtar a cena do número 40.
+- Dono disse: pendente. Números: ainda não temos.
 
 ## Modelo de ficha
 
