@@ -163,6 +163,11 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
   8. Capa: a primeira tinha o balão pequeno e fundo cinza-azulado que se misturava com o casaco. A segunda usa texto em duas linhas, azul-gelo contra vermelho, luz quente só no garoto e dentes batendo. Gelo no rosto parecia vampiro: pôr o gelo no balão, nunca na cara.
 - Aplicar no próximo sem repetir: outro gesto, outro objeto, outra relação da família (mãe ou Mia), outro lugar e outro tipo de final.
 
+### Transcrição da Techfire Co. sobre o canal francês (28/12/2026)
+- Regra nova "Alcance em vários idiomas e método" em `REGRAS-DO-CANAL.md`.
+- Primeiro uso: `short-frio/entrega/TRANSLATIONS.txt`, 8 idiomas. Sem fala, o short só precisa do título e da descrição.
+- Medir: em Público > Principais regiões e Idioma, ver se aparecem países dos idiomas traduzidos. Comparar com o short da força, que não tem tradução (outras coisas também mudaram, então é indício, não prova).
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)

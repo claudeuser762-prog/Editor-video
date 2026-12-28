@@ -127,6 +127,30 @@ Regras conferidas nas páginas de ajuda do YouTube (políticas de monetização,
 
 **Aviso de IA:** desenho claramente irreal não precisa do aviso de conteúdo alterado; imagem ou voz realista que possa enganar precisa.
 
+## Alcance em vários idiomas e método (vídeo da Techfire Co., transcrição enviada pelo dono)
+
+Números ditos no vídeo, não conferidos: canal francês de "e se..." com 1 mês, 33 vídeos e 343 mil inscritos. Só em francês, cerca de 400 mil views por vídeo; com faixas em outros idiomas, cerca de 5 milhões. No mesmo dia: dublado 3,3 milhões, só francês 238 mil. O próprio autor avisa que os temas mudaram junto, então a dublagem não está provada como causa. A dublagem automática dele não ajudou (184 views em um dia).
+
+**Conferido na ajuda do YouTube (28/12/2026; answer/13338784, 15569972 e 4792576)**
+- Um vídeo ou Short pode ter várias faixas de áudio próprias; a pessoa ouve no idioma dela. Exige "recursos avançados" na conta e o Studio no computador.
+- Título e descrição traduzidos aparecem na busca de quem fala o idioma. Miniatura por idioma: só em vídeo longo.
+- Vídeo sem fala não recebe dublagem automática, e nem precisa.
+
+**O que fazer**
+1. O original continua em inglês. Tradução é um extra no MESMO vídeo, nunca outro canal nem novo envio.
+2. Todo vídeo sai com `TRANSLATIONS.txt` (título e descrição em 8 idiomas). Tradução feita por IA: avisar o dono.
+3. Tema que funcione em qualquer país; pouco texto na tela.
+4. Vídeo longo: só fazer dublagem própria depois de um vídeo mostrar bom resultado, e testar um idioma primeiro (espanhol).
+
+**Roteiro e atuação**
+- Escrever o final primeiro e depois esconder as pistas no começo. A pista parece piada e volta com outro sentido no fim.
+- Mostrar o número na tela em vez de dizer que é rápido, grande ou forte.
+- Metade das frases com até 6 palavras.
+- Atuação pequena também vale: cabeça inclina 6 graus e uma sobrancelha sobe.
+- Conferir antes de entregar: cor desbotada, contorno acinzentado, cabeça cortada.
+
+**O que NÃO adotar:** plano novo a cada 1,6 a 1,9 s e 233 palavras por minuto. O dono achou o nosso vídeo de 3 s por plano "muito acelerado"; vale o ritmo de 4 a 7 s nos longos. Também não usar a história da mãe que revive o mesmo dia nem a da avó que treina em segredo: já foram feitas.
+
 ## Sem repetição: algo novo em cada vídeo (pedido pelo dono)
 
 "Eu também não quero repetição, logo, a cada vídeo; adicione algo novo."
