@@ -82,6 +82,7 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 - Metas de melhoria (1 a 3) e como conferir:
 - Novidades (lugar, personagem, recurso visual, conflito ou final):
 - O que é novo (cenário, personagem, recurso visual, formato, estrutura, conflito, música, capa):
+- Motor (uma frase, sem o assunto) e vídeos que o comprovam:
 - Funcionou:
 - Ponto fraco:
 - Dono disse:

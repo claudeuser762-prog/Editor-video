@@ -61,6 +61,20 @@
 Antes de entregar, conferir todos os itens um a um e dizer ao dono se algum ficou de fora e por quê.
 São práticas conhecidas, não garantia de resultado: quando houver dados do YouTube Studio, eles mandam mais que esta lista.
 
+## O motor do vídeo (referência enviada pelo dono)
+
+Fonte: "Estudei 2.609 Canais Pequenos Que Explodiram e Não Foi Sorte", Lobianco Dark. Só a descrição e os capítulos foram lidos; a fala do vídeo, não. **Provisório: revisar com a transcrição.**
+
+**Do vídeo (descrição e capítulos):** dois vídeos do mesmo assunto podem ter resultados opostos (425 mil contra 15). Canais que cresceram têm em comum um "motor". O caminho é achar um motor que funciona agora, trocar a peça sem copiar, decidir se vale a pena gravar e só então transformar a ideia em cena.
+
+**Como aplicamos (interpretação nossa):** motor é a razão de a pessoa clicar e ficar, separada do assunto. Antes do roteiro:
+1. **Achar:** 3 a 5 vídeos recentes, em inglês, de canais pequenos, com views muito acima do normal daquele canal. Anotar link, data, views e o normal do canal.
+2. **Isolar:** escrever o motor em uma frase sem citar o assunto. Ex.: "algo simples dobra todo dia e a vida normal não aguenta".
+3. **Trocar a peça:** manter o motor; trocar assunto, história, piadas, título e capa. Nunca copiar roteiro, frase, personagem ou arte.
+4. **Decidir:** só gravar se der "sim" em tudo: cabe em uma frase "What if"; a capa se entende em um segundo; a família entra de forma natural; não repete o "Já usado"; o motor apareceu em mais de um canal.
+5. **Virar cena:** escrever as 5 imagens mais fortes antes do roteiro. Sem 5 imagens boas, trocar a ideia.
+6. **Registrar** o motor na ficha do diário e comparar com os números depois. Mesmo motor em dois vídeos seguidos só se a história for outra.
+
 ## Sem repetição: algo novo em cada vídeo (pedido pelo dono)
 
 "Eu também não quero repetição, logo, a cada vídeo; adicione algo novo."
