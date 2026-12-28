@@ -113,6 +113,12 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - Um rival com o mesmo poder; uma escolha entre dois caminhos; a família inteira afetada.
 - Lugar inédito: fundo do mar, cidade no futuro, passado, dentro de um objeto.
 
+### Short do sono (`filme-sono/short`, 0:55)
+- Pedido do dono: uma parte só, com os melhores e mais chamativos momentos, e capa vertical a partir da capa NIGHT 1 x NIGHT 200.
+- O que é novo: abre com "200 DAYS AWAKE" já no primeiro quadro; 16 cenas redesenhadas em pé; gira em torno da promessa à irmã; termina com o desejo da Mia, que liga de volta ao começo.
+- Lição: fala cortada no meio da frase deixa resto da palavra anterior; medir o som e conferir com o transcritor na mixagem final. Chão do cenário precisa ir até embaixo no quadro vertical.
+- Dono disse: pendente. Números: ainda não temos.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)

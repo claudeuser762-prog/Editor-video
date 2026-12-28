@@ -1,0 +1,5 @@
+Q("new Path2D(`M-40 760 V${y}`);for(let x=-40;x<=1320;x+=20)","new Path2D(`M-400 1900 V${y}`);for(let x=-400;x<=1700;x+=20)")
+Q("p.lineTo(1320,760);p.closePath();c.fillStyle=col","p.lineTo(1700,1900);p.closePath();c.fillStyle=col")
+Q("balao('Mooo?',330,190,back(.5,.8,u)*(1-ss(1.6,1.8,u))","u-=2.6;balao('Mooo?',330,190,back(.5,.8,u)*(1-ss(1.6,1.8,u))")
+Q("pop(back(pw('two',1.3),pw('two',1.3)+.3,u),985,340","pop(back(-.4,-.05,u),985,340")
+Q("box(16,.3,9,l,0,-.15,-.5);for(let i=0;i<9;i++)box(16,.012,.04,M(0x574d74)","box(16,.3,16,l,0,-.15,3);for(let i=0;i<16;i++)box(16,.012,.04,M(0x574d74)")
