@@ -135,6 +135,13 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - Ponto fraco: 53 s, acima da meta de 45. Se cair no meio, encurtar a cena do número 40.
 - Dono disse: pendente. Números: ainda não temos.
 
+### Referências enviadas pelo dono e curva do short da força (28/12/2026)
+- Short da força: 1.296 views em cerca de 20 h, +3 inscritos, 1,2 mil vindos do feed. Quase tudo nas primeiras horas; depois a curva ficou reta. Leitura: houve teste no feed e ele não foi ampliado. A causa ainda não está provada: faltam "assistiram x deslizaram" e retenção.
+- Três shorts de referência (views e inscritos lidos na página em 28/12): "He Gave Everyone A Piece Of His Heart" (Inner Versus, 25/12, 13,6 mi, 11 mil inscritos); "He Swore He'd Never Be Like His Dad. Then He Saw His Shadow." (SilentFrames, 26/12, 16,3 mi, 92,5 mil); "He Saved Them... Now They Saved HIM!" (Lucid Studios, 25/12, 8,5 mi, 40,6 mil).
+- Em comum, pelos títulos, descrições e quadros: uma emoção só (bondade, pai e filho); pouca ou nenhuma fala; boneco simples sobre fundo escuro com um ponto de luz; injustiça seguida de retribuição; título que conta uma virada em "He..."; pelo menos um feito para repetir ("Watch it twice", "perfect loop").
+- Não foi possível assistir aos vídeos nem ler a duração.
+- Teste proposto ao dono: short sem narração, 20 a 30 s, uma emoção, final que emenda. Usar a função, nunca a história, o boneco ou os quadros deles.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
