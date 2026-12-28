@@ -63,17 +63,26 @@ São práticas conhecidas, não garantia de resultado: quando houver dados do Yo
 
 ## O motor do vídeo (referência enviada pelo dono)
 
-Fonte: "Estudei 2.609 Canais Pequenos Que Explodiram e Não Foi Sorte", Lobianco Dark. Só a descrição e os capítulos foram lidos; a fala do vídeo, não. **Provisório: revisar com a transcrição.**
+Fonte: "Estudei 2.609 Canais Pequenos Que Explodiram e Não Foi Sorte", Lobianco Dark, transcrição enviada pelo dono. Números são os ditos no vídeo, não conferidos.
 
-**Do vídeo (descrição e capítulos):** dois vídeos do mesmo assunto podem ter resultados opostos (425 mil contra 15). Canais que cresceram têm em comum um "motor". O caminho é achar um motor que funciona agora, trocar a peça sem copiar, decidir se vale a pena gravar e só então transformar a ideia em cena.
+**O que ele ensina**
+- O assunto é a casca; o **motor** é o que faz clicar. "O que rolava nas obras dos anos 70. Hoje você seria demitido": o motor é "hoje você seria demitido" (425 mil). "50 coisas esquecidas das obras dos anos 70" tem o assunto e não tem motor (15).
+- Quem cresce acha o motor, guarda o motor e troca a **peça**. "E se você nascesse com QI infinito" (817 mil) e depois "com disciplina infinita" (337 mil).
+- Outro motor: uma coisa estranha repetida por anos (moletom com peso, 60 mil; olhos vendados, 275 mil).
+- **Armadilha:** trocar pai por avô e 15 anos por 10 é pintar a mesma peça de outra cor (4 mil contra 96 mil). Quem chega primeiro é lembrado.
+- Concorrência é bom sinal: nicho que ninguém faz pode ser ideia que ninguém quer ver.
+- Não é garantia, é probabilidade. E canal novo leva alguns dias para engrenar.
 
-**Como aplicamos (interpretação nossa):** motor é a razão de a pessoa clicar e ficar, separada do assunto. Antes do roteiro:
-1. **Achar:** 3 a 5 vídeos recentes, em inglês, de canais pequenos, com views muito acima do normal daquele canal. Anotar link, data, views e o normal do canal.
-2. **Isolar:** escrever o motor em uma frase sem citar o assunto. Ex.: "algo simples dobra todo dia e a vida normal não aguenta".
-3. **Trocar a peça:** manter o motor; trocar assunto, história, piadas, título e capa. Nunca copiar roteiro, frase, personagem ou arte.
-4. **Decidir:** só gravar se der "sim" em tudo: cabe em uma frase "What if"; a capa se entende em um segundo; a família entra de forma natural; não repete o "Já usado"; o motor apareceu em mais de um canal.
-5. **Virar cena:** escrever as 5 imagens mais fortes antes do roteiro. Sem 5 imagens boas, trocar a ideia.
-6. **Registrar** o motor na ficha do diário e comparar com os números depois. Mesmo motor em dois vídeos seguidos só se a história for outra.
+**Passo a passo antes do roteiro**
+1. **Achar:** pesquisar o tema (pode ser genérico), filtrar por esta semana, abrir o canal e comparar inscritos com views. Canal pequeno com vídeo grande é o que serve.
+2. **Motor:** escrever em uma frase, sem o assunto. O motor tem de aparecer no título.
+3. **Peça:** algo que todo mundo tem e quase ninguém usa direito (ex. dele: a mão esquerda).
+4. **Teste do "já vi":** quem viu o original vai sentir que já viu o nosso? Se sim, trocar a peça. Procurar também se a peça já foi feita.
+5. **Vale gravar?** Três respostas "sim": tem gente querendo ver esse motor; canal pequeno consegue entrar; mais de um canal conseguiu.
+6. **Virar cena:** começar pelo desastre cotidiano e concreto (a pasta de dente vai parar na testa) e só depois mostrar os anos passando.
+7. **Se der certo no nosso canal:** repetir o motor com outra peça logo em seguida, história nova e regras de "Sem repetição" valendo.
+
+Nunca copiar roteiro, frase, personagem ou arte. Views e inscritos: pedir prints ao dono quando não der para ver daqui.
 
 ## Sem repetição: algo novo em cada vídeo (pedido pelo dono)
 

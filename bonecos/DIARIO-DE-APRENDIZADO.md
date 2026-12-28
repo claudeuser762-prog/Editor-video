@@ -50,6 +50,13 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 - Dono pediu a família completa, com o pai. O pai ainda não existe nos vídeos: criar o personagem.
 - Hipótese a testar no short: 30 a 40 s retém melhor que 59 s.
 
+### Banco de ideias (busca de 28/12/2026; falta conferir views e inscritos)
+
+- Descartadas, já existem: nascer com sorte infinita (vários canais); encolher sem parar (dois vídeos), o que enfraquece "a família encolhe todo dia"; família que treina você em segredo.
+- **Favorita:** "What If You Couldn't Say NO for 10 Years?" Motor: coisa estranha repetida por anos. Peça: a palavra "não". Não achei igual. O pai estreia pedindo favores; emoção entre pai e filho.
+- Reserva: "What If You Were Born With Infinite Patience?" (motor: nascer com algo infinito).
+- Reserva: "What If You Only Walked Backwards for 10 Years?" (motor: coisa estranha repetida por anos).
+
 ## Já usado (não repetir; atualizar a cada entrega)
 
 | | Força | Sono |
