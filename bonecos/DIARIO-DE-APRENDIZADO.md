@@ -46,6 +46,8 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 - Teste: "What if the Moon vanished tonight?", em motion gráfico. Não usa os bonecos nem substitui o estilo aprovado.
 - Erros vistos: tela abria vazia; uma palavra solta por cena; modelo local inventava fatos ("os postes apagariam").
 - Lição: roteiro só com fonte; fala sem apoio nos fatos sai do vídeo; primeira frase já na tela no primeiro quadro.
+- Dono pediu depois: "Transforme em um apk". Aplicativo em `ia-editora/android`, funciona no celular sem servidor.
+- Lição: quem usa só o celular precisa de algo que abra e funcione sozinho; servidor é barreira.
 - Retorno do dono: pendente. Números: ainda não temos.
 
 ### Próximo vídeo: metas

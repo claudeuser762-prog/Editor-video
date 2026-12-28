@@ -1,0 +1,2 @@
+<resources><color name="icone">#e4401f</color><color name="fundo">#161512</color>
+<style name="Nexus" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/fundo</item><item name="android:statusBarColor">@color/fundo</item><item name="android:navigationBarColor">@color/fundo</item><item name="android:forceDarkAllowed">false</item><item name="android:colorAccent">#ff6a3d</item></style></resources>

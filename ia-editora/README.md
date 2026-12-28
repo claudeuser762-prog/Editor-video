@@ -1,4 +1,4 @@
-# NEXUS AI 0.2
+# NEXUS AI 0.3
 
 IA de edição que roda no seu servidor: pesquisa, escreve, dirige, narra, anima, sonoriza, confere e entrega o MP4.
 Você controla pelo navegador do celular; o trabalho continua com o aplicativo fechado.
@@ -30,6 +30,17 @@ No primeiro vídeo ele baixa cerca de 6 GB de modelos para `/dados`. Com 8 GB de
 
 Sem Docker: Python 3.11+, Node 20+, FFmpeg e Chromium; `pip install -r requirements.txt`, `cd motor && npm ci`,
 depois `uvicorn app.main:app --port 8000`. Um vídeo pelo terminal: `python -m ia.producao PASTA` (com `PASTA/pedido.json`).
+
+## Aplicativo Android (`android/`)
+
+Funciona sozinho no celular, sem servidor: narra com a voz do Android, monta as cenas, cria música e efeitos, grava o MP4
+e guarda o que aprendeu. As cenas são as mesmas do servidor (`motor/src`). Para uma ideia, ele copia um pedido para o ChatGPT
+e lê a resposta; não há modelo de linguagem dentro do APK.
+
+- Precisa de Android 10 ou mais novo e de uma voz instalada. Até 3 minutos por vídeo, com o aplicativo aberto na tela.
+- Montar: `ANDROID_HOME=... CHAVE=chave.jks SENHA=... android/monta.sh`. A chave não vai para o repositório; sem ela não dá para atualizar o aplicativo instalado.
+- Gravação: `Render.java` mostra a cena numa tela virtual e só aceita o quadro cujo número confere com a faixa preta e branca do rodapé.
+- Testes da lógica: `android/testa.sh`. Ícones: `python android/gera_icones.py`.
 
 ## Limites
 

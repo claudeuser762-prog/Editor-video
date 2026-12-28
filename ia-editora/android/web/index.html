@@ -1,0 +1,35 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEXUS AI</title><link rel="stylesheet" href="fontes.css"><style>
+:root{--f:#161512;--c:#211f1a;--l:#3a362d;--t:#f4eee1;--s:#b9b09d;--a:#ff6a3d;--b:#f5b53c}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.45 system-ui,sans-serif;padding-bottom:84px;-webkit-tap-highlight-color:transparent}
+header{padding:18px 18px 6px;display:flex;align-items:baseline;gap:10px}h1{font:400 30px/1 Anton;margin:0;letter-spacing:.5px}header span{color:var(--s);font-size:14px}
+main{padding:10px 18px;max-width:640px;margin:auto}section[hidden]{display:none}h2{font-size:18px;margin:22px 0 8px}p{margin:6px 0;color:var(--s)}
+textarea,select,input[type=text]{width:100%;background:var(--c);color:var(--t);border:1px solid var(--l);border-radius:10px;padding:12px;font:inherit}textarea{min-height:150px;resize:vertical}
+label{display:block;margin:14px 0 5px;font-weight:600}button,.arq{min-height:48px;border-radius:10px;border:1px solid var(--l);background:var(--c);color:var(--t);font:600 16px system-ui;padding:10px 14px}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--b);outline-offset:2px}button:disabled{opacity:.5}
+.cta{width:100%;background:var(--a);color:#1a0e08;border:0;min-height:56px;font-size:18px;margin-top:20px}.seg{display:flex;gap:8px}.seg button{flex:1}.seg [aria-pressed=true]{background:var(--t);color:#17150f;border-color:var(--t)}
+.linha{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.linha>*{flex:1 1 auto}.arq{display:flex;align-items:center;justify-content:center;text-align:center}.arq input{display:none}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#1b1915;border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;border:0;background:none;color:var(--s);border-radius:0;min-height:62px}nav [aria-current=page]{color:var(--a)}
+.video{border-top:1px solid var(--l);padding:16px 0}.video h3{margin:0 0 4px;font-size:17px;overflow-wrap:anywhere}video{width:100%;max-height:70vh;background:#000;border-radius:10px;margin-top:10px}
+.capa{position:relative;display:block;width:100%;padding:0;margin-top:10px;overflow:hidden;min-height:180px}.capa img{display:block;margin:auto;max-width:100%;max-height:60vh}.capa span{position:absolute;left:12px;bottom:12px;background:var(--a);color:#1a0e08;padding:9px 16px;border-radius:8px}progress{width:100%;height:12px;accent-color:var(--a)}#andamento{background:var(--c);border-radius:12px;padding:16px;margin-top:16px}#aviso{position:fixed;left:16px;right:16px;bottom:78px;background:var(--t);color:#17150f;border-radius:10px;padding:13px 15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}#aviso.v{opacity:1}
+.notas button{flex:1 1 40px;padding:0}.notas .on{background:var(--b);color:#221803}.dica{font-size:14px}.cores{display:inline-flex;gap:4px;vertical-align:middle}.cores i{width:18px;height:18px;border-radius:4px;border:1px solid var(--l)}ul{padding-left:20px;color:var(--s)}.alerta{border:1px solid var(--b);border-radius:10px;padding:12px;margin-top:14px}
+.criando #criar,.criando #aprende{opacity:.45;pointer-events:none}</style><link rel="icon" href="data:,"></head><body><header><h1>NEXUS AI</h1><span>seu editor de vídeo</span></header><main>
+<div id="andamento" hidden><b id="etapa"></b><p id="det"></p><progress id="barra" max="1" value="0"></progress><p class="dica">Deixe o aplicativo aberto na tela até terminar.</p><div class="linha"><button id="cancela">Cancelar</button></div></div>
+<section id="criar">
+ <div id="semvoz" class="alerta" hidden><b id="vozmsg"></b><div class="linha"><button id="instalavoz">Abrir configurações de voz</button><button id="tentavoz">Já instalei</button></div></div>
+ <label for="roteiro">Roteiro</label><textarea id="roteiro" placeholder="Cole aqui o texto que a voz vai falar. Uma frase por linha funciona melhor."></textarea>
+ <h2>Só tem a ideia?</h2><p class="dica">Escreva o tema, copie o pedido e cole no ChatGPT. Depois traga a resposta inteira para o campo Roteiro.</p>
+ <input type="text" id="tema" placeholder="Ex.: o que acontece se a Lua sumir" aria-label="Tema"><div class="linha"><button id="copia">Copiar pedido</button></div>
+ <label>Formato</label><div class="seg" id="formato"><button data-v="vertical">Vertical</button><button data-v="horizontal">Horizontal</button></div>
+ <label>Idioma da voz</label><div class="seg" id="idioma"><button data-v="en">Inglês</button><button data-v="pt">Português</button></div>
+ <label for="voz">Voz</label><select id="voz"></select>
+ <label for="estilo">Estilo</label><select id="estilo"></select>
+ <label>Suas fotos e vídeos (opcional)</label><label class="arq"><span id="midiatxt">Escolher arquivos</span><input id="midia" type="file" multiple accept="image/*,video/*"></label>
+ <button class="cta" id="gera">Criar vídeo</button>
+</section>
+<section id="videos" hidden><h2>Vídeos</h2><div id="lista"></div></section>
+<section id="aprende" hidden>
+ <h2>Aprender com um vídeo</h2><p>Mostre um vídeo editado do jeito que você quer. A IA mede cortes, transições, câmera, cores e batida e passa a editar parecido.</p><label class="arq"><span>Escolher vídeo de referência</span><input id="ref" type="file" accept="video/*"></label><div id="refs"></div>
+ <h2>O que já aprendi com você</h2><div id="sabe"></div><h2>Ensinar por texto</h2><input type="text" id="ensina" placeholder="Ex.: menos glitch, mais rápido" aria-label="Correção"><div class="linha"><button id="ensinar">Guardar</button></div>
+</section>
+
+</main><nav><button data-t="criar" aria-current="page">Criar</button><button data-t="videos">Vídeos</button><button data-t="aprende">Aprendizado</button></nav><div id="aviso" role="status"></div><script>if(![].at||!window.structuredClone)document.querySelector('main').innerHTML='<h2>Falta uma atualização</h2><p>Abra a Play Store, procure por Android System WebView e toque em Atualizar. Depois abra o NEXUS AI de novo.</p>'</script><script src="app.js"></script></body></html>

@@ -312,7 +312,9 @@ const Midia = ({c, f}) => {
   const box = {...abs, left: -P.x, top: -P.y, width: w, height: h};
   const zoom = mapa(f, [0, c.dur], [1.16, 1.02], Easing.linear);
   const st = {width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`};
-  const src = staticFile(m.arquivo);
+  // No aplicativo Android os arquivos e o vídeo vêm do próprio aparelho.
+  const app = globalThis.NEXUS, src = app ? app.arquivo(m.arquivo) : staticFile(m.arquivo);
+  const Filme = app ? app.Filme : OffthreadVideo;
   let alvo = null;
   if (m.trilha?.length) {
     const p = m.trilha[Math.min(m.trilha.length - 1, Math.max(0, Math.round(f)))];
@@ -324,7 +326,7 @@ const Midia = ({c, f}) => {
   const ap = mola(f, fps, fps * 0.5);
   return (
     <div style={{...box, clipPath: `inset(${(1 - e) * 32}% ${(1 - e) * 40}% round ${(1 - e) * 60 * u}px)`, background: '#000'}}>
-      {m.video ? <OffthreadVideo src={src} muted style={st} /> : <Img src={src} style={st} />}
+      {m.video ? <Filme src={src} muted style={st} /> : <Img src={src} style={st} />}
       {alvo && (
         <div style={{...abs, left: alvo[0], top: alvo[1]}}>
           <div style={{...abs, width: 150 * u, height: 150 * u, left: -75 * u, top: -75 * u, border: `${9 * u}px solid ${c.cores.ac}`, borderRadius: '50%', transform: `scale(${ap})`}} />
