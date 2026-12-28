@@ -86,6 +86,21 @@ Fonte: "Estudei 2.609 Canais Pequenos Que Explodiram e Não Foi Sorte", Lobianco
 
 Nunca copiar roteiro, frase, personagem ou arte. Views e inscritos: pedir prints ao dono quando não der para ver daqui.
 
+## Os 6 fatores das visualizações (tabela enviada pelo dono)
+
+Usar duas vezes: antes do roteiro (coluna 2) e quando houver números do Studio (coluna 3).
+
+| Fator | Antes de fazer | Se o número vier ruim |
+|---|---|---|
+| Idioma | tudo em inglês, inclusive o idioma marcado no Studio; piada que não dependa do Brasil | público fora do alvo em "Geografia": rever título, tags e idioma marcado |
+| Interesse pelo assunto | passo "Achar" e "Vale gravar?" do motor do vídeo; anotar os vídeos que comprovam | poucas impressões mesmo com clique e retenção bons: trocar o tema, não a edição |
+| Retenção | padrão de retenção, regras 1 a 22 | achar o segundo da queda e a cena (regra 24) |
+| Satisfação | o final responde à pergunta do título; a pessoa sai com uma emoção ou ideia; pergunta fácil no comentário fixado | retenção boa e poucas curtidas ou comentários: melhorar o final e a relação com os personagens |
+| Título e capa | regras 8 a 11; comparar em 240 px | muitas impressões e poucos cliques: trocar só a capa; depois, só o título |
+| Concorrência | pôr a capa ao lado de 5 capas reais do mesmo tema: cor, rosto ou ideia tem de se destacar; dizer em uma frase o que o nosso tem que os outros não têm | clique cai quando o alcance aumenta: rever o que nos diferencia |
+
+Um número ruim sozinho não prova a causa: comparar com os outros vídeos do canal e mudar uma coisa por vez (regra 23).
+
 ## Sem repetição: algo novo em cada vídeo (pedido pelo dono)
 
 "Eu também não quero repetição, logo, a cada vídeo; adicione algo novo."

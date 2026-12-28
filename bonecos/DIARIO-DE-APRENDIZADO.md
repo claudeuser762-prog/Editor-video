@@ -51,6 +51,7 @@ Mudar poucas coisas por vez, para saber o que causou o resultado. Manter o estil
 - Ponto fraco: várias cenas do meio são só "alguém pede, você diz yes". Se a curva cair entre 2:33 e 4:24, encurtar essa parte no próximo.
 - Dono disse: "Coloca legenda na tela do vídeo e também faz uma capa melhor e mais chamativa". Números: ainda não temos.
 - Capa refeita: rosto enorme e assustado com a boca tapada por uma fita "YES", mãos empurrando piano, caixa e cabra, "10 YEARS", fundo vermelho. A primeira (pilha com o garoto pequeno e calmo) não chamava atenção. Lição: rosto grande, emoção forte e uma ideia visual que se entende sem ler o título; comparar sempre em 240 px.
+- Dono enviou a tabela dos 6 fatores das visualizações (idioma, interesse, retenção, satisfação, título e capa, concorrência). Neste vídeo, a capa ainda não foi comparada com capas reais do mesmo tema: fazer isso no próximo.
 - Lição para o próximo: legenda na tela desde o começo, com espaço reservado na parte de baixo; palavra isolada precisa de teste próprio de voz; desenhar o objeto longe do rosto desde o começo.
 
 ### Mercado: busca "what if you for 10 years" (gravação enviada pelo dono, fim de dezembro de 2026)
