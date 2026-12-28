@@ -89,21 +89,21 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 
 ## Já usado (não repetir; atualizar a cada entrega)
 
-| | Força | Sono | Não | Mãe (short) |
-|---|---|---|---|---|
-| Premissa | força dobra todo dia | pedido de nunca mais dormir | a palavra "não" vai embora por 10 anos | a mãe tira um dia de folga e o mundo depende da lista dela |
-| Abertura | pergunta com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias | pai pede "segura um segundo", salta 10 anos | casa voando às 5 da tarde, volta 9 horas |
-| Contador | Day N + peso | Night N + lista de 100 itens | Year N + YES × n | hora do dia + Task N/212 |
-| Conflito | medo de machucar a irmã | promessa adiada à irmã, noites sozinho | só consegue dizer sim; o pai tem o mesmo problema | pular uma tarefa que parecia mentira |
-| Virada | "one part nobody warns you about" | "nobody warned you about the nights" | o último no escritório é o pai, com pilha igual | a última linha está vazia |
-| Solução | treino com ovos, segurar a mão | outra estrela cadente, construir a casa na árvore | o pai diz não ao chefe; o "não" volta | a mãe volta e estala os dedos; ele escreve DAY OFF |
-| Lição | gentileza vale mais que força | com quem você passa o tempo | do outro lado do não havia só um "okay" | quem cuida de tudo não chega a cuidar de si |
-| Objetos | ovo, maçaneta, pote, celular, ônibus, carro, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista, casa na árvore, violão, lagosta, xadrez, robô, baleia | caneca #1 DAD, piano, geladeiras, canoa, cabra, placa NO, postais, sofá | lista de 212, chapéu, mala, panela, poste, sofá, geladeira |
-| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore, sonho | dentro da cabeça, escritório, avião, prisão, casamento, praia, boca, lago | bairro, quarto, cozinha, sala com janelão, topo do planeta |
-| Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida | "one second", cabra Brenda, postais do NO | Sol de touca, pai de cabeça para baixo tomando café |
-| Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido | o "sim" sai de férias; pescaria com o pai | a gravidade falha de novo e liga ao começo |
-| Última pergunta | o que levantaria primeiro? | o que faria primeiro? | um favor que devia ter recusado? | qual é a número 213 da lista da sua mãe? |
-| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul | garoto no poste de cabeça para baixo, DAY OFF, verde-água |
+| | Força | Sono | Não | Mãe (short) | Pai no frio (short) |
+|---|---|---|---|---|---|
+| Premissa | força dobra todo dia | pedido de nunca mais dormir | a palavra "não" vai embora por 10 anos | a mãe tira um dia de folga e o mundo depende da lista dela | o pai diz que não está com frio, e o filho repete a mentira |
+| Abertura | pergunta com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias | pai pede "segura um segundo", salta 10 anos | casa voando às 5 da tarde, volta 9 horas | garoto tremendo na neve, título na tela |
+| Contador | Day N + peso | Night N + lista de 100 itens | Year N + YES × n | hora do dia + Task N/212 | idade 7, 12, 17, 30 + tamanho do casaco |
+| Conflito | medo de machucar a irmã | promessa adiada à irmã, noites sozinho | só consegue dizer sim; o pai tem o mesmo problema | pular uma tarefa que parecia mentira | esconder o próprio frio |
+| Virada | "one part nobody warns you about" | "nobody warned you about the nights" | o último no escritório é o pai, com pilha igual | a última linha está vazia | o filho vê a mão do pai tremendo |
+| Solução | treino com ovos, segurar a mão | outra estrela cadente, construir a casa na árvore | o pai diz não ao chefe; o "não" volta | a mãe volta e estala os dedos; ele escreve DAY OFF | o filho devolve o casaco; o pai descobre o mesmo tremor |
+| Lição | gentileza vale mais que força | com quem você passa o tempo | do outro lado do não havia só um "okay" | quem cuida de tudo não chega a cuidar de si | cuidar é dividir, não só se sacrificar |
+| Objetos | ovo, maçaneta, pote, celular, ônibus, carro, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista, casa na árvore, violão, lagosta, xadrez, robô, baleia | caneca #1 DAD, piano, geladeiras, canoa, cabra, placa NO, postais, sofá | lista de 212, chapéu, mala, panela, poste, sofá, geladeira | casaco vermelho, poste, banco |
+| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore, sonho | dentro da cabeça, escritório, avião, prisão, casamento, praia, boca, lago | bairro, quarto, cozinha, sala com janelão, topo do planeta | ponto de ônibus na neve |
+| Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida | "one second", cabra Brenda, postais do NO | Sol de touca, pai de cabeça para baixo tomando café | "I'm not cold" repetido até trocar de boca |
+| Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido | o "sim" sai de férias; pescaria com o pai | a gravidade falha de novo e liga ao começo | os dois no mesmo casaco; o vento liga ao começo |
+| Última pergunta | o que levantaria primeiro? | o que faria primeiro? | um favor que devia ter recusado? | qual é a número 213 da lista da sua mãe? | o que seu pai dizia que não precisava? |
+| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul | garoto no poste de cabeça para baixo, DAY OFF, verde-água | pai tremendo e garoto quentinho, I'M NOT COLD, azul-noite |
 
 **Já virou fórmula, evitar no próximo:** ganha poder, se isola e se acerta com a irmã; "nobody warns you" como virada; baleia; capa de antes e depois com números; pergunta final "... first?"; cena que congela na resposta errada ("Yes.") repetida.
 
@@ -141,6 +141,17 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - Em comum, pelos títulos, descrições e quadros: uma emoção só (bondade, pai e filho); pouca ou nenhuma fala; boneco simples sobre fundo escuro com um ponto de luz; injustiça seguida de retribuição; título que conta uma virada em "He..."; pelo menos um feito para repetir ("Watch it twice", "perfect loop").
 - Não foi possível assistir aos vídeos nem ler a duração.
 - Teste proposto ao dono: short sem narração, 20 a 30 s, uma emoção, final que emenda. Usar a função, nunca a história, o boneco ou os quadros deles.
+
+### Short do pai: Dad Always Said He Wasn't Cold (`short-frio`, 0:27)
+- Número que motivou: short da força com **63,3% continuaram assistindo e 36,7% ignoraram** (675 visualizações intencionais em 21 h). Mais de um terço saiu no começo.
+- Teste (muda o formato inteiro, então não prova uma causa só): sem fala, metade da duração, uma emoção, título na tela no primeiro quadro.
+- O que é novo: **sem narração**; um lugar só (ponto de ônibus na neve); o tamanho do casaco vermelho mostra os anos; pai envelhecendo até o cabelo branco; garoto adulto; duas mãos tremendo em planos gêmeos; dois personagens no mesmo casaco.
+- Motor: "a mentira de amor que os pais contam, e que o filho repete".
+- Situação, problema, desfecho: o pai esconde o frio; o filho descobre e faz igual; os dois dividem o casaco.
+- Erros corrigidos: neve na cabeça parecia coque; casaco passando na frente do rosto; pai sem o casaco no começo do abraço (comparar o último quadro de um plano com o primeiro do seguinte); buraco de silêncio total na virada (conferir o espectro quando não há narração).
+- Exceção: a capa não entra nos últimos quadros, para o final emendar no começo.
+- Comparar em 24 h: porcentagem que continuou assistindo contra 63,3%; retenção; compartilhamentos.
+- Dono disse: pendente.
 
 ## Modelo de ficha
 
