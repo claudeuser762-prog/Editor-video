@@ -249,6 +249,45 @@ Pergunta para "você" → teste pequeno → alguém entende errado em público �
 - A novidade serve à história; não entra só para cumprir a lista.
 - O YouTube não promete alcance por novidade. O motivo: não cansar quem volta e não parecer conteúdo repetitivo ou em massa, que pode perder a monetização.
 
+## Oficina de história e quadro em pé (skill "What-If Shorts" enviada pelo dono, adaptada)
+As regras do dono e o modelo `short-frio` vêm primeiro. Números de views e medições citados na skill são dela, não conferidos.
+
+**Teste da ideia: 5 perguntas, todas com sim**
+1. Cabe em uma frase, e quem lê já se imagina dentro?
+2. Tem **uma regra com limite ou número** (dez minutos, uma vez por dia)? O limite é o que vira história.
+3. Dá para **desenhar**: algo cresce, some, cai, se repete ou é contado?
+4. A regra **cobra a conta**: o uso divertido do começo causa o problema do fim?
+5. A última cena **muda o sentido** do que veio antes, com pista já plantada?
+
+**Arco:** gancho; uso pequeno e egoísta; cresce em saltos de tempo; cobra no pior momento, com as cenas ou frases mais curtas; virada. Parar na virada, sem moral.
+**Texto falado:** presente, "you", 3 a 9 palavras na maioria das frases, uma imagem por frase, coisa exata ("one fry", não "some food"), uma ou duas falas de personagem.
+
+**Quadro em pé**
+- Rostos principais entre **30% e 45%** da altura (y de 576 a 864 em 1920). Balão e idade acima, entre 10% e 28%.
+- O quarto de baixo e a borda direita ficam para os botões: nada importante ali. Nada essencial nos 8% de cima.
+- **Até 2 rostos para ler por plano.** Família inteira só em plano de ambiente ou no final. Mais gente vai para o fundo, não para os lados.
+- **Aproximar mais:** a emoção pede plano de rosto. Personagem pequeno com chão vazio embaixo é erro.
+- Usar a altura: escada, pilha, queda, alguém baixo na frente e alguém alto atrás.
+- Nunca o mesmo tamanho de plano 3 vezes seguidas, a não ser quando a repetição é a piada (idades no mesmo enquadramento).
+
+**Corte e câmera**
+- Com narração: o corte cai no começo da frase, não depois.
+- Repetição de gesto pode ter planos de 0,3 a 0,7 s. Sentimento pede 4 s ou mais, câmera parada, só respiração e olhos.
+- Ritmo dos nossos shorts continua perto de 2 a 3 s por plano. A mediana de 1,2 a 1,9 s da skill só entra em trecho cômico: o dono já achou 3 s acelerado em vídeo longo.
+- Câmera parada na metade dos planos. Aproximação lenta ou um soco rápido, nada no meio. Inclinar só em pânico ou comédia.
+
+**Atuação**
+- Rosto padrão entediado, para o olho arregalado valer como acontecimento (cerca de um terço dos planos).
+- Problema pequeno, gesto grande. Problema sério, mãos baixas e corpo parado.
+- Contato em três passos: aproximação, batida (som, tremor, poeira), e o que mudou continua mudado nos planos seguintes.
+- O objeto fica na mesma mão até ser largado ou entregue. Todo objeto importante ganha um plano só dele.
+
+**Antes da virada, tirar coisas:** música baixa ou para, câmera quieta, planos mais longos. Depois, devolver tudo.
+
+**Conferir sempre:** `mede.py` (ritmo e planos repetidos), folha com um quadro por plano, história entendida sem som, última imagem em até 0,5 s depois da última fala.
+
+**O que não usar da skill:** personagem branco sem nariz e mascotes de outros canais; "sem legendas" (o dono quer legendas no vídeo narrado); o código e o exemplo dela. O arquivo não fica neste projeto, que é público, porque a licença não permite repassar a cópia modificada.
+
 ## De view a inscrito (short "Missão 500" da NotFound, enviado pelo dono)
 Ideia central: view não vira inscrito sozinha. A pessoa se inscreve quando entende o que vem depois.
 1. **Uma promessa só para o canal:** a mesma família, uma emoção por história. Tema, objeto e final mudam; família, traço e promessa não. Nada de assunto solto.

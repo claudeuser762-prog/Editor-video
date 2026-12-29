@@ -225,6 +225,34 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 
 Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: medidas diferentes, não comparar.
 
+### Skill "What-If Shorts" (29/12/2026)
+- Dono disse: "Use essa skill para aprender, anotar no diário e se basear para de aprimorar mais e mais na criação dos vídeos."
+- O que é: método e motor de shorts "What if you...?" em desenho (ideia, roteiro, voz, planos, som). Li todas as instruções e o exemplo de roteiro; não executei o código dela. Regras em "Oficina de história e quadro em pé".
+- Medi os nossos vídeos com o novo `mede.py`:
+
+| Vídeo | Duração | Cortes por minuto | Plano mediano | Fala começa até 0,3 s do corte |
+|---|---|---|---|---|
+| Força (short) | 58,8 s | 19 | 2,96 s | 61% |
+| Folga da mãe (short) | 52,9 s | 17 | 3,40 s | 71% |
+| Pai no frio (short) | 27,4 s | 26 | 2,30 s | sem fala |
+| Mãe nas fotos (short) | 28,9 s | 25 | 2,20 s | sem fala |
+| Não (longo) | 8:48 | 12 | 4,92 s | 71% |
+| Sono (longo) | 8:08 | 13 | 4,24 s | 81% |
+
+- **Onde estamos fracos, visto nos quadros:**
+  1. Personagens pequenos e chão vazio no terço de baixo, principalmente no pai no frio.
+  2. Poucos planos de rosto: na mãe nas fotos, só o do garoto chega perto.
+  3. Quatro pessoas no mesmo plano na abertura da mãe nas fotos: no celular ninguém se destaca.
+  4. O primeiro quadro da mãe nas fotos está lavado pelo clarão do flash. O próximo short começa com a imagem limpa.
+- **Onde já estamos bem:** gancho e título no primeiro quadro, pista plantada e devolvida, final ligado ao começo, sem moral no fim.
+- **Metas do próximo short (comparar na entrega):** pelo menos 3 planos de rosto; no máximo 2 rostos por plano antes do final; rostos entre 30% e 45%; quadro 0 limpo; regra com limite que cobra a conta.
+- Um teste por vez: manter tipo e duração do modelo e mudar só o enquadramento, para saber o que fez diferença.
+
+**Ideias que passam no teste das 5 perguntas** (busca rápida em 29/12 não achou igual; conferir de novo no YouTube antes de fazer):
+- **"Your Shadow Is Ten Minutes Ahead"**: a sombra do garoto faz agora o que ele fará em dez minutos. Ele usa para fugir de bronca e de bola na cara. Um dia a sombra senta no chão e abraça o vazio. Dez minutos depois ele acha a Mia chorando, e o abraço encaixa na sombra. Funciona sem fala. **Recomendada.**
+- **"Who Ate the Last Slice?"**: toda noite some o último pedaço. O garoto monta armadilhas e acusa a família. A câmera mostra o culpado: ele mesmo, dormindo em pé. Comédia, sem fala.
+- **"Mia Draws Tomorrow"**: o desenho que a Mia faz à noite acontece no dia seguinte. Um dia a folha está em branco. Suspense. Falta fechar a virada.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
