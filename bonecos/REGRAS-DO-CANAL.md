@@ -249,6 +249,18 @@ Pergunta para "você" → teste pequeno → alguém entende errado em público �
 - A novidade serve à história; não entra só para cumprir a lista.
 - O YouTube não promete alcance por novidade. O motivo: não cansar quem volta e não parecer conteúdo repetitivo ou em massa, que pode perder a monetização.
 
+## De view a inscrito (short "Missão 500" da NotFound, enviado pelo dono)
+Ideia central: view não vira inscrito sozinha. A pessoa se inscreve quando entende o que vem depois.
+1. **Uma promessa só para o canal:** a mesma família, uma emoção por história. Tema, objeto e final mudam; família, traço e promessa não. Nada de assunto solto.
+2. **Pergunta do público vira vídeo:** ler os comentários de cada short. História ou dúvida que se repete entra no banco de ideias. Usar só o tema, nunca o relato de alguém.
+3. **Primeiro quadro completo:** título e ação já no quadro 0. Proibido abrir em preto, com fade ou com logo.
+4. **Short e longo ligados:** todo short aponta, em "Vídeo relacionado", para um longo do mesmo tema.
+5. **Medir inscritos por mil views:** inscritos ganhos ÷ views × 1.000, vídeo por vídeo. Repetir o formato que trouxe inscritos, não só o que trouxe views.
+6. **Etapas numeradas com progresso na tela** (1/5, 2/5): só para vídeo de lista. Em história, quem faz esse papel é a idade ou o dia.
+7. **Número na tela junto com a fala:** uma informação por vez, destacada no momento em que é dita.
+- **Convite para seguir:** só no comentário fixado ou na descrição, em uma linha que diga o que vem depois. Não colocar no meio nem no fim da história.
+- **Não copiar dele:** abertura preta e final com 2 s de logo mudo.
+
 ## Capa vertical: área segura (o dono mostrou a capa cortada no TikTok, 28/12/2026)
 - Toda capa vertical nova é 1080x1920 com **textos, rostos e objeto principal entre y=250 e y=1590** (167 a 1060 em 1280). Fora disso só fundo, pernas e detalhes.
 - Motivo: o TikTok mostra um recorte. No print do dono apareceu de y=158 a 1598; o recorte central 3:4 vai de 240 a 1680.

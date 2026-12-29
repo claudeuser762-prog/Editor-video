@@ -205,6 +205,26 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - Refeitas as seis em `capas-tiktok/`, conferidas nos dois recortes. A regra "Capa vertical: área segura" vale para todas as próximas.
 - O dono também posta no TikTok: pensar cada short para as duas redes.
 
+### Short "Missão 500" da NotFound (29/12/2026)
+- Dono disse: "Tem muito aprendizado aí nesse vídeo, quero que anote no diário e aprenda com ele".
+- O que é: 61 s, vertical, narrado em português, fundo preto e vermelho, só texto e gráficos. Cerca de 170 palavras por minuto.
+- O que diz: o short dele passou de mil views e o canal tem 23 inscritos. Cinco etapas: escolher um nicho; transformar dúvidas do público em vídeos; ganhar o primeiro segundo; ter constância e ligar shorts e longos pelo vídeo relacionado; olhar os resultados e repetir o que trouxe inscritos.
+- Estrutura: prova (0 a 6 s), problema (6 a 9), promessa de 5 etapas (9 a 12), etapas de 3 a 7 s cada (12 a 38), prova com número (38 a 46), frase de efeito (46 a 49), pedido de comentário e de seguir (49 a 57), logo (57 a 61).
+- O que funciona: abre com o print real e uma contradição (muita view, pouco inscrito); o círculo de progresso mostra quanto falta; a frase falada e a imagem dizem a mesma coisa; a palavra importante fica em vermelho.
+- O que ele não cumpre: o primeiro quadro é preto e o texto só aparece perto de 0,7 s, embora ensine a ganhar o primeiro segundo; termina com 2 s de logo sem som.
+- Cuidado: é a opinião de um canal que ainda tem 23 inscritos. A prova é um short com 78,3% de porcentagem média assistida. Nada mostra que as cinco etapas já trouxeram inscritos.
+- **É o nosso caso:** o short da força teve 1.296 views e +3 inscritos, cerca de 2,3 por mil views. Referência inicial para comparar.
+- O que muda aqui: regras em "De view a inscrito" e a tabela abaixo.
+
+| Vídeo | Views | Inscritos ganhos | Inscritos por mil views | Continuaram assistindo | Média assistida |
+|---|---|---|---|---|---|
+| Força (short) | 1.296 (20 h) | 3 | 2,3 | 63,3% (21 h) | pendente |
+| Folga da mãe (short) | pendente | pendente | pendente | pendente | pendente |
+| Pai no frio (short) | pendente | pendente | pendente | pendente | pendente |
+| Mãe nas fotos (short) | pendente | pendente | pendente | pendente | pendente |
+
+Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: medidas diferentes, não comparar.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
