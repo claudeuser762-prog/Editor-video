@@ -282,6 +282,11 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Ajuda do YouTube (72431): a miniatura de um Short pode ser enviada pelo Studio no computador; recomendado 2160x3840. A partir de agora, exportar a capa também nesse tamanho.
 - É um teste: comparar as views por dia antes e depois da troca. Título e capa mudam juntos, então não dará para saber qual dos dois fez efeito.
 
+- **Retorno do dono:** "Algo que corresponda a proposta do vídeo: E se a sua força duplica-se durando 78 dias?" A versão TOO STRONG TO HUG puxava para a irmã e deixava a pergunta de lado. Fica guardada, não usada.
+- Versão atual: capa "2X EVERY DAY / DAY 78" (Terra em uma mão, rosto confiante, fundo laranja) e título "What If Your Strength Doubled for 78 Days?".
+- Lição: em vídeo de "e se", capa e título vendem **a pergunta do vídeo**. A emoção é a surpresa lá dentro, não a promessa. Confirmar com o dono qual é a proposta antes de mudar o ângulo.
+- Conta conferida: 100 libras dobrando por 77 vezes dão cerca de 6,9 × 10^21 toneladas; a Terra tem cerca de 6,0 × 10^21. O dia 78 é mesmo o primeiro em que ele consegue.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
