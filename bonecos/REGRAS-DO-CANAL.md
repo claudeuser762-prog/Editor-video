@@ -263,8 +263,8 @@ As regras do dono e o modelo `short-frio` vêm primeiro. Números de views e med
 **Texto falado:** presente, "you", 3 a 9 palavras na maioria das frases, uma imagem por frase, coisa exata ("one fry", não "some food"), uma ou duas falas de personagem.
 
 **Quadro em pé**
-- Rostos principais entre **30% e 45%** da altura (y de 576 a 864 em 1920). Balão e idade acima, entre 10% e 28%.
-- O quarto de baixo e a borda direita ficam para os botões: nada importante ali. Nada essencial nos 8% de cima.
+- Rostos principais entre **30% e 45%** da altura (y de 576 a 864 em 1920). Título, balão e idade acima, entre 14% e 30% (y de 270 a 576).
+- O quarto de baixo e a borda direita ficam para os botões: nada importante ali. Nada essencial nos 13% de cima (y menor que 250, o mesmo limite da capa).
 - **Até 2 rostos para ler por plano.** Família inteira só em plano de ambiente ou no final. Mais gente vai para o fundo, não para os lados.
 - **Aproximar mais:** a emoção pede plano de rosto. Personagem pequeno com chão vazio embaixo é erro.
 - Usar a altura: escada, pilha, queda, alguém baixo na frente e alguém alto atrás.
@@ -287,6 +287,20 @@ As regras do dono e o modelo `short-frio` vêm primeiro. Números de views e med
 **Conferir sempre:** `mede.py` (ritmo e planos repetidos), folha com um quadro por plano, história entendida sem som, última imagem em até 0,5 s depois da última fala.
 
 **O que não usar da skill:** personagem branco sem nariz e mascotes de outros canais; "sem legendas" (o dono quer legendas no vídeo narrado); o código e o exemplo dela. O arquivo não fica neste projeto, que é público, porque a licença não permite repassar a cópia modificada.
+
+## Conferência técnica do short (kit "Low-Poly Shorts" enviado pelo dono, adaptado)
+O traço do canal não muda: personagens em tinta e a mesma família. Do kit entra o método de conferir, não o visual.
+1. **Mapa de cenas antes do código:** tempo, fala ou balão, ação, expressão, câmera e som de cada plano. Corrigir aqui não custa renderização.
+2. **Folha de prova antes do vídeo:** um quadro por plano. Consertar um problema de cada vez, no máximo duas rodadas por defeito; se persistir, trocar o plano.
+3. **Faixas do quadro 1080x1920:** topo até 13% livre; título, balão e idade de 14% a 30%; rostos de 30% a 45%; legenda de 66% a 72%, 1 a 3 palavras; base a partir de 82% e lateral direita depois de 88% sem nada importante.
+4. **Paleta fechada:** 6 a 10 cores por vídeo, com uma cor de destaque só para o objeto da história.
+5. **Pés no chão:** todo personagem e objeto com sombra de contato. Nada flutuando sem motivo.
+6. **Leitura no celular:** sobrancelha, olho e objeto principal com contraste. Ver a folha em tamanho pequeno.
+7. **Brilho:** rodar `mede_quadro.py`. Nada escuro (abaixo de 50) ou lavado sem ser de propósito, e nunca no quadro 0. Clarão de flash com menos de 0,3 s.
+8. **Mesmo quadro, mesmo resultado:** tudo calculado pelo tempo, sem sorteio solto. Assim dá para refazer só um trecho.
+9. **Câmera contínua e lenta** dentro do plano, lente entre 34 e 38 graus. Corte só com motivo.
+
+Formato possível para variar: **jeito errado contra jeito certo**, causa e consequência em 4 a 6 passos, com final em piada visual.
 
 ## De view a inscrito (short "Missão 500" da NotFound, enviado pelo dono)
 Ideia central: view não vira inscrito sozinha. A pessoa se inscreve quando entende o que vem depois.

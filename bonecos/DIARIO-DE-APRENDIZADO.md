@@ -253,6 +253,20 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - **"Who Ate the Last Slice?"**: toda noite some o último pedaço. O garoto monta armadilhas e acusa a família. A câmera mostra o culpado: ele mesmo, dormindo em pé. Comédia, sem fala.
 - **"Mia Draws Tomorrow"**: o desenho que a Mia faz à noite acontece no dia seguinte. Um dia a folha está em branco. Suspense. Falta fechar a virada.
 
+### Kit "Low-Poly Shorts" (29/12/2026)
+- Dono pediu de novo: aprender, anotar no diário e usar como base para melhorar cada vez mais.
+- O que é: kit gratuito para shorts 3D facetados com Remotion e Three.js: uma skill, 10 prompts e 4 arquivos de exemplo. Li tudo; não executei. Regras em "Conferência técnica do short".
+- O nosso motor já faz mais do que o exemplo dele (família com expressões, cenários, som e legendas). O ganho está no método de conferência.
+- **Testes feitos nos nossos vídeos:**
+  - Mesmo quadro renderizado de novo, sozinho: idêntico em 3 de 3, na mãe nas fotos. Nenhum sorteio solto no código dos dois últimos shorts.
+  - Brilho médio, de 0 a 255 (`mede_quadro.py`): pai no frio 101, força 123, folga da mãe 136, mãe nas fotos 145.
+  - Força: dois trechos muito escuros, 25,6 a 26,0 s e 27,8 a 28,0 s.
+  - Mãe nas fotos: três clarões lavados, perto de 2,6, 22,2 e 26,8 s, com 0,2 a 0,4 s cada. São os flashes; no próximo, mais curtos.
+  - Nenhum trecho parado de 1,5 s ou mais nos quatro.
+- **Correção de regra:** o topo livre passou de 8% para 13%. O título dos dois últimos shorts começa perto de 10%, alto demais. No próximo, desce para 14% ou mais.
+- Não adotado: boneco facetado, legenda só branca, pausas para aprovação em toda etapa (mando a folha e continuo) e roteiro de 220 a 340 palavras (o modelo aprovado é curto e sem fala).
+- O kit não traz licença escrita, então os arquivos dele não entram neste projeto público.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
