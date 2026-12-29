@@ -267,6 +267,13 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Não adotado: boneco facetado, legenda só branca, pausas para aprovação em toda etapa (mando a folha e continuo) e roteiro de 220 a 340 palavras (o modelo aprovado é curto e sem fala).
 - O kit não traz licença escrita, então os arquivos dele não entram neste projeto público.
 
+### Short da força parou de receber views (29/12/2026)
+- Dono disse: "O vídeo da força não tá pegando mais views, travou". Número atual e curva de retenção ainda não enviados.
+- O que se sabe: 1.296 views em cerca de 20 h, quase todas do feed; 63,3% continuaram e 36,7% deslizaram; 3 inscritos.
+- Ajuda do YouTube (11914225, 16559651): a recomendação depende de como as pessoas reagem quando o vídeo aparece, do tempo e da porcentagem assistida e da concorrência; o feed de Shorts pode dar peso ao que é recente; cada vídeo é avaliado sozinho, e um fraco não pune o canal. A ajuda não explica por que um short para nem dá uma porcentagem mínima.
+- Hipóteses, sem prova: gente deslizando no começo; 59 s é longo para segurar até o fim; dois trechos muito escuros perto de 26 e 28 s; título longo e parecido com o do vídeo longo.
+- Decisão recomendada: não apagar nem repostar; deixar no ar; usar o próximo short como teste, com 25 a 30 s.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
