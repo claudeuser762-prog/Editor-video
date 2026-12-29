@@ -274,6 +274,14 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Hipóteses, sem prova: gente deslizando no começo; 59 s é longo para segurar até o fim; dois trechos muito escuros perto de 26 e 28 s; título longo e parecido com o do vídeo longo.
 - Decisão recomendada: não apagar nem repostar; deixar no ar; usar o próximo short como teste, com 25 a 30 s.
 
+### Nova capa e título do short da força (29/12/2026)
+- Dono pediu: "faça uma capa bem feita e melhor, e também um título que corresponda ao que o vídeo oferece e seu objetivo".
+- Diagnóstico: a capa antiga (DAY 1 x DAY 78) e o título antigo vendiam só a força. O coração do vídeo é o medo de machucar a irmã. Quem clicava não sabia da emoção.
+- Capa nova (`shorts-forca/capa-nova`): Terra em uma mão, a outra recuando do abraço da Mia, TOO STRONG TO HUG. Título: "He Got So Strong He Couldn't Hug His Sister".
+- Lição: antes da capa, escrever em uma frase o que o vídeo faz sentir. A capa mostra o conflito, não só o feito. Capa e título se completam.
+- Ajuda do YouTube (72431): a miniatura de um Short pode ser enviada pelo Studio no computador; recomendado 2160x3840. A partir de agora, exportar a capa também nesse tamanho.
+- É um teste: comparar as views por dia antes e depois da troca. Título e capa mudam juntos, então não dará para saber qual dos dois fez efeito.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
