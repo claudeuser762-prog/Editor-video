@@ -314,6 +314,12 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Correção (`capa_forca5.js`): rosto espantado com cerca de 65% da altura na horizontal; DAY 1 sofrendo com a barra ao lado de DAY 78 com a Terra na mão.
 - Ainda com rosto pequeno, pela regra nova: "No" (YES x 1,000,000), "day off" e "200 nights". Refazer se o dono quiser.
 
+### Short do pai no ar: primeiros 18 minutos (29/12/2026, 22h13)
+- Título usado: "Dad Always Said He Wasn't Cold #animation..." (cortado na tela). Postado por volta das 21h55. 216 views em 18 min, 0 inscritos, retenção ainda não processada (até 2 dias).
+- Pela curva do print, o short da mãe tinha cerca de 60 views na 1ª hora e 345 na 2ª. O do pai começou bem mais rápido. Horário e dia diferentes, então não dá para creditar só ao formato.
+- Subiu entre os minutos 3 e 11 e desacelerou perto de 200. Cedo demais para dizer que parou.
+- Comparar em 24 h: views, retenção média (mãe 58,1%), retenção no segundo 13 (mãe 61%), continuaram x deslizaram (força 63,3%), inscritos.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
