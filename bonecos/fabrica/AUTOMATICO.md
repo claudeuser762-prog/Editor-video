@@ -1,0 +1,24 @@
+# Produção automática: o dono manda, a fábrica executa
+
+**Ordem do dono (30/12/2026):** "quero que a fábrica faça de acordo ao que eu pedir e mandar. O automático seria só na criação e edição dele de acordo ao que eu pedir e mandar!" e "eu quero com fala e sem fala".
+
+- Só produzir quando ele pedir. Sem agenda e sem vídeo por conta própria.
+- O pedido dele manda em tudo: tema, com ou sem fala, short ou longo, duração, personagem, capa, título. Não trocar por outra ideia.
+- Pedido com tema: **fazer direto, do roteiro à entrega, sem pedir aprovação no meio.** O que ele não disse, escolher pelas regras do canal e contar na entrega.
+- Pedido sem tema ("faz um vídeo"): mandar 3 ideias curtas e fazer a que ele escolher.
+- Pedido de mudança: mudar só o que ele pediu e entregar de novo.
+- Só interromper se algo pedido não puder ser feito; dizer o quê e a opção mais próxima.
+
+Passos de cada pedido (qualidade antes de quantidade: corrigir até ficar bom):
+
+1. Atualizar o ramo de trabalho. Ler `../REGRAS-DO-CANAL.md`, o fim de `../DIARIO-DE-APRENDIZADO.md` e a coluna "Já usado". Se o dono mandou números novos, usá-los na escolha.
+2. **Ideia:** a do dono. Se ele não deu tema, propor 3. Tem de caber em uma frase, ter uma dúvida até o segundo 3, uma necessidade (ser amado, ser visto, culpa, saudade, medo de perder), um objeto e um gesto. Nada repetido em história, objeto ou final. Família fixa: menino moreno de moletom amarelo, pai, mãe e Mia. Conferir no YouTube se já existe algo igual; nunca copiar outro canal.
+3. **Formato** (o que ele pediu): short sem fala, 10 a 12 planos, 25 a 30 s; short com fala, 30 a 45 s, frases curtas; longo 16:9 com fala, 8 min ou mais, 4 a 7 s por plano. No short: Situação concreta até o segundo 4, sem explicação. Virada na segunda metade. Final que emenda com o começo. Pelo menos 3 planos de rosto grande e no máximo 2 rostos por plano antes do final.
+4. Criar a pasta `../short-NOME`, rodar `prova`, olhar a folha e corrigir até ficar limpa (rostos, mãos, balões, sobreposição).
+5. **Capa:** rosto com 30% ou mais da altura, emoção exagerada, até 4 palavras, a história entendida sem o título. Olhar `conferir-capa.jpg` no tamanho pequeno.
+6. **Título:** diz o que o vídeo mostra; até 60 letras, sem hashtag. O título afirma, a capa pergunta (ou o contrário).
+7. Rodar tudo. Só segue com APROVADO. Olhar `conferir-video.jpg` inteiro.
+8. Entregar ao dono, em português: vídeo, as duas capas e `PUBLISH.txt`; dizer a ideia em uma frase e o que não foi conferido (o som é medido, não ouvido).
+9. Anotar no diário (ideia, o que é novo, "Já usado") e guardar no ramo de trabalho. Nunca no `main`, nunca apagar vídeo antigo.
+
+Não faz: postar no YouTube ou no TikTok, gastar créditos de outros serviços, fazer mais vídeos do que ele pediu.

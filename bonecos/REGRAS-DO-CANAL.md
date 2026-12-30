@@ -43,6 +43,23 @@
 17. **Som com função:** efeito no instante da ação e música que muda na virada. Nunca encobrir a voz.
 18. **Piada recorrente:** um detalhe que volta 3 vezes e muda na última (a escova número 11, o ovo 312).
 
+### O que prende (princípio do dono, 29/12/2026: conferir em todo vídeo)
+"O que prende as pessoas são os primeiros 3 segundos, efeitos sonoros, efeitos visuais, estímulos visuais e auditivos, algo que mexe emocionalmente, e o que liga o interesse ou a busca da pessoa por alguma necessidade ou resposta para alguma dúvida."
+Preencher antes de produzir. Se faltar um item, não está pronto:
+- **0 a 3 s:** qual imagem estranha ou emocional já está na tela? O que se mexe? Que som toca no primeiro meio segundo?
+- **Dúvida:** qual pergunta a pessoa faz na cabeça até o segundo 3? Em que segundo ela é respondida (perto do fim)?
+- **Necessidade:** com que sentimento ou situação da vida dela isso conversa (ser amado, ser visto, culpa, saudade, medo de perder)?
+- **Som:** cada ação visível tem seu efeito. Sem buraco de som nos primeiros 15 s; silêncio só de propósito, antes da virada.
+- **Imagem:** a cada 2 a 3 s algo muda (rosto, objeto, plano, luz). O efeito serve à história; efeito sem motivo cansa.
+- **Emoção:** um gesto entre duas pessoas, com rosto grande.
+- **3 a 15 s:** o gancho não basta. A situação seguinte tem de aumentar a dúvida, nunca explicar.
+
+### Não parar para explicar (medido no short da mãe, 29/12/2026)
+- Entre os segundos 4 e 13 a curva caiu cerca de 50 pontos: a abertura de ação foi trocada por explicação e por "9 HOURS EARLIER". Depois da primeira piada, quase não caiu.
+- Em short: a primeira situação concreta começa **até o segundo 4**. Regra, número ou contexto entram durante a ação, em uma frase de até 2 s.
+- Evitar "horas antes" em short. Se a abertura mostra perigo, continuar nele.
+- Antes de produzir, marcar no roteiro o segundo da primeira piada ou virada. Passou de 4 s, cortar.
+
 ### Prender até o fim
 
 19. **Melhor cena guardada:** a imagem mais absurda fica nos últimos 15%, e o começo dá só uma pista dela.
@@ -127,6 +144,103 @@ Regras conferidas nas páginas de ajuda do YouTube (políticas de monetização,
 
 **Aviso de IA:** desenho claramente irreal não precisa do aviso de conteúdo alterado; imagem ou voz realista que possa enganar precisa.
 
+## Alcance em vários idiomas e método (vídeo da Techfire Co., transcrição enviada pelo dono)
+
+Números ditos no vídeo, não conferidos: canal francês de "e se..." com 1 mês, 33 vídeos e 343 mil inscritos. Só em francês, cerca de 400 mil views por vídeo; com faixas em outros idiomas, cerca de 5 milhões. No mesmo dia: dublado 3,3 milhões, só francês 238 mil. O próprio autor avisa que os temas mudaram junto, então a dublagem não está provada como causa. A dublagem automática dele não ajudou (184 views em um dia).
+
+**Conferido na ajuda do YouTube (28/12/2026; answer/13338784, 15569972 e 4792576)**
+- Um vídeo ou Short pode ter várias faixas de áudio próprias; a pessoa ouve no idioma dela. Exige "recursos avançados" na conta e o Studio no computador.
+- Título e descrição traduzidos aparecem na busca de quem fala o idioma. Miniatura por idioma: só em vídeo longo.
+- Vídeo sem fala não recebe dublagem automática, e nem precisa.
+
+**O que fazer**
+1. O original continua em inglês. Tradução é um extra no MESMO vídeo, nunca outro canal nem novo envio.
+2. Todo vídeo sai com `TRANSLATIONS.txt` (título e descrição em 8 idiomas). Tradução feita por IA: avisar o dono.
+3. Tema que funcione em qualquer país; pouco texto na tela.
+4. Vídeo longo: só fazer dublagem própria depois de um vídeo mostrar bom resultado, e testar um idioma primeiro (espanhol).
+
+**Roteiro e atuação**
+- Escrever o final primeiro e depois esconder as pistas no começo. A pista parece piada e volta com outro sentido no fim.
+- Mostrar o número na tela em vez de dizer que é rápido, grande ou forte.
+- Metade das frases com até 6 palavras.
+- Atuação pequena também vale: cabeça inclina 6 graus e uma sobrancelha sobe.
+- Conferir antes de entregar: cor desbotada, contorno acinzentado, cabeça cortada.
+
+**O que NÃO adotar:** plano novo a cada 1,6 a 1,9 s e 233 palavras por minuto. O dono achou o nosso vídeo de 3 s por plano "muito acelerado"; vale o ritmo de 4 a 7 s nos longos. Também não usar a história da mãe que revive o mesmo dia nem a da avó que treina em segredo: já foram feitas.
+
+## Horas e monetização (vídeo do Ranny, transcrição enviada pelo dono)
+
+Conferido na ajuda do YouTube em 28/12/2026 (72851, 12843009, 6388789, 6175006, 9228390).
+- **Até 31/01/2027:** 1.000 inscritos e 4.000 horas em 12 meses, ou 10 milhões de views de Shorts em 90 dias.
+- **A partir de 01/02/2027, para canais novos:** 1.000 inscritos e 8.000 horas em 365 dias, ou 20 milhões de views de Shorts em 90 dias. Quem já está no programa não é afetado.
+- Views no feed de Shorts não somam horas. Papel de cada formato: o short traz gente, o longo soma horas.
+- **Longo com 8 minutos ou mais** pode ter anúncio no meio. Só passar de 8 se a história aguentar.
+- **Tempo assistido vale mais que duração.** Os dois exemplos dele: 44 mil views com 2.000 h dão cerca de 2:44 por pessoa em um vídeo de quase 7 min (39%); com 700 h, cerca de 57 s em um de 5 min (19%). A diferença foi a retenção, não os 2 minutos a mais.
+- **Tela final em todo longo:** reservar de 5 a 20 s no fim com espaço livre para o próximo vídeo; o vídeo precisa ter 25 s ou mais. No short, usar "Vídeo relacionado" apontando para o longo.
+- **Tema com procura:** ler comunidades do Reddit sobre família, infância e "what if" para achar sentimentos que se repetem. Usar só o tema. Nunca copiar relato, frase ou história de alguém.
+- **Original sempre:** não copiar vídeo de outro canal.
+- **Live:** não usar agora. No celular pede 50 inscritos, e as contas dele supõem 50 pessoas assistindo o tempo todo. Não colocar vídeo repetido em loop como live.
+- Erro do vídeo: o prazo das horas é de 12 meses, não de 3. Os 90 dias são só para views de Shorts.
+- Não conferido: ganhos dele e os 10% de cliques na tela final.
+
+## Direção de cena (pacote da TechFireco enviado pelo dono, adaptado ao canal)
+
+Pacote guardado em `referencias/what-if-story-video/`, só para consulta.
+
+**Antes de escrever cada cena, responder**
+1. No que o público acredita agora?
+2. O que o próximo plano mostra que muda essa crença?
+3. Qual ação física, uma só, mostra isso?
+
+Se não houver resposta para a 2, a cena sai.
+
+**Ordem da história (usar só as partes que servirem)**
+Pergunta para "você" → teste pequeno → alguém entende errado em público → prova física → exceção → o mesmo objeto volta com outro significado. Escolher primeiro o objeto-prova e o final.
+
+**Revelação, nesta ordem**
+1. A imagem entra antes da informação: mostrar o objeto cerca de meio segundo (12 a 16 quadros) antes do número ou da palavra.
+2. Um único sinal forte por revelação: ou zoom, ou som, ou texto. Não os três juntos.
+3. A música baixa ou some antes da exceção.
+4. Depois da prova, o rosto: **olhos primeiro, sobrancelhas em seguida, boca por último**. Só então a consequência.
+5. Quando a frase é forte, a voz sozinha faz a piada.
+
+**Atuação**
+- Sobrancelhas fora de sincronia (uma sobe, a outra espera) mostram dúvida.
+- Marcar em separado: piscada, olhar, sobrancelha, fim do sorriso, boca fechando.
+- Movimento só quando a fala ou a ação pede. Vergonha muda a cor do rosto; medo, não.
+
+**Corte e enquadramento**
+- Cortar no fim de uma ideia. A fala pode terminar sobre a imagem seguinte.
+- Plano de objeto pode durar 4 a 5 s se algo muda dentro dele.
+- Dois personagens comparados: plano mais aberto e mais longo.
+- Retorno de cena: mesmo enquadramento do começo, mudando o dono, o resultado ou o tamanho. Repetir igual não vale.
+- Fundo com movimento menor que a frente; contorno do personagem mais forte que o do fundo.
+
+**Som**
+- Efeito por tipo de contato: toque seco, queda com nota descendo, resposta com nota subindo.
+- Música a menos da metade do volume durante a fala. Efeito que cobre o fim da palavra muda de lugar.
+
+**Dublagem (quando houver)**
+- A imagem não muda; a frase é reescrita para o idioma. Traduzir primeiro a piada, não as palavras.
+- Encurtar a frase antes de acelerar a voz.
+
+**Conferência nova, além das que já existem**
+- [ ] Assistir uma vez sem som: a história se entende?
+- [ ] Conferir o som sem imagem: volume, vozes e efeitos no lugar? (Eu meço; o dono ouve.)
+- [ ] Olhar o começo, o meio e o fim de cada piscada, sorriso e toque de mão.
+- [ ] Primeiro e último quadro do arquivo final.
+
+**Ritmo deles, medido por mim nas tabelas do pacote (sem ver os vídeos)**
+
+| História | Duração | Média por plano | Planos com menos de 1 s | Maior plano | Palavras por minuto |
+|---|---|---|---|---|---|
+| Velocidade | 15,7 min | 1,46 s | 23% | 4,0 s | 192 |
+| Idiomas | 15,3 min | 1,64 s | 17% | 4,0 s | 198 |
+| Avó | 20,0 min | 1,77 s | 16% | 4,1 s | 196 |
+
+- O último minuto é mais lento que os primeiros 30 s nas três (1,48 contra 1,35; 1,87 contra 1,54; 2,25 contra 1,73). **Adotar isto:** desacelerar no final emocional.
+- A média de 1,5 a 1,8 s **não** é meta nossa: o dono achou 3 s "muito acelerado". Se a retenção de um vídeo longo cair cedo, testar 3 a 4 s só no primeiro minuto e comparar.
+
 ## Sem repetição: algo novo em cada vídeo (pedido pelo dono)
 
 "Eu também não quero repetição, logo, a cada vídeo; adicione algo novo."
@@ -152,7 +266,94 @@ Regras conferidas nas páginas de ajuda do YouTube (políticas de monetização,
 - A novidade serve à história; não entra só para cumprir a lista.
 - O YouTube não promete alcance por novidade. O motivo: não cansar quem volta e não parecer conteúdo repetitivo ou em massa, que pode perder a monetização.
 
+## Oficina de história e quadro em pé (skill "What-If Shorts" enviada pelo dono, adaptada)
+As regras do dono e o modelo `short-frio` vêm primeiro. Números de views e medições citados na skill são dela, não conferidos.
+
+**Teste da ideia: 5 perguntas, todas com sim**
+1. Cabe em uma frase, e quem lê já se imagina dentro?
+2. Tem **uma regra com limite ou número** (dez minutos, uma vez por dia)? O limite é o que vira história.
+3. Dá para **desenhar**: algo cresce, some, cai, se repete ou é contado?
+4. A regra **cobra a conta**: o uso divertido do começo causa o problema do fim?
+5. A última cena **muda o sentido** do que veio antes, com pista já plantada?
+
+**Arco:** gancho; uso pequeno e egoísta; cresce em saltos de tempo; cobra no pior momento, com as cenas ou frases mais curtas; virada. Parar na virada, sem moral.
+**Texto falado:** presente, "you", 3 a 9 palavras na maioria das frases, uma imagem por frase, coisa exata ("one fry", não "some food"), uma ou duas falas de personagem.
+
+**Quadro em pé**
+- Rostos principais entre **30% e 45%** da altura (y de 576 a 864 em 1920). Título, balão e idade acima, entre 14% e 30% (y de 270 a 576).
+- O quarto de baixo e a borda direita ficam para os botões: nada importante ali. Nada essencial nos 13% de cima (y menor que 250, o mesmo limite da capa).
+- **Até 2 rostos para ler por plano.** Família inteira só em plano de ambiente ou no final. Mais gente vai para o fundo, não para os lados.
+- **Aproximar mais:** a emoção pede plano de rosto. Personagem pequeno com chão vazio embaixo é erro.
+- Usar a altura: escada, pilha, queda, alguém baixo na frente e alguém alto atrás.
+- Nunca o mesmo tamanho de plano 3 vezes seguidas, a não ser quando a repetição é a piada (idades no mesmo enquadramento).
+
+**Corte e câmera**
+- Com narração: o corte cai no começo da frase, não depois.
+- Repetição de gesto pode ter planos de 0,3 a 0,7 s. Sentimento pede 4 s ou mais, câmera parada, só respiração e olhos.
+- Ritmo dos nossos shorts continua perto de 2 a 3 s por plano. A mediana de 1,2 a 1,9 s da skill só entra em trecho cômico: o dono já achou 3 s acelerado em vídeo longo.
+- Câmera parada na metade dos planos. Aproximação lenta ou um soco rápido, nada no meio. Inclinar só em pânico ou comédia.
+
+**Atuação**
+- Rosto padrão entediado, para o olho arregalado valer como acontecimento (cerca de um terço dos planos).
+- Problema pequeno, gesto grande. Problema sério, mãos baixas e corpo parado.
+- Contato em três passos: aproximação, batida (som, tremor, poeira), e o que mudou continua mudado nos planos seguintes.
+- O objeto fica na mesma mão até ser largado ou entregue. Todo objeto importante ganha um plano só dele.
+
+**Antes da virada, tirar coisas:** música baixa ou para, câmera quieta, planos mais longos. Depois, devolver tudo.
+
+**Conferir sempre:** `mede.py` (ritmo e planos repetidos), folha com um quadro por plano, história entendida sem som, última imagem em até 0,5 s depois da última fala.
+
+**O que não usar da skill:** personagem branco sem nariz e mascotes de outros canais; "sem legendas" (o dono quer legendas no vídeo narrado); o código e o exemplo dela. O arquivo não fica neste projeto, que é público, porque a licença não permite repassar a cópia modificada.
+
+## Conferência técnica do short (kit "Low-Poly Shorts" enviado pelo dono, adaptado)
+O traço do canal não muda: personagens em tinta e a mesma família. Do kit entra o método de conferir, não o visual.
+1. **Mapa de cenas antes do código:** tempo, fala ou balão, ação, expressão, câmera e som de cada plano. Corrigir aqui não custa renderização.
+2. **Folha de prova antes do vídeo:** um quadro por plano. Consertar um problema de cada vez, no máximo duas rodadas por defeito; se persistir, trocar o plano.
+3. **Faixas do quadro 1080x1920:** topo até 13% livre; título, balão e idade de 14% a 30%; rostos de 30% a 45%; legenda de 66% a 72%, 1 a 3 palavras; base a partir de 82% e lateral direita depois de 88% sem nada importante.
+4. **Paleta fechada:** 6 a 10 cores por vídeo, com uma cor de destaque só para o objeto da história.
+5. **Pés no chão:** todo personagem e objeto com sombra de contato. Nada flutuando sem motivo.
+6. **Leitura no celular:** sobrancelha, olho e objeto principal com contraste. Ver a folha em tamanho pequeno.
+7. **Brilho:** rodar `mede_quadro.py`. Nada escuro (abaixo de 50) ou lavado sem ser de propósito, e nunca no quadro 0. Clarão de flash com menos de 0,3 s.
+8. **Mesmo quadro, mesmo resultado:** tudo calculado pelo tempo, sem sorteio solto. Assim dá para refazer só um trecho.
+9. **Câmera contínua e lenta** dentro do plano, lente entre 34 e 38 graus. Corte só com motivo.
+
+Formato possível para variar: **jeito errado contra jeito certo**, causa e consequência em 4 a 6 passos, com final em piada visual.
+
+## De view a inscrito (short "Missão 500" da NotFound, enviado pelo dono)
+Ideia central: view não vira inscrito sozinha. A pessoa se inscreve quando entende o que vem depois.
+1. **Uma promessa só para o canal:** a mesma família, uma emoção por história. Tema, objeto e final mudam; família, traço e promessa não. Nada de assunto solto.
+2. **Pergunta do público vira vídeo:** ler os comentários de cada short. História ou dúvida que se repete entra no banco de ideias. Usar só o tema, nunca o relato de alguém.
+3. **Primeiro quadro completo:** título e ação já no quadro 0. Proibido abrir em preto, com fade ou com logo.
+4. **Short e longo ligados:** todo short aponta, em "Vídeo relacionado", para um longo do mesmo tema.
+5. **Medir inscritos por mil views:** inscritos ganhos ÷ views × 1.000, vídeo por vídeo. Repetir o formato que trouxe inscritos, não só o que trouxe views.
+6. **Etapas numeradas com progresso na tela** (1/5, 2/5): só para vídeo de lista. Em história, quem faz esse papel é a idade ou o dia.
+7. **Número na tela junto com a fala:** uma informação por vez, destacada no momento em que é dita.
+- **Convite para seguir:** só no comentário fixado ou na descrição, em uma linha que diga o que vem depois. Não colocar no meio nem no fim da história.
+- **Não copiar dele:** abertura preta e final com 2 s de logo mudo.
+
+## Capa para celular: boneco grande e contexto (pedido pelo dono, 29/12/2026)
+"As capas do vídeo tem que ter um boneco maior, pois a maioria utiliza celular (...) a capa em questão é muito básica e não transmite nenhuma informação ou interesse."
+- **Rosto principal** (cabelo ao queixo) com 60% ou mais da altura na capa horizontal e 30% ou mais na vertical. Se não couber, tirar texto, não diminuir o rosto.
+- **A imagem conta a história sem o título:** mostrar a mudança ou o problema (antes e depois, causa e consequência), não só o resultado.
+- **Emoção exagerada:** olhos abertos, boca aberta, choro ou esforço. Rosto calmo ou de lado some no celular.
+- **Até 4 palavras**, grandes, sem cobrir olhos nem boca. Nada importante no canto de baixo à direita (tempo do vídeo).
+- **Teste obrigatório:** reduzir para 336x189 (horizontal) ou 200 px de largura (vertical) e responder: quem é, o que está acontecendo, o que ele sente? Se faltar uma resposta, refazer.
+
+## Capa vertical: área segura (o dono mostrou a capa cortada no TikTok, 28/12/2026)
+- Toda capa vertical nova é 1080x1920 com **textos, rostos e objeto principal entre y=250 e y=1590** (167 a 1060 em 1280). Fora disso só fundo, pernas e detalhes.
+- Motivo: o TikTok mostra um recorte. No print do dono apareceu de y=158 a 1598; o recorte central 3:4 vai de 240 a 1680.
+- Uma capa só, que serve para YouTube, TikTok e Reels. Antes de entregar, rodar `capas-tiktok/confere_tk.py` e ver os dois recortes.
+
 ## Shorts
+
+**Modelo aprovado pelo dono (28/12/2026, "Eu gostei desse tipo aqui"): `short-frio`**
+- Sem narração. Balões curtos, no máximo 4 palavras. 25 a 30 s.
+- Uma emoção, um gesto e um objeto que carregam a história. Título na tela no primeiro quadro.
+- Os anos passam no mesmo enquadramento ou no mesmo tipo de imagem.
+- Uma pista ou frase do começo volta no fim com outro sentido.
+- O último quadro combina com o primeiro.
+- O dono gostou também do **clima natalino** do `short-frio` ("Eu gostei desse tipo aqui que você fez do tema natalino"): neve, noite azul, casaco vermelho e luz quente. Usar esse clima nas histórias de inverno, com história e objeto novos.
+- O modelo é a forma. História, gesto, objeto, lugar e tipo de final mudam sempre. Não usar duas vezes seguidas "o pai ou a mãe se sacrifica": o próximo parte de outra relação ou de outra emoção.
 
 - 1080x1920, menos de 60 s, enquadramento refeito em pé (não recortar o vídeo deitado).
 - Um short por vídeo, com a história inteira condensada: escolher cenas, nunca acelerar as falas.

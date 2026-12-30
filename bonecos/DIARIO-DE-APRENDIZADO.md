@@ -89,21 +89,21 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 
 ## Já usado (não repetir; atualizar a cada entrega)
 
-| | Força | Sono | Não |
-|---|---|---|---|
-| Premissa | força dobra todo dia | pedido de nunca mais dormir | a palavra "não" vai embora por 10 anos |
-| Abertura | pergunta com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias | pai pede "segura um segundo", salta 10 anos |
-| Contador | Day N + peso | Night N + lista de 100 itens | Year N + YES × n |
-| Conflito | medo de machucar a irmã | promessa adiada à irmã, noites sozinho | só consegue dizer sim; o pai tem o mesmo problema |
-| Virada | "one part nobody warns you about" | "nobody warned you about the nights" | o último no escritório é o pai, com pilha igual |
-| Solução | treino com ovos, segurar a mão | outra estrela cadente, construir a casa na árvore | o pai diz não ao chefe; o "não" volta |
-| Lição | gentileza vale mais que força | com quem você passa o tempo | do outro lado do não havia só um "okay" |
-| Objetos | ovo, maçaneta, pote, celular, ônibus, carro, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista, casa na árvore, violão, lagosta, xadrez, robô, baleia | caneca #1 DAD, piano, geladeiras, canoa, cabra, placa NO, postais, sofá |
-| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore, sonho | dentro da cabeça, escritório, avião, prisão, casamento, praia, boca, lago |
-| Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida | "one second", cabra Brenda, postais do NO |
-| Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido | o "sim" sai de férias; pescaria com o pai |
-| Última pergunta | o que levantaria primeiro? | o que faria primeiro? | um favor que devia ter recusado? |
-| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul |
+| | Força | Sono | Não | Mãe (short) | Pai no frio (short) | Mãe nas fotos (short) |
+|---|---|---|---|---|---|---|
+| Premissa | força dobra todo dia | pedido de nunca mais dormir | a palavra "não" vai embora por 10 anos | a mãe tira um dia de folga e o mundo depende da lista dela | o pai diz que não está com frio, e o filho repete a mentira | a mãe nunca aparece nas fotos da família |
+| Abertura | pergunta com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias | pai pede "segura um segundo", salta 10 anos | casa voando às 5 da tarde, volta 9 horas | garoto tremendo na neve, título na tela | aniversário, a mãe com a câmera, título na tela |
+| Contador | Day N + peso | Night N + lista de 100 itens | Year N + YES × n | hora do dia + Task N/212 | idade 7, 12, 17, 30 + tamanho do casaco | idade nas fotos: 7, 12, 17, hoje |
+| Conflito | medo de machucar a irmã | promessa adiada à irmã, noites sozinho | só consegue dizer sim; o pai tem o mesmo problema | pular uma tarefa que parecia mentira | esconder o próprio frio | procurar a mãe no álbum e não achar |
+| Virada | "one part nobody warns you about" | "nobody warned you about the nights" | o último no escritório é o pai, com pilha igual | a última linha está vazia | o filho vê a mão do pai tremendo | o dedão no canto de toda foto é ela |
+| Solução | treino com ovos, segurar a mão | outra estrela cadente, construir a casa na árvore | o pai diz não ao chefe; o "não" volta | a mãe volta e estala os dedos; ele escreve DAY OFF | o filho devolve o casaco; o pai descobre o mesmo tremor | o filho pega a câmera e fotografa a mãe |
+| Lição | gentileza vale mais que força | com quem você passa o tempo | do outro lado do não havia só um "okay" | quem cuida de tudo não chega a cuidar de si | cuidar é dividir, não só se sacrificar | quem registra tudo também precisa aparecer |
+| Objetos | ovo, maçaneta, pote, celular, ônibus, carro, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista, casa na árvore, violão, lagosta, xadrez, robô, baleia | caneca #1 DAD, piano, geladeiras, canoa, cabra, placa NO, postais, sofá | lista de 212, chapéu, mala, panela, poste, sofá, geladeira | casaco vermelho, poste, banco | câmera, fotos instantâneas, álbum |
+| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore, sonho | dentro da cabeça, escritório, avião, prisão, casamento, praia, boca, lago | bairro, quarto, cozinha, sala com janelão, topo do planeta | ponto de ônibus na neve | sala com festa, praia, formatura, mesa |
+| Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida | "one second", cabra Brenda, postais do NO | Sol de touca, pai de cabeça para baixo tomando café | "I'm not cold" repetido até trocar de boca | o dedão no canto, que passa da mãe para o filho |
+| Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido | o "sim" sai de férias; pescaria com o pai | a gravidade falha de novo e liga ao começo | os dois no mesmo casaco; o vento liga ao começo | foto com todos, 3-2-1; o flash liga ao começo |
+| Última pergunta | o que levantaria primeiro? | o que faria primeiro? | um favor que devia ter recusado? | qual é a número 213 da lista da sua mãe? | o que seu pai dizia que não precisava? | quem sempre tira as fotos na sua família? |
+| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul | garoto no poste de cabeça para baixo, DAY OFF, verde-água | pai batendo os dentes e garoto quentinho, balão I'M NOT COLD com gelo, azul-gelo e vermelho | foto da família e a mãe triste com a câmera, WHERE'S MOM?, laranja |
 
 **Já virou fórmula, evitar no próximo:** ganha poder, se isola e se acerta com a irmã; "nobody warns you" como virada; baleia; capa de antes e depois com números; pergunta final "... first?"; cena que congela na resposta errada ("Yes.") repetida.
 
@@ -112,6 +112,238 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 - História contada por quem sofre as consequências, ou de trás para a frente.
 - Um rival com o mesmo poder; uma escolha entre dois caminhos; a família inteira afetada.
 - Lugar inédito: fundo do mar, cidade no futuro, passado, dentro de um objeto.
+
+### Short do sono (`filme-sono/short`, 0:55)
+- Pedido do dono: uma parte só, com os melhores e mais chamativos momentos, e capa vertical a partir da capa NIGHT 1 x NIGHT 200.
+- O que é novo: abre com "200 DAYS AWAKE" já no primeiro quadro; 16 cenas redesenhadas em pé; gira em torno da promessa à irmã; termina com o desejo da Mia, que liga de volta ao começo.
+- Lição: fala cortada no meio da frase deixa resto da palavra anterior; medir o som e conferir com o transcritor na mixagem final. Chão do cenário precisa ir até embaixo no quadro vertical.
+- Dono disse: pendente. Números: ainda não temos.
+
+### Primeiros números do canal (ditos pelo dono, 28/12/2026)
+- Print do Studio: longo da força, 28 views e 4 curtidas em 1 dia; short da força, 1,2 mil views e 20 curtidas em 19 h; longo do sono, 2 views e 1 curtida em 58 min. Nenhum comentário.
+- Leitura: cedo demais para julgar os longos; o do sono não tinha nem 1 hora. Só impressões e cliques mostram a causa.
+- Títulos usados pelo dono: "What would happen if my strength were to double for 78 ..." (cortado no celular e quase igual no longo e no short) e "What would happen if I went 200 days without sleeping?". Sugerir curtos, em até cerca de 40 letras. Um short só também não prova que o formato sempre funciona.
+- Falta pedir: impressões, cliques e origem do tráfego do longo; "assistiram x deslizaram", duração média e inscritos do short.
+- Aceito pelo dono: começar pelo short da mãe (`short-mae/ROTEIRO.md`), roteiro aguardando aprovação. Plano: short como porta de entrada, longo da história que o short provar.
+
+### Short da mãe: Your Mom Took ONE Day Off (`short-mae`, 0:53)
+- Metas de melhoria: (1) contexto entendido nos primeiros 10 s; (2) história feita para o short, e não recorte de longo; (3) final que liga de volta ao começo.
+- O que é novo: a **mãe** no centro; um dia só; lista de 212 tarefas com cartão na tela; o **Sol** como personagem com voz própria; bairro 3D novo com casas que voam; gravidade desligada; trilha em bossa leve; capa verde-água.
+- Motor: "alguém que segurava tudo para por um dia".
+- Dono disse antes de animar: "Tou em dúvida com relação ao contexto". Lição: a premissa precisa de uma frase clara logo depois do gancho ("212 coisas por dia, hoje é a sua vez"), e a culpa do garoto precisa aparecer (ele lê, acha mentira e pula).
+- Erros corrigidos no caminho: papel e panela cobrindo o rosto (de novo: segurar objetos na altura da barriga); cartão sobre o rosto do Sol; objeto preso atrás do letreiro da hora; "Uh-oh" isolado soava como "I owe" e virou "Oh no. Not again.", que também reforça o ciclo.
+- Ponto fraco: 53 s, acima da meta de 45. Se cair no meio, encurtar a cena do número 40.
+- Dono disse: pendente. Números: ainda não temos.
+
+### Referências enviadas pelo dono e curva do short da força (28/12/2026)
+- Short da força: 1.296 views em cerca de 20 h, +3 inscritos, 1,2 mil vindos do feed. Quase tudo nas primeiras horas; depois a curva ficou reta. Leitura: houve teste no feed e ele não foi ampliado. A causa ainda não está provada: faltam "assistiram x deslizaram" e retenção.
+- Três shorts de referência (views e inscritos lidos na página em 28/12): "He Gave Everyone A Piece Of His Heart" (Inner Versus, 25/12, 13,6 mi, 11 mil inscritos); "He Swore He'd Never Be Like His Dad. Then He Saw His Shadow." (SilentFrames, 26/12, 16,3 mi, 92,5 mil); "He Saved Them... Now They Saved HIM!" (Lucid Studios, 25/12, 8,5 mi, 40,6 mil).
+- Em comum, pelos títulos, descrições e quadros: uma emoção só (bondade, pai e filho); pouca ou nenhuma fala; boneco simples sobre fundo escuro com um ponto de luz; injustiça seguida de retribuição; título que conta uma virada em "He..."; pelo menos um feito para repetir ("Watch it twice", "perfect loop").
+- Não foi possível assistir aos vídeos nem ler a duração.
+- Teste proposto ao dono: short sem narração, 20 a 30 s, uma emoção, final que emenda. Usar a função, nunca a história, o boneco ou os quadros deles.
+
+### Short do pai: Dad Always Said He Wasn't Cold (`short-frio`, 0:27)
+- Número que motivou: short da força com **63,3% continuaram assistindo e 36,7% ignoraram** (675 visualizações intencionais em 21 h). Mais de um terço saiu no começo.
+- Teste (muda o formato inteiro, então não prova uma causa só): sem fala, metade da duração, uma emoção, título na tela no primeiro quadro.
+- O que é novo: **sem narração**; um lugar só (ponto de ônibus na neve); o tamanho do casaco vermelho mostra os anos; pai envelhecendo até o cabelo branco; garoto adulto; duas mãos tremendo em planos gêmeos; dois personagens no mesmo casaco.
+- Motor: "a mentira de amor que os pais contam, e que o filho repete".
+- Situação, problema, desfecho: o pai esconde o frio; o filho descobre e faz igual; os dois dividem o casaco.
+- Erros corrigidos: neve na cabeça parecia coque; casaco passando na frente do rosto; pai sem o casaco no começo do abraço (comparar o último quadro de um plano com o primeiro do seguinte); buraco de silêncio total na virada (conferir o espectro quando não há narração).
+- A primeira versão saiu sem a capa nos últimos quadros, para emendar. O dono pediu uma capa para usar: versão `-with-cover` com ela nos últimos 0,3 s.
+- Comparar em 24 h: porcentagem que continuou assistindo contra 63,3%; retenção; compartilhamentos.
+- **Dono disse: "Eu gostei"** (28/12/2026). Formato sem fala aprovado por ele; o público ainda não confirmou.
+- **O que aprendi fazendo este vídeo:**
+  1. Uma história que cabe em um gesto (dar o casaco) dispensa narração. Teste antes de animar: contar tudo só com ações, em seis linhas.
+  2. Um objeto pode ser o contador: o casaco arrasta no chão aos 7 anos e serve aos 30. Mostra o tempo melhor que número.
+  3. Mesma frase, outra boca: "I'm not cold" vale mais quando é o filho quem diz. Repetir para depois inverter.
+  4. Planos gêmeos (mão do pai, mão do filho) fazem o público ligar os pontos sozinho.
+  5. O público sabe o que o personagem não sabe: o pai treme quando o garoto não vê. Isso segura a atenção sem explicar.
+  6. Manter um cenário só deu tempo para caprichar em expressões e continuidade.
+  7. Sem voz, o som carrega a cena: vento, dentes batendo e música na virada. Nunca silêncio digital.
+  8. Capa: a primeira tinha o balão pequeno e fundo cinza-azulado que se misturava com o casaco. A segunda usa texto em duas linhas, azul-gelo contra vermelho, luz quente só no garoto e dentes batendo. Gelo no rosto parecia vampiro: pôr o gelo no balão, nunca na cara.
+- Aplicar no próximo sem repetir: outro gesto, outro objeto, outra relação da família (mãe ou Mia), outro lugar e outro tipo de final.
+
+### Transcrição da Techfire Co. sobre o canal francês (28/12/2026)
+- Regra nova "Alcance em vários idiomas e método" em `REGRAS-DO-CANAL.md`.
+- Primeiro uso: `short-frio/entrega/TRANSLATIONS.txt`, 8 idiomas. Sem fala, o short só precisa do título e da descrição.
+- Medir: em Público > Principais regiões e Idioma, ver se aparecem países dos idiomas traduzidos. Comparar com o short da força, que não tem tradução (outras coisas também mudaram, então é indício, não prova).
+
+### Pacote "What If Story Video" da TechFireco (28/12/2026)
+- O dono pediu para absorver, guardar e anotar. Guardado em `referencias/what-if-story-video/`; regras novas em "Direção de cena" de `REGRAS-DO-CANAL.md`.
+- **O que aprendi, comparando com os nossos vídeos:**
+  1. Cada plano precisa mudar uma crença do público. No vídeo do "não", o trecho de 2:33 a 4:24 repete "alguém pede, você diz yes": a crença não muda, e por isso é o ponto fraco.
+  2. O short do pai já segue a ordem deles: teste pequeno, exceção (a mão tremendo) e o mesmo casaco com outro significado. Manter como modelo de estrutura, não de história.
+  3. Falta aos nossos rostos a ordem olhos, sobrancelhas, boca. Hoje tudo costuma mudar junto. **Aplicar no próximo.**
+  4. Costumamos usar zoom, som e texto juntos na revelação. Escolher um.
+  5. Dar meio segundo de imagem antes do número na tela.
+  6. O final deles é mais lento que o começo.
+- **Limites do pacote:** só 16:9; a demonstração tem 12 s; não traz o filme de 13 minutos citado no vídeo nem o verificador de cores desbotadas. As tabelas têm só tempos e contagem de palavras, estimados por programa.
+- Não executei as cenas deles: o nosso motor já desenha em pé, em 3D e com a família do canal.
+- Próximo teste: aplicar os itens 3, 4 e 5 no próximo short.
+
+### Short da mãe nas fotos: Mom Was Never in the Photos (`short-fotos`, 0:29)
+- Origem: o dono reenviou o short do pai e disse **"Eu gostei desse tipo aqui que você fez"**. O formato (sem narração, um objeto, uma emoção, final que muda o sentido) vira o padrão dos próximos shorts. Os números do público ainda vão confirmar ou não.
+- Situação, problema, desfecho: a mãe tira todas as fotos; os filhos procuram por ela no álbum e só acham o dedão; o filho pega a câmera e põe a mãe na foto.
+- Diferença do short do pai: lá o filho repete a mentira; aqui ele percebe uma ausência e a corrige. Pista escondida como piada (o dedão), mistério com pergunta na tela e final alegre em grupo.
+- O que é novo: fotos instantâneas que caem na mesa; álbum que vira páginas; visor da câmera; contagem 3-2-1; praia e formatura; Mia adulta; mãe de cabelo branco; o casaco vermelho do pai aparece de leve em uma foto.
+- Regras de "Direção de cena" usadas: pista plantada cedo e devolvida no fim; olhos, sobrancelhas e boca em ordem no plano do garoto; a foto chega antes da legenda.
+- Erros corrigidos: boca aberta não parece sorriso (para sorrir: `o:0`, `k` alto, `w` largo); família apertada escondia o pai; páginas do álbum em branco; dedão pequeno demais no celular (aproximei a imagem); som 3 pontos abaixo do short anterior por causa do clique da câmera (medir sempre contra o último entregue).
+- Técnica: `fotos_gera.js` desenha as cenas uma vez e `fotos_cola.py` as transforma em imagens para reusar.
+- Comparar em 24 h: continuaram assistindo contra 63,3% (força) e contra o short do pai.
+- Correção: depois desta entrega o dono reenviou o short do pai e explicou que gostou dele "do tema natalino". Eu tinha entendido só o formato sem narração. Quando o dono elogiar um vídeo, separar o que agradou: tema, formato ou visual.
+- Dono disse: pendente.
+
+### Transcrição do Ranny sobre monetização (28/12/2026)
+- Dono enviou sem texto, logo depois de dizer que gostou do formato do short do pai e que ele fica como modelo.
+- Aprendizado: o short sozinho não soma horas. Cada short deve apontar para um longo ligado ao mesmo tema. Falta ao canal o longo que combine com os shorts de família sem narração.
+- Conta: com 3:12 assistidos por pessoa (40% de 8 min), 8.000 horas pedem cerca de 150 mil views de longos; 4.000 pedem 75 mil.
+- Próximo longo: deixar o espaço da tela final já no desenho e medir o tempo médio assistido, não só views.
+- Regras completas em "Horas e monetização".
+
+### Capas cortadas no TikTok (28/12/2026)
+- Dono disse: "A capa do vídeo da força está sendo cortada no tiktok". O DAY 78 sumia. As outras cinco capas verticais tinham o mesmo erro.
+- Refeitas as seis em `capas-tiktok/`, conferidas nos dois recortes. A regra "Capa vertical: área segura" vale para todas as próximas.
+- O dono também posta no TikTok: pensar cada short para as duas redes.
+
+### Short "Missão 500" da NotFound (29/12/2026)
+- Dono disse: "Tem muito aprendizado aí nesse vídeo, quero que anote no diário e aprenda com ele".
+- O que é: 61 s, vertical, narrado em português, fundo preto e vermelho, só texto e gráficos. Cerca de 170 palavras por minuto.
+- O que diz: o short dele passou de mil views e o canal tem 23 inscritos. Cinco etapas: escolher um nicho; transformar dúvidas do público em vídeos; ganhar o primeiro segundo; ter constância e ligar shorts e longos pelo vídeo relacionado; olhar os resultados e repetir o que trouxe inscritos.
+- Estrutura: prova (0 a 6 s), problema (6 a 9), promessa de 5 etapas (9 a 12), etapas de 3 a 7 s cada (12 a 38), prova com número (38 a 46), frase de efeito (46 a 49), pedido de comentário e de seguir (49 a 57), logo (57 a 61).
+- O que funciona: abre com o print real e uma contradição (muita view, pouco inscrito); o círculo de progresso mostra quanto falta; a frase falada e a imagem dizem a mesma coisa; a palavra importante fica em vermelho.
+- O que ele não cumpre: o primeiro quadro é preto e o texto só aparece perto de 0,7 s, embora ensine a ganhar o primeiro segundo; termina com 2 s de logo sem som.
+- Cuidado: é a opinião de um canal que ainda tem 23 inscritos. A prova é um short com 78,3% de porcentagem média assistida. Nada mostra que as cinco etapas já trouxeram inscritos.
+- **É o nosso caso:** o short da força teve 1.296 views e +3 inscritos, cerca de 2,3 por mil views. Referência inicial para comparar.
+- O que muda aqui: regras em "De view a inscrito" e a tabela abaixo.
+
+| Vídeo | Views | Inscritos ganhos | Inscritos por mil views | Continuaram assistindo | Média assistida |
+|---|---|---|---|---|---|
+| Força (short) | 1.296 (20 h) | 3 | 2,3 | 63,3% (21 h) | pendente |
+| Folga da mãe (short) | pendente | pendente | pendente | pendente | pendente |
+| Pai no frio (short) | pendente | pendente | pendente | pendente | pendente |
+| Mãe nas fotos (short) | pendente | pendente | pendente | pendente | pendente |
+
+Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: medidas diferentes, não comparar.
+
+### Skill "What-If Shorts" (29/12/2026)
+- Dono disse: "Use essa skill para aprender, anotar no diário e se basear para de aprimorar mais e mais na criação dos vídeos."
+- O que é: método e motor de shorts "What if you...?" em desenho (ideia, roteiro, voz, planos, som). Li todas as instruções e o exemplo de roteiro; não executei o código dela. Regras em "Oficina de história e quadro em pé".
+- Medi os nossos vídeos com o novo `mede.py`:
+
+| Vídeo | Duração | Cortes por minuto | Plano mediano | Fala começa até 0,3 s do corte |
+|---|---|---|---|---|
+| Força (short) | 58,8 s | 19 | 2,96 s | 61% |
+| Folga da mãe (short) | 52,9 s | 17 | 3,40 s | 71% |
+| Pai no frio (short) | 27,4 s | 26 | 2,30 s | sem fala |
+| Mãe nas fotos (short) | 28,9 s | 25 | 2,20 s | sem fala |
+| Não (longo) | 8:48 | 12 | 4,92 s | 71% |
+| Sono (longo) | 8:08 | 13 | 4,24 s | 81% |
+
+- **Onde estamos fracos, visto nos quadros:**
+  1. Personagens pequenos e chão vazio no terço de baixo, principalmente no pai no frio.
+  2. Poucos planos de rosto: na mãe nas fotos, só o do garoto chega perto.
+  3. Quatro pessoas no mesmo plano na abertura da mãe nas fotos: no celular ninguém se destaca.
+  4. O primeiro quadro da mãe nas fotos está lavado pelo clarão do flash. O próximo short começa com a imagem limpa.
+- **Onde já estamos bem:** gancho e título no primeiro quadro, pista plantada e devolvida, final ligado ao começo, sem moral no fim.
+- **Metas do próximo short (comparar na entrega):** pelo menos 3 planos de rosto; no máximo 2 rostos por plano antes do final; rostos entre 30% e 45%; quadro 0 limpo; regra com limite que cobra a conta.
+- Um teste por vez: manter tipo e duração do modelo e mudar só o enquadramento, para saber o que fez diferença.
+
+**Ideias que passam no teste das 5 perguntas** (busca rápida em 29/12 não achou igual; conferir de novo no YouTube antes de fazer):
+- **"Your Shadow Is Ten Minutes Ahead"**: a sombra do garoto faz agora o que ele fará em dez minutos. Ele usa para fugir de bronca e de bola na cara. Um dia a sombra senta no chão e abraça o vazio. Dez minutos depois ele acha a Mia chorando, e o abraço encaixa na sombra. Funciona sem fala. **Recomendada.**
+- **"Who Ate the Last Slice?"**: toda noite some o último pedaço. O garoto monta armadilhas e acusa a família. A câmera mostra o culpado: ele mesmo, dormindo em pé. Comédia, sem fala.
+- **"Mia Draws Tomorrow"**: o desenho que a Mia faz à noite acontece no dia seguinte. Um dia a folha está em branco. Suspense. Falta fechar a virada.
+
+### Kit "Low-Poly Shorts" (29/12/2026)
+- Dono pediu de novo: aprender, anotar no diário e usar como base para melhorar cada vez mais.
+- O que é: kit gratuito para shorts 3D facetados com Remotion e Three.js: uma skill, 10 prompts e 4 arquivos de exemplo. Li tudo; não executei. Regras em "Conferência técnica do short".
+- O nosso motor já faz mais do que o exemplo dele (família com expressões, cenários, som e legendas). O ganho está no método de conferência.
+- **Testes feitos nos nossos vídeos:**
+  - Mesmo quadro renderizado de novo, sozinho: idêntico em 3 de 3, na mãe nas fotos. Nenhum sorteio solto no código dos dois últimos shorts.
+  - Brilho médio, de 0 a 255 (`mede_quadro.py`): pai no frio 101, força 123, folga da mãe 136, mãe nas fotos 145.
+  - Força: dois trechos muito escuros, 25,6 a 26,0 s e 27,8 a 28,0 s.
+  - Mãe nas fotos: três clarões lavados, perto de 2,6, 22,2 e 26,8 s, com 0,2 a 0,4 s cada. São os flashes; no próximo, mais curtos.
+  - Nenhum trecho parado de 1,5 s ou mais nos quatro.
+- **Correção de regra:** o topo livre passou de 8% para 13%. O título dos dois últimos shorts começa perto de 10%, alto demais. No próximo, desce para 14% ou mais.
+- Não adotado: boneco facetado, legenda só branca, pausas para aprovação em toda etapa (mando a folha e continuo) e roteiro de 220 a 340 palavras (o modelo aprovado é curto e sem fala).
+- O kit não traz licença escrita, então os arquivos dele não entram neste projeto público.
+
+### Short da força parou de receber views (29/12/2026)
+- Dono disse: "O vídeo da força não tá pegando mais views, travou". Número atual e curva de retenção ainda não enviados.
+- O que se sabe: 1.296 views em cerca de 20 h, quase todas do feed; 63,3% continuaram e 36,7% deslizaram; 3 inscritos.
+- Ajuda do YouTube (11914225, 16559651): a recomendação depende de como as pessoas reagem quando o vídeo aparece, do tempo e da porcentagem assistida e da concorrência; o feed de Shorts pode dar peso ao que é recente; cada vídeo é avaliado sozinho, e um fraco não pune o canal. A ajuda não explica por que um short para nem dá uma porcentagem mínima.
+- Hipóteses, sem prova: gente deslizando no começo; 59 s é longo para segurar até o fim; dois trechos muito escuros perto de 26 e 28 s; título longo e parecido com o do vídeo longo.
+- Decisão recomendada: não apagar nem repostar; deixar no ar; usar o próximo short como teste, com 25 a 30 s.
+
+### Nova capa e título do short da força (29/12/2026)
+- Dono pediu: "faça uma capa bem feita e melhor, e também um título que corresponda ao que o vídeo oferece e seu objetivo".
+- Diagnóstico: a capa antiga (DAY 1 x DAY 78) e o título antigo vendiam só a força. O coração do vídeo é o medo de machucar a irmã. Quem clicava não sabia da emoção.
+- Capa nova (`shorts-forca/capa-nova`): Terra em uma mão, a outra recuando do abraço da Mia, TOO STRONG TO HUG. Título: "He Got So Strong He Couldn't Hug His Sister".
+- Lição: antes da capa, escrever em uma frase o que o vídeo faz sentir. A capa mostra o conflito, não só o feito. Capa e título se completam.
+- Ajuda do YouTube (72431): a miniatura de um Short pode ser enviada pelo Studio no computador; recomendado 2160x3840. A partir de agora, exportar a capa também nesse tamanho.
+- É um teste: comparar as views por dia antes e depois da troca. Título e capa mudam juntos, então não dará para saber qual dos dois fez efeito.
+
+- **Retorno do dono:** "Algo que corresponda a proposta do vídeo: E se a sua força duplica-se durando 78 dias?" A versão TOO STRONG TO HUG puxava para a irmã e deixava a pergunta de lado. Fica guardada, não usada.
+- Versão atual: capa "2X EVERY DAY / DAY 78" (Terra em uma mão, rosto confiante, fundo laranja) e título "What If Your Strength Doubled for 78 Days?".
+- Lição: em vídeo de "e se", capa e título vendem **a pergunta do vídeo**. A emoção é a surpresa lá dentro, não a promessa. Confirmar com o dono qual é a proposta antes de mudar o ângulo.
+- Conta conferida: 100 libras dobrando por 77 vezes dão cerca de 6,9 × 10^21 toneladas; a Terra tem cerca de 6,0 × 10^21. O dia 78 é mesmo o primeiro em que ele consegue.
+
+- Dono pediu a mesma capa na horizontal ("Faz uma capa assim em horizontal"): `thumbnail-strength-78-days.jpg`, 1920x1080, para o vídeo longo. Aprovou o caminho 2X EVERY DAY / DAY 78. Texto à esquerda, personagem à direita, canto de baixo à direita livre para o tempo do vídeo.  Objeto 3D fora do centro vaza do contorno: recortar no círculo (`c.clip`) e conferir ampliado antes de enviar.
+
+### Short da mãe também desacelerou (print de 29/12/2026, 21h46)
+- Dono: "Esse estagnou um pouco também". Print: 1.057 views, 13 curtidas, 2 comentários, 3 salvamentos. Falta a hora da postagem, a retenção e "continuaram x deslizaram".
+- Ao lado do short da força (1.296 views, 20 curtidas, 0 comentários): curtidas por 100 views, 1,2 na mãe e 1,5 na força. A mãe teve os primeiros comentários vistos.
+- Os dois pararam perto de mil views e têm em comum narração, legenda e 53 a 59 s. São só dois vídeos: é pista, não prova.
+- Próximo teste: short sem fala de 27 a 29 s (pai no frio ou mãe nas fotos), já pronto. Comparar retenção e views em 24 h com estes dois.
+
+### Primeira curva de retenção do canal: short da mãe (29/12/2026, 21h56)
+- 1.062 views em 33 h, +1 inscrito, duração média 0:30 de 0:53 (58,1%). Origem: feed 1,0 mil, busca 20, página do canal 19, outros 7. A curva de views ficou reta por volta da 10ª hora.
+- Curva lida nos pixels do print (aproximada, em % do Studio; passa de 100% por causa de repetições): 0 s 131; 3 s 114; 5 s 102; 6 s 93; 10 s 78; 13 s 61; 15 s 58; 30 s 49; 45 s 42; 52 s 38.
+- Caiu cerca de 50 pontos entre 4 e 13 s e só 17 entre 15 e 45 s. **O meio segura; o vídeo perde gente antes dele.**
+- O que está na tela entre 3,9 e 13,6 s: a cena da casa voando é largada, entra explicação ("Every day, your mom does two hundred and twelve things"), depois "9 HOURS EARLIER" com os dois parados. A primeira piada só chega aos 13,6 s. A coincidência é forte, mas é um vídeo só.
+- Lição: a abertura promete perigo, então não pode parar para explicar. A primeira situação começa até o segundo 4 e as regras são contadas durante a ação.
+- Correção da leitura anterior: a duração não parece ser o maior problema deste short; a explicação cedo parece ser.
+
+### Princípio do dono sobre o que prende (29/12/2026)
+- Os 3 primeiros segundos, sons, efeitos visuais, emoção e uma dúvida ou necessidade da pessoa. Virou lista de conferência nas regras.
+- Conferido no short da mãe: os 3 s iniciais seguraram bem (114% aos 3 s), mas o som caiu de cerca de −17 para −26 a −33 dB entre 3,0 e 4,0 s, na troca de cena, e a queda forte da curva começa logo depois. Junto com a explicação, é uma segunda causa possível.
+- Shorts do pai e da mãe nas fotos: sem buraco de som nos primeiros 7 s (entre −14 e −24 dB). Ação e dúvida no começo dos dois.
+
+### Capas com boneco grande (29/12/2026)
+- Retorno do dono: boneco pequeno, capa básica, sem informação, e o público está no celular. Virou regra "Capa para celular".
+- Erro anterior: em "2X EVERY DAY / DAY 78" o texto ocupava metade da capa, o rosto cerca de 40% da altura, com expressão calma, e só aparecia o resultado.
+- Correção (`capa_forca5.js`): rosto espantado com cerca de 65% da altura na horizontal; DAY 1 sofrendo com a barra ao lado de DAY 78 com a Terra na mão.
+- Ainda com rosto pequeno, pela regra nova: "No" (YES x 1,000,000), "day off" e "200 nights". Refazer se o dono quiser.
+
+### Short do pai no ar: primeiros 18 minutos (29/12/2026, 22h13)
+- Título usado: "Dad Always Said He Wasn't Cold #animation..." (cortado na tela). Postado por volta das 21h55. 216 views em 18 min, 0 inscritos, retenção ainda não processada (até 2 dias).
+- Pela curva do print, o short da mãe tinha cerca de 60 views na 1ª hora e 345 na 2ª. O do pai começou bem mais rápido. Horário e dia diferentes, então não dá para creditar só ao formato.
+- Subiu entre os minutos 3 e 11 e desacelerou perto de 200. Cedo demais para dizer que parou.
+- Comparar em 24 h: views, retenção média (mãe 58,1%), retenção no segundo 13 (mãe 61%), continuaram x deslizaram (força 63,3%), inscritos.
+
+### Mãe nas fotos: capa nova antes de postar (29/12/2026)
+- Dono pediu: "Manda o da mãe nas fotos, fazendo uma capa e título do jeito que eu pedi".
+- Capa (`short-fotos/capa_nova.js`): a mãe enorme, com lágrima e a câmera na mão; atrás, a foto da família sem ela; "WHERE'S MOM?" em uma linha. Cabe nos cortes do TikTok.
+- Título: "Mom Was Never in the Photos", sem hashtag. Título afirma, capa pergunta, vídeo responde.
+- Abertura corrigida: o quadro 0 vinha lavado por um clarão; agora começa limpo, com cor cheia.
+
+### Fábrica automática de shorts (30/12/2026)
+- Dono pediu: "Eu quero que a produção de todo e quaisquer vídeo seja automático".
+- `fabrica/fazer.py`: um comando faz som, cenas, capa, vídeo, textos e conferência. Testada em cópia limpa: 42 quadros comparados com o short das fotos, todos idênticos; 81 s no total. `fabrica/confere.py` reprovou os cinco defeitos postos de propósito.
+- Por enquanto só o formato sem fala. Narração, vídeo longo e postagem ficam fora. Passo a passo da rodada em `fabrica/AUTOMATICO.md`.
+
+### Fábrica com fala e sem fala, a pedido do dono (30/12/2026)
+- Dono: "eu quero com fala e sem fala, faça do jeito que eu quero e peço. Siga as minhas instruções!" e "quero que a fábrica faça de acordo ao que eu pedir e mandar. O automático seria só na criação e edição dele".
+- Erro meu: entreguei só o formato sem fala e ofereci as minhas ideias. O pedido dele vem primeiro; tema dado é feito direto, sem aprovação no meio.
+- Testado: short sem fala (aprovado), short com fala (15 de 15 falas entendidas no som final), 36 s de vídeo longo 16:9 (9 de 9, aprovado). O longo inteiro, de 8 min, ainda não foi rodado pela fábrica.
+- A conferência reprovou o short da mãe, já postado, pelo buraco de som entre 3,2 e 3,7 s: o mesmo ponto em que a retenção começa a cair. Nos próximos, isso barra a entrega.
+- Técnico: versões da voz travadas em `instala_voz.sh`, porque as novas quebraram.
+
+### Short do pai em 13 horas: melhor resultado até aqui (30/12/2026, 11h13)
+- 2.479 views em 13 h, +1 inscrito. Feed 2,4 mil, busca 52, página do canal 17. Retenção ainda não processada.
+- Comparação: força 1.296 em cerca de 20 h; mãe 1.062 em 33 h. O do pai fez cerca de 1,9 vez o da força e 2,3 vezes o da mãe, em menos tempo.
+- A curva subiu em ondas: parou perto de 200, subiu até cerca de 1,5 mil, parou, e deu um salto até 2,4 mil perto da 10ª hora. Linha reta por algumas horas não quer dizer que acabou.
+- Ponto fraco: inscritos por 1.000 views = 0,4 (força 2,3; mãe 0,9). Quem vê gosta, mas não segue. Testar no próximo um motivo para voltar (história que continua, comentário fixado).
+- É um vídeo só: o formato sem fala é o favorito, não uma certeza. Conferir com o da mãe nas fotos, no mesmo horário.
 
 ## Modelo de ficha
 
