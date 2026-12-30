@@ -41,5 +41,5 @@ for n,w,t,vv in F:
             if B is None or k>B[0]:B=(k,h,ws);sf.write(c+'.wav',a,sr)
         json.dump({'ok':bool(B[0][0]),'ouvido':B[1],'pal':B[2],'texto':t},open(c+'.json','w'))
     x=json.load(open(c+'.json'));shutil.copy(c+'.wav',f'audio/{n}.wav');pal[n]=x['pal']
-    if not x['ok']:print('REVISAR',n,'| texto:',t,'| ouvido:',x['ouvido'],flush=True)
+    if not x['ok'] and nz(x['ouvido'])!=nz(t):print('REVISAR',n,'| texto:',t,'| ouvido:',x['ouvido'],flush=True)
 json.dump(pal,open(f'pal_{P}.json','w'))

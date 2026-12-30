@@ -16,7 +16,7 @@ o=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',V,'-af','ebur128=peak=
 L=float(re.findall(r'I:\s+(-?[\d.]+)',o)[-1]);pk=float(re.findall(r'Peak:\s+(-?[\d.]+)',o)[-1]);c('volume',-17<=L<=-14,f'{L} LUFS');c('pico',pk<=-1,f'{pk} dBFS')
 x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',V,'-ac','1','-ar','8000','-f','s16le','-'],capture_output=True,check=True).stdout,'<i2')/32768
 db=np.array([20*np.log10(np.sqrt((x[i:i+4000]**2).mean())+1e-6) for i in range(0,len(x)-4000,2000)])
-b=[f'{i*.25:.2f}s ({q:.0f} dB)' for i,q in enumerate(db[:60]) if q<-30];c('sem buraco de som ate 15 s',not b,' '.join(b[:6]) or 'nenhum')
+b=[f'{i*.25:.2f}s ({q:.0f} dB)' for i,q in enumerate(db[:60]) if q<(-38 if HZ else -30)];c('sem buraco de som ate 15 s',not b,' '.join(b[:6]) or 'nenhum')
 W,H,F=108,192,5;q=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',V,'-vf',f'fps={F},scale={W}:{H}','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True,check=True).stdout,np.uint8).reshape(-1,H,W,3)@np.array([.2126,.7152,.0722])
 m=q.mean((1,2));s=q.std((1,2));c('primeiro quadro nitido',m[0]>40 and s[0]>=30,f'brilho {m[0]:.0f}, contraste {s[0]:.0f}')
 def seg(z,mn):

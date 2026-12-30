@@ -89,8 +89,10 @@ diz('quadros e capa prontos')
 # 6. volume
 def lufs(f):return float(re.findall(r'I:\s+(-?[\d.]+)',sh(['ffmpeg','-hide_banner','-nostats','-i',f,'-af','ebur128=framelog=quiet','-f','null','-']))[-1])
 g=12.
-for _ in range(3):
-    sh(['ffmpeg','-v','error','-y','-i','audio/mix.wav','-af',f'volume={g}dB,aresample=192000,alimiter=limit=0.75:attack=1:release=50:level=disabled,aresample=48000','-ar','48000','-ac','2','audio/final.wav']);g=round(g-15.3-lufs('audio/final.wav'),2)
+for _ in range(7):
+    sh(['ffmpeg','-v','error','-y','-i','audio/mix.wav','-af',f'volume={g}dB,aresample=192000,alimiter=limit=0.75:attack=1:release=50:level=disabled,aresample=48000','-ar','48000','-ac','2','audio/final.wav']);e=-15.3-lufs('audio/final.wav')
+    if abs(e)<=.4:break
+    g=round(g+e,2)
 # 7. video: capa nos ultimos quadros, para escolher no celular
 os.makedirs(W+'/qf',exist_ok=True)
 for f in glob.glob(W+'/qf/*'):os.unlink(f)

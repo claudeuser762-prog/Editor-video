@@ -331,6 +331,13 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - `fabrica/fazer.py`: um comando faz som, cenas, capa, vídeo, textos e conferência. Testada em cópia limpa: 42 quadros comparados com o short das fotos, todos idênticos; 81 s no total. `fabrica/confere.py` reprovou os cinco defeitos postos de propósito.
 - Por enquanto só o formato sem fala. Narração, vídeo longo e postagem ficam fora. Passo a passo da rodada em `fabrica/AUTOMATICO.md`.
 
+### Fábrica com fala e sem fala, a pedido do dono (30/12/2026)
+- Dono: "eu quero com fala e sem fala, faça do jeito que eu quero e peço. Siga as minhas instruções!" e "quero que a fábrica faça de acordo ao que eu pedir e mandar. O automático seria só na criação e edição dele".
+- Erro meu: entreguei só o formato sem fala e ofereci as minhas ideias. O pedido dele vem primeiro; tema dado é feito direto, sem aprovação no meio.
+- Testado: short sem fala (aprovado), short com fala (15 de 15 falas entendidas no som final), 36 s de vídeo longo 16:9 (9 de 9, aprovado). O longo inteiro, de 8 min, ainda não foi rodado pela fábrica.
+- A conferência reprovou o short da mãe, já postado, pelo buraco de som entre 3,2 e 3,7 s: o mesmo ponto em que a retenção começa a cair. Nos próximos, isso barra a entrega.
+- Técnico: versões da voz travadas em `instala_voz.sh`, porque as novas quebraram.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
