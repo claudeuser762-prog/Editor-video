@@ -1,7 +1,7 @@
 === TITLE ===
 Mom Was Never in the Photos
 
-Backup: We Looked for Mom in Every Photo. Then We Saw the Thumb.
+(sem hashtag no titulo: elas ja estao na descricao)
 
 === DESCRIPTION ===
 Every family photo had the same thumb in the corner.
@@ -13,6 +13,7 @@ Who always takes the photos in your family?
 === NO YOUTUBE (para voce) ===
 - Poste o arquivo short-mom-photos.mp4: a capa aparece nos ultimos 0,3 s.
 - No celular, toque no lapis da miniatura e arraste ate o FINAL do video para escolher a capa.
+- No computador: Studio > Conteudo > Shorts > lapis > Miniatura > cover-mom-photos-youtube.jpg.
 - cover-vertical.jpg e a mesma capa em imagem (TikTok, Reels).
 - Traducoes de titulo e descricao em TRANSLATIONS.txt (Studio no computador > Idiomas).
 - Nao poste no mesmo dia do short do pai: espere pelo menos 1 dia, para um nao atrapalhar a leitura do outro.
