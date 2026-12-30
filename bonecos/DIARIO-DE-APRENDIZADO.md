@@ -326,6 +326,11 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Título: "Mom Was Never in the Photos", sem hashtag. Título afirma, capa pergunta, vídeo responde.
 - Abertura corrigida: o quadro 0 vinha lavado por um clarão; agora começa limpo, com cor cheia.
 
+### Fábrica automática de shorts (30/12/2026)
+- Dono pediu: "Eu quero que a produção de todo e quaisquer vídeo seja automático".
+- `fabrica/fazer.py`: um comando faz som, cenas, capa, vídeo, textos e conferência. Testada em cópia limpa: 42 quadros comparados com o short das fotos, todos idênticos; 81 s no total. `fabrica/confere.py` reprovou os cinco defeitos postos de propósito.
+- Por enquanto só o formato sem fala. Narração, vídeo longo e postagem ficam fora. Passo a passo da rodada em `fabrica/AUTOMATICO.md`.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
