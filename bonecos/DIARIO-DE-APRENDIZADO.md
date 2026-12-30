@@ -287,6 +287,8 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Lição: em vídeo de "e se", capa e título vendem **a pergunta do vídeo**. A emoção é a surpresa lá dentro, não a promessa. Confirmar com o dono qual é a proposta antes de mudar o ângulo.
 - Conta conferida: 100 libras dobrando por 77 vezes dão cerca de 6,9 × 10^21 toneladas; a Terra tem cerca de 6,0 × 10^21. O dia 78 é mesmo o primeiro em que ele consegue.
 
+- Dono pediu a mesma capa na horizontal ("Faz uma capa assim em horizontal"): `thumbnail-strength-78-days.jpg`, 1920x1080, para o vídeo longo. Aprovou o caminho 2X EVERY DAY / DAY 78. Texto à esquerda, personagem à direita, canto de baixo à direita livre para o tempo do vídeo.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
