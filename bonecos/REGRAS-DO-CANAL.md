@@ -43,6 +43,17 @@
 17. **Som com função:** efeito no instante da ação e música que muda na virada. Nunca encobrir a voz.
 18. **Piada recorrente:** um detalhe que volta 3 vezes e muda na última (a escova número 11, o ovo 312).
 
+### O que prende (princípio do dono, 29/12/2026: conferir em todo vídeo)
+"O que prende as pessoas são os primeiros 3 segundos, efeitos sonoros, efeitos visuais, estímulos visuais e auditivos, algo que mexe emocionalmente, e o que liga o interesse ou a busca da pessoa por alguma necessidade ou resposta para alguma dúvida."
+Preencher antes de produzir. Se faltar um item, não está pronto:
+- **0 a 3 s:** qual imagem estranha ou emocional já está na tela? O que se mexe? Que som toca no primeiro meio segundo?
+- **Dúvida:** qual pergunta a pessoa faz na cabeça até o segundo 3? Em que segundo ela é respondida (perto do fim)?
+- **Necessidade:** com que sentimento ou situação da vida dela isso conversa (ser amado, ser visto, culpa, saudade, medo de perder)?
+- **Som:** cada ação visível tem seu efeito. Sem buraco de som nos primeiros 15 s; silêncio só de propósito, antes da virada.
+- **Imagem:** a cada 2 a 3 s algo muda (rosto, objeto, plano, luz). O efeito serve à história; efeito sem motivo cansa.
+- **Emoção:** um gesto entre duas pessoas, com rosto grande.
+- **3 a 15 s:** o gancho não basta. A situação seguinte tem de aumentar a dúvida, nunca explicar.
+
 ### Não parar para explicar (medido no short da mãe, 29/12/2026)
 - Entre os segundos 4 e 13 a curva caiu cerca de 50 pontos: a abertura de ação foi trocada por explicação e por "9 HOURS EARLIER". Depois da primeira piada, quase não caiu.
 - Em short: a primeira situação concreta começa **até o segundo 4**. Regra, número ou contexto entram durante a ação, em uma frase de até 2 s.

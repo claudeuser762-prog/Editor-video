@@ -303,6 +303,11 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Lição: a abertura promete perigo, então não pode parar para explicar. A primeira situação começa até o segundo 4 e as regras são contadas durante a ação.
 - Correção da leitura anterior: a duração não parece ser o maior problema deste short; a explicação cedo parece ser.
 
+### Princípio do dono sobre o que prende (29/12/2026)
+- Os 3 primeiros segundos, sons, efeitos visuais, emoção e uma dúvida ou necessidade da pessoa. Virou lista de conferência nas regras.
+- Conferido no short da mãe: os 3 s iniciais seguraram bem (114% aos 3 s), mas o som caiu de cerca de −17 para −26 a −33 dB entre 3,0 e 4,0 s, na troca de cena, e a queda forte da curva começa logo depois. Junto com a explicação, é uma segunda causa possível.
+- Shorts do pai e da mãe nas fotos: sem buraco de som nos primeiros 7 s (entre −14 e −24 dB). Ação e dúvida no começo dos dois.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
