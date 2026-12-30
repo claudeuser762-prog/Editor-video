@@ -289,6 +289,12 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 
 - Dono pediu a mesma capa na horizontal ("Faz uma capa assim em horizontal"): `thumbnail-strength-78-days.jpg`, 1920x1080, para o vídeo longo. Aprovou o caminho 2X EVERY DAY / DAY 78. Texto à esquerda, personagem à direita, canto de baixo à direita livre para o tempo do vídeo.  Objeto 3D fora do centro vaza do contorno: recortar no círculo (`c.clip`) e conferir ampliado antes de enviar.
 
+### Short da mãe também desacelerou (print de 29/12/2026, 21h46)
+- Dono: "Esse estagnou um pouco também". Print: 1.057 views, 13 curtidas, 2 comentários, 3 salvamentos. Falta a hora da postagem, a retenção e "continuaram x deslizaram".
+- Ao lado do short da força (1.296 views, 20 curtidas, 0 comentários): curtidas por 100 views, 1,2 na mãe e 1,5 na força. A mãe teve os primeiros comentários vistos.
+- Os dois pararam perto de mil views e têm em comum narração, legenda e 53 a 59 s. São só dois vídeos: é pista, não prova.
+- Próximo teste: short sem fala de 27 a 29 s (pai no frio ou mãe nas fotos), já pronto. Comparar retenção e views em 24 h com estes dois.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
