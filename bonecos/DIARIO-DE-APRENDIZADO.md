@@ -320,6 +320,12 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Subiu entre os minutos 3 e 11 e desacelerou perto de 200. Cedo demais para dizer que parou.
 - Comparar em 24 h: views, retenção média (mãe 58,1%), retenção no segundo 13 (mãe 61%), continuaram x deslizaram (força 63,3%), inscritos.
 
+### Mãe nas fotos: capa nova antes de postar (29/12/2026)
+- Dono pediu: "Manda o da mãe nas fotos, fazendo uma capa e título do jeito que eu pedi".
+- Capa (`short-fotos/capa_nova.js`): a mãe enorme, com lágrima e a câmera na mão; atrás, a foto da família sem ela; "WHERE'S MOM?" em uma linha. Cabe nos cortes do TikTok.
+- Título: "Mom Was Never in the Photos", sem hashtag. Título afirma, capa pergunta, vídeo responde.
+- Abertura corrigida: o quadro 0 vinha lavado por um clarão; agora começa limpo, com cor cheia.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
