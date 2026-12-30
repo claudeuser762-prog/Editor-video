@@ -1,0 +1,14 @@
+# Na Netlify, defina "Base directory" como criador-de-sites.
+[build]
+  command = "mkdir -p dist && cp index.html *.js *.css dist/"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"

@@ -2,6 +2,7 @@
 const IA = (() => {
   let pedirClaude = null;
   const pronta = (async () => { try { pedirClaude = await window.claude?.use?.('sample') || null; } catch (e) { } return !!pedirClaude; })();
+  const ligar = f => { pedirClaude = f; }; // o servidor próprio entra aqui
 
   const guia = () => `FORMATO DO SITE (JSON):
 {"nome","descricao"(até 155 caracteres, para o Google),"idioma":"pt-BR","tema":{"pri":"#hex","acc":"#hex","bg":"#hex","ink":"#hex","fonte","raio":0-28},"contato":{"whatsapp","telefone","email","endereco","horario","instagram","facebook","youtube","tiktok"},"topo":{"botao","link"},"paginas":[{"slug","titulo","descricao","noMenu":true,"blocos":[...]}]}
@@ -39,7 +40,7 @@ Bloco "livre": use quando nenhum outro tipo resolve (calculadora, quiz, simulado
   }
 
   async function chamar(msg, op = {}) {
-    if (!await pronta) throw { code: 'not_granted' };
+    await pronta; if (!pedirClaude) throw { code: 'not_granted' };
     const r = await pedirClaude(msg, { cache: false, modelTier: 'default', ...op });
     const v = parcial(r.text); if (!v) throw { code: 'resposta', message: 'A resposta veio incompleta.' };
     return { v, cortado: r.truncated };
@@ -99,6 +100,6 @@ Faça só o que foi pedido e preserve o resto.`, op);
     }
     return { site: MOTOR.normalizar(s), n };
   }
-  const erro = e => ({ rate_limited: 'A IA está no limite de uso agora. Espere alguns minutos e tente de novo.', not_granted: 'A IA não está liberada nesta visualização.', resposta: 'A resposta da IA veio incompleta. Tente de novo ou peça uma mudança menor.' })[e?.code] || 'A IA não respondeu. Tente de novo.';
-  return { pronta, criar, mudar, aplicar, parcial, erro };
+  const erro = e => e?.code === 'servidor' ? e.message : ({ rate_limited: 'A IA está no limite de uso agora. Espere alguns minutos e tente de novo.', not_granted: 'A IA não está liberada nesta visualização.', resposta: 'A resposta da IA veio incompleta. Tente de novo ou peça uma mudança menor.' })[e?.code] || 'A IA não respondeu. Tente de novo.';
+  return { pronta, ligar, criar, mudar, aplicar, parcial, erro };
 })();

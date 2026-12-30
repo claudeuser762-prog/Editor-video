@@ -1,0 +1,7 @@
+{
+  "name": "criador-de-sites",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test testes/*.test.js" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.25.0" }
+}
