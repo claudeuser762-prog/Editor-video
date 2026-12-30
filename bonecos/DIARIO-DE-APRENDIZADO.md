@@ -350,7 +350,7 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - A, "DAD LIED": pai enorme tremendo, garoto desconfiado olhando para ele. B, "ONE COAT": pai no frio em cima, garoto quentinho embaixo.
 - Método: a fábrica desenha os personagens com fundo transparente (`capas-canva/personagens.js`), o Canva cuida de texto, fundo e montagem. Os personagens ficam iguais aos do vídeo.
 - Conferidas em 100 px e nos dois cortes do TikTok. Na B, o corte tira a ponta do cabelo do pai; rostos e texto ficam inteiros.
-- Falta: a escolha do dono. Não há número que diga qual atrai mais.
+- **Dono escolheu a A.** Virou o "Estilo padrão das capas" nas regras. É a preferência dele; falta medir em um vídeo novo. A capa do short do pai, já postado, não foi trocada.
 
 ## Modelo de ficha
 

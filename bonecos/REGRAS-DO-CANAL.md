@@ -339,6 +339,15 @@ Ideia central: view não vira inscrito sozinha. A pessoa se inscreve quando ente
 - **Até 4 palavras**, grandes, sem cobrir olhos nem boca. Nada importante no canto de baixo à direita (tempo do vídeo).
 - **Teste obrigatório:** reduzir para 336x189 (horizontal) ou 200 px de largura (vertical) e responder: quem é, o que está acontecendo, o que ele sente? Se faltar uma resposta, refazer.
 
+## Estilo padrão das capas (o dono escolheu a capa A, "DAD LIED", 30/12/2026)
+Referência: `capas-canva/capa-A-dad-lied.png`. Design no Canva: `DAHfOYXpVEs`, página 1.
+- **Rosto principal enorme**, com emoção exagerada. Se houver segundo personagem, menor e reagindo ao primeiro (o olhar dele aponta para o problema).
+- **Texto de 2 ou 3 palavras** em uma linha, no alto, letra grossa e estreita (fonte do Canva `YACgEcYqQ-A,0`, cerca de 300 px em 1080x1920), amarelo `#ffe23c` ou outra cor que salte do fundo.
+- **O texto levanta uma dúvida** que o título não responde: o título afirma, a capa provoca.
+- **Fundo simples**, uma cor forte com círculos mais claros atrás do rosto, e poucos detalhes do clima da história.
+- **Como fazer:** a fábrica desenha os personagens com fundo transparente (modelo em `capas-canva/personagens.js`); o Canva recebe texto, fundo e montagem, tudo editável.
+- O padrão é o estilo. História, pose, cor de fundo e posição mudam a cada vídeo (ver "Sem repetição"). As regras de tamanho e de área segura continuam valendo.
+
 ## Capa vertical: área segura (o dono mostrou a capa cortada no TikTok, 28/12/2026)
 - Toda capa vertical nova é 1080x1920 com **textos, rostos e objeto principal entre y=250 e y=1590** (167 a 1060 em 1280). Fora disso só fundo, pernas e detalhes.
 - Motivo: o TikTok mostra um recorte. No print do dono apareceu de y=158 a 1598; o recorte central 3:4 vai de 240 a 1680.
