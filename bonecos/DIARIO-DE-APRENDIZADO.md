@@ -338,6 +338,13 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - A conferência reprovou o short da mãe, já postado, pelo buraco de som entre 3,2 e 3,7 s: o mesmo ponto em que a retenção começa a cair. Nos próximos, isso barra a entrega.
 - Técnico: versões da voz travadas em `instala_voz.sh`, porque as novas quebraram.
 
+### Short do pai em 13 horas: melhor resultado até aqui (30/12/2026, 11h13)
+- 2.479 views em 13 h, +1 inscrito. Feed 2,4 mil, busca 52, página do canal 17. Retenção ainda não processada.
+- Comparação: força 1.296 em cerca de 20 h; mãe 1.062 em 33 h. O do pai fez cerca de 1,9 vez o da força e 2,3 vezes o da mãe, em menos tempo.
+- A curva subiu em ondas: parou perto de 200, subiu até cerca de 1,5 mil, parou, e deu um salto até 2,4 mil perto da 10ª hora. Linha reta por algumas horas não quer dizer que acabou.
+- Ponto fraco: inscritos por 1.000 views = 0,4 (força 2,3; mãe 0,9). Quem vê gosta, mas não segue. Testar no próximo um motivo para voltar (história que continua, comentário fixado).
+- É um vídeo só: o formato sem fala é o favorito, não uma certeza. Conferir com o da mãe nas fotos, no mesmo horário.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
