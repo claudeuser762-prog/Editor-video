@@ -1,5 +1,9 @@
-import subprocess,os
-MOTOR=['base.js','gente.js','mundo.js','d1.js','pecas.js','comum.js','neve.js']
+import subprocess,os,json
+TX=json.load(open('textos.json'))
+MOTOR=['base.js','gente.js','mundo.js','d1.js','pecas.js']+[x+'.js' for x in TX.get('motor',['comum','neve'])]
+if TX.get('formato')=='horizontal':
+    s=''.join(open(f).read()+'\n' for f in MOTOR+['f.js','d3.js','capa.js']);open('v.js','w').write(s if 'window.pronto' in s else s+'window.pronto=1;')
+    subprocess.run('npx esbuild v.js --bundle --minify-whitespace --outfile=v.min.js --log-level=error',shell=True,check=True);raise SystemExit
 if os.path.exists('fotos_gera.js') and 'const FOTO' not in open('f.js').read():
     if not os.path.exists('fotos.js'):open('fotos.js','w').write('const FOTO=[];')
     MOTOR.append('fotos.js')
