@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criador de sites</title>
+<meta name="claude:search" content="Criador de sites automático em português. A pessoa descreve o negócio e a IA monta o site completo; depois edita textos na própria página, troca cores, fontes, fotos, seções e páginas, pede mudanças por escrito e baixa o ZIP pronto para publicar. Visual branco, preto e vermelhão. Também chamado de construtor de sites ou site builder, parecido com Wix e Lovable.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="inicio">
+  <div class="topo">
+    <div class="lg"><header><b>Criador de sites</b><span></span><button id="importar" class="cl">Abrir projeto salvo</button><claude-share></claude-share></header>
+      <div class="pedir">
+        <h1>Descreva o negócio. O site sai pronto.</h1>
+        <form id="fcriar">
+          <label for="desc">O que é o site?</label>
+          <textarea id="desc" rows="4" placeholder="Ex.: site para a barbearia Navalha de Ouro, em Belo Horizonte, com serviços, preços e agendamento"></textarea>
+          <div class="duo"><label>Nome (opcional)<input id="dnome" autocomplete="organization"></label><label>WhatsApp (opcional)<input id="dzap" inputmode="tel" placeholder="31 99999-9999"></label></div>
+          <div class="acoes"><button class="pri" id="bcriar">Criar site</button><p id="modo" class="peq"></p></div>
+          <div id="ideias" class="chips"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="lg corpo">
+    <section id="meus" hidden><h2>Meus sites</h2><div id="lista" class="grade"></div></section>
+    <section><h2>Comece por um modelo</h2><p class="peq">Todos abrem completos e podem virar outra coisa. Preços e nomes são exemplos.</p><div id="modelos" class="grade"></div></section>
+  </div>
+</div>
+<div id="oficina" hidden>
+  <header><button id="voltar" class="ico" aria-label="Voltar aos meus sites"></button><b id="titulo"></b><span id="salvo" class="peq" role="status"></span>
+    <button id="desfazer" class="ico" aria-label="Desfazer"></button><button id="refazer" class="ico" aria-label="Refazer"></button>
+    <button id="disp" class="ico"></button><button id="testar" aria-pressed="false">Testar</button><button id="publicar" class="pri">Publicar</button></header>
+  <main><div id="palco"><iframe id="previa" title="Prévia do site" sandbox="allow-scripts allow-forms"></iframe><div id="obra" hidden><b id="obrat"></b><p id="obrap"></p><button id="parar">Parar</button></div></div>
+  <aside><nav id="abas" role="tablist"></nav><div id="painel"></div></aside></main>
+</div>
+<dialog id="dlg"></dialog>
+<input type="file" id="arqfoto" accept="image/*" hidden><input type="file" id="arqproj" accept=".json,application/json" hidden>
+<div id="aviso" role="status" hidden></div>
+<script src="icones.js"></script><script src="artes.js"></script><script src="motor.js"></script><script src="modelos.js"></script><script src="ia.js"></script><script src="app.js"></script>
+</body>
+</html>
