@@ -295,6 +295,14 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Os dois pararam perto de mil views e têm em comum narração, legenda e 53 a 59 s. São só dois vídeos: é pista, não prova.
 - Próximo teste: short sem fala de 27 a 29 s (pai no frio ou mãe nas fotos), já pronto. Comparar retenção e views em 24 h com estes dois.
 
+### Primeira curva de retenção do canal: short da mãe (29/12/2026, 21h56)
+- 1.062 views em 33 h, +1 inscrito, duração média 0:30 de 0:53 (58,1%). Origem: feed 1,0 mil, busca 20, página do canal 19, outros 7. A curva de views ficou reta por volta da 10ª hora.
+- Curva lida nos pixels do print (aproximada, em % do Studio; passa de 100% por causa de repetições): 0 s 131; 3 s 114; 5 s 102; 6 s 93; 10 s 78; 13 s 61; 15 s 58; 30 s 49; 45 s 42; 52 s 38.
+- Caiu cerca de 50 pontos entre 4 e 13 s e só 17 entre 15 e 45 s. **O meio segura; o vídeo perde gente antes dele.**
+- O que está na tela entre 3,9 e 13,6 s: a cena da casa voando é largada, entra explicação ("Every day, your mom does two hundred and twelve things"), depois "9 HOURS EARLIER" com os dois parados. A primeira piada só chega aos 13,6 s. A coincidência é forte, mas é um vídeo só.
+- Lição: a abertura promete perigo, então não pode parar para explicar. A primeira situação começa até o segundo 4 e as regras são contadas durante a ação.
+- Correção da leitura anterior: a duração não parece ser o maior problema deste short; a explicação cedo parece ser.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)

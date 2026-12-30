@@ -43,6 +43,12 @@
 17. **Som com função:** efeito no instante da ação e música que muda na virada. Nunca encobrir a voz.
 18. **Piada recorrente:** um detalhe que volta 3 vezes e muda na última (a escova número 11, o ovo 312).
 
+### Não parar para explicar (medido no short da mãe, 29/12/2026)
+- Entre os segundos 4 e 13 a curva caiu cerca de 50 pontos: a abertura de ação foi trocada por explicação e por "9 HOURS EARLIER". Depois da primeira piada, quase não caiu.
+- Em short: a primeira situação concreta começa **até o segundo 4**. Regra, número ou contexto entram durante a ação, em uma frase de até 2 s.
+- Evitar "horas antes" em short. Se a abertura mostra perigo, continuar nele.
+- Antes de produzir, marcar no roteiro o segundo da primeira piada ou virada. Passou de 4 s, cortar.
+
 ### Prender até o fim
 
 19. **Melhor cena guardada:** a imagem mais absurda fica nos últimos 15%, e o começo dá só uma pista dela.
