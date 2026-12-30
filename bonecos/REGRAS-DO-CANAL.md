@@ -339,14 +339,14 @@ Ideia central: view não vira inscrito sozinha. A pessoa se inscreve quando ente
 - **Até 4 palavras**, grandes, sem cobrir olhos nem boca. Nada importante no canto de baixo à direita (tempo do vídeo).
 - **Teste obrigatório:** reduzir para 336x189 (horizontal) ou 200 px de largura (vertical) e responder: quem é, o que está acontecendo, o que ele sente? Se faltar uma resposta, refazer.
 
-## Estilo padrão das capas (o dono escolheu a capa A, "DAD LIED", 30/12/2026)
-Referência: `capas-canva/capa-A-dad-lied.png`. Design no Canva: `DAHfOYXpVEs`, página 1.
-- **Rosto principal enorme**, com emoção exagerada. Se houver segundo personagem, menor e reagindo ao primeiro (o olhar dele aponta para o problema).
-- **Texto de 2 ou 3 palavras** em uma linha, no alto, letra grossa e estreita (fonte do Canva `YACgEcYqQ-A,0`, cerca de 300 px em 1080x1920), amarelo `#ffe23c` ou outra cor que salte do fundo.
+## Estilo padrão das capas (o dono escolheu "uma mistura das duas", 30/12/2026)
+Referência: `capas-canva/capa-C-mistura.png`. Design no Canva: `DAHfOYXpVEs`, página 3.
+- **Rosto principal enorme**, com emoção exagerada. O segundo personagem é menor e reage ao primeiro (o olhar dele aponta para o problema).
+- **Faixa escura inclinada no alto** com 2 ou 3 palavras em uma linha, letra grossa e estreita (fonte do Canva `YACgEcYqQ-A,0`, cerca de 275 px em 1080x1920), amarelo `#ffe23c`.
+- **Fundo dividido na diagonal em duas cores opostas**, uma para cada lado da história (frio e calor, por exemplo), com linha branca entre elas, círculos mais claros atrás dos rostos e poucos detalhes do clima.
 - **O texto levanta uma dúvida** que o título não responde: o título afirma, a capa provoca.
-- **Fundo simples**, uma cor forte com círculos mais claros atrás do rosto, e poucos detalhes do clima da história.
 - **Como fazer:** a fábrica desenha os personagens com fundo transparente (modelo em `capas-canva/personagens.js`); o Canva recebe texto, fundo e montagem, tudo editável.
-- O padrão é o estilo. História, pose, cor de fundo e posição mudam a cada vídeo (ver "Sem repetição"). As regras de tamanho e de área segura continuam valendo.
+- O padrão é o estilo. História, frase, pose, cores e lado do rosto grande mudam a cada vídeo (ver "Sem repetição"). As regras de tamanho e de área segura continuam valendo.
 
 ## Capa vertical: área segura (o dono mostrou a capa cortada no TikTok, 28/12/2026)
 - Toda capa vertical nova é 1080x1920 com **textos, rostos e objeto principal entre y=250 e y=1590** (167 a 1060 em 1280). Fora disso só fundo, pernas e detalhes.
