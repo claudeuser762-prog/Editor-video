@@ -345,6 +345,13 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Ponto fraco: inscritos por 1.000 views = 0,4 (força 2,3; mãe 0,9). Quem vê gosta, mas não segue. Testar no próximo um motivo para voltar (história que continua, comentário fixado).
 - É um vídeo só: o formato sem fala é o favorito, não uma certeza. Conferir com o da mãe nas fotos, no mesmo horário.
 
+### Capas de teste no Canva, short do pai (30/12/2026)
+- Dono pediu duas capas de teste no Canva. Design `DAHfOYXpVEs`, 2 páginas, com texto, fundo e personagens separados e editáveis. Nada do que já está postado foi trocado.
+- A, "DAD LIED": pai enorme tremendo, garoto desconfiado olhando para ele. B, "ONE COAT": pai no frio em cima, garoto quentinho embaixo.
+- Método: a fábrica desenha os personagens com fundo transparente (`capas-canva/personagens.js`), o Canva cuida de texto, fundo e montagem. Os personagens ficam iguais aos do vídeo.
+- Conferidas em 100 px e nos dois cortes do TikTok. Na B, o corte tira a ponta do cabelo do pai; rostos e texto ficam inteiros.
+- Falta: a escolha do dono. Não há número que diga qual atrai mais.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
