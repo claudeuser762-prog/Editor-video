@@ -308,6 +308,12 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Conferido no short da mãe: os 3 s iniciais seguraram bem (114% aos 3 s), mas o som caiu de cerca de −17 para −26 a −33 dB entre 3,0 e 4,0 s, na troca de cena, e a queda forte da curva começa logo depois. Junto com a explicação, é uma segunda causa possível.
 - Shorts do pai e da mãe nas fotos: sem buraco de som nos primeiros 7 s (entre −14 e −24 dB). Ação e dúvida no começo dos dois.
 
+### Capas com boneco grande (29/12/2026)
+- Retorno do dono: boneco pequeno, capa básica, sem informação, e o público está no celular. Virou regra "Capa para celular".
+- Erro anterior: em "2X EVERY DAY / DAY 78" o texto ocupava metade da capa, o rosto cerca de 40% da altura, com expressão calma, e só aparecia o resultado.
+- Correção (`capa_forca5.js`): rosto espantado com cerca de 65% da altura na horizontal; DAY 1 sofrendo com a barra ao lado de DAY 78 com a Terra na mão.
+- Ainda com rosto pequeno, pela regra nova: "No" (YES x 1,000,000), "day off" e "200 nights". Refazer se o dono quiser.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)

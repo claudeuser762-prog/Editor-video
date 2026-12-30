@@ -331,6 +331,14 @@ Ideia central: view não vira inscrito sozinha. A pessoa se inscreve quando ente
 - **Convite para seguir:** só no comentário fixado ou na descrição, em uma linha que diga o que vem depois. Não colocar no meio nem no fim da história.
 - **Não copiar dele:** abertura preta e final com 2 s de logo mudo.
 
+## Capa para celular: boneco grande e contexto (pedido pelo dono, 29/12/2026)
+"As capas do vídeo tem que ter um boneco maior, pois a maioria utiliza celular (...) a capa em questão é muito básica e não transmite nenhuma informação ou interesse."
+- **Rosto principal** (cabelo ao queixo) com 60% ou mais da altura na capa horizontal e 30% ou mais na vertical. Se não couber, tirar texto, não diminuir o rosto.
+- **A imagem conta a história sem o título:** mostrar a mudança ou o problema (antes e depois, causa e consequência), não só o resultado.
+- **Emoção exagerada:** olhos abertos, boca aberta, choro ou esforço. Rosto calmo ou de lado some no celular.
+- **Até 4 palavras**, grandes, sem cobrir olhos nem boca. Nada importante no canto de baixo à direita (tempo do vídeo).
+- **Teste obrigatório:** reduzir para 336x189 (horizontal) ou 200 px de largura (vertical) e responder: quem é, o que está acontecendo, o que ele sente? Se faltar uma resposta, refazer.
+
 ## Capa vertical: área segura (o dono mostrou a capa cortada no TikTok, 28/12/2026)
 - Toda capa vertical nova é 1080x1920 com **textos, rostos e objeto principal entre y=250 e y=1590** (167 a 1060 em 1280). Fora disso só fundo, pernas e detalhes.
 - Motivo: o TikTok mostra um recorte. No print do dono apareceu de y=158 a 1598; o recorte central 3:4 vai de 240 a 1680.
