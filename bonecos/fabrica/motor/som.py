@@ -97,6 +97,11 @@ SF.update({'piano':lambda:(seq([(0,nota(H(n),1.6,'piano'),1) for n in(38,41,45,5
 'tremor':lambda:(lp(nz(2.),140)*6*np.sin(np.pi*K(2.)/2.)*(1+.5*np.sin(2*np.pi*7*K(2.))),.16),'gluglu':lambda:(seq([(i*.13,sweep(260+60*(i%3),620+80*(i%2),.1)*np.sin(np.pi*K(.1)/.1),1) for i in range(6)],.95),.07),
 'gole':lambda:(seq([(i*.34,sweep(420,170,.16)*np.sin(np.pi*K(.16)/.16),1) for i in range(3)],1.1),.12),'grade':lambda:(sum(np.sin(2*np.pi*f*K(.8))*np.exp(-K(.8)*e) for f,e in((410,7),(973,9),(1530,12),(2210,16)))+np.pad(fil(.1,400,5000)*2,(0,int(.8*SR)-int(.1*SR))),.05),
 'chuva':lambda:(fil(3.6,900,7000)*np.minimum(1,K(3.6)/.6)*np.minimum(1,(3.6-K(3.6))/.6),.045)})
+def trim(d=.5,f=2350):  # um toque de sineta de bicicleta
+    k=K(d);return sum(np.sin(2*np.pi*f*m*k)*np.exp(-k*(5+m*3))/m for m in(1,1.52,2.41))*(.62+.38*np.sin(2*np.pi*27*k))*np.minimum(1,k*900)
+SF.update({'sineta':lambda:(seq([(0,trim(),1),(.2,trim(.7),1)],1.),.075),'corrente':lambda:(seq([(i*.085,fil(.03,1800,6000)*np.exp(-K(.03)*120),1+.4*(i%2)) for i in range(28)],2.5),.1),
+'estica':lambda:(np.sin(2*np.pi*np.cumsum(170+190*K(.45)/.45)/SR)*np.exp(-K(.45)*5)*(1+.4*np.sin(2*np.pi*43*K(.45))),.13),'folhas':lambda:(fil(.9,900,7500)*np.exp(-K(.9)*4.5)*(1+.7*np.sin(2*np.pi*19*K(.9))),.3),
+'rolar':lambda:((lp(nz(2.6),900)-lp(nz(2.6),150))*np.sin(np.pi*K(2.6)/2.6)**.35*(1+.25*np.sin(2*np.pi*6*K(2.6))),.11),'grito':lambda:(np.sin(2*np.pi*np.cumsum(620+260*np.sin(K(.8)*4)+25*np.sin(K(.8)*60))/SR)*np.sin(np.pi*K(.8)/.8)**.6,.045)})
 for x,n in fx:a,g=SF[n]();add(x,a,g)
 # ---- musica propria: valsa em 3/4. tema de duas notas (a palavra que falta) + resposta
 def acord(f,d):  # sanfona

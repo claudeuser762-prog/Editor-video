@@ -89,21 +89,21 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 
 ## Já usado (não repetir; atualizar a cada entrega)
 
-| | Força | Sono | Não | Mãe (short) | Pai no frio (short) | Mãe nas fotos (short) |
-|---|---|---|---|---|---|---|
-| Premissa | força dobra todo dia | pedido de nunca mais dormir | a palavra "não" vai embora por 10 anos | a mãe tira um dia de folga e o mundo depende da lista dela | o pai diz que não está com frio, e o filho repete a mentira | a mãe nunca aparece nas fotos da família |
-| Abertura | pergunta com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias | pai pede "segura um segundo", salta 10 anos | casa voando às 5 da tarde, volta 9 horas | garoto tremendo na neve, título na tela | aniversário, a mãe com a câmera, título na tela |
-| Contador | Day N + peso | Night N + lista de 100 itens | Year N + YES × n | hora do dia + Task N/212 | idade 7, 12, 17, 30 + tamanho do casaco | idade nas fotos: 7, 12, 17, hoje |
-| Conflito | medo de machucar a irmã | promessa adiada à irmã, noites sozinho | só consegue dizer sim; o pai tem o mesmo problema | pular uma tarefa que parecia mentira | esconder o próprio frio | procurar a mãe no álbum e não achar |
-| Virada | "one part nobody warns you about" | "nobody warned you about the nights" | o último no escritório é o pai, com pilha igual | a última linha está vazia | o filho vê a mão do pai tremendo | o dedão no canto de toda foto é ela |
-| Solução | treino com ovos, segurar a mão | outra estrela cadente, construir a casa na árvore | o pai diz não ao chefe; o "não" volta | a mãe volta e estala os dedos; ele escreve DAY OFF | o filho devolve o casaco; o pai descobre o mesmo tremor | o filho pega a câmera e fotografa a mãe |
-| Lição | gentileza vale mais que força | com quem você passa o tempo | do outro lado do não havia só um "okay" | quem cuida de tudo não chega a cuidar de si | cuidar é dividir, não só se sacrificar | quem registra tudo também precisa aparecer |
-| Objetos | ovo, maçaneta, pote, celular, ônibus, carro, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista, casa na árvore, violão, lagosta, xadrez, robô, baleia | caneca #1 DAD, piano, geladeiras, canoa, cabra, placa NO, postais, sofá | lista de 212, chapéu, mala, panela, poste, sofá, geladeira | casaco vermelho, poste, banco | câmera, fotos instantâneas, álbum |
-| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore, sonho | dentro da cabeça, escritório, avião, prisão, casamento, praia, boca, lago | bairro, quarto, cozinha, sala com janelão, topo do planeta | ponto de ônibus na neve | sala com festa, praia, formatura, mesa |
-| Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida | "one second", cabra Brenda, postais do NO | Sol de touca, pai de cabeça para baixo tomando café | "I'm not cold" repetido até trocar de boca | o dedão no canto, que passa da mãe para o filho |
-| Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido | o "sim" sai de férias; pescaria com o pai | a gravidade falha de novo e liga ao começo | os dois no mesmo casaco; o vento liga ao começo | foto com todos, 3-2-1; o flash liga ao começo |
-| Última pergunta | o que levantaria primeiro? | o que faria primeiro? | um favor que devia ter recusado? | qual é a número 213 da lista da sua mãe? | o que seu pai dizia que não precisava? | quem sempre tira as fotos na sua família? |
-| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul | garoto no poste de cabeça para baixo, DAY OFF, verde-água | pai batendo os dentes e garoto quentinho, balão I'M NOT COLD com gelo, azul-gelo e vermelho | foto da família e a mãe triste com a câmera, WHERE'S MOM?, laranja |
+| | Força | Sono | Não | Mãe (short) | Pai no frio (short) | Mãe nas fotos (short) | Pai na bicicleta (short) |
+|---|---|---|---|---|---|---|---|
+| Premissa | força dobra todo dia | pedido de nunca mais dormir | a palavra "não" vai embora por 10 anos | a mãe tira um dia de folga e o mundo depende da lista dela | o pai diz que não está com frio, e o filho repete a mentira | a mãe nunca aparece nas fotos da família | o pai promete não soltar a bicicleta, solta, e o filho descobre o fio |
+| Abertura | pergunta com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias | pai pede "segura um segundo", salta 10 anos | casa voando às 5 da tarde, volta 9 horas | garoto tremendo na neve, título na tela | aniversário, a mãe com a câmera, título na tela | filho em pânico na bicicleta, "DON'T LET GO!" no primeiro quadro |
+| Contador | Day N + peso | Night N + lista de 100 itens | Year N + YES × n | hora do dia + Task N/212 | idade 7, 12, 17, 30 + tamanho do casaco | idade nas fotos: 7, 12, 17, hoje | idade 18 e 30 |
+| Conflito | medo de machucar a irmã | promessa adiada à irmã, noites sozinho | só consegue dizer sim; o pai tem o mesmo problema | pular uma tarefa que parecia mentira | esconder o próprio frio | procurar a mãe no álbum e não achar | a promessa parece quebrada |
+| Virada | "one part nobody warns you about" | "nobody warned you about the nights" | o último no escritório é o pai, com pilha igual | a última linha está vazia | o filho vê a mão do pai tremendo | o dedão no canto de toda foto é ela | o fio vermelho amarrado no pulso do pai |
+| Solução | treino com ovos, segurar a mão | outra estrela cadente, construir a casa na árvore | o pai diz não ao chefe; o "não" volta | a mãe volta e estala os dedos; ele escreve DAY OFF | o filho devolve o casaco; o pai descobre o mesmo tremor | o filho pega a câmera e fotografa a mãe | o pai puxa o fio e a sineta toca, mesmo longe |
+| Lição | gentileza vale mais que força | com quem você passa o tempo | do outro lado do não havia só um "okay" | quem cuida de tudo não chega a cuidar de si | cuidar é dividir, não só se sacrificar | quem registra tudo também precisa aparecer | soltar não é abandonar |
+| Objetos | ovo, maçaneta, pote, celular, ônibus, carro, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista, casa na árvore, violão, lagosta, xadrez, robô, baleia | caneca #1 DAD, piano, geladeiras, canoa, cabra, placa NO, postais, sofá | lista de 212, chapéu, mala, panela, poste, sofá, geladeira | casaco vermelho, poste, banco | câmera, fotos instantâneas, álbum | bicicleta, fio vermelho com laço, sineta |
+| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore, sonho | dentro da cabeça, escritório, avião, prisão, casamento, praia, boca, lago | bairro, quarto, cozinha, sala com janelão, topo do planeta | ponto de ônibus na neve | sala com festa, praia, formatura, mesa | rua de árvores em movimento, quarto à noite, porta de casa à noite |
+| Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida | "one second", cabra Brenda, postais do NO | Sol de touca, pai de cabeça para baixo tomando café | "I'm not cold" repetido até trocar de boca | o dedão no canto, que passa da mãe para o filho | "UM..." do pai com as mãos para cima; pernas para fora do arbusto |
+| Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido | o "sim" sai de férias; pescaria com o pai | a gravidade falha de novo e liga ao começo | os dois no mesmo casaco; o vento liga ao começo | foto com todos, 3-2-1; o flash liga ao começo | pai velho e filho adulto pedalando ligados pelo fio; a mesma frase liga ao começo |
+| Última pergunta | o que levantaria primeiro? | o que faria primeiro? | um favor que devia ter recusado? | qual é a número 213 da lista da sua mãe? | o que seu pai dizia que não precisava? | quem sempre tira as fotos na sua família? | quem te ensinou a andar de bicicleta? |
+| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul | garoto no poste de cabeça para baixo, DAY OFF, verde-água | pai batendo os dentes e garoto quentinho, balão I'M NOT COLD com gelo, azul-gelo e vermelho | foto da família e a mãe triste com a câmera, WHERE'S MOM?, laranja | garoto gritando na bicicleta e o pai lá atrás de mãos soltas, DON'T LET GO!, azul e amarelo |
 
 **Já virou fórmula, evitar no próximo:** ganha poder, se isola e se acerta com a irmã; "nobody warns you" como virada; baleia; capa de antes e depois com números; pergunta final "... first?"; cena que congela na resposta errada ("Yes.") repetida.
 
@@ -344,6 +344,14 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - A curva subiu em ondas: parou perto de 200, subiu até cerca de 1,5 mil, parou, e deu um salto até 2,4 mil perto da 10ª hora. Linha reta por algumas horas não quer dizer que acabou.
 - Ponto fraco: inscritos por 1.000 views = 0,4 (força 2,3; mãe 0,9). Quem vê gosta, mas não segue. Testar no próximo um motivo para voltar (história que continua, comentário fixado).
 - É um vídeo só: o formato sem fala é o favorito, não uma certeza. Conferir com o da mãe nas fotos, no mesmo horário.
+
+### Short do pai ensinando a andar de bicicleta (30/12/2026, primeiro pedido feito pela fábrica)
+- Pedido do dono: "Faz um short sem fala do pai ensinando a andar de bicicleta". Tema e formato dele; escolhi a virada: o pai solta, mas um fio amarrado no pulso nunca se solta.
+- Novo no canal: cenário que passa (pedalar para a câmera), bicicleta de frente, fio em 3D entre dois personagens, sineta como "voz" do pai.
+- Pista plantada: o laço vermelho está no pulso do pai desde o primeiro plano. Serve para o segundo olhar. Medir se há replay acima de 100% no começo.
+- Dúvida até o segundo 3 ("ele vai soltar?"), solta aos 3,3 s, virada no segundo 16.
+- Tem idade 18 e 30, como o do pai no frio. No próximo, não usar saltos de idade.
+- Busca rápida na internet: há curtas de pai ensinando a filha a pedalar; não achei a ideia do fio. É uma busca, não uma garantia.
 
 ## Modelo de ficha
 
