@@ -409,3 +409,13 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Lição: clarão falso lavava o texto digitado no branco. Clarão de verdade não deixa ponto escuro na tela.
 - Lição: juntar vídeos por arquivo fazia quadros escorregarem no corte. Juntar o fluxo e contar o tempo de novo.
 - Lição: em vídeo longo a legenda fica fina demais para tocar na linha do tempo. O editor agora mostra as camadas do instante em botões.
+
+### Reconstrutor: aplicativo novo, com vídeos da internet (31/12/2026)
+- Dono pediu para largar o editor antigo e fazer um só para reconstruir quadro a quadro e guardar um modelo por tipo de vídeo. Está em `reconstrutor/`.
+- Quatro vídeos novos da internet, um assunto cada: Futurismo (documentário com fotos), letras animadas, curto vertical da NASA, explicação da gota de chuva. Todos os quadros comparados: 1764, 1921, 2273 e 5101. Semelhança média 99,2%, 99,6%, 99,5% e 99,6%. Pior quadro entre 95,1% e 96,5%. Som sem atraso.
+- Lição: 100% de semelhança pode ser só o original posto por cima. Olhar quantas cenas foram remontadas e quantos retoques há.
+- Lição: 24 quadros por segundo não é 23,976. A confusão tirava 2 quadros do fim.
+- Lição: modelo não é só ritmo de corte. Em vídeo de letras, a letra e o fundo liso são o vídeo; a primeira versão trocou por foto parada e perdeu o tipo.
+- Lição: cena parada no modelo recebe zoom leve no vídeo novo, pela regra de a tela não parar.
+- Cada vídeo novo usa um assunto e cada imagem aparece uma vez.
+- Dono disse: (aguardando)

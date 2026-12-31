@@ -22,6 +22,8 @@ RC.reconstroi=async(blob,op,prog)=>{
  F.fecha('le');P.fonte.lidos=lidos;marca('quadros');
  /* 2. cortes, fusões e clarões */
  passo('Achando cada corte',0);const C=await conta('cortes',{mini,G,n,w,h,fps});P.cortes=C.cortes.map(({w,...c})=>c);marca('cortes');
+ /* cor de fundo de cada cena e quanto da tela ela ocupa (fundo liso de letreiro, por exemplo) */
+ {const L=[0,...P.cortes.map(c=>c.q),n];P.fundos=[];for(let i=0;i<L.length-1;i++){const o=Math.min(n-1,(L[i]+L[i+1])>>1)*MW*MH*3,H=new Map();for(let k=0;k<MW*MH;k++){const j=o+k*3,c=(mini[j]>>4)<<8|(mini[j+1]>>4)<<4|mini[j+2]>>4,v=H.get(c)||[0,0,0,0];v[0]++;v[1]+=mini[j];v[2]+=mini[j+1];v[3]+=mini[j+2];H.set(c,v)}let m=[0];for(const v of H.values())if(v[0]>m[0])m=v;const cor=[1,2,3].map(k=>Math.round(m[k]/m[0]));let p=0;for(let k=0;k<MW*MH;k++){const j=o+k*3;if(Math.abs(mini[j]-cor[0])+Math.abs(mini[j+1]-cor[1])+Math.abs(mini[j+2]-cor[2])<60)p++}P.fundos.push({cor,parte:+(p/MW/MH).toFixed(3)})}}
  const LG=c=>c.tipo==='fusao'||c.tipo==='passagem';/* 3. cenas: câmera e o que se mexe */
  const L=[0,...C.cortes.flatMap(c=>LG(c)?[c.de,c.ate]:[c.q]),n],Z=[];for(let i=0,k=0;i<=C.cortes.length;i++){const a=C.cortes[i-1],z=C.cortes[i];Z.push({a:a?(LG(a)?a.ate:a.q):0,z:z?(LG(z)?z.de:z.q):n,ent:a||null,sai:z||null})}
  let fe=0;await Promise.all(Z.map(async(c,i)=>{if(c.z<=c.a){c.z=c.a+1}const g=G.slice(c.a*wh,c.z*wh);c.r=await conta('cena',{G:g,w,h,n:c.z-c.a,fps},[g.buffer]);fe+=c.z-c.a;passo('Medindo câmera e movimento',fe/n,'cena '+(i+1)+' de '+Z.length)}));marca('camera');

@@ -19,6 +19,7 @@ Recebe um vídeo pronto, lê **todos os quadros**, refaz a montagem em camadas, 
 | Linha do tempo, camadas, keyframes e telas | `app.js`, `index.html` |
 | MP4 | `saida.js` |
 | Modelo por tipo de vídeo e vídeo novo de um assunto só | `modelo.js` |
+| Quatro modelos prontos, só números e estilos | `modelos.json` |
 | Tipo TOI | `toi.js` |
 
 ## Limites
