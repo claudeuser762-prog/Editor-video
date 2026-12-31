@@ -360,6 +360,8 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - A fábrica agora reprova short com pausa de 0,5 s ou mais.
 - Mãe nas fotos refeito antes de postar (`short-mom-photos-no-pause.mp4`, 28,0 s): as cinco cenas de fotos na mesa iam de 0,9 a 1,5 s quase paradas; agora têm aproximação, balanço, luz passando e confete. Maior pausa: 0,44 s.
 - Como ler o resultado: comparar a retenção nos segundos 3 a 7 (as fotos) com a do short da mãe de folga, que caiu nesse trecho.
+- Confronto com a curva do short da mãe de folga (31/12/2026): de 10 a 13 s a retenção caiu de 78% para 61%. O segundo 10 é o de menor movimento dos primeiros 20 s (0,5, contra 3 a 4 nos segundos 5 a 7), e o plano de 9,3 a 13,6 s tem 0,9 s quase parado. A tela parada coincide com a queda. No mesmo trecho havia explicação, e o som baixou antes dele: são três suspeitos juntos.
+- Ordem para investigar uma queda daqui em diante: (1) a tela parou? (2) o som caiu? (3) a história parou para explicar? Só depois culpar o tema.
 
 ## Modelo de ficha
 
