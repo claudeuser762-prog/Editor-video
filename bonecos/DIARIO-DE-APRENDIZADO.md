@@ -358,6 +358,8 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Medi os shorts, plano a plano. Pai no frio (o melhor, 2.479 views em 13 h): **nenhuma pausa**, a neve cai o tempo todo. Mãe nas fotos: cinco planos com cerca de 1 s quase parado (as fotos soltas na mesa). Combina com o que o dono disse, mas são poucos vídeos: não prova a causa.
 - Bicicleta refeito: de 29,5 para 24,3 s, com as mesmas cenas; balões entram antes, a câmera não para, folhas ao vento, vaga-lumes e luzes da cidade ao fundo.
 - A fábrica agora reprova short com pausa de 0,5 s ou mais.
+- Mãe nas fotos refeito antes de postar (`short-mom-photos-no-pause.mp4`, 28,0 s): as cinco cenas de fotos na mesa iam de 0,9 a 1,5 s quase paradas; agora têm aproximação, balanço, luz passando e confete. Maior pausa: 0,44 s.
+- Como ler o resultado: comparar a retenção nos segundos 3 a 7 (as fotos) com a do short da mãe de folga, que caiu nesse trecho.
 
 ## Modelo de ficha
 
