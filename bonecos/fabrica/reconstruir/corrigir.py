@@ -1,0 +1,192 @@
+"""corrigir.py PASTA [voltas] : mede a diferenca em cada quadro, descobre a causa e conserta; so guarda o conserto que melhora."""
+import os,sys,json,time,copy,numpy as np,cv2,multiprocessing as mp
+from concurrent.futures import ProcessPoolExecutor
+A=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,A)
+import projeto as pj,cenas
+from comparar import semelhanca,tam
+META=.965
+def nota(P,D,F,a,k,passo=1,qs=None):
+    R=pj.Render(P,D,k);q_=list(qs if qs is not None else range(a,a+len(F),passo));o=[]
+    for q in q_:x=np.round(R(q)).astype(np.uint8);o.append(semelhanca(F[q-a],x))
+    R.fecha();return np.array(o)
+def conserta(z):
+    """uma cena por vez; devolve os itens trocados e o que foi feito"""
+    D,ini,fim,P,ix=z;cv2.setNumThreads(1);W,H,fps=P['w'],P['h'],P['fps'];w,h=tam(P);k=w/W;F=np.stack(list(pj.quadros(D+'/fonte.mp4',ini,fim,fps,w,h)));n=len(F);fim=ini+n;log=[];ver=lambda s:float(s[:,0].mean())
+    T={t['id']:t for t in P['trilhas']};s=nota(P,D,F,ini,k);base=s;antes=ver(s);sub=lambda:[i for i in T['cenas']['itens'] if i['ini']<fim and i['fim']>ini]
+    def tenta(nome,muda):
+        nonlocal s
+        g=copy.deepcopy(P['trilhas']);r=muda()
+        if r is False:P['trilhas'][:]=g;T.update({t['id']:t for t in P['trilhas']});return False
+        s2=nota(P,D,F,ini,k);ga=ver(s2)-ver(s);piorou=((s[:,0]-s2[:,0])>.02).mean()
+        if ga>.0004 and piorou<.12:log.append({'cena':ix+1,'conserto':nome,'antes':round(ver(s),4),'depois':round(ver(s2),4)});s=s2;return True
+        P['trilhas'][:]=g;T.update({t['id']:t for t in P['trilhas']});return False
+    cena=next((i for i in T['cenas']['itens'] if i['id']==f'c{ix+1:03d}'),None)
+    # 1) opacidade das fusoes, quadro a quadro
+    def fusao():
+        i=next(i for i in T['cenas']['itens'] if i['id']==cena['id'])
+        if len(i['kf'].get('opacidade',[]))<2:return False
+        a,b=i['kf']['opacidade'][0][0],i['kf']['opacidade'][-1][0]
+        if b-a<3 or a<ini:return False
+        ant=next((x for x in T['cenas']['itens'] if x['ini']<a<x['fim']),None);qa,qb=max(ini,a-round(.4*fps)),min(fim-1,b+round(.4*fps));R=pj.Render(P,D,k);R2=pj.Render(P,D,k);lado=max(w,h);S=[0,.7,1.4,2.2,3.2,4.5,6.5,9,13];O=[];B=[]
+        g=i['kf']['opacidade'];r8=lambda z:cv2.resize(z.astype(np.float32),(w//2,h//2),interpolation=cv2.INTER_AREA)
+        for q in range(qa,qb+1):
+            f=r8(F[q-ini]);i['kf']['opacidade']=[[a,0]];x=r8(R(q)) if q<b else None;i['kf']['opacidade']=[[a,1]];y=r8(R2(q)) if q>=a else None;m=None
+            for sg in S:
+                bl=(lambda z:cv2.GaussianBlur(z,(0,0),sg/2)) if sg else (lambda z:z)
+                if y is None:o,r=0.,bl(x)
+                elif x is None:o,r=1.,bl(y)
+                else:X,Y=bl(x),bl(y);d=Y-X;o=float(np.clip((d*(f-X)).sum()/max((d*d).sum(),1),0,1));r=X+d*o
+                e=float(np.abs(r-f).mean())*(1+.0)+.03*(sg>0)
+                if m is None or e<m[0]:m=(e,o,sg)
+            O.append(m[1]);B.append(m[2]/lado)
+        R.fecha();R2.fecha();i['kf']['opacidade']=pj.simplifica(np.array(O)[a-qa:min(b,qb)-qa+1],a,.01)
+        if i['kf']['opacidade'][-1][1]>.97:i['kf']['opacidade'][-1][1]=1
+        B=np.array(B)
+        if (B>1/lado).sum()>=3:
+            B=np.convolve(np.pad(B,1,'edge'),[.25,.5,.25],'valid');B[B<.4/lado]=0
+            for x in(i,ant):
+                if x:
+                    u,v=max(x['ini'],qa),min(x['fim'],qb+1);o=[z for z in x['kf'].get('borrao',[]) if z[0]<u or z[0]>=v];x['kf']['borrao']=sorted(o+pj.simplifica(B[u-qa:v-qa],u,.5/lado)+([[u-1,0]] if u>x['ini'] and not any(z[0]==u-1 for z in o) else [])+([[v,0]] if v<x['fim'] and not any(z[0]==v for z in o) else []))
+    # 2) camera: reencontra a posicao comparando com o quadro ja montado
+    def camera():
+        i=next(i for i in T['cenas']['itens'] if i['id']==cena['id'])
+        if i['tipo']!='imagem' or not i['kf']:return False
+        R=pj.Render(P,D,k);js=list(range(i['ini'],i['fim']));V={p:np.array([pj.valor(i['kf'].get(p),q,p) for q in js]) for p in('x','y','escala','giro')};mudou=0;cx,cy=i['w']*k,i['h']*k
+        for a,q in enumerate(js):
+            if not ini<=q<fim or pj.valor(i['kf'].get('opacidade'),q,'opacidade')<.6:V['x'][a]=np.nan;continue
+            r=cv2.cvtColor(np.round(R(q,sem=())).astype(np.uint8),cv2.COLOR_BGR2GRAY);f=cv2.cvtColor(F[q-ini],cv2.COLOR_BGR2GRAY);p=cv2.goodFeaturesToTrack(r,300,.006,6)
+            if p is None or len(p)<20:continue
+            u,st,_=cv2.calcOpticalFlowPyrLK(r,f,p,None,winSize=(15,15),maxLevel=1);o=st.ravel()==1
+            if o.sum()<16:continue
+            M,inl=cv2.estimateAffinePartial2D(p[o],u[o],ransacReprojThreshold=.6)
+            if M is None or inl.mean()<.5:continue
+            e=np.hypot(M[0,0],M[1,0]);c=M[:,:2]@[V['x'][a]*w,V['y'][a]*h]+M[:,2]
+            if abs(e-1)>.1 or np.abs(c-[V['x'][a]*w,V['y'][a]*h]).max()>.08*max(w,h):continue
+            V['x'][a],V['y'][a]=c[0]/w,c[1]/h;V['escala'][a]*=e;V['giro'][a]+=np.degrees(np.arctan2(M[1,0],M[0,0]));mudou+=1
+        R.fecha()
+        if mudou<3:return False
+        ok=np.isfinite(V['x']);ix_=np.arange(len(js));alc=max(i['w'],i['h'])/2
+        for p,t in(('x',.3/W),('y',.3/H),('escala',.35/alc),('giro',np.degrees(.35/alc))):
+            v=V[p];l=np.flatnonzero(ok);v=np.interp(ix_,l,v[l])
+            if l[0]>0 and len(l)>12:v[:l[0]]=v[l[0]]-(v[l[12]]-v[l[0]])/12*np.arange(l[0],0,-1)
+            if l[-1]<len(v)-1 and len(l)>12:v[l[-1]+1:]=v[l[-1]]+(v[l[-1]]-v[l[-13]])/12*np.arange(1,len(v)-l[-1])
+            if len(v)>8:v=cv2.GaussianBlur(np.pad(v,4,'reflect',reflect_type='odd').astype(np.float64)[None],(0,0),1.)[0][4:-4]
+            i['kf'][p]=pj.simplifica(v,js[0],t)
+    # 3) sobrou diferenca num pedaco da tela: vira uma camada
+    def camada(lim=.62):
+        R=pj.Render(P,D,k);Q=[];tq=[t for t in T['textos']['itens'] if t.get('usar','texto')=='texto']
+        for q in range(ini,fim):
+            m=semelhanca(F[q-ini],np.round(R(q)).astype(np.uint8),True);b=((m[2]<.8)&(cv2.GaussianBlur(m[3].max(2).astype(np.float32),(5,5),0)>7)).astype(np.uint8)
+            for t in tq:
+                if t['ini']<=q<t['fim']:b[int(t['cx'][1]*h):int(t['cx'][3]*h)+1,int(t['cx'][0]*w):int(t['cx'][2]*w)+1]=0
+            Q.append(cv2.resize(cv2.morphologyEx(b,cv2.MORPH_OPEN,np.ones((3,3),np.uint8))*255,(w//4,h//4),interpolation=cv2.INTER_AREA)>40)
+        R.fecha();Q=np.stack(Q)
+        if Q.mean()<.0008 or Q.any(0).mean()>lim:return False
+        c=next(i for i in T['cenas']['itens'] if i['id']==cena['id']);a,b=max(ini,c['ini']),min(fim,c['fim'])
+        fu=[q for q in range(ini,fim) if sum(i['ini']<=q<i['fim'] for i in T['cenas']['itens'])>1];a=max([a]+[q+1 for q in fu if q<(ini+fim)/2]);b=min([b]+[q for q in fu if q>=(ini+fim)/2])
+        if b-a<3:return False
+        E=[];tx=[{'ini':t['ini'],'fim':t['fim'],'cx':t['cx']} for t in tq];cenas.elementos({'elementos':E,'info':{}},Q[a-ini:b-ini],F[a-ini:b-ini],None,None,None,D+'/fonte.mp4',D,W,H,fps,a,b,f"{cena['id']}_r{len([e for e in T['elementos']['itens'] if e['id'].startswith(cena['id'])])}",tx,None)
+        if not E:return False
+        T['elementos']['itens']+=E
+    # 4) ultimo recurso: a cena inteira como trecho de video
+    def video():
+        i=next(i for i in T['cenas']['itens'] if i['id']==cena['id'])
+        if i['tipo']=='video':return False
+        tx=[{'ini':t['ini'],'fim':t['fim'],'cx':t['cx']} for t in T['textos']['itens'] if t.get('usar','texto')=='texto' and t['ini']<i['fim'] and t['fim']>i['ini']];arq=f"midia/{cena['id']}_v.mp4";cenas.corta_video(D+'/fonte.mp4',D,arq,W,H,fps,i['ini'],i['fim'],(0,0,W,H),tx);i.update(tipo='video',arq=arq,w=W,h=H);i['kf']={**{p:[[i['ini'],pj.PADRAO[p]]] for p in('x','y','escala','giro','ganho')},'opacidade':i['kf'].get('opacidade',[[i['ini'],1]])};T['elementos']['itens'][:]=[e for e in T['elementos']['itens'] if not e['id'].startswith(cena['id']+'_')];T['efeitos']['itens'][:]=[e for e in T['efeitos']['itens'] if not e['id'].startswith(cena['id']+'_')]
+        if any(i['ini']<=q<i['fim'] and i['kf']['opacidade'][0][1]==0 for q in(i['ini'],)):i['kf']['opacidade']=[[i['ini'],1]]  # o trecho de video ja traz a fusao pronta
+    # 5) texto que nao ficou igual: guarda o recorte do original junto (o texto continua editavel)
+    def textos():
+        R=pj.Render(P,D,k);tr=0
+        for t in T['textos']['itens']:
+            if t.get('usar','texto')!='texto' or not(ini<=t['ini']<fim):continue
+            y0,y1,x0,x1=[int(v) for v in(t['cx'][1]*h,t['cx'][3]*h+1,t['cx'][0]*w,t['cx'][2]*w+1)];v=[]
+            for q in np.unique(np.linspace(t['ini']+1,min(t['fim'],fim)-2,5).astype(int)):
+                if q>=fim or q<ini:continue
+                m=semelhanca(F[q-ini],np.round(R(q)).astype(np.uint8),True);v.append(float(m[2][y0:y1,x0:x1].mean()))
+            if v:t['semelhanca']=round(float(np.mean(v)),3)
+            if v and np.mean(v)<.62:t['conferir']=True;tr+=1
+        R.fecha();return tr
+    if cena is not None:
+        tenta('opacidade da fusao',fusao)
+        if ver(s)<META and cena['tipo']=='imagem':
+            for _ in range(3):
+                if not tenta('camera',camera):break
+        for _ in range(2):
+            if ver(s)<META or (s[:,0]<.93).mean()>.1:
+                if not tenta('camada nova',camada):break
+        if ver(s)<.93 and cena['tipo']=='imagem':tenta('trecho de video',video)
+    textos();return ix,ini,fim,P['trilhas'],log,antes,ver(s),s[:,0].tolist()
+def _texto(z):
+    """em que quadros este texto esta mesmo na tela, e qual palavra esta acesa: compara com e sem ele, quadro a quadro"""
+    D,P,it,u,v=z;cv2.setNumThreads(1);W,H,fps=P['w'],P['h'],P['fps'];k=min(1,1100/max(W,H));w,h=round(W*k/2)*2,round(H*k/2)*2;x0,y0,x1,y1=[int(a*b) for a,b in zip(it['cx'],(w,h,w,h))];x1+=1;y1+=1;c=slice(max(0,y0),y1),slice(max(0,x0),x1);R=pj.Render(P,D,k);me=(it['ini']+it['fim'])//2
+    def faixa(a,b):return zip(range(a,b),pj.quadros(D+'/fonte.mp4',a,b,fps,w,h),pj.quadros(D+'/limpo.mp4',a,b,fps,w,h))
+    def erro(q,f,l,ac=None):
+        T=np.zeros((h,w,3),np.float32);T[c]=l[c];j=dict(it)
+        if ac is not None:j['id']=it['id']+f'a{ac}';j['palavras']=[{**p,'acende':-9 if i==ac else None,'apaga':10**9} if i==ac else {x:y for x,y in p.items() if x not in('acende','apaga')} for i,p in enumerate(it['palavras'])]
+        R._rgb=True;return float(np.abs(R.pinta(T,j,q)[c]-f[c]).mean())
+    S={}
+    for a,b in ((max(u,it['ini']-9),min(v,it['ini']+7)),(max(u,it['fim']-7),min(v,it['fim']+9))):
+        if a<b:
+            for q,f,l in faixa(a,b):S[q]=erro(q,f,l)<.72*max(2.,float(np.abs(l[c].astype(np.float32)-f[c]).mean()))
+    ini,fim=it['ini'],it['fim']
+    while S.get(ini) is False and ini<me:ini+=1
+    if ini==it['ini']:
+        while S.get(ini-1):ini-=1
+    while S.get(fim-1) is False and fim>me+1:fim-=1
+    if fim==it['fim']:
+        while S.get(fim):fim+=1
+    ac=None
+    if it.get('destaque') and len(it['palavras'])>1:  # palavra acesa, conferida no desenho pronto
+        ac=[int(np.argmin([erro(q,f,l,i) for i in range(len(it['palavras']))])) for q,f,l in faixa(ini,fim)]
+        for i in range(1,len(ac)-1):
+            if ac[i]!=ac[i-1] and ac[i]!=ac[i+1]:ac[i]=ac[i-1]
+    R.fecha();return it['id'],ini,fim,ac
+def acerta_textos(D,P):
+    """tempo de entrada, saida e destaque de cada texto, com precisao de um quadro"""
+    L=next(t for t in P['trilhas'] if t['id']=='textos')['itens']
+    if not L or not os.path.exists(D+'/limpo.mp4'):return 0
+    b=[0]+[c['q'] for c in P['cortes']]+[P['n']];J=[];mini={x:P[x] for x in('w','h','fps')};mini['trilhas']=[]
+    for i in L:m=(i['ini']+i['fim'])//2;u=max(x for x in b if x<=m);J.append((D,mini,i,u,min(x for x in b if x>u)))
+    with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as x:R=list(x.map(_texto,J,chunksize=2))
+    tr=0
+    for i,(id_,a,z,ac) in zip(L,R):
+        n=(a!=i['ini'])+(z!=i['fim'])
+        if n:
+            for p in i['kf']:
+                k=i['kf'][p]
+                if k[0][0]<a:k[:]=[[a,pj.valor(k,a,p)]]+[q for q in k if q[0]>a]
+                k[:]=[q for q in k if q[0]<z] or [[a,k[0][1]]]
+            i['ini'],i['fim']=a,z
+        if ac:
+            v=[(p.get('acende'),p.get('apaga')) for p in i['palavras']]
+            for j,p in enumerate(i['palavras']):
+                on=[q for q,y in enumerate(ac) if y==j];p.pop('acende',None);p.pop('apaga',None)
+                if on:p['acende'],p['apaga']=a+on[0],a+on[-1]+1
+            n+=v!=[(p.get('acende'),p.get('apaga')) for p in i['palavras']]
+        tr+=n>0
+    if tr:P['correcoes'].append({'volta':1,'cena':0,'conserto':f'tempo de {tr} textos','antes':0,'depois':0})
+    return tr
+def corrige(D,voltas=2):
+    P=json.load(open(D+'/projeto.json'));hist=[];feito={};t0=time.time();q=acerta_textos(D,P)
+    if q:print(f'tempo de entrada, saida ou destaque corrigido em {q} textos, {time.time()-t0:.0f} s')
+    for v in range(voltas):
+        t0=time.time();C=P['cortes'];b=[0]+[c['de']-(round(.4*P['fps']) if c['tipo']=='fusao' else 0) for c in C]+[P['n']];J=[(D,b[i],b[i+1],copy.deepcopy(P),i) for i in range(len(b)-1) if v==0 or feito.get(i,0)>.0005]
+        if not J:break
+        with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as x:R=list(x.map(conserta,sorted(J,key=lambda z:z[1]-z[2])))
+        N={tr['id']:{i['id']:i for i in tr['itens']} for tr in P['trilhas']};s=np.zeros(P['n']);tot=0
+        for ix,ini,fim,tr,log,an,de,q in R:  # cada cena so mexe no que e dela
+            pre=f'c{ix+1:03d}'
+            for t in tr:
+                dela=lambda i:i['id']==pre or i['id'].startswith(pre+'_') or (t['id']=='textos' and ini<=i['ini']<fim)
+                for i in [k for k,x_ in N[t['id']].items() if dela(x_)]:del N[t['id']][i]
+                for i in t['itens']:
+                    if dela(i):N[t['id']][i['id']]=i
+            P['correcoes']+=[{'volta':v+1,**l} for l in log];s[ini:fim]=q;feito[ix]=de-an;tot+=len(log)
+        for ix,ini,fim,tr,*_ in R:  # desfoque da saida, medido na fusao da cena seguinte
+            x=next((i for i in tr[0]['itens'] if i['id']==f'c{ix:03d}'),None);y=N['cenas'].get(f'c{ix:03d}')
+            if x and y and x['kf'].get('borrao'):y['kf']['borrao']=sorted([z for z in y['kf'].get('borrao',[]) if z[0]<x['kf']['borrao'][-1][0]-2*P['fps']]+[z for z in x['kf']['borrao'] if z[0]>=ini-P['fps']]) if y['kf'].get('borrao') else x['kf']['borrao']
+        for t in P['trilhas']:t['itens']=sorted(N[t['id']].values(),key=lambda i:(i['ini'],i['id']))
+        hist.append(round(float(s.mean() if len(J)==len(b)-1 else 0),4));pj.salva(P,D);print(f"volta {v+1}: {len(J)} cenas conferidas, {tot} consertos, {time.time()-t0:.0f} s");[print(f"   cena {l['cena']}: {l['conserto']}  {l['antes']:.3f} -> {l['depois']:.3f}") for l in P['correcoes'] if l['volta']==v+1 and l['cena']]
+        if not tot:break
+    return P
+if __name__=='__main__':corrige(os.path.abspath(sys.argv[1]),int(sys.argv[2]) if len(sys.argv)>2 else 2)

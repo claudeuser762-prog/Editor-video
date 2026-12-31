@@ -1,0 +1,31 @@
+# Reconstrução de vídeo, quadro a quadro
+
+Entra um vídeo pronto (arquivo, ou link com `--autorizado`). Sai um **projeto de edição** igual a ele, com linha do tempo, camadas, keyframes, textos editáveis e faixas de som, que abre no editor (aba **Editar › 🧩 Reconstrução**).
+
+```
+bash ../instala_reconstruir.sh ../.deps          # só na primeira vez
+../.deps/voz/bin/python reconstruir.py VIDEO PASTA --autorizado "licença, ou quem autorizou"
+```
+
+| Passo | Arquivo | O que faz |
+|---|---|---|
+| 1. Ler | `ler.py` | copia o vídeo com quadros em tempo exato e passa por **todos** eles |
+| 2. Cortes | `cenas.py` | corte seco, fusão, passagem pelo preto, com começo e fim de cada uma |
+| 3. Textos | `textos.py` | lê cada estado do texto, acha fonte, peso, tamanho, cor, contorno, sombra, palavra acesa e entrada; confere os espaços com a fala; `limpo.mp4` é o vídeo sem os textos (o fundo vem dos quadros vizinhos) |
+| 4. Som | `som_faixas.py` | voz, batida, graves, música e "resto"; somadas dão o original |
+| 5. Cenas | `cenas.py` | cena parada com câmera: imagem limpa + keyframes de zoom, posição e giro. O que se mexe por cima vira elemento recortado. Filmagem de verdade fica como trecho de vídeo |
+| 6. Corrigir | `corrigir.py` | desenha, compara com o original, acha a causa (tempo do texto, opacidade ou desfoque da fusão, câmera, pedaço que faltou) e só guarda o conserto que melhora |
+| 7. Gerar | `projeto.py` | `reconstruido.mp4` |
+| 8. Comparar | `comparar.py` | todos os quadros, cortes, textos e som: `comparacao.json`, `comparacao.csv`, `comparacao.jpg` (original, resultado, diferença 4 vezes mais forte) |
+| 9. Pacote | `empacota.py` | `pacote.zip` para o editor |
+
+**Sem `--autorizado`:** o pacote sai com a mesma montagem (cortes, tempos, câmera, transições, estilo das letras), mas com vagas numeradas no lugar das imagens, "Texto" no lugar das palavras e sem o som. No editor, trocar cada vaga por material próprio.
+
+O formato do projeto está explicado no começo de `projeto.py`. Depois de mudar `editor/reconstrucao/motor.js`: `node editor/reconstrucao/junta.js`.
+
+## Limites
+- Um vídeo pronto é uma imagem só: o que nunca aparece (atrás de uma pessoa, por exemplo) não pode ser recuperado.
+- Filmagem com câmera na mão ou pessoas andando entra como trecho de vídeo inteiro, não separada em pedaços.
+- A fonte sai da lista de 15 famílias livres; se a original não está nela, usa a mais parecida. `nota` em cada texto diz quanto encaixou.
+- Texto que faz parte de foto, cartaz ou objeto da cena fica na imagem.
+- Giro 3D, distorção e partículas ficam gravados na camada de vídeo, não viram parâmetro.
