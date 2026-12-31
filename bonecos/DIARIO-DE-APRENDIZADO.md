@@ -345,6 +345,13 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Ponto fraco: inscritos por 1.000 views = 0,4 (força 2,3; mãe 0,9). Quem vê gosta, mas não segue. Testar no próximo um motivo para voltar (história que continua, comentário fixado).
 - É um vídeo só: o formato sem fala é o favorito, não uma certeza. Conferir com o da mãe nas fotos, no mesmo horário.
 
+### Ferramenta "Fábrica de dólar" (31/12/2026)
+- Dono pediu: "Faça uma ferramenta com um sistema que me faça ganhar dinheiro em dólar todos os dias pelo celular e utilize criativos para isso".
+- Feito em `ferramenta-dolar/`: cria anúncios animados de 13 s para vender a pequenos negócios dos EUA, com lista de clientes, mensagens em inglês e controle dos recebimentos. Ganho diário não é garantido, e isso está dito na ferramenta.
+- Os anúncios usam só coadjuvantes; a família do canal fica fora.
+- Lição: conferir o quadro da capa contra a piscada (olho meio fechado parece sono).
+- Falta o retorno do dono: gravação no celular dele, respostas dos clientes e primeira venda.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)

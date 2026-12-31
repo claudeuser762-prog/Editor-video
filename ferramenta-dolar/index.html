@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Fábrica de dólar</title>
+<meta name="claude:search" content="Ferramenta de celular em português para vender anúncios animados em dólar a pequenos negócios. A pessoa monta um criativo vertical de 13 segundos com personagem de desenho, salva o vídeo, organiza clientes, copia mensagens em inglês e registra o que recebeu. Visual de desenho animado, amarelo e roxo. Parecida com um CRM simples junto de um criador de anúncios.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#150f33);--ink:light-dark(#1c1440,#f6f2ff);--sub:light-dark(#5d567d,#bcb4dc);--card:light-dark(#f3f0fb,#231b4d);--line:light-dark(#d8d2ea,#41376f);--hero:light-dark(#ffc233,#3a2b86);--heroink:light-dark(#1c1440,#fff);--red:#d63f34;--ok:light-dark(#1b7a4b,#62d79a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+main,.in{max-width:1080px;margin:auto;padding:0 16px}
+h1,h2,h3{line-height:1.12;margin:0;font-weight:900}h1{font-size:clamp(28px,7vw,44px)}h2{font-size:24px;margin:28px 0 12px}h3{font-size:17px}
+p{margin:6px 0}.sub{color:var(--sub);font-size:14px}
+[hidden]{display:none!important}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button,.bt{min-height:46px;border:0;border-radius:14px;padding:9px 18px;background:var(--card);font-weight:600;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.go{background:var(--red);color:#fff}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid light-dark(#4a35c9,#ffd23c);outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:9px 12px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 0}label small{font-weight:400;color:var(--sub);display:block}label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;min-height:22px;margin:0;flex:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+nav{position:fixed;inset:auto 0 0;background:var(--ink);z-index:5;display:flex;justify-content:center;padding:6px 8px 10px}
+nav a{flex:1;max-width:180px;min-height:52px;display:grid;place-items:center;color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;border-radius:14px}
+nav a[aria-current]{background:#ffc233;color:#1c1440}
+.hero{background:var(--hero);color:var(--heroink)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,38%);gap:8px;align-items:end;padding-top:26px}
+.hero canvas{width:100%;display:block;aspect-ratio:3/4;max-height:380px;object-fit:contain;object-position:bottom}
+.hero .t{padding-bottom:24px}.big{font-size:clamp(38px,12vw,68px);font-weight:900;line-height:1;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.bar{height:14px;border-radius:9px;background:light-dark(#fff8,#0005);overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--red);border-radius:9px}
+ol.pl{list-style:none;padding:0;margin:0}ol.pl li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:2px solid var(--line)}
+.dot{width:32px;height:32px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:13px}.ok .dot{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.cr{display:grid;gap:22px;padding-top:20px}.cr canvas{width:100%;max-width:330px;display:block;margin:auto;border-radius:20px;aspect-ratio:9/16;background:#888}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px}.chips button{flex:none}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tr{font-size:13px;color:var(--sub);margin:3px 0 0}
+.cli{background:var(--card);border-radius:18px;padding:14px;margin:0 0 12px}.cli header{display:flex;justify-content:space-between;gap:10px;align-items:start}.cli h3{overflow-wrap:anywhere}.tag{flex:none;background:var(--ink);color:var(--bg);border-radius:9px;padding:2px 10px;font-size:13px;font-weight:600}.cli .row{margin-top:10px}.cli .row button,.cli .row a{background:var(--bg)}.cli .row .go{background:var(--red)}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border-radius:14px;padding:14px;margin:8px 0}
+dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));padding:20px;max-height:88dvh;overflow:auto}dialog::backdrop{background:#0c0824b0}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 6px;border-bottom:2px solid var(--line);font-size:15px}td:nth-child(2){overflow-wrap:anywhere}td:nth-child(3),th:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}td button{padding:0;min-width:44px;background:none}
+.bars{display:flex;align-items:end;gap:8px;height:170px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;font-size:13px}.bars i{width:100%;background:var(--red);border-radius:8px 8px 0 0;min-height:3px}
+.nota{border-radius:18px;background:var(--hero);color:var(--heroink);padding:16px;margin:18px 0}.nota ul{margin:8px 0 0;padding-left:20px}
+#toast{position:fixed;left:16px;right:16px;bottom:92px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 16px;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:10px}#toast[hidden]{display:none}#toast button{background:var(--bg)}
+details{border-bottom:2px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:600;min-height:46px;display:flex;align-items:center}
+@media(min-width:760px){.cr{grid-template-columns:330px minmax(0,1fr)}.cr>div:first-child{position:sticky;top:16px;align-self:start}#lista{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cli{margin:0}}
+</style></head><body>
+<section id="hoje">
+ <div class="hero"><div class="in"><div class="t"><h1 id="ola">Seu plano de hoje</h1><p class="big" id="mes">$0</p><div id="mesTx"></div><div class="bar"><i id="mesBar" style="width:0"></i></div></div><canvas id="masc" width="480" height="640" aria-label="Personagem animado"></canvas></div></div>
+ <main><h2>Faça nesta ordem</h2><ol class="pl" id="plano"></ol>
+ <div class="nota"><h3>Como o dinheiro entra</h3><p>Você vende anúncios animados de 13 segundos para pequenos negócios dos Estados Unidos e recebe em dólar. A ferramenta faz o anúncio, as mensagens e o controle. Conversar e fechar é com você.</p><p><b>Nenhuma ferramenta garante venda todo dia.</b> O que dá para garantir é o trabalho diário que cria as vendas.</p></div></main>
+</section>
+<section id="criar" hidden><main><div class="cr"><div><canvas id="tela" width="540" height="960" aria-label="Prévia do anúncio"></canvas><div class="row" style="margin-top:12px"><button id="tocar">Tocar com som</button><button id="gravar" class="go">Salvar vídeo</button></div><button id="foto" style="width:100%;margin-top:10px">Salvar imagem da capa</button><p class="sub" id="grvTx" role="status">A gravação dura 13 segundos. Deixe esta tela aberta.</p></div>
+ <div><h1>Criar anúncio</h1><p class="sub">Escolha o tipo de negócio. O exemplo já vem pronto, é só trocar o nome.</p><div class="chips" id="nichos"></div>
+ <div class="row"><label>Nome do negócio<input id="c-negocio" maxlength="34" placeholder="Bright Smile Dental" autocomplete="off"></label><label>Telefone ou site<input id="c-contato" maxlength="40" placeholder="Opcional" autocomplete="off"></label></div>
+ <label>Personagem</label><div class="chips" id="quem"></div>
+ <div class="row"><label>Cor do problema<input type="color" id="c-corA"></label><label>Cor da solução<input type="color" id="c-corB"></label></div>
+ <label class="ck"><input type="checkbox" id="c-amostra">Marca SAMPLE por cima (tire só depois do pagamento)</label>
+ <h2>Textos do anúncio, em inglês</h2><div id="textos"></div>
+ <div id="ia" hidden><label>O que esse negócio tem de especial? <small>Copie do site ou das avaliações dele. O Claude só usa o que você escrever aqui.</small><textarea id="c-detalhe" rows="3"></textarea></label><button id="escrever" class="go" style="margin-top:10px;width:100%">Escrever com o Claude</button><p class="sub" id="iaTx" role="status"></p></div>
+ <button id="padrao" style="margin-top:12px">Voltar aos textos do exemplo</button></div></div></main></section>
+<section id="clientes" hidden><main style="padding-top:22px"><h1>Clientes</h1><p class="sub" id="funil"></p>
+ <h2>Achar negócios</h2><div class="row"><label>Tipo<select id="b-nicho"></select></label><label>Cidade<input id="b-cidade" value="Austin, TX"></label></div><div class="row" style="margin-top:10px"><a class="bt" id="b-maps" target="_blank" rel="noopener">Ver no Google Maps</a><a class="bt" id="b-ads" target="_blank" rel="noopener">Ver quem já anuncia</a></div><p class="sub">Comece por quem já anuncia no Facebook: esse negócio já paga por anúncio.</p>
+ <h2>Sua lista</h2><button id="novo" class="go" style="width:100%;margin-bottom:12px">Adicionar negócio</button><div class="chips" id="filtro"></div><div id="lista"></div>
+ <div id="resp" hidden><h2>O cliente respondeu em inglês?</h2><label>Cole a mensagem dele<textarea id="r-msg" rows="4"></textarea></label><label>O que você quer responder? <small>Pode ser em português. Opcional.</small><input id="r-quero"></label><button id="r-go" class="go" style="margin-top:10px;width:100%">Traduzir e preparar resposta</button><div id="r-out" role="status"></div></div>
+ <h2>Vender também no Fiverr</h2><p>Lá o cliente procura você, e a plataforma segura o pagamento. Copie e cole ao criar o serviço.</p><div id="gig"></div></main></section>
+<section id="dolares" hidden><main style="padding-top:22px"><h1>Dólares</h1><p class="big" id="tot">$0</p><p class="sub" id="totTx"></p><h2>Últimos 6 meses</h2><div class="bars" id="graf"></div>
+ <h2>Sua meta</h2><div class="row"><label>Meta por mês (US$)<input id="m-meta" type="number" inputmode="decimal" min="1"></label><label>Preço por anúncio (US$)<input id="m-preco" type="number" inputmode="decimal" min="1"></label><label>Contatos por dia<input id="m-dia" type="number" inputmode="numeric" min="1" max="20"></label></div><p id="conta"></p>
+ <h2>Recebimentos</h2><button id="receber" class="go" style="width:100%">Registrar dinheiro recebido</button><div id="recs"></div>
+ <h2>Quanto cobrar e como receber</h2><div id="ajuda"></div></main></section>
+<nav aria-label="Partes da ferramenta"><a href="#hoje">Hoje</a><a href="#criar">Criar</a><a href="#clientes">Clientes</a><a href="#dolares">Dólares</a></nav>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog><div id="toast" role="status" hidden><span></span><button hidden>Desfazer</button></div>
+<script src="boneco.js"></script><script src="anuncio.js"></script><script src="app.js"></script></body></html>
