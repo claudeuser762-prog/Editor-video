@@ -21,11 +21,29 @@ bash ../instala_reconstruir.sh ../.deps          # só na primeira vez
 
 **Sem `--autorizado`:** o pacote sai com a mesma montagem (cortes, tempos, câmera, transições, estilo das letras), mas com vagas numeradas no lugar das imagens, "Texto" no lugar das palavras e sem o som. No editor, trocar cada vaga por material próprio.
 
+## Um modelo para cada tipo de vídeo
+
+```
+modelo.py aprende PASTA NOME            # tira da reconstrução só o jeito de editar
+modelo.py usa NOME TEMA SAIDA           # vídeo novo, de UM assunto, com esse modelo
+modelo.py lista
+```
+
+- O modelo (`modelos/NOME.json`) guarda só números: duração dos planos, transições, câmera, estilo da legenda ou do letreiro, palavras por plano, ritmo da fala, batida, tom e volumes. Nenhuma imagem, voz, música ou frase do original.
+- `TEMA/tema.json`: `{"assunto","titulo","planos":[{"imagem","fala","cartela","foco":[x,y],"aproxima"}],"creditos":[]}`, um item por plano (o `usa` diz quantos são e quantas palavras cabem em cada um).
+- Sai `video.mp4`, `folha.jpg` e `pacote.zip`, que abre no editor com tudo editável.
+- **Um vídeo, um assunto:** a mesma imagem ou frase não entra em dois assuntos (`modelos/usados.json`); cada saída usa um modelo só; cada pasta de reconstrução aceita um vídeo só.
+- Tomada única e longa vira planos de uns 4 s, trocando no fim das frases.
+- No editor: **Meus modelos**, na mesma aba, faz o mesmo com um pacote aberto.
+
+Parou no meio? `reconstruir.py VIDEO PASTA --continua` segue da correção.
+
 O formato do projeto está explicado no começo de `projeto.py`. Depois de mudar `editor/reconstrucao/motor.js`: `node editor/reconstrucao/junta.js`.
 
 ## Limites
+- O YouTube, o Instagram e o TikTok podem recusar o download pelo link (o YouTube recusa este servidor). Nesse caso, mandar o arquivo.
 - Um vídeo pronto é uma imagem só: o que nunca aparece (atrás de uma pessoa, por exemplo) não pode ser recuperado.
 - Filmagem com câmera na mão ou pessoas andando entra como trecho de vídeo inteiro, não separada em pedaços.
-- A fonte sai da lista de 15 famílias livres; se a original não está nela, usa a mais parecida. `nota` em cada texto diz quanto encaixou.
+- A fonte sai da lista de 18 famílias livres; se a original não está nela, usa a mais parecida. `nota` em cada texto diz quanto encaixou.
 - Texto que faz parte de foto, cartaz ou objeto da cena fica na imagem.
 - Giro 3D, distorção e partículas ficam gravados na camada de vídeo, não viram parâmetro.

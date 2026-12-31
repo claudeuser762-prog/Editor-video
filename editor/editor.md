@@ -1118,6 +1118,19 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
 
+## 🧩 Reconstrução de vídeo, quadro a quadro — 11.5
+Em **Editar › 🧩 Reconstrução**, abra o `pacote.zip` feito pela fábrica (`bonecos/fabrica/reconstruir/`). Você manda o vídeo pronto ao Claude; a fábrica lê todos os quadros e devolve o pacote. A leitura em si não roda no celular.
+- **Um vídeo por projeto:** abrir um pacote guarda o projeto atual e começa outro do zero. Dois vídeos nunca se misturam.
+- **Linha do tempo com camadas:** cenas, elementos, efeitos e textos. Os losangos são os keyframes. Toque em uma camada para editar.
+- **O que dá para mudar:** posição, tamanho, giro, opacidade, luz e desfoque (com ou sem keyframe), começo e fim, palavras, fonte, cores, contorno, palavra acesa; trocar a imagem ou o vídeo mantendo o movimento; esconder, duplicar e apagar.
+- **Som em faixas:** voz, batida, graves, música e resto, cada uma com volume, mudo e troca de arquivo.
+- **Cada cena é um clipe normal do editor:** dá para dividir, mover, apagar e exportar.
+- **Sem autorização do dono do vídeo:** o pacote vem com vagas numeradas para as suas imagens e textos, com a mesma montagem.
+- **⭐ Meus modelos:** com um vídeo reconstruído aberto, dê um nome e toque em *Guardar este como modelo*. Fica só a montagem (cortes, tempos, câmera, transições, visual dos textos), sem imagens, frases ou som. Tenha um para cada tipo de vídeo.
+- **Vídeo novo com um modelo:** escreva o assunto (um só) e toque em *Começar vídeo novo*. Coloque suas imagens de uma vez, na ordem das vagas; cole o roteiro inteiro, que é repartido nas legendas; ponha a narração ou a música.
+- **Sem misturar assuntos:** uma imagem usada em um assunto não entra no vídeo de outro. O editor avisa em qual ela está.
+- **Para quem mexe no código:** o bloco fica em `reconstrucao/motor.js`; depois de mudar, rode `node reconstrucao/junta.js`.
+
 ## Consertos na História animada — 11.4
 - **Vozes do aparelho:** sem a Equipe de IAs, a produção parava na hora das vozes. Agora elas são carregadas antes da primeira frase.
 - **Imagem grátis:** no Android, a imagem é baixada pelo próprio aparelho e a espera de 45 s conta do fim da imagem anterior. Antes quase todos os pedidos eram recusados.

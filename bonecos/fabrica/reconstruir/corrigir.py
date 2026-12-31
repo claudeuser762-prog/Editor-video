@@ -166,11 +166,33 @@ def acerta_textos(D,P):
         tr+=n>0
     if tr:P['correcoes'].append({'volta':1,'cena':0,'conserto':f'tempo de {tr} textos','antes':0,'depois':0})
     return tr
+def _bate(z):
+    """nota do pior trecho deste texto no resultado montado (1 = igual ao original)"""
+    D,P,it=z;cv2.setNumThreads(1);k=min(1,960/max(P['w'],P['h']));R=pj.Render(P,D,k);w,h=R.W,R.H;c=slice(int(it['cx'][1]*h),int(it['cx'][3]*h)+1),slice(int(it['cx'][0]*w),int(it['cx'][2]*w)+1);a,b=max(0,it['ini']-4),min(P['n'],it['fim']+4);o=[]
+    for q,f in enumerate(pj.quadros(D+'/fonte.mp4',a,b,P['fps'],w,h),a):
+        if b-a<60 or q<it['ini']+8 or q>=it['fim']-8 or q%4==0:o.append(semelhanca(f[c],np.round(R(q)).astype(np.uint8)[c])[0])
+    R.fecha();return float(np.percentile(o,8)) if o else 1.
+def volta_original(D,P,meta=.6):
+    """texto que mesmo corrigido nao fica igual: o pedaco original volta por cima, como camada"""
+    T={t['id']:t for t in P['trilhas']};L=T['textos']['itens']
+    if not L:return 0
+    with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as x:v=list(x.map(_bate,[(D,P,i) for i in L],chunksize=2))
+    ruins=[i for i,n in zip(L,v) if n<meta]
+    for i,n in zip(L,v):i['semelhanca']=round(n,3)
+    W,H=P['w'],P['h']
+    for i in ruins:
+        a,b=max(0,i['ini']-5),min(P['n'],i['fim']+5);lim=[c['q'] for c in P['cortes']];me=(i['ini']+i['fim'])//2;a=max([a]+[c for c in lim if c<=me]);b=min([b]+[c for c in lim if c>me]);p=i['tam']*.6;x0,y0,x1,y1=max(0,int(i['cx'][0]*W-p))//2*2,max(0,int(i['cx'][1]*H-p))//2*2,min(W,int(i['cx'][2]*W+p))//2*2,min(H,int(i['cx'][3]*H+p))//2*2;id_=i['id']+'_orig';w,h=x1-x0,y1-y0
+        cenas.corta_video(D+'/fonte.mp4',D,f'midia/{id_}.mp4',W,H,P['fps'],a,b,(x0,y0,w,h));T['elementos']['itens'].append({'id':id_,'tipo':'video','ini':a,'fim':b,'arq':f'midia/{id_}.mp4','w':w,'h':h,'texto_lido':' '.join(p['s'] for p in i['palavras']),'kf':{'x':[[a,(x0+w/2)/W]],'y':[[a,(y0+h/2)/H]],'escala':[[a,1]],'giro':[[a,0]],'opacidade':[[a,1]],'ganho':[[a,1]]}})
+    T['textos']['itens']=[i for i in L if i not in ruins]
+    if ruins:P['correcoes'].append({'volta':9,'cena':0,'conserto':f'{len(ruins)} textos voltaram ao recorte original','antes':0,'depois':0})
+    return len(ruins)
 def corrige(D,voltas=2):
     P=json.load(open(D+'/projeto.json'));hist=[];feito={};t0=time.time();q=acerta_textos(D,P)
     if q:print(f'tempo de entrada, saida ou destaque corrigido em {q} textos, {time.time()-t0:.0f} s')
     for v in range(voltas):
-        t0=time.time();C=P['cortes'];b=[0]+[c['de']-(round(.4*P['fps']) if c['tipo']=='fusao' else 0) for c in C]+[P['n']];J=[(D,b[i],b[i+1],copy.deepcopy(P),i) for i in range(len(b)-1) if v==0 or feito.get(i,0)>.0005]
+        t0=time.time();C=P['cortes'];b=[0]+[c['de']-(round(.4*P['fps']) if c['tipo']=='fusao' else 0) for c in C]+[P['n']]
+        for i in range(1,len(b)-1):b[i]=min(max(b[i],b[i-1]+2),P['n']-1)  # cena curtinha antes de uma fusao: o trecho nunca fica vazio
+        J=[(D,b[i],b[i+1],copy.deepcopy(P),i) for i in range(len(b)-1) if b[i+1]>b[i] and (v==0 or feito.get(i,0)>.0005)]
         if not J:break
         with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as x:R=list(x.map(conserta,sorted(J,key=lambda z:z[1]-z[2])))
         N={tr['id']:{i['id']:i for i in tr['itens']} for tr in P['trilhas']};s=np.zeros(P['n']);tot=0
@@ -188,5 +210,7 @@ def corrige(D,voltas=2):
         for t in P['trilhas']:t['itens']=sorted(N[t['id']].values(),key=lambda i:(i['ini'],i['id']))
         hist.append(round(float(s.mean() if len(J)==len(b)-1 else 0),4));pj.salva(P,D);print(f"volta {v+1}: {len(J)} cenas conferidas, {tot} consertos, {time.time()-t0:.0f} s");[print(f"   cena {l['cena']}: {l['conserto']}  {l['antes']:.3f} -> {l['depois']:.3f}") for l in P['correcoes'] if l['volta']==v+1 and l['cena']]
         if not tot:break
-    return P
+    q=volta_original(D,P)
+    if q:print(f'{q} textos voltaram ao recorte original')
+    pj.salva(P,D);return P
 if __name__=='__main__':corrige(os.path.abspath(sys.argv[1]),int(sys.argv[2]) if len(sys.argv)>2 else 2)

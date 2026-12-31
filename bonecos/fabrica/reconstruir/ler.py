@@ -1,5 +1,5 @@
 """ler.py VIDEO PASTA [--autorizado "quem autorizou ou qual a licenca"] : transforma um video pronto em projeto de edicao editavel."""
-import os,sys,json,time,subprocess,argparse,numpy as np,cv2,multiprocessing as mp
+import os,sys,glob,json,time,subprocess,argparse,numpy as np,cv2,multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor
 A=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,A)
 import projeto as pj,cenas,textos
@@ -24,6 +24,11 @@ def movimento(F,cortes):
     return mov
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('video');ap.add_argument('pasta');ap.add_argument('--autorizado',default='');ap.add_argument('--titulo',default='');ap.add_argument('--autor',default='');ap.add_argument('--link',default='');a=ap.parse_args();t=time.time();D=os.path.abspath(a.pasta);os.makedirs(D+'/midia',exist_ok=True)
+    # um video por pasta: nunca mistura dois assuntos no mesmo projeto
+    import hashlib;hv=hashlib.sha1(open(a.video,'rb').read()).hexdigest();fv=D+'/video.sha1'
+    if os.path.exists(fv) and open(fv).read()!=hv:raise SystemExit('Esta pasta ja e de outro video. Use uma pasta nova para cada video.')
+    open(fv,'w').write(hv)
+    for m in glob.glob(D+'/midia/*'):os.remove(m)
     I=pj.ffprobe(a.video);v=[s for s in I['streams'] if s['codec_type']=='video'][0];x,y=map(int,v['avg_frame_rate'].split('/'));fps=x/max(y,1);fps=fps if 10<=fps<=61 else 30.
     for c in(24,25,30,50,60):
         if abs(fps-c)<.004:fps=c
@@ -40,17 +45,18 @@ def main():
     if so.wait():raise SystemExit('a separacao do som falhou')
     so=json.load(open(D+'/som.json'));os.remove(D+'/som.json');tempo(t,f"som: {len(so['faixas'])} faixas, {sum(len(f['s'].split()) for f in so['falas'])} palavras faladas")
     if os.path.exists(D+'/limpo.mp4'):os.remove(D+'/limpo.mp4')
-    T=textos.trilhas(R,fps);TX=textos.monta(T,fonte,W,H,fps,n,C,movimento(F,cq),so['falas']);tempo(t,f'{len(TX)} textos por cima da imagem');del F
+    T=textos.trilhas(R,fps);TX=textos.monta(T,fonte,W,H,fps,n,C,movimento(F,cq),so['falas']);TX,fica=textos.separa_bons(fonte,W,H,fps,TX);tempo(t,f'{len(TX)} textos por cima da imagem viram camada editavel; {len(fica)} ficam na cena, como no original');del F
     if TX:textos.limpa_fundo(fonte,D,W,H,fps,n,cq,TX);tempo(t,'fundo limpo atras dos textos')
+    ed=textos.editaveis(fonte,D,W,H,fps,n,cq,fica);tempo(t,f'{len(ed)//2} textos da cena tambem podem ser mudados no editor')
     # cenas em paralelo
     b=[{'q':0,'de':0,'ate':0,'tipo':'inicio'}]+C+[{'q':n,'de':n,'ate':n,'tipo':'fim'}];J=[]
     for i in range(len(b)-1):
         p,s=b[i],b[i+1];ini,fim=p['de'],s['ate'];ea,ez=p['ate'],max(p['ate']+1,s['de']);J.append((fonte,D,W,H,fps,i,ini,fim,ea,ez,[{'ini':x['ini'],'fim':x['fim'],'cx':x['cx']} for x in TX if x['ini']<fim and x['fim']>ini]))
     ord_=sorted(J,key=lambda z:-(z[7]-z[6]))
-    with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn'),max_tasks_per_child=4) as ex:S={r['indice']:r for r in ex.map(cenas.cena,ord_)}
+    with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as ex:S={r['indice']:r for r in ex.map(cenas.cena,ord_)}
     S=[S[i] for i in range(len(J))];tempo(t,f"{len(S)} cenas: "+', '.join(f"{sum(s['info']['modo']==m for s in S)} {m}" for m in('cenario','video','preto') if any(s['info']['modo']==m for s in S))+f", {sum(len(s['elementos']) for s in S)} elementos")
     # fusoes: a cena de cima entra com a opacidade medida
-    P={'app':'reconstrucao','v':1,'w':W,'h':H,'fps':fps,'n':n,'origem':{'arquivo':os.path.basename(a.video),'titulo':a.titulo,'autor':a.autor,'link':a.link,'autorizado':a.autorizado},'cortes':C,'trilhas':[{'id':'cenas','nome':'Cenas','itens':[i for s in S for i in s['itens']]},{'id':'elementos','nome':'Elementos','itens':[i for s in S for i in s['elementos']]},{'id':'efeitos','nome':'Efeitos','itens':[i for s in S for i in s['efeitos']]},{'id':'textos','nome':'Textos','itens':TX}],'audio':so['faixas'],'falas':so['falas'],'analise':{'som':so['analise'],'cenas':[{**s['info'],'ini':s['ini'],'fim':s['fim']} for s in S]},'correcoes':[]}
+    P={'app':'reconstrucao','v':1,'w':W,'h':H,'fps':fps,'n':n,'origem':{'arquivo':os.path.basename(a.video),'titulo':a.titulo,'autor':a.autor,'link':a.link,'autorizado':a.autorizado},'cortes':C,'trilhas':[{'id':'cenas','nome':'Cenas','itens':[i for s in S for i in s['itens']]},{'id':'elementos','nome':'Elementos','itens':[i for s in S for i in s['elementos']]},{'id':'efeitos','nome':'Efeitos','itens':[i for s in S for i in s['efeitos']]},{'id':'textos','nome':'Textos','itens':TX}],'audio':so['faixas'],'falas':so['falas'],'analise':{'som':so['analise'],'textos_na_cena':fica,'textos_editaveis':ed,'cenas':[{**s['info'],'ini':s['ini'],'fim':s['fim']} for s in S]},'correcoes':[]}
     for i,c in enumerate(C):
         if c['tipo']=='fusao':
             it=S[i+1]['itens'][0];de,ate=c['de'],c['ate'];it['kf']['opacidade']=[[de,0],[ate,1]]

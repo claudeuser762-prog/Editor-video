@@ -243,7 +243,7 @@ def fase1(z):
         n=separa(txt,im,m)
         if n!=txt:base['palavras']=[{'s':s} for s in n.split()];base['linhas']=[len(base['palavras'])];it={**mel[2][1],'palavras':base['palavras'],'linhas':base['linhas'],'estica':1.};L,_,_=desenha_texto(it);it['estica']=float(np.clip(lar/max(1,L.shape[1]-2*(it['tam']*.45+4)),.6,1.6));r=ajusta(it,m,mel[2][2],mel[2][3],2,False);mel=(r[0],m,r) if r[0]>mel[2][0]-.03 else mel
     _,it,X,Y=mel[2];R=[]
-    for f,p in fontes or [(f,p) for f,v in FONTES.items() for p in((500,700,800,900) if v=='v' else v)]:
+    for f,p in fontes or [(f,p) for f,v in FONTES.items() for p in((400,600,700,800,900) if v=='v' else v)]:
         r=ajusta({**it,'fonte':f,'peso':p},m,X,Y,2,False);R.append((r[0]-.05*abs(r[1]['estica']-1),r,f,p))
     R.sort(key=lambda r:-r[0]);r=ajusta(R[0][1][1],m,R[0][1][2],R[0][1][3],3);pm=por_palavra(r[1],*im.shape[:2],r[2],r[3]);cor=[[int(v) for v in np.median(im[p>.9],0)[::-1]] if (p>.9).sum()>5 else None for p in pm]
     return {'nota':r[0],'it':r[1],'X':r[2],'Y':r[3],'cx':cx,'cor':cor,'votos':{f'{f}|{p}':round(s,4) for s,_,f,p in R}}
@@ -333,7 +333,7 @@ def monta(T,fonte,W,H,fps,n,C,mov,falas=()):
             C=[np.array(c,float) for _,r in q for c in r['cor'] if c];a=max(C,key=lambda c:sum(np.linalg.norm(c-d)<40 for d in C));I=[c for c in C if np.linalg.norm(c-a)<40];rest=[c for c in C if np.linalg.norm(c-a)>75];cor=np.median(I,0);dest=None
             if rest:
                 b=max(rest,key=lambda c:sum(np.linalg.norm(c-d)<40 for d in rest));Ib=[c for c in rest if np.linalg.norm(c-b)<40]
-                if len(Ib)>=max(2,.12*len(C)):dest=np.median(Ib,0)
+                if len(Ib)>=max(3,.12*len(C)) and len(q)>=4 and sum(any(c and np.linalg.norm(np.array(c)-b)<40 for c in r['cor']) and any(c and np.linalg.norm(np.array(c)-a)<40 for c in r['cor']) for _,r in q)>=3:dest=np.median(Ib,0)
             if dest is not None:  # a acesa e a que aparece sozinha entre as outras
                 va=sum(sum(c is not None and np.linalg.norm(np.array(c)-cor)<45 for c in r['cor'])==1 and len(r['cor'])>2 for _,r in q);vb=sum(sum(c is not None and np.linalg.norm(np.array(c)-dest)<45 for c in r['cor'])==1 and len(r['cor'])>2 for _,r in q)
                 if va>vb or (va==vb and np.ptp(cor)>np.ptp(dest)+40):cor,dest=dest,cor
@@ -381,7 +381,7 @@ def _limpa(z):
         Q.append(r);MK.append(m);IX.append(j)
     for u,v in [g for g in gr if g[0]<A_]+[[A_,B_]]+[g for g in gr if g[0]>=B_]:
         for j,q in enumerate(quadros(fonte,u,v,fps,W,H)):poe(u+j,q)
-    N=len(Q);MD=mediana_livre(Q,MK);ant=np.zeros((h,w,3),np.uint8);da=np.full((h,w),9999,np.int32);AN=[None]*N
+    N=len(Q);pos={v:i for i,v in enumerate(IX)};MD=mediana_livre(Q,MK);ant=np.zeros((h,w,3),np.uint8);da=np.full((h,w),9999,np.int32);AN=[None]*N
     for j in range(N):  # indo
         l=~MK[j];ant[l]=Q[j][l];da+=IX[j]-(IX[j-1] if j else IX[j]-1);da[l]=0
         if MK[j].any() and a<=IX[j]<b:AN[j]=(ant[MK[j]],da[MK[j]])
@@ -394,18 +394,53 @@ def _limpa(z):
         if nada.any() or lon.any():I=cv2.inpaint(Q[j][sb],mm.astype(np.uint8)*255,3,cv2.INPAINT_TELEA)[mm].astype(np.float32)
         else:I=x
         u=np.where(lon,np.abs(x-I).max(1)<np.abs(y-I).max(1),d1<=d2);r=np.where((e>28)[:,None],np.where(u[:,None],x,y),r);r[t1&~t2]=x[t1&~t2];r[t2&~t1]=y[t2&~t1];r[nada]=I[nada]
-        md=MD[0][m];lg=(np.minimum(d1,d2)>3)&(MD[1][m]>=6)&(np.abs(r-md).max(1)>70)&(MD[2][m]<22);r[lg]=md[lg]  # muito diferente do costume num lugar parado: era resto de letra
+        viz=cv2.dilate(mm.astype(np.uint8),np.ones((17,17),np.uint8))>0
+        def serve(s_):  # o que esta em volta do texto e igual nos dois quadros?
+            a_=viz&~mm&~MK[s_][sb];return a_.sum()<40 or float(np.abs(Q[j][sb][a_].astype(np.int16)-Q[s_][sb][a_]).mean())<13
+        b1=np.zeros(len(d1),bool);b2=b1.copy()
+        for d_ in np.unique(d1[t1]):
+            if not serve(pos[IX[j]-d_]):b1|=d1==d_
+        for d_ in np.unique(d2[t2]):
+            if not serve(pos[IX[j]+d_]):b2|=d2==d_
+        b1|=~t1;b2|=~t2
+        if (b1&b2).any() and I is x:I=cv2.inpaint(Q[j][sb],mm.astype(np.uint8)*255,3,cv2.INPAINT_TELEA)[mm].astype(np.float32)
+        r[b1&~b2]=y[b1&~b2];r[b2&~b1]=x[b2&~b1];r[b1&b2]=I[b1&b2]
+        md=MD[0][m];lg=~(b1&b2)&(np.minimum(d1,d2)>3)&(MD[1][m]>=6)&(np.abs(r-md).max(1)>70)&(MD[2][m]<22);r[lg]=md[lg]  # muito diferente do costume num lugar parado: era resto de letra
         s=np.maximum(cv2.GaussianBlur(mm.astype(np.float32),(0,0),1.2)[mm]*2-0,0).clip(0,1)[:,None];o=Q[j].copy();o[m]=(r*s+Q[j][m]*(1-s)).clip(0,255);O[IX[j]]=o
     for j,q in enumerate(quadros(fonte,a,b,fps,W,H)):
         if a+j in O:q=q.copy();q[y0:y1,x0:x1]=O[a+j]
         G(q)
     G.fecha();return sai
-def limpa_fundo(fonte,D,W,H,fps,n,cortes,TX):
-    """escreve limpo.mp4: o video inteiro sem os textos. Nunca mistura cenas diferentes."""
-    import subprocess,os
-    c=[0]+cortes+[n];J=[]
-    for u,v in zip(c,c[1:]):
-        k=max(1,round((v-u)/max(90,n/10)));z=np.linspace(u,v,k+1).astype(int);J+=[(u,v,int(x),int(y)) for x,y in zip(z,z[1:]) if y>x]
-    with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as ex:P=list(ex.map(_limpa,[(fonte,f'{D}/_l{i:03d}.mp4',W,H,fps,a,b,u,v,TX) for i,(u,v,a,b) in enumerate(J)]))
-    open(D+'/_l.txt','w').write(''.join(f"file '{p}'\n" for p in P));subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',D+'/_l.txt','-c','copy',D+'/limpo.mp4'],check=True)
-    for p in P+[D+'/_l.txt']:os.remove(p)
+def _confere(z):
+    """o texto desenhado por cima do fundo fica mesmo igual ao do video? (1 = igual)"""
+    fonte,W,H,fps,it=z;cv2.setNumThreads(1);p=int(it['tam']*.6);x0,y0=max(0,int(it['cx'][0]*W)-p)//2*2,max(0,int(it['cx'][1]*H)-p)//2*2;w,h=min(W-x0,int(it['cx'][2]*W)+p-x0)//2*2,min(H-y0,int(it['cx'][3]*H)+p-y0)//2*2;v=[]
+    from projeto import aceso,valor
+    for q in sorted({it['ini']+round((it['fim']-1-it['ini'])*f) for f in(.4,.55,.7)}):
+        G=list(quadros(fonte,q,q+1,fps,w,h,(x0,y0,w,h)))
+        if not G:continue
+        f=G[0].astype(np.float32);m=mascara_txt({**it,'nota':1},q,x0,y0,w,h,W,H,{});bg=cv2.inpaint(G[0],m.astype(np.uint8)*255,3,cv2.INPAINT_TELEA).astype(np.float32);L,ox,oy=desenha_texto(it,aceso(it,q));L=cv2.warpAffine(L,np.float32([[1,0,valor(it['kf']['x'],q,'x')*W-ox-x0],[0,1,valor(it['kf']['y'],q,'y')*H-oy-y0]]),(w,h));o=valor(it['kf']['opacidade'],q,'opacidade');r=bg*(1-L[...,3:]/255*o)+L[...,2::-1]*o;u,d=f-bg,r-bg;u[np.abs(u)<14]=0;d[np.abs(d)<14]=0;t=np.abs(u).sum()+np.abs(d).sum();v.append(1-float(np.abs(u-d).sum()/max(t,1)))
+    return float(np.median(v)) if v else 0.
+def separa_bons(fonte,W,H,fps,TX,meta=.83):
+    """texto que nao sai igual ao original fica como esta, dentro da cena"""
+    with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as ex:v=list(ex.map(_confere,[(fonte,W,H,fps,t) for t in TX],chunksize=4))
+    for t,n in zip(TX,v):t['igual']=round(n,3)
+    # um conjunto de legendas e tratado junto: se a maioria sai igual, as poucas duvidosas ficam na cena do mesmo jeito
+    viz=lambda t:sum(abs(u['cx'][1]-t['cx'][1])+abs(u['cx'][3]-t['cx'][3])<.04 and u['tam']==t['tam'] for u in TX)
+    bom=lambda t:t['igual']>=meta if viz(t)>=5 else t['igual']>=max(meta,.88) and t['nota']>=.82  # letreiro solto costuma andar com a cena: so sai de la com encaixe alto
+    return [t for t in TX if bom(t)],[{'texto':' '.join(w['s'] for w in t['palavras']),'ini':t['ini'],'fim':t['fim'],'cx':t['cx'],'igual':t['igual'],'item':t} for t in TX if not bom(t)]
+
+def editaveis(fonte,D,W,H,fps,n,cq,fica):
+    """texto que ficou na cena tambem pode ser mudado: guarda, escondidos, o fundo sem ele e o texto desenhado. No editor, os dois aparecem quando a pessoa muda a palavra"""
+    import cenas,tempfile;L=[f.pop('item') for f in fica];L=[t for t in L if t['fim']-t['ini']>=.4*fps and t['nota']>=.55 and len(''.join(w['s'] for w in t['palavras']))>1];o=[]
+    if not L:return o
+    with tempfile.TemporaryDirectory(dir=D) as tmp:
+        limpa_fundo(fonte,tmp,W,H,fps,n,cq,L)
+        for t in L:
+            a,b,p=t['ini'],t['fim'],t['tam']*.5;x0,y0,x1,y1=max(0,int(t['cx'][0]*W-p))//2*2,max(0,int(t['cx'][1]*H-p))//2*2,min(W,int(t['cx'][2]*W+p))//2*2,min(H,int(t['cx'][3]*H+p))//2*2;id_=t['id']+'_tampa';w,h=x1-x0,y1-y0;cenas.corta_video(tmp+'/limpo.mp4',D,f'midia/{id_}.mp4',W,H,fps,a,b,(x0,y0,w,h));k=lambda v:[[a,v]]
+            t.update(oculto=True,na_cena=True);o+=[('elementos',{'id':id_,'tipo':'video','ini':a,'fim':b,'arq':f'midia/{id_}.mp4','w':w,'h':h,'oculto':True,'na_cena':True,'kf':{'x':k((x0+w/2)/W),'y':k((y0+h/2)/H),'escala':k(1),'giro':k(0),'opacidade':k(1),'ganho':k(1)}}),('textos',t)]
+    return o
+def junta_editaveis(P):
+    """so no fim, depois de corrigir e comparar"""
+    T={t['id']:t['itens'] for t in P['trilhas']};L=P['analise'].pop('textos_editaveis',[])
+    for k,i in L:T[k].append(i)
+    return len(L)//2

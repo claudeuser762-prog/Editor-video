@@ -7,9 +7,10 @@ import projeto as pj
 def vagas(P,tmp):
     P=copy.deepcopy(P);nv=0;arq={}
     for t in P['trilhas']:
-        if t['id']=='elementos':t['itens']=[i for i in t['itens'] if i['tipo']=='imagem' and '_r' not in i['id']]  # remendos so servem para o material original
+        if t['id']=='elementos':t['itens']=[i for i in t['itens'] if i['tipo']=='imagem' and '_r' not in i['id'] and not i.get('na_cena')]  # remendos so servem para o material original
         for i in t['itens']:
             i.pop('lido',None)
+            if i.pop('na_cena',None):i.pop('oculto',None)
             if i['tipo'] in('imagem','video'):
                 nv+=1;w,h=max(16,int(i['w'])),max(16,int(i['h']));k=min(1,900/max(w,h));w,h=int(w*k),int(h*k);im=np.full((h,w,3),(70,62,56) if t['id']=='cenas' else (110,96,60),np.uint8);p=max(8,min(w,h)//8)
                 for a in range(0,w,p):cv2.line(im,(a,0),(a,h),(88,78,70),1)

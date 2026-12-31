@@ -16,7 +16,7 @@ from functools import lru_cache
 from PIL import Image,ImageDraw,ImageFont
 A=os.path.dirname(os.path.abspath(__file__));FT=os.path.join(A,'..','.deps','fontes')
 PADRAO={'x':.5,'y':.5,'escala':1.,'giro':0.,'opacidade':1.,'ganho':1.,'forca':0.,'borrao':0.}
-FONTES={'Montserrat':'v','Poppins':(500,700,900),'Inter':'v','Roboto':'v','OpenSans':'v','Lato':(400,900),'Arimo':'v','Oswald':'v','Anton':(400,),'BebasNeue':(400,),'Bangers':(400,),'PlayfairDisplay':'v','Cinzel':'v','CormorantSC':(500,),'Tinos':(400,)}
+FONTES={'Montserrat':'v','SourceSans3':'v','Nunito':'v','Raleway':'v','Poppins':(400,500,700,900),'Inter':'v','Roboto':'v','OpenSans':'v','Lato':(400,900),'Arimo':'v','Oswald':'v','Anton':(400,),'BebasNeue':(400,),'Bangers':(400,),'PlayfairDisplay':'v','Cinzel':'v','CormorantSC':(500,),'Tinos':(400,)}
 
 def ffprobe(v):return json.loads(subprocess.run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',v],capture_output=True,text=True,check=True).stdout)
 def quadros(v,a,z,fps,w,h,corte=None):

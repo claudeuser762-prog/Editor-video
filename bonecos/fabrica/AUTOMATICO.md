@@ -32,4 +32,13 @@ Passos de cada pedido (qualidade antes de quantidade: corrigir até ficar bom):
 
 Copia: cortes, transições, câmera, janela e fundo borrado, cor, clarões, barra de progresso, legenda, ritmo da fala, batida, tom, efeitos e volume. Não copia do outro criador: imagens, personagens, voz, música, texto. Isso sai novo, porque reenviar o dele dá reivindicação e conteúdo reutilizado. Se o vídeo é do dono, pode usar as imagens dele como material.
 
+## Quando o dono manda um vídeo e quer a reconstrução e um modelo dele
+**Ordem do dono (31/12/2026):** "não misture vídeos, quero que um vídeo fale sobre uma coisa e o outro fale sobre outra"; "que cada tipo de vídeo tenha o seu próprio com base no vídeo do YouTube que eu mandar".
+
+1. `reconstruir/reconstruir.py VIDEO PASTA --autorizado "..."` em pasta nova. Ver `comparacao.jpg` e os números.
+2. `reconstruir/modelo.py aprende PASTA NOME`: um modelo por tipo de vídeo. Não juntar dois vídeos num modelo.
+3. Escolher **um** assunto, escrever `tema.json` em inglês com material próprio ou livre, dentro das palavras por plano, e conferir os fatos.
+4. `reconstruir/modelo.py usa NOME TEMA SAIDA`. Corrigir todo AVISO e REVISAR, olhar `folha.jpg`, rodar `ritmo.py`.
+5. Entregar vídeo e `pacote.zip`, dizendo o modelo e o assunto.
+
 Não faz: postar no YouTube ou no TikTok, gastar créditos de outros serviços, fazer mais vídeos do que ele pediu.

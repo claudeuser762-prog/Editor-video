@@ -1,0 +1,520 @@
+{
+ "nome": "fatos-com-legenda",
+ "aprendido_de": {
+  "titulo": "\"Trifles\" by Susan Glaspell in 1 minute #100plays #theatre",
+  "autor": "Main simon_lanciaux channel",
+  "link": "https://tube-langues-vivantes.apps.education.fr/videos/watch/c6f56215-dd44-44dd-bc88-6cc7a47080e0"
+ },
+ "w": 1080,
+ "h": 1920,
+ "fps": 30,
+ "dur": 67.3,
+ "planos": [
+  {
+   "d": 4.3,
+   "tipo": "video",
+   "entra": {
+    "tipo": "inicio",
+    "d": 0.0
+   },
+   "dividido": true,
+   "palavras": 12,
+   "textos": 0
+  },
+  {
+   "d": 4.4,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 12,
+   "textos": 0
+  },
+  {
+   "d": 4.0,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 11,
+   "textos": 0
+  },
+  {
+   "d": 4.28,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 13,
+   "textos": 0
+  },
+  {
+   "d": 3.8,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 9,
+   "textos": 0
+  },
+  {
+   "d": 3.26,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 7,
+   "textos": 0
+  },
+  {
+   "d": 4.593,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 9,
+   "textos": 0
+  },
+  {
+   "d": 3.487,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 10,
+   "textos": 0
+  },
+  {
+   "d": 3.58,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 7,
+   "textos": 0
+  },
+  {
+   "d": 3.32,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 8,
+   "textos": 0
+  },
+  {
+   "d": 3.66,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 11,
+   "textos": 0
+  },
+  {
+   "d": 4.12,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 11,
+   "textos": 0
+  },
+  {
+   "d": 4.3,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 10,
+   "textos": 0
+  },
+  {
+   "d": 4.3,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 10,
+   "textos": 0
+  },
+  {
+   "d": 4.3,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 10,
+   "textos": 0
+  },
+  {
+   "d": 2.567,
+   "tipo": "video",
+   "entra": {
+    "tipo": "corte",
+    "d": 0
+   },
+   "dividido": true,
+   "palavras": 2,
+   "textos": 0
+  },
+  {
+   "d": 5.033,
+   "tipo": "imagem",
+   "entra": {
+    "tipo": "corte",
+    "d": 0.0
+   },
+   "camera": {
+    "zoom": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "x": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "giro": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "palavras": 0,
+   "textos": 0
+  }
+ ],
+ "legenda": {
+  "fonte": "Montserrat",
+  "peso": 900,
+  "cor": [
+   252,
+   249,
+   250
+  ],
+  "destaque": [
+   251,
+   191,
+   0
+  ],
+  "contorno": 0.15,
+  "cor_contorno": [
+   0,
+   0,
+   0
+  ],
+  "tam": 0.03506,
+  "estica": 0.97,
+  "y": 0.8495,
+  "palavras": 1.94,
+  "maiusculas": true,
+  "entrada": [
+   [
+    0,
+    -0.00468,
+    0.635
+   ],
+   [
+    1,
+    0.0,
+    1.0
+   ],
+   [
+    2,
+    0.00209,
+    1.0
+   ],
+   [
+    3,
+    0.0026,
+    1.0
+   ],
+   [
+    4,
+    0.0,
+    1.0
+   ],
+   [
+    5,
+    0.0,
+    1.0
+   ]
+  ],
+  "largura": 0.833
+ },
+ "som": {
+  "lufs": -22.8,
+  "voz_lufs": -22.8,
+  "musica_lufs": -49.1,
+  "palavras_por_min": 188,
+  "voz_hz": 111,
+  "bpm": 117.6,
+  "batida_forca": 0.19,
+  "tom": [
+   2,
+   "menor"
+  ],
+  "musica_curva": [
+   0.16,
+   0.4,
+   1.03,
+   0.51,
+   0.38,
+   1.25,
+   0.83,
+   0.73,
+   0.6,
+   0.7,
+   0.98,
+   0.67,
+   0.49,
+   0.5,
+   0.42,
+   0.92,
+   0.41,
+   0.99,
+   0.67,
+   0.68,
+   0.81,
+   0.65,
+   0.33,
+   0.44,
+   0.55,
+   0.61,
+   0.67,
+   0.81,
+   0.62,
+   0.51,
+   0.79,
+   0.77,
+   0.58,
+   0.21,
+   0.09,
+   0.44,
+   0.97,
+   0.52,
+   0.4,
+   1.33,
+   1.18,
+   0.59,
+   0.69,
+   0.54,
+   1.31,
+   0.57,
+   0.47,
+   0.44,
+   1.15,
+   0.85,
+   0.82,
+   0.96,
+   0.67,
+   0.77,
+   0.84,
+   0.57,
+   0.52,
+   0.63,
+   0.69,
+   0.59,
+   0.81,
+   0.93,
+   0.25,
+   0.81,
+   0.85,
+   0.78,
+   0.4,
+   0.27,
+   0.54,
+   0.63,
+   0.58,
+   0.59,
+   0.6,
+   0.85,
+   0.61,
+   0.54,
+   0.45,
+   0.36,
+   0.88,
+   0.75,
+   0.65,
+   0.59,
+   0.72,
+   0.45,
+   0.43,
+   0.71,
+   0.92,
+   0.45,
+   0.49,
+   0.4,
+   0.69,
+   0.5,
+   0.45,
+   0.8,
+   0.75,
+   0.82,
+   1.31,
+   1.06,
+   0.65,
+   0.83,
+   1.05,
+   1.08,
+   0.58,
+   0.55,
+   1.33,
+   1.4,
+   0.5,
+   0.83,
+   1.01,
+   0.69,
+   0.76,
+   0.66,
+   0.64,
+   1.51,
+   0.48,
+   0.2,
+   0.55,
+   0.64,
+   0.72,
+   0.51,
+   0.79,
+   0.87,
+   0.8,
+   0.43,
+   0.62,
+   0.48,
+   0.97,
+   0.82,
+   0.82,
+   0.64,
+   0.9,
+   0.61,
+   0.3,
+   0.15,
+   0.07
+  ],
+  "bateria": 0.05,
+  "efeitos": []
+ }
+}
