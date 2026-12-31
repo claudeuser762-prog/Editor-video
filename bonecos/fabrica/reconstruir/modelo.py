@@ -44,7 +44,7 @@ def aprende(D,nome):
         M['legenda']={**{k:r[k] for k in('fonte','peso','cor','destaque','contorno','cor_contorno','sombra','caixa') if r.get(k) is not None},'tam':round(m('tam')/H,5),'estica':round(m('estica'),3),'y':round(float(np.median([t['kf']['y'][-1][1] for t in tt])),4),'palavras':round(float(np.mean([len(t['palavras']) for t in tt])),2),'maiusculas':sum(t['lido'].upper()==t['lido'] for t in tt)>.8*len(tt),'entrada':ent,'largura':round(float(max(t['cx'][2]-t['cx'][0] for t in tt)),3)}
     c=[t for t in tx if 'legenda' not in M]
     if c or an.get('textos_na_cena'):
-        r=max(c,key=lambda t:t['tam'],default=None);M['cartela']={**({k:r[k] for k in('fonte','peso','cor','contorno','cor_contorno','estica') if r.get(k) is not None} if r else {'fonte':'Montserrat','peso':600,'cor':[255,255,255],'contorno':0}),'tam':round(r['tam']/H,5) if r else .055,'y':round(r['kf']['y'][-1][1],4) if r else .5}
+        r=max(c,key=lambda t:t['tam'],default=None);M['cartela']={**({k:r[k] for k in('fonte','peso','cor','contorno','cor_contorno','estica') if r.get(k) is not None} if r else {'fonte':'Montserrat','peso':800,'cor':[255,255,255],'contorno':0}),'tam':round(r['tam']/H,5) if r else .088,'y':round(r['kf']['y'][-1][1],4) if r else .5}
     if som.get('tem'):M['som']={k:som[k] for k in('lufs','voz_lufs','musica_lufs','palavras_por_min','voz_hz','bpm','batida_forca','tom','musica_curva','bateria') if k in som};M['som']['efeitos']=[{'plano':int(np.searchsorted([x['q']/fps for x in b[1:-1]],e['t']+.05)),'som':e['som'],'forca':e['forca']} for e in som.get('efeitos',[]) if e['no_corte']]
     os.makedirs(MODELOS,exist_ok=True);json.dump(M,open(f'{MODELOS}/{nome}.json','w'),indent=1,ensure_ascii=False);return M
 # ---------- usar ----------
@@ -102,7 +102,7 @@ def usa(nome,td,D):
             cv2.imwrite(D+'/midia/preto.png',np.zeros((8,8,3),np.uint8));itens.append({'id':id_,'tipo':'imagem','ini':ini,'fim':fim,'arq':'midia/preto.png','w':W,'h':H,'kf':{}});continue
         c=p.get('camera');u=np.linspace(0,1,25);parada=c and max(c['zoom'])-1<.01 and np.ptp(c['x'])<.01 and np.ptp(c['y'])<.01
         if not c or parada:  # filmagem no modelo: camera calma, no passo medido nas outras cenas, sem repetir a direcao
-            s=1+pz*(u if k%2==0 else 1-u);lado=(1,-1,0)[k%3];C=np.stack([s,lado*.018*(u-.5),(0,.012,-.012)[k%3]*(u-.5),u*0],1);k+=1
+            s=1+float(np.clip(max(pz,.04*(b-a)/fps),.08,.24))*(u if k%2==0 else 1-u);lado=(1,-1,0)[k%3];C=np.stack([s,lado*.04*(u-.5),(0,.025,-.025)[k%3]*(u-.5),u*0],1);k+=1
         else:C=np.stack([c['zoom'],np.array(c['x'])-np.mean(c['x'])*(abs(np.mean(c['x']))<.02),c['y'],c['giro']],1)
         f=folga(C);im=cv2.imread(os.path.join(td,Q[q]['imagem']))
         if im is None:raise SystemExit('nao abri '+Q[q]['imagem'])

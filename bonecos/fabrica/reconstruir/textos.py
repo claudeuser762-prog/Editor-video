@@ -411,6 +411,15 @@ def _limpa(z):
         if a+j in O:q=q.copy();q[y0:y1,x0:x1]=O[a+j]
         G(q)
     G.fecha();return sai
+def limpa_fundo(fonte,D,W,H,fps,n,cortes,TX):
+    """escreve limpo.mp4: o video inteiro sem os textos. Nunca mistura cenas diferentes."""
+    import subprocess,os
+    c=[0]+cortes+[n];J=[]
+    for u,v in zip(c,c[1:]):
+        k=max(1,round((v-u)/max(90,n/10)));z=np.linspace(u,v,k+1).astype(int);J+=[(u,v,int(x),int(y)) for x,y in zip(z,z[1:]) if y>x]
+    with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as ex:P=list(ex.map(_limpa,[(fonte,f'{D}/_l{i:03d}.mp4',W,H,fps,a,b,u,v,TX) for i,(u,v,a,b) in enumerate(J)]))
+    open(D+'/_l.txt','w').write(''.join(f"file '{p}'\n" for p in P));subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',D+'/_l.txt','-c','copy',D+'/limpo.mp4'],check=True)
+    for p in P+[D+'/_l.txt']:os.remove(p)
 def _confere(z):
     """o texto desenhado por cima do fundo fica mesmo igual ao do video? (1 = igual)"""
     fonte,W,H,fps,it=z;cv2.setNumThreads(1);p=int(it['tam']*.6);x0,y0=max(0,int(it['cx'][0]*W)-p)//2*2,max(0,int(it['cx'][1]*H)-p)//2*2;w,h=min(W-x0,int(it['cx'][2]*W)+p-x0)//2*2,min(H-y0,int(it['cx'][3]*H)+p-y0)//2*2;v=[]

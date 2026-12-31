@@ -372,6 +372,17 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - O dono recusou o teste feito com cenas dos nossos vídeos: "eu não quero que o sistema copie vídeos já existentes feitos por você, estou falando de vídeos prontos do yt, Instagram, tiktok". Agora cada plano é redesenhado do zero (`desenha.py`). Primeiro caso completo: "Stop Being So Strong", 20 planos, 27,8 s, nota 89% (antes 81%).
 - O original tinha 1 a 2 s quase parados em vários planos. Copiar a composição, não a pausa: feixe de luz, chuva, brilho, estrela cadente e balanço resolvem sem mexer na câmera.
 
+### Reconstrução quadro a quadro e um modelo por tipo de vídeo (31/12/2026)
+- Pedido do dono: reconstruir vídeos prontos da internet de verdade (todos os quadros, cortes, câmera, efeitos, textos, som, comparação e correção) e depois "que cada tipo de vídeo tenha o seu próprio com base no vídeo do YouTube que eu mandar". "Não misture vídeos."
+- Feito em `fabrica/reconstruir/`. Fontes de teste baixadas da internet, com licença que permite: Chaplin e Trifles (simon_lanciaux), trailer Sintel (Blender Foundation), Igneous Rock Formation (My Science).
+- Três modelos, três assuntos separados, fotos livres da NASA: história em fotos (Apollo 13), fatos com legenda (disco de ouro da Voyager), trailer de cinema (pouso do Perseverance em Marte).
+- Lição: a fala precisa caber no plano. Acima de umas 15 palavras em 5,5 s o plano estica e perde o ritmo do modelo. Cortar a frase, não acelerar a voz.
+- Lição: o modelo aprendido de uma pessoa falando para a câmera não tem movimento de câmera para copiar. Com fotos, a tela quase parava; agora cada plano anda no mínimo 4% por segundo.
+- Lição: letreiro nunca em cima de rosto ou do objeto principal; em trailer, letra com perto de 9% da altura.
+- Limite: o YouTube recusa download neste servidor. O dono precisa mandar o arquivo.
+- Medir quando postar: retenção de cada um dos três no segundo 3 e no segundo 10, para saber qual tipo rende mais no canal.
+- Já usado: Apollo 13, disco de ouro da Voyager, pouso do Perseverance.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
