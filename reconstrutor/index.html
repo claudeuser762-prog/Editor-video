@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reconstrutor de vídeo</title>
+<meta name="claude:search" content="Editor de vídeo que reconstrói um vídeo pronto quadro a quadro: a pessoa solta um arquivo, o editor lê todos os quadros, separa cenas, câmera, elementos, textos e som, compara com o original e corrige. Depois abre uma linha do tempo com camadas e keyframes, exporta MP4 e guarda um modelo por tipo de vídeo para fazer vídeos novos. Também chamado de copiador de estilo, engenharia reversa de vídeo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:UI;src:url(fontes/Inter.ttf);font-weight:100 900}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131313);--ink:light-dark(#141414,#f1f1f1);--mu:light-dark(#5c5c5c,#a5a5a5);--lin:light-dark(#dcdcdc,#333);--sup:light-dark(#f2f2f2,#1e1e1e);--ac:light-dark(#d62f1f,#ff5a45);--ai:light-dark(#fff,#1a0603);--pal:#0b0b0b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 UI,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:1px solid var(--lin);border-radius:8px;background:var(--bg);cursor:pointer;font-weight:550}button:hover{border-color:var(--ink)}button:disabled{opacity:.42;cursor:default}
+button.p{background:var(--ac);border-color:var(--ac);color:var(--ai);font-weight:700}button.q{border-color:transparent;background:none}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input:not([type=range],[type=checkbox],[type=color],[type=file]),select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--lin);border-radius:8px;background:var(--bg)}textarea{resize:vertical;line-height:1.45}
+input[type=range]{width:100%;accent-color:var(--ac);min-height:28px}input[type=color]{width:52px;height:44px;padding:3px;border:1px solid var(--lin);border-radius:8px;background:none}input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);flex:none}
+label{display:block;font-size:14px;color:var(--mu)}label.c{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px;min-height:44px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}h2{font-size:22px;line-height:1.2;margin:0 0 12px;font-weight:750}h3{font-size:16px;margin:0 0 8px;font-weight:700}p{margin:0 0 12px;max-width:68ch}.mu{color:var(--mu)}small,.s{font-size:14px}
+[hidden]{display:none!important}.l{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.g{display:grid;gap:12px}
+#ini{padding:clamp(20px,4vw,48px) max(16px,4vw)}#ini>.topo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:stretch}
+#solta{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(56vh,440px);padding:clamp(18px,3vw,36px);background:var(--ac);color:var(--ai);border-radius:4px;cursor:pointer;position:relative;overflow:hidden}#solta h1{max-width:13ch}#solta p{max-width:44ch;font-size:17px}#solta.em{outline:6px solid var(--ink);outline-offset:-14px}
+#solta svg{position:absolute;inset:0 0 auto auto;width:62%;opacity:.95}#solta .bt{align-self:start;background:var(--ai);color:var(--ac);border-radius:8px;padding:12px 18px;font-weight:750}
+.sec{margin-top:clamp(28px,4vw,52px)}.car{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}.car>div{border-top:3px solid var(--ink);padding:12px 0 6px;display:flex;flex-direction:column;gap:8px}.car ul{margin:0;padding:0;list-style:none;font-size:14px;color:var(--mu);flex:1}
+.faixa{display:flex;height:26px;gap:1px;overflow:hidden}.faixa i{background:var(--ink);opacity:.85;min-width:1px}.faixa i:nth-child(2n){opacity:.4}
+#faz{padding:24px max(16px,4vw);max-width:1100px;margin:auto}#faz canvas{width:100%;max-height:52vh;object-fit:contain;background:var(--pal);display:block}.bar{height:10px;background:var(--sup);margin:10px 0}.bar i{display:block;height:100%;background:var(--ac);width:0}#passos{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 20px;font-size:15px;color:var(--mu)}#passos .ok{color:var(--ink)}#passos .ag{color:var(--ac);font-weight:700}
+#ed{min-height:100%;display:flex;flex-direction:column}#ed header{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--lin);flex-wrap:wrap}#ed header b{flex:1 1 140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#corpo{display:grid;grid-template-columns:minmax(0,1fr) 340px;flex:1}#esq{display:flex;flex-direction:column}#palco{background:var(--pal);display:flex;align-items:center;justify-content:center;height:min(54vh,620px);position:relative;touch-action:none}#tela{max-width:100%;max-height:100%;display:block}
+#tr{display:flex;gap:4px;align-items:center;padding:6px 10px;flex-wrap:wrap}#tr #tq{font-variant-numeric:tabular-nums;font-size:15px;padding:0 6px;min-width:150px}#cmpv{flex:1 1 120px}
+#lt{border-top:1px solid var(--lin);background:var(--sup);position:relative}#tl{display:block;width:100%;touch-action:pan-y}#rol{padding:0 12px}#fer{display:flex;gap:6px;padding:6px 10px;flex-wrap:wrap;border-top:1px solid var(--lin)}#fer button{font-size:14px;padding:0 11px}
+#dir{border-left:1px solid var(--lin);padding:12px 14px 40px;overflow:auto;max-height:calc(100vh - 62px)}#abas{display:flex;gap:4px;margin-bottom:12px}#abas button{flex:1;padding:0 6px;font-size:15px}
+.par{display:grid;grid-template-columns:1fr 86px 44px;gap:4px 6px;align-items:center;margin-bottom:6px}.par label{grid-column:1/-1;margin:0}.par input:not([type=range]){padding:6px 8px;text-align:right}.par button{padding:0;font-size:17px}.par button.on{color:var(--ac)}.kfs{grid-column:1/-1;display:flex;gap:4px;overflow-x:auto}.kfs button{flex:none;font-size:13px;min-height:32px;padding:0 8px;width:auto}
+.cor{display:flex;gap:10px;align-items:center}dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0 0 14px;font-size:15px}dt{color:var(--mu)}dd{margin:0;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}.gr{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em}#curva{width:100%;height:90px;display:block;cursor:pointer}
+dialog{border:0;border-radius:8px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.6)}dialog>form,dialog>div{padding:20px;display:grid;gap:14px}.mid{display:flex;gap:6px;overflow-x:auto}.mid figure{margin:0;flex:none;width:92px;font-size:13px}.mid img,.mid span{width:92px;height:62px;object-fit:cover;background:var(--sup);display:grid;place-items:center}.mid figure button{min-height:32px;width:100%;font-size:13px;padding:0}
+#av{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;justify-content:center;pointer-events:none}#av div{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:8px;max-width:640px;pointer-events:auto}
+@media(max-width:900px){#ini>.topo,#corpo{grid-template-columns:minmax(0,1fr)}#dir{border-left:0;border-top:1px solid var(--lin);max-height:none}#palco{height:min(44vh,420px)}#solta{min-height:360px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .2s}}
+</style></head><body>
+<main id="ini">
+ <div class="topo">
+  <label id="solta" for="arq" style="color:var(--ai)"><svg viewBox="0 0 400 230" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><g opacity=".45"><rect x="150" y="16" width="230" height="130"/><rect x="128" y="34" width="230" height="130"/></g><rect x="106" y="52" width="230" height="130" fill="var(--ac)"/><path d="M106 146l62-48 44 32 52-60 72 76" /><circle cx="154" cy="82" r="12"/><path d="M90 206h270" stroke-width="6"/><path d="M150 196l10 10-10 10-10-10zM214 196l10 10-10 10-10-10zM300 196l10 10-10 10-10-10z" fill="currentColor"/></svg>
+   <h1>Solte um vídeo pronto</h1><p>Leio todos os quadros, separo cenas, câmera, elementos, textos e som, comparo com o original e corrijo até ficar igual.</p><span class="bt">Escolher vídeo</span></label>
+  <div class="g" style="align-content:start">
+   <h2>Antes de começar</h2>
+   <label for="tit">Nome do vídeo<input id="tit" autocomplete="off" placeholder="Preenchido com o nome do arquivo"></label>
+   <label class="c" for="aut"><input type="checkbox" id="aut"> O vídeo é meu ou tenho autorização</label>
+   <p class="s mu" id="autx">Sem marcar, a montagem é copiada inteira, mas imagens, frases e som viram espaços vazios para você preencher.</p>
+   <label for="quem" id="quemL" hidden>Quem autorizou ou qual licença<input id="quem" autocomplete="off" placeholder="Ex.: vídeo do meu canal, licença CC BY"></label>
+   <label class="c" for="ltx"><input type="checkbox" id="ltx" checked> Ler as letras do vídeo</label>
+   <form id="lf" class="g" style="gap:6px"><label for="lnk">Link do vídeo</label><div class="l" style="flex-wrap:nowrap"><input id="lnk" type="url" placeholder="https://…" autocomplete="off"><button>Buscar</button></div><p class="s mu" id="lx">YouTube, Instagram e TikTok não deixam uma página baixar o vídeo. Baixe e solte o arquivo aqui.</p></form>
+   <div class="l"><button id="abre">Abrir projeto (.zip)</button><button id="abreM">Abrir modelo</button></div>
+  </div></div>
+ <input type="file" id="arq" accept="video/*,.zip,.json,.mkv,.mov" hidden>
+ <section class="sec"><h2>Modelos por tipo de vídeo</h2><div class="car" id="mods"></div></section>
+ <section class="sec" id="secP" hidden><h2>Projetos guardados neste aparelho</h2><div class="car" id="pros"></div></section>
+</main>
+<main id="faz" hidden><h2 id="fzT">Lendo</h2><canvas id="fzC" width="640" height="360"></canvas><div class="bar"><i id="fzB"></i></div><p id="fzS" role="status">Começando</p><ol id="passos"></ol><p class="s mu">Deixe esta aba aberta e visível. Vídeo longo demora mais, porque nenhum quadro é pulado.</p><button id="fzP">Parar</button></main>
+<main id="ed" hidden>
+ <header><button class="q" id="volta">Início</button><b id="nomeP"></b><button id="des" title="Desfazer (Ctrl+Z)">Desfazer</button><button id="ref" title="Refazer (Ctrl+Y)">Refazer</button><button id="salva">Guardar</button><button id="mod">Salvar modelo</button><button class="p" id="exp">Exportar</button></header>
+ <div id="corpo"><div id="esq"><div id="palco"><canvas id="tela" width="1280" height="720" aria-label="Pré-visualização"></canvas></div>
+  <div id="tr"><button id="play" aria-label="Tocar">Tocar</button><button class="q" id="qa" aria-label="Quadro anterior">◂ 1</button><button class="q" id="qp" aria-label="Próximo quadro">1 ▸</button><button class="q" id="ca">Corte ant.</button><button class="q" id="cp">Próx. corte</button><span id="tq"></span><button id="cmp" aria-pressed="false">Comparar</button><input type="range" id="cmpv" min="0" max="100" value="50" hidden aria-label="Divisão entre original e resultado"></div>
+  <div id="lt"><canvas id="tl" height="200" aria-label="Linha do tempo"></canvas><div id="rol"><input type="range" id="rolv" min="0" max="1000" value="0" aria-label="Rolar a linha do tempo"></div></div>
+  <div id="fer"><button data-f="corta">Dividir</button><button data-f="dup">Duplicar</button><button data-f="apaga">Excluir</button><button data-f="fecha">Excluir e fechar espaço</button><button data-f="esc">Esconder</button><button data-f="sobe">Camada acima</button><button data-f="desce">Camada abaixo</button><button data-f="tx">+ Texto</button><button data-f="im">+ Imagem ou vídeo</button><button data-f="so">+ Som</button><button data-f="ef">+ Efeito</button><button data-f="toi">+ Plano TOI</button><button data-f="mais">Zoom +</button><button data-f="menos">Zoom −</button></div></div>
+  <aside id="dir"><div id="abas"><button data-a="it" aria-pressed="true">Editar</button><button data-a="cx" aria-pressed="false">Camadas</button><button data-a="re" aria-pressed="false">Relatório</button></div><div id="pin"></div></aside></div></main>
+<dialog id="dNovo"><form method="dialog" id="fN"><h2 id="nT">Vídeo novo</h2><p class="mu s" id="nD"></p>
+ <label for="nA">Assunto do vídeo (um só)<input id="nA" required autocomplete="off"></label>
+ <label for="nR">Roteiro da narração<textarea id="nR" rows="7" placeholder="Cole aqui o texto que vai ser falado. Cada frase guia os cortes, as legendas e os planos."></textarea></label>
+ <div class="l"><button type="button" id="nC" hidden>Escrever roteiro com o Claude</button><span class="s mu" id="nCx"></span></div>
+ <div id="nMb"><label for="nM">Imagens e vídeos, na ordem em que aparecem</label><input type="file" id="nM" accept="image/*,video/*" multiple><div class="mid" id="nMl"></div></div>
+ <label for="nV">Narração gravada (opcional)<br><input type="file" id="nV" accept="audio/*"></label>
+ <label for="nS">Música (opcional)<br><input type="file" id="nS" accept="audio/*"></label>
+ <label class="c" for="nG"><input type="checkbox" id="nG"> Criar uma trilha suave aqui mesmo</label>
+ <label class="c" for="nK" id="nKl" hidden><input type="checkbox" id="nK"> Claude escolhe cada plano lendo o roteiro</label>
+ <p id="nE" role="alert" style="color:var(--ac)" hidden></p>
+ <div class="l"><button class="p" id="nO" value="ok">Montar vídeo</button><button type="button" id="nX">Cancelar</button></div></form></dialog>
+<dialog id="dExp"><div><h2>Exportar</h2><label for="eT">Tamanho<select id="eT"></select></label><label for="eQ">Qualidade<select id="eQ"><option value=".16">Máxima</option><option value=".11" selected>Alta</option><option value=".06">Arquivo menor</option></select></label><div id="eA" hidden><div class="bar"><i id="eB"></i></div><p id="eS" role="status"></p></div><div class="l"><button class="p" id="eV">Vídeo MP4</button><button id="eZ">Projeto (.zip)</button><button id="eP" hidden>Parar</button><button id="eX">Fechar</button></div><p class="s mu" id="eM"></p></div></dialog>
+<dialog id="dMod"><form method="dialog"><h2>Salvar modelo</h2><p class="s mu">Guarda ritmo, câmera, transições, textos e som deste tipo de vídeo. As imagens e as frases ficam de fora.</p><label for="mN">Nome do tipo de vídeo<input id="mN" required autocomplete="off"></label><div class="l"><button class="p" value="ok">Salvar modelo</button><button value="x" formnovalidate>Cancelar</button></div></form></dialog>
+<div id="av" role="status" aria-live="polite"></div>
+<script src="lib/mediabunny.js"></script><script src="lib/tesseract.min.js"></script><script src="nucleo.js"></script><script src="leitura.js"></script><script src="texto.js"></script><script src="compara.js"></script><script src="saida.js"></script><script src="toi.js"></script><script src="modelo.js"></script><script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},I=['tit','aut','quem','ltx','lnk','nA','nR','nG'];I.forEach(i=>was[i]=v($(i)));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{if(!I.includes(e.target.id))return;t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).map(i=>[i,v($(i))]),n:n+1}))},true);h?.ready(d=>{if((n=d?.n|0)<9)d?._?.forEach(([i,b])=>{const e=$(i);if(!e||v(e)===b)return;if(b===!!b)e.click();else{e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script>
+</body></html>
