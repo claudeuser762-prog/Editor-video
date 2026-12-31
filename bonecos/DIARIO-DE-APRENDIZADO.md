@@ -353,6 +353,12 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Tem idade 18 e 30, como o do pai no frio. No próximo, não usar saltos de idade.
 - Busca rápida na internet: há curtas de pai ensinando a filha a pedalar; não achei a ideia do fio. É uma busca, não uma garantia.
 
+### Vídeo sem parar (referência de 8 s enviada pelo dono, 31/12/2026)
+- O trecho diz: o vídeo não trava porque o assunto é ruim; muitas vezes trava no segundo em que a tela para, e é aí que a pessoa vai embora.
+- Medi os shorts, plano a plano. Pai no frio (o melhor, 2.479 views em 13 h): **nenhuma pausa**, a neve cai o tempo todo. Mãe nas fotos: cinco planos com cerca de 1 s quase parado (as fotos soltas na mesa). Combina com o que o dono disse, mas são poucos vídeos: não prova a causa.
+- Bicicleta refeito: de 29,5 para 24,3 s, com as mesmas cenas; balões entram antes, a câmera não para, folhas ao vento, vaga-lumes e luzes da cidade ao fundo.
+- A fábrica agora reprova short com pausa de 0,5 s ou mais.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)

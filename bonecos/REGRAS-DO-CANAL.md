@@ -60,6 +60,15 @@ Preencher antes de produzir. Se faltar um item, não está pronto:
 - Evitar "horas antes" em short. Se a abertura mostra perigo, continuar nele.
 - Antes de produzir, marcar no roteiro o segundo da primeira piada ou virada. Passou de 4 s, cortar.
 
+### Nunca parar a tela (pedido do dono, 31/12/2026)
+"Busque manter o vídeo sem parar, pois é na pausa que as pessoas saem." Vale para todo vídeo.
+- **Sempre algo se move:** ambiente vivo em toda cena (neve, folhas, vaga-lumes, luzes, raios girando), câmera que nunca trava e personagem que respira ou gesticula.
+- **A ação começa no primeiro instante do plano:** balão ou som até 0,25 s. Nada de esperar para a cena acontecer.
+- **Cortar quando a ação acaba.** Em short, 1,4 a 3 s por plano. No longo, manter 4 a 7 s (ritmo que o dono pediu), com movimento dentro do plano.
+- Emoção pode ser calma, mas não parada: aproximar o rosto, lágrima caindo, fio tremendo.
+- Foto, mapa ou texto na tela também se mexe: aproximação, objeto entrando, luz passando.
+- **Medido pela fábrica:** `ritmo.py` mostra cada plano; `confere.py` reprova short com 0,5 s ou mais quase parado (1,5 s no longo).
+
 ### Prender até o fim
 
 19. **Melhor cena guardada:** a imagem mais absurda fica nos últimos 15%, e o começo dá só uma pista dela.
