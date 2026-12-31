@@ -25,9 +25,9 @@ Passos de cada pedido (qualidade antes de quantidade: corrigir até ficar bom):
 **Ordem do dono (31/12/2026):** "se eu te mandar, eu quero que copie frame por frame, quadro por quadro; tudo". Fazer inteiro, sem pedir aprovação no meio:
 
 1. `bash copia/copiar.sh VIDEO PASTA` lê todos os quadros e o som. Abrir `RECEITA.md`, `folha.jpg` e **todas** as imagens de `quadros/` (começo, meio e fim de cada plano).
-2. Refazer cada plano com a mesma composição (posição e tamanho do rosto, pose, objeto, luz, fundo), com os nossos personagens desenhados na fábrica, ou com o material que o dono mandar. Um arquivo por plano, sem corte no meio e sem balão ou texto que não exista na referência, nomes `01`, `02`...
+2. Redesenhar cada plano do zero em um `cenas.js` (modelo: `copia/exemplo/cenas.js`), com a mesma composição: posição e tamanho do rosto, pose, objeto, luz, fundo e o que entra ou muda no meio do plano. `python copia/desenha.py PASTA cenas.js prova` gera `prova.jpg`: original em cima, desenho embaixo. **Nunca reaproveitar cenas dos nossos vídeos antigos** (o dono recusou). Janela lida errado: corrigir em `ajustes.json`. Se o dono mandar material próprio, usar o dele.
 3. Escrever `falas.txt`: uma linha por vaga, com texto próprio na mesma função (gancho, virada, final) e dentro do limite de palavras.
-4. `bash copia/copiar.sh VIDEO PASTA MATERIAL falas.txt` monta, compara e dá a nota. Olhar `lado-a-lado.jpg`. Corrigir todo item baixo e todo AVISO e rodar de novo.
+4. `bash copia/copiar.sh VIDEO PASTA cenas.js falas.txt` monta, compara e dá a nota. Olhar `lado-a-lado.jpg`. Corrigir todo item baixo e todo AVISO e rodar de novo.
 5. Conferir as regras do canal (tela sem pausa, rosto grande) e entregar.
 
 Copia: cortes, transições, câmera, janela e fundo borrado, cor, clarões, barra de progresso, legenda, ritmo da fala, batida, tom, efeitos e volume. Não copia do outro criador: imagens, personagens, voz, música, texto. Isso sai novo, porque reenviar o dele dá reivindicação e conteúdo reutilizado. Se o vídeo é do dono, pode usar as imagens dele como material.

@@ -38,8 +38,10 @@ Reprova também: pausa na imagem (0,5 s no short, 1,5 s no longo), tamanho, dura
 | Arquivo | O que faz |
 |---|---|
 | `ver.py` | lê quadro por quadro: `receita.json`, `RECEITA.md`, `quadro-a-quadro.csv`, `folha.jpg`, `quadros/`. Terceiro argumento: só os primeiros N segundos |
+| `desenha.py` | redesenha cada plano a partir de um `cenas.js`, no tamanho exato da janela; `prova` compara com o original; `2,5` refaz só esses |
+| `exemplo/` | cópia completa de 20 planos: cenas e falas |
 | `fazer.py` | monta o vídeo novo com a receita e o material |
 | `som.py` | música e efeitos próprios, no ritmo, tom e volume medidos |
 | `comparar.py` | lê o resultado com o mesmo olho e dá nota item por item |
 
-Limites conhecidos: a fonte é sempre Inter (não identifica a original); uma segunda legenda ou figurinhas animadas não são copiadas sozinhas; efeitos especiais (giro 3D, distorção, máscara) precisam ser desenhados no plano; vídeo de mais de 2 minutos ainda não foi testado. A nota de câmera cai quando o material já se mexe: com imagens paradas o teste deu 100% nos cortes e 89% na câmera.
+Limites conhecidos: a fonte é sempre Inter (não identifica a original); uma segunda legenda ou figurinhas animadas não são copiadas sozinhas; efeitos especiais (giro 3D, distorção, máscara) precisam ser desenhados no plano; vídeo de mais de 2 minutos ainda não foi testado. A nota de câmera cai quando o material já se mexe: com os 20 planos redesenhados o teste deu 89% no total, 97% nos cortes e 87% na câmera. `comparar.py` avisa também qualquer plano com 0,5 s ou mais de tela parada.

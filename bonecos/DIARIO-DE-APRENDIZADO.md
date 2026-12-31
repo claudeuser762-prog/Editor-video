@@ -369,6 +369,8 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Testado em 3 estilos (meme com fundo borrado, curiosidades com legenda amarela, história escura 16:9), só trechos de até 28 s. Todos os cortes da referência saíram no mesmo quadro. Nota geral perto de 80%.
 - O que mais baixa a nota: material com corte ou balão próprio, frase maior que a vaga, imagem deitada em plano que pede em pé.
 - Lição: a edição sai sozinha; a composição de cada plano ainda depende de olhar os quadros e redesenhar a cena.
+- O dono recusou o teste feito com cenas dos nossos vídeos: "eu não quero que o sistema copie vídeos já existentes feitos por você, estou falando de vídeos prontos do yt, Instagram, tiktok". Agora cada plano é redesenhado do zero (`desenha.py`). Primeiro caso completo: "Stop Being So Strong", 20 planos, 27,8 s, nota 89% (antes 81%).
+- O original tinha 1 a 2 s quase parados em vários planos. Copiar a composição, não a pausa: feixe de luz, chuva, brilho, estrela cadente e balanço resolvem sem mexer na câmera.
 
 ## Modelo de ficha
 

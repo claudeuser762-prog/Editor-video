@@ -124,9 +124,10 @@ def principal(rc,mat,sai,falas=None):
             m=som.musica(R['dur'],X['bpm'],*X['tom'],X.get('musica_curva'),X.get('bateria',0),X.get('batida_forca',0));g=np.clip(rel,-24,-5) if X['falas'] else 0;mix=mix+m*10**((base+g-lufs(m))/20)
         for e in X['efeitos']:
             if e['no_corte'] or e['forca']>.55:x=som.EF[e['som']]();x=x/np.abs(x).max();som.poe(mix,e['t'],x,.09*min(1.2,.5+e['forca']))
-        alvo=float(np.clip(X['lufs'],-17,-14));
+        alvo=float(np.clip(X['lufs']+3,-15.6,-14))-3  # medido em mono; o arquivo sai estereo (+3)
+
         for _ in range(5 if np.abs(mix).max()>0 else 0):mix=mix*10**((alvo-lufs(np.tanh(mix*1.05)/1.05*.95))/20)
-    w=wave.open('mix.wav','w');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(np.tanh(mix*1.05)/1.05*.95,-1,1)*32767).astype('<i2').tobytes());w.close()
+    w=wave.open('mix.wav','w');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.repeat(np.clip(np.tanh(mix*1.05)/1.05*.95,-1,1),2)*32767).astype('<i2').tobytes());w.close()
     ini=[round(s['a']*fps) for s in S]+[N]
     with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as x:o=list(x.map(plano,[(R,M,G,i,ini) for i in range(len(S))]))
     with open('todos.h264','wb') as t:[t.write(open(f,'rb').read()) for f in o]

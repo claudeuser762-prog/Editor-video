@@ -8,6 +8,13 @@ def junta(a,b,tol):
         q=[y for y in b if abs(x-y)<=tol]
         if q:b.remove(min(q,key=lambda y:abs(x-y)));k+=1
     return k
+def parada(R,v):  # maior trecho quase sem movimento de cada plano (regra do canal: menos de 0,5 s)
+    f=R['fps'];Q=quadros(v,108,192,f,R['dur']).mean(3);m=np.r_[0,np.abs(np.diff(Q,axis=0)).mean((1,2))];o=[]
+    for i,s in enumerate(R['planos']):
+        a=round(s['a']*f)+1;x=m[a:round((s['a']+s['d'])*f)];k=np.convolve(x,np.ones(round(.4*f))/round(.4*f),'same')[:len(x)]<.8*25/f;g=c=0
+        for q in k:c=c+1 if q else 0;g=max(g,c)
+        o.append((i+1,round(g/f,2),round(float(x.mean()),2) if len(x) else 0))
+    return o
 def nota(P,v,ref=None):
     A=json.load(open(P+'/receita.json'));B=analisa(v,P+'/obra/conferir',quiet=True);r=[];n=lambda k,x,t:r.append((k,round(100*max(0,min(1,x))),t))
     a,b=[s['a'] for s in A['planos'][1:]],[s['a'] for s in B['planos'][1:]];k=junta(a,b,2.2/A['fps']);n('cortes no mesmo quadro',2*k/max(1,len(a)+len(b)) if a or b else 1,f'{k} de {len(a)}; {len(b)-k} a mais')
@@ -39,6 +46,7 @@ def nota(P,v,ref=None):
             if t:
                 import re,difflib;q=lambda z:re.sub(r"[^a-z' ]",' ',z.lower()).split();a,b=q(t),q(' '.join(f['s'] for f in Y['falas']));n('voz entendida',difflib.SequenceMatcher(None,a,b).ratio(),f'{len(a)} palavras')
             if X['musica_lufs']-X['voz_lufs']>-26:n('equilibrio voz e musica',1-abs((X['musica_lufs']-X['voz_lufs'])-(Y['musica_lufs']-Y['voz_lufs']))/14,f"{X['musica_lufs']-X['voz_lufs']:.0f} e {Y['musica_lufs']-Y['voz_lufs']:.0f} dB")
+    pr=parada(A,v);print('Maior pausa na imagem: %.2f s (plano %d)'%max((g,i) for i,g,_ in pr));[print(f'AVISO: plano {i} fica {g} s quase parado (movimento {q})') for i,g,q in pr if g>=.5]
     print('\nCOPIA DA EDICAO');[print(f"{q[1]:4d}%  {q[0]}: {q[2]}") for q in r];g=round(np.mean([q[1] for q in r]));print(f'{g:4d}%  TOTAL')
     h=300;w=round(h*A['w']/A['h']/2)*2
     if ref and os.path.exists(ref):
