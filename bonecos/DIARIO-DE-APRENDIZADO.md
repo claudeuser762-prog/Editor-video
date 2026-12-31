@@ -400,3 +400,12 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - O vídeo com legendas tinha 99,6% de semelhança e mesmo assim 65 quadros com legenda errada ou ausente (a legenda entra 1 quadro antes, um pouco mais acima). Só a folha lado a lado mostrou.
 - Agora a correção procura cada texto nos quadros vizinhos e, onde ainda falta, cobre com o recorte original. Resultado: 0 de 1562 quadros errados.
 - Regra: olhar sempre `quadros_com_texto_errado_ou_faltando` e a `comparacao.jpg`, nunca só a média.
+
+### Reconstrução: teste com vídeo narrado de 6 min 38 s enviado pelo dono (31/12/2026)
+- Tipo: canal narrado, legenda com caixa na palavra falada, cenas curtas, letras grandes no preto. Virou o modelo `canal-narrado-caixa-na-palavra` (só números da montagem).
+- Final: 11.963 quadros comparados, semelhança média 98,9%, pior quadro 93,8%, 268 de 269 cortes, som sem atraso, 21 quadros ainda acusados com texto diferente.
+- Esses números contam com remendos: 55 retoques (645 quadros) por cima de tudo, além dos trechos cobertos antes. Sem os retoques finais eram 219 quadros de texto acusados e pior quadro 85,6%.
+- Lição: a transcrição pulava trechos inteiros da narração (1.019 palavras; 1.573 depois de ouvir de novo os vazios). Conferir sempre se há voz onde não há palavra.
+- Lição: clarão falso lavava o texto digitado no branco. Clarão de verdade não deixa ponto escuro na tela.
+- Lição: juntar vídeos por arquivo fazia quadros escorregarem no corte. Juntar o fluxo e contar o tempo de novo.
+- Lição: em vídeo longo a legenda fica fina demais para tocar na linha do tempo. O editor agora mostra as camadas do instante em botões.

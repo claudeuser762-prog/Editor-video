@@ -2,7 +2,7 @@
 import os,sys,glob,json,time,subprocess,argparse,numpy as np,cv2,multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor
 A=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,A)
-import projeto as pj,cenas,textos
+import projeto as pj,cenas,textos,karaoke
 def tempo(t,m):print(f'[{time.time()-t:5.0f} s] {m}',flush=True)
 def movimento(F,cortes):
     """quanto a imagem andou entre dois quadros (0..1 da tela), para saber se um texto parado esta por cima da cena"""
@@ -39,13 +39,18 @@ def main():
     subprocess.run(['ffmpeg','-v','error','-y','-i',a.video,'-map','0:v:0','-map','0:a:0?','-vf',('setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709,' if v.get('color_space','unknown') in('unknown','unspecified') and max(W,H)>=1000 else '')+f'fps={fps},scale={W}:{H}:flags=lanczos+accurate_rnd,setsar=1','-c:v','libx264','-preset','veryfast','-crf','8','-g',str(round(fps)),'-bf','0','-pix_fmt','yuv420p','-c:a','pcm_s16le','-ar','44100','-ac','2','-f','mov',fonte],check=True)
     e=384/max(W,H);F=np.stack(list(pj.quadros(fonte,0,10**7,fps,round(W*e/2)*2,round(H*e/2)*2)));n=len(F);tempo(t,f'{n} quadros lidos ({W}x{H}, {fps:g} por segundo)');cv2.setNumThreads(4)
     C,L=cenas.acha_cortes(F,fps);cq=[c['q'] for c in C];tempo(t,f'{len(C)} trocas de cena: '+', '.join(f"{c['tipo']} {c['q']}" for c in C))
-    import pickle;so=subprocess.Popen([sys.executable,A+'/som_faixas.py',fonte,D,str(n/fps),json.dumps([c/fps for c in cq])],stderr=subprocess.DEVNULL);gu=D+'/lido.pkl'
+    import pickle;js=D+'/som.json';so=None if os.path.exists(js) else subprocess.Popen([sys.executable,A+'/som_faixas.py',fonte,D,str(n/fps),json.dumps([c/fps for c in cq])],stderr=subprocess.DEVNULL);gu=D+'/lido.pkl'
     if not os.path.exists(gu):pickle.dump(textos.le_todos(fonte,W,H,fps,n,F)[0],open(gu,'wb'))
     R=pickle.load(open(gu,'rb'));tempo(t,f'{len(R)} leituras de texto');
-    if so.wait():raise SystemExit('a separacao do som falhou')
-    so=json.load(open(D+'/som.json'));os.remove(D+'/som.json');tempo(t,f"som: {len(so['faixas'])} faixas, {sum(len(f['s'].split()) for f in so['falas'])} palavras faladas")
+    if so and so.wait():raise SystemExit('a separacao do som falhou')
+    so=json.load(open(js));tempo(t,f"som: {len(so['faixas'])} faixas, {sum(len(f['s'].split()) for f in so['falas'])} palavras faladas")
     if os.path.exists(D+'/limpo.mp4'):os.remove(D+'/limpo.mp4')
-    T=textos.trilhas(R,fps);TX=textos.monta(T,fonte,W,H,fps,n,C,movimento(F,cq),so['falas']);TX,fica=textos.separa_bons(fonte,W,H,fps,TX);tempo(t,f'{len(TX)} textos por cima da imagem viram camada editavel; {len(fica)} ficam na cena, como no original');del F
+    T=textos.trilhas(R,fps);KA=karaoke.le(fonte,W,H,fps,n,F,so['falas'])
+    if KA:  # legenda com caixa na palavra falada: as leituras soltas da mesma faixa nao entram de novo
+        tempo(t,f'{len(KA)} frases de legenda com caixa na palavra falada');y0,y1=min(k['cx'][1] for k in KA),max(k['cx'][3] for k in KA);oc=np.zeros(n+1,bool)
+        for k in KA:oc[max(0,k['ini']-12):k['fim']+12]=1
+        T=[z for z in T if not(y0<=np.median([(c[1]+c[3])/2 for _,c in z['cx']])<=y1 and oc[z['prim']:z['ult']+1].mean()>.3)]
+    TX=textos.monta(T,fonte,W,H,fps,n,C,movimento(F,cq),so['falas']);TX,fica=textos.separa_bons(fonte,W,H,fps,TX);TX=sorted(KA+TX,key=lambda i:i['ini']);tempo(t,f'{len(TX)} textos por cima da imagem viram camada editavel; {len(fica)} ficam na cena, como no original');del F
     if TX:textos.limpa_fundo(fonte,D,W,H,fps,n,cq,TX);tempo(t,'fundo limpo atras dos textos')
     ed=textos.editaveis(fonte,D,W,H,fps,n,cq,fica);tempo(t,f'{len(ed)//2} textos da cena tambem podem ser mudados no editor')
     # cenas em paralelo

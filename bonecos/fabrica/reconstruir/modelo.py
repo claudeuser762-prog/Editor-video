@@ -39,9 +39,9 @@ def aprende(D,nome):
     M={'nome':nome,'aprendido_de':{k:P['origem'][k] for k in('titulo','autor','link')},'w':W,'h':H,'fps':fps,'dur':round(P['n']/fps,2),'planos':L}
     tx=T['textos'];dur=sorted((t['fim']-t['ini'])/fps for t in tx)
     if len(tx)>=8 and pal.size and dur[len(dur)//2]<3:  # legenda que acompanha a fala
-        g=max(({t['fonte'] for t in tx}),key=lambda f:sum(t['fonte']==f for t in tx));tt=[t for t in tx if t['fonte']==g];m=lambda k:float(np.median([t[k] for t in tt]));r=next((t for t in tt if t.get('destaque')),tt[0]);ent=[]
+        g=max(({t['fonte'] for t in tx}),key=lambda f:sum(t['fonte']==f for t in tx));tt=[t for t in tx if t['fonte']==g];m=lambda k:float(np.median([t[k] for t in tt]));r=next((t for t in tt if t.get('caixa_palavra')),None) or next((t for t in tt if t.get('destaque')),tt[0]);ent=[]
         for u in range(6):ent.append([u,round(float(np.median([pj.valor(t['kf'].get('y'),t['ini']+u,'y')-t['kf']['y'][-1][1] for t in tt if t['fim']-t['ini']>7] or [0])),5),round(float(np.median([pj.valor(t['kf'].get('opacidade'),t['ini']+u,'opacidade') for t in tt if t['fim']-t['ini']>7] or [1])),3)])
-        M['legenda']={**{k:r[k] for k in('fonte','peso','cor','destaque','contorno','cor_contorno','sombra','caixa') if r.get(k) is not None},'tam':round(m('tam')/H,5),'estica':round(m('estica'),3),'y':round(float(np.median([t['kf']['y'][-1][1] for t in tt])),4),'palavras':round(float(np.mean([len(t['palavras']) for t in tt])),2),'maiusculas':sum(t['lido'].upper()==t['lido'] for t in tt)>.8*len(tt),'entrada':ent,'largura':round(float(max(t['cx'][2]-t['cx'][0] for t in tt)),3)}
+        M['legenda']={**{k:r[k] for k in('fonte','peso','cor','destaque','contorno','cor_contorno','sombra','caixa','caixa_palavra','futuro','vao') if r.get(k) is not None},'tam':round(m('tam')/H,5),'estica':round(m('estica'),3),'y':round(float(np.median([t['kf']['y'][-1][1] for t in tt])),4),'palavras':round(float(np.mean([len(t['palavras']) for t in tt])),2),'maiusculas':sum(t['lido'].upper()==t['lido'] for t in tt)>.8*len(tt),'entrada':ent,'largura':round(float(max(t['cx'][2]-t['cx'][0] for t in tt)),3)}
     c=[t for t in tx if 'legenda' not in M]
     if c or an.get('textos_na_cena'):
         r=max(c,key=lambda t:t['tam'],default=None);M['cartela']={**({k:r[k] for k in('fonte','peso','cor','contorno','cor_contorno','estica') if r.get(k) is not None} if r else {'fonte':'Montserrat','peso':800,'cor':[255,255,255],'contorno':0}),'tam':round(r['tam']/H,5) if r else .088,'y':round(r['kf']['y'][-1][1],4) if r else .5}
@@ -125,7 +125,7 @@ def usa(nome,td,D):
     for i,(p,q,a,b) in enumerate(pl):
         if q is None:continue
         if q in F:
-            _,ws,ts=F[q];g=[];x=0;base={k_:L[k_] for k_ in('fonte','peso','cor','destaque','contorno','cor_contorno','sombra','caixa') if L.get(k_) is not None};base.update(tam=round(L['tam']*H,2),estica=L['estica'],entrelinha=1.2)
+            _,ws,ts=F[q];g=[];x=0;base={k_:L[k_] for k_ in('fonte','peso','cor','destaque','contorno','cor_contorno','sombra','caixa','caixa_palavra','futuro','vao') if L.get(k_) is not None};base.update(tam=round(L['tam']*H,2),estica=L['estica'],entrelinha=1.2)
             alvo=max(1,round(L['palavras']+.4));lar=max(.62,min(.9,L['largura']))*W
             while x<len(ws):
                 y=x+1

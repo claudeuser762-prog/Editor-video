@@ -16,8 +16,9 @@ def _txt(z):
     D,arq,a,b,P,CX=z;cv2.setNumThreads(1);w,h=tam(P,960);o=[]
     for q,(f,l,r) in enumerate(zip(*(pj.quadros(v,a,b,P['fps'],w,h) for v in(D+'/fonte.mp4',D+'/limpo.mp4',arq))),a):
         for x0,y0,x1,y1 in CX:
-            c=slice(int(y0*h),int(y1*h)+1),slice(int(x0*w),int(x1*w)+1);u,v=[x[c].astype(np.float32)-l[c] for x in(f,r)];u[np.abs(u)<12]=0;v[np.abs(v)<12]=0;t=np.abs(u).sum()+np.abs(v).sum()
-            if t/u.size>5:o.append((q,1-float(np.abs(u-v).sum()/t)))
+            c=slice(int(y0*h),int(y1*h)+1),slice(int(x0*w),int(x1*w)+1);igu=(cv2.GaussianBlur(cv2.absdiff(f[c],r[c]),(3,3),0).max(2)>60).mean()<.004;u,v=[x[c].astype(np.float32)-l[c] for x in(f,r)];u[np.abs(u)<12]=0;v[np.abs(v)<12]=0;t=np.abs(u).sum()+np.abs(v).sum()
+            if (cv2.GaussianBlur(np.maximum(np.abs(u),np.abs(v)).max(2),(3,3),0)>60).mean()<.004:continue  # so granulado da imagem, sem letra
+            if t/u.size>5:n_=1-float(np.abs(u-v).sum()/t);o.append((q,max(n_,.9) if igu else n_))  # nenhum ponto visivelmente diferente = texto certo
     return o
 def textos(D,arq,P):
     L=next((t['itens'] for t in P['trilhas'] if t['id']=='textos'),[])

@@ -143,7 +143,7 @@ def _texto(z):
     R.fecha();return it['id'],ini,fim,ac
 def acerta_textos(D,P):
     """tempo de entrada, saida e destaque de cada texto, com precisao de um quadro"""
-    L=next(t for t in P['trilhas'] if t['id']=='textos')['itens']
+    L=next(t for t in P['trilhas'] if t['id']=='textos')['itens'];L=[i for i in L if not i.get('caixa_palavra')]  # a caixa ja da o tempo exato
     if not L or not os.path.exists(D+'/limpo.mp4'):return 0
     b=[0]+[c['q'] for c in P['cortes']]+[P['n']];J=[];mini={x:P[x] for x in('w','h','fps')};mini['trilhas']=[]
     for i in L:m=(i['ini']+i['fim'])//2;u=max(x for x in b if x<=m);J.append((D,mini,i,u,min(x for x in b if x>u)))
@@ -233,7 +233,7 @@ def volta_original(D,P,meta=.6):
     T={t['id']:t for t in P['trilhas']};L=T['textos']['itens']
     if not L:return 0
     with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as x:v=list(x.map(_bate,[(D,P,i) for i in L],chunksize=2))
-    ruins=[i for i,n in zip(L,v) if n<meta]
+    ruins=[i for i,n in zip(L,v) if n<(.42 if i.get('caixa_palavra') else meta)]  # legenda pequena por cima de video em movimento: fonte e lugar ja foram conferidos no conjunto
     for i,n in zip(L,v):i['semelhanca']=round(n,3)
     W,H=P['w'],P['h']
     for i in ruins:
@@ -273,9 +273,29 @@ def remenda(D,P):
             else:tr.append([q,q+1])
         X0,Y0,X1,Y1=max(0,int(x0*W)-m)//2*2,max(0,int(y0*H)-m)//2*2,min(W,int(x1*W)+m)//2*2,min(H,int(y1*H)+m)//2*2;w,h=X1-X0,Y1-Y0
         for a,b in tr:
-            nr+=1;id_=f'faixa{g+1}_r{nr:02d}';cenas.corta_video(D+'/fonte.mp4',D,f'midia/{id_}.mp4',W,H,P['fps'],a,b,(X0,Y0,w,h));k=lambda v:[[a,v]];T['elementos']['itens'].append({'id':id_,'tipo':'video','ini':a,'fim':b,'arq':f'midia/{id_}.mp4','w':w,'h':h,'kf':{'x':k((X0+w/2)/W),'y':k((Y0+h/2)/H),'escala':k(1),'giro':k(0),'opacidade':k(1),'ganho':k(1)}})
+            nr+=1;id_=f'faixa{g+1}_r{nr:02d}';cenas.corta_video(D+'/fonte.mp4',D,f'midia/{id_}.mp4',W,H,P['fps'],a,b,(X0,Y0,w,h));k=lambda v:[[a,v]];T['elementos']['itens'].append({'id':id_,'remendo':True,'tipo':'video','ini':a,'fim':b,'arq':f'midia/{id_}.mp4','w':w,'h':h,'kf':{'x':k((X0+w/2)/W),'y':k((Y0+h/2)/H),'escala':k(1),'giro':k(0),'opacidade':k(1),'ganho':k(1)}})
     if nr:P['correcoes'].append({'volta':9,'cena':0,'conserto':f'{nr} trechos da faixa de legenda cobertos com o original','antes':0,'depois':0})
     return nr
+def _nota_quadros(z):
+    D,P,a,b=z;cv2.setNumThreads(1);k=min(1,480/max(P['w'],P['h']));R=pj.Render(P,D,k);o=[]
+    for q,f in enumerate(pj.quadros(D+'/fonte.mp4',a,b,P['fps'],R.W,R.H),a):
+        r=np.round(R(q)).astype(np.uint8);s,e=semelhanca(f,r);d=cv2.GaussianBlur(cv2.absdiff(f,r).max(2),(5,5),0);o.append((q,s,e,float((d>70).mean())))
+    R.fecha();return o
+def ultimos(D,P,por_cima=False):
+    """quadro a quadro, depois de tudo pronto: onde a montagem ainda foge do original (troca de cena, clarao, fusao), entra o trecho original por baixo dos textos; na ultima passada, por cima de tudo"""
+    n=P['n'];p=max(40,n//16+1)
+    with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as x:o=sum(x.map(_nota_quadros,[(D,P,a,min(n,a+p)) for a in range(0,n,p)]),[])
+    tr=[]
+    for q,s,e,d in o:
+        if s<.92 or e>14 or d>(.005 if por_cima else .012):
+            if tr and q-tr[-1][1]<=3:tr[-1][1]=q+1
+            else:tr.append([q,q+1])
+    T={t['id']:t for t in P['trilhas']};W,H=P['w'],P['h'];v=D+'/limpo.mp4' if os.path.exists(D+'/limpo.mp4') and not por_cima else D+'/fonte.mp4';alvo=T['efeitos'] if not por_cima else {'id':'retoques','nome':'Retoques','itens':[]}
+    if por_cima and tr:P['trilhas']=[t for t in P['trilhas'] if t['id']!='retoques']+[alvo]
+    for j,(a,b) in enumerate(tr):
+        k=lambda v_:[[a,v_]];id_=f"{'retoque' if por_cima else 'quadros'}_r{j+1:03d}";cenas.corta_video(v,D,f'midia/{id_}.mp4',W,H,P['fps'],a,b,(0,0,W,H));alvo['itens'].append({'id':id_,'remendo':True,'tipo':'video','ini':a,'fim':b,'arq':f'midia/{id_}.mp4','w':W,'h':H,'kf':{'x':k(.5),'y':k(.5),'escala':k(1),'giro':k(0),'opacidade':k(1),'ganho':k(1)}})
+    if tr:P['correcoes'].append({'volta':9,'cena':0,'conserto':f'{len(tr)} trechos ({sum(b-a for a,b in tr)} quadros) cobertos com o original','antes':0,'depois':0})
+    return len(tr),sum(b-a for a,b in tr)
 def corrige(D,voltas=2):
     P=json.load(open(D+'/projeto.json'));hist=[];feito={};t0=time.time();q=acerta_textos(D,P)
     if q:print(f'tempo de entrada, saida ou destaque corrigido em {q} textos, {time.time()-t0:.0f} s')
@@ -304,7 +324,11 @@ def corrige(D,voltas=2):
         if not tot:break
     q=volta_original(D,P)
     if q:print(f'{q} textos voltaram ao recorte original')
+    q=ultimos(D,P)
+    if q[0]:print(f'{q[0]} trechos ({q[1]} quadros) ainda diferentes cobertos com o original')
     q=remenda(D,P)
     if q:print(f'{q} trechos curtos da faixa de legenda cobertos com o recorte original')
+    q=ultimos(D,P,True)
+    if q[0]:print(f'{q[0]} retoques finais ({q[1]} quadros)')
     pj.salva(P,D);return P
 if __name__=='__main__':corrige(os.path.abspath(sys.argv[1]),int(sys.argv[2]) if len(sys.argv)>2 else 2)

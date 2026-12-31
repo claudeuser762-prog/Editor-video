@@ -7,6 +7,7 @@ projeto.json
   trilhas              de baixo para cima; cada uma tem "itens"
      item de imagem/video: ini, fim (quadros), arq, w, h (tamanho natural em pixels do projeto), ancora no centro
      item de texto:       palavras [{s, ini, fim_destaque}], linhas, fonte, tam, cor, destaque, contorno...
+     legenda com caixa:   caixa_palavra {cor, cima, baixo, lado, raio (em fracao de tam), pop [folga extra a cada quadro], sombra}, futuro (opacidade das palavras ainda nao faladas), vao (largura do espaco)
      item de efeito:      efeito 'claro' ou 'escuro'
      kf: {x, y, escala, giro, opacidade, ganho, borrao}  -> [[quadro, valor], ...] ; x e y em fracao da tela; borrao em fracao do lado maior; entre dois pontos, reta
   audio                faixas separadas; a soma delas e o som original
@@ -74,15 +75,16 @@ def fonte(nome,peso,tam):
 def monta_texto(it,k=1.):
     """posicao de cada palavra, em pixels, com a origem no centro da linha de base da primeira linha"""
     tam=it['tam']*k;f=fonte(it['fonte'],it['peso'],max(4,round(tam)));aj=tam/max(4,round(tam));ex=it.get('estica',1)*aj;es=it.get('espaco',0)*tam;o=[];i=0
-    larg=lambda s:f.getlength(s)*ex+es*max(0,len(s)-1);sp=f.getlength(' ')*ex+es*2
+    larg=lambda s:f.getlength(s)*ex+es*max(0,len(s)-1);sp=f.getlength(' ')*ex*it.get('vao',1)+es*2
     for l,n in enumerate(it['linhas']):
         ws=it['palavras'][i:i+n];t=sum(larg(w['s']) for w in ws)+sp*(len(ws)-1);x=-t/2+(it.get('alinha',0)*t/2)
         for j,w in enumerate(ws):lw=larg(w['s']);o.append((i+j,w['s'],x,l*it.get('entrelinha',1.2)*tam,lw));x+=lw+sp
         i+=n
     return f,ex,es,aj,o
-def desenha_texto(it,aceso=-1,k=1.,soma=1.):
+def desenha_texto(it,aceso=-1,k=1.,soma=1.,dt=99):
     """devolve (rgba, ox, oy): camada do texto e onde fica a origem dentro dela"""
-    f,ex,es,aj,o=monta_texto(it,k*soma);tam=it['tam']*k*soma;bw=it.get('contorno',0)*tam;m=int(bw+tam*.45)+4
+    f,ex,es,aj,o=monta_texto(it,k*soma);tam=it['tam']*k*soma;bw=it.get('contorno',0)*tam;cp=it.get('caixa_palavra');pop=cp['pop'][min(dt,len(cp['pop'])-1)] if cp and cp.get('pop') else 0;m=int(bw+tam*.45)+4
+    if cp:m=max(m,int(tam*(max(cp['lado'],cp['cima']-1.15,cp['baixo']-.4)+max([0]+cp.get('pop',[]))+.3))+4)
     x0=min(q[2] for q in o)-m;x1=max(q[2]+q[4] for q in o)+m;y0=-tam*1.15-m;y1=o[-1][3]+tam*.4+m;W,H=int(x1-x0)+1,int(y1-y0)+1;S=2
     def camada(sx,sy,larg_c,cores):
         im=Image.new('RGBA',(int(W/ex*S)+2,H*S),(0,0,0,0));d=ImageDraw.Draw(im);F=fonte(it['fonte'],it['peso'],max(4,round(tam))*S)
@@ -96,6 +98,21 @@ def desenha_texto(it,aceso=-1,k=1.,soma=1.):
         p=cx.get('margem',.25)*tam
         for l in sorted({q[3] for q in o}):
             L=[q for q in o if q[3]==l];cv2.rectangle(T,(int(L[0][2]-x0-p),int(l-y0-tam*.78-p*.6)),(int(L[-1][2]+L[-1][4]-x0+p),int(l-y0+tam*.12+p*.6)),(*[c*cx.get('op',1) for c in cx['cor']],255*cx.get('op',1)),-1)
+    if cp:  # caixa so na palavra falada; as seguintes ficam apagadas ate a vez delas
+        fu=it.get('futuro',1);so=it.get('sombra');nada=(0,0,0,0)
+        def palavras(quais):
+            nonlocal T
+            if so:c=camada(so['dx']*tam,so['dy']*tam,bw,lambda i:(*so['cor'],int(255*so['op']*(fu if i>aceso else 1))) if quais(i) else nada);T=sobre(T,cv2.GaussianBlur(c,(0,0),max(.1,so['borra']*tam)))
+            if bw>.3:T=sobre(T,camada(0,0,bw,lambda i:(*it['cor_contorno'],int(255*(fu if i>aceso else 1))) if quais(i) else nada))
+            T=sobre(T,camada(0,0,0,lambda i:(*((it.get('destaque') or it['cor']) if i==aceso else it['cor']),int(255*(fu if i>aceso else 1))) if quais(i) else nada))
+        palavras(lambda i:i!=aceso)
+        if 0<=aceso<len(o):
+            _,_,x,y,lw=o[aceso];g=lambda dy,cor,op:ret(x-x0-(cp['lado']+pop)*tam,y-y0+dy-(cp['cima']+pop)*tam,x-x0+lw+(cp['lado']+pop)*tam,y-y0+dy+(cp['baixo']+pop)*tam,cor,op)
+            def ret(a,b,c,d,cor,op):
+                n=4;im=Image.new('L',(W*n,H*n),0);ImageDraw.Draw(im).rounded_rectangle((a*n,b*n,c*n,d*n),cp.get('raio',.2)*tam*n,fill=255);z=cv2.resize(np.asarray(im),(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)[...,None]*op;return np.dstack([z*(v/255) for v in cor]+[z])
+            if cp.get('sombra'):T=sobre(T,g(cp['sombra']['dy']*tam,cp['sombra']['cor'],cp['sombra']['op']))
+            T=sobre(T,g(0,cp['cor'],cp.get('op',1)));palavras(lambda i:i==aceso)
+        return T,-x0,-y0
     if it.get('sombra'):
         s=it['sombra'];c=camada(s['dx']*tam,s['dy']*tam,bw,lambda i:(*s['cor'],int(255*s['op'])));T=sobre(T,cv2.GaussianBlur(c,(0,0),max(.1,s['borra']*tam)))
     if bw>.3:T=sobre(T,camada(0,0,bw,lambda i:(*it['cor_contorno'],255)))
@@ -103,6 +120,10 @@ def desenha_texto(it,aceso=-1,k=1.,soma=1.):
     return T,-x0,-y0
 def aceso(it,q):
     a=-1
+    if it.get('caixa_palavra'):  # a caixa fica na ultima palavra falada
+        for i,w in enumerate(it['palavras']):
+            if w.get('acende') is not None and w['acende']<=q:a=i
+        return a
     for i,w in enumerate(it['palavras']):
         if w.get('acende') is not None and w['acende']<=q<(w.get('apaga') or 1<<30):a=i
     return a
@@ -136,10 +157,10 @@ class Render:
         if it['tipo']=='efeito':
             f=valor(K.get('forca'),q,'forca');return T*(1-f)+(255*f if it['efeito']=='claro' else 0) if f>.002 else T
         if it['tipo']=='texto' and it.get('usar','texto')=='texto':
-            ac=aceso(it,q);ch=(it['id'],ac,json.dumps(it.get('estilo_v',0)))
+            ac=aceso(it,q);cp=it.get('caixa_palavra');dt=min(q-it['palavras'][ac]['acende'],len(cp.get('pop') or [0])-1) if cp and ac>=0 else 99;ch=(it['id'],ac,dt,json.dumps(it.get('estilo_v',0)))
             if ch not in s.txt:
                 if len(s.txt)>30:s.txt.clear()
-                s.txt[ch]=desenha_texto(it,ac,s.ky)
+                s.txt[ch]=desenha_texto(it,ac,s.ky,dt=dt)
             L,ox,oy=s.txt[ch];e=valor(K.get('escala'),q,'escala');r=np.radians(valor(K.get('giro'),q,'giro'));c,n=np.cos(r)*e,np.sin(r)*e;X,Y=valor(K.get('x'),q,'x')*W,valor(K.get('y'),q,'y')*H;M=np.array([[c,-n,X-c*ox+n*oy],[n,c,Y-n*ox-c*oy]]);return s.cola(T,L,M,op,1)
         if it['tipo']=='video':
             im=s.quadro_video(it,q)

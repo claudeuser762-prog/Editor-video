@@ -8,6 +8,7 @@ def vagas(P,tmp):
     P=copy.deepcopy(P);nv=0;arq={}
     for t in P['trilhas']:
         if t['id']=='elementos':t['itens']=[i for i in t['itens'] if i['tipo']=='imagem' and '_r' not in i['id'] and not i.get('na_cena')]  # remendos so servem para o material original
+        t['itens']=[i for i in t['itens'] if not i.get('remendo')]
         for i in t['itens']:
             i.pop('lido',None)
             if i.pop('na_cena',None):i.pop('oculto',None)
@@ -18,6 +19,7 @@ def vagas(P,tmp):
                 e=min(w,h)/160;cv2.putText(im,str(nv),(int(w/2-18*e*len(str(nv))),int(h/2+18*e)),0,1.8*e,(235,235,235),max(1,int(4*e)),cv2.LINE_AA);n=f"midia/vaga{nv:03d}.jpg";os.makedirs(tmp+'/midia',exist_ok=True);cv2.imwrite(f'{tmp}/{n}',im,[1,88]);arq[n]=f'{tmp}/{n}';i.update(tipo='imagem',arq=n,vaga=True);i.pop('mascara',None);i.pop('de',None)
             if i['tipo']=='texto':
                 for w_ in i['palavras']:w_['s']=('TEXTO' if w_['s'].isupper() else 'Texto')[:max(2,min(5,len(w_['s'])))]
+    P['trilhas']=[t for t in P['trilhas'] if t['itens'] or t['id']!='retoques']
     for f in P.get('falas',[]):f.pop('s',None)
     P['audio']=[];P['origem']={'arquivo':'','titulo':'Montagem com vagas','autor':'','link':'','autorizado':''};return P,arq
 def leve(z):

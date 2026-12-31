@@ -173,18 +173,28 @@ def separa(x):
     return {n:o[i].mean(0).numpy() for i,n in enumerate(m.sources)}
 def espectro(x,n=2048,h=441):
     x=np.pad(x,(n//2,n//2));k=1+(len(x)-n)//h;i=np.arange(n)+h*np.arange(k)[:,None];return np.abs(np.fft.rfft(x[i]*np.hanning(n),axis=1)).astype(np.float32)
+def transcreve(voz,d):
+    """palavras faladas com tempo. O leitor as vezes pula uma janela inteira de 30 s: onde ha voz e nao veio texto, ouve de novo so aquele pedaco"""
+    from faster_whisper import WhisperModel
+    y=np.interp(np.arange(0,len(voz),SR/16000),np.arange(len(voz)),voz).astype(np.float32);W=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
+    def ouve(z,t0,lg=None):
+        g,inf=W.transcribe(z,beam_size=2,vad_filter=True,word_timestamps=True,condition_on_previous_text=False,language=lg);return [[w.word.strip(),round(t0+float(w.start),2),round(t0+float(w.end),2)] for s in g if s.no_speech_prob<.7 or s.avg_logprob>-.8 for w in s.words],inf.language
+    pal,lg=ouve(y,0)
+    if len(pal)<5:return pal,lg
+    e=np.sqrt(np.convolve(y**2,np.ones(1600)/1600,'same')[::1600]);viva=e>.18*np.percentile(e,85);t=[0]+[w[2] for w in pal]+[len(y)/16000];u=[w[1] for w in pal]+[len(y)/16000]
+    for a,b in [(a,b) for a,b in zip(t,u) if b-a>2.5]:
+        if viva[int(a*10)+3:int(b*10)-3].mean()>.35:pal+=[w for w in ouve(y[int(a*16000):int(b*16000)],a,lg)[0] if a-.2<=w[1]<=b]
+    return sorted(pal,key=lambda w:w[1]),lg
 def som(v,d,C):
     x=carrega(v,d);m=x.mean(0)
     if np.abs(m).max()<1e-3:return {'tem':False}
     st=separa(x);voz,ins=st['vocals'],st['drums']+st['bass']+st['other'];R={'tem':True,'lufs':lufs(m)};dbv,dbi=lufs(voz),lufs(ins);R['voz_lufs'],R['musica_lufs']=dbv,dbi
     # fala
-    from faster_whisper import WhisperModel
-    y=np.interp(np.arange(0,len(voz),SR/16000),np.arange(len(voz)),voz).astype(np.float32);W=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4);g,inf=W.transcribe(y,beam_size=2,vad_filter=True,word_timestamps=True,condition_on_previous_text=False)
-    pal=[[w.word.strip(),round(float(w.start),2),round(float(w.end),2)] for s in g if s.no_speech_prob<.7 for w in s.words];fr=[]
+    pal,idioma=transcreve(voz,d);fr=[]
     for w in pal:
         if fr and w[1]-fr[-1]['z']<.32 and len(fr[-1]['s'].split())<16 and not fr[-1]['s'].endswith(('.','!','?')):fr[-1]['s']+=' '+w[0];fr[-1]['z']=w[2]
         else:fr.append({'a':w[1],'z':w[2],'s':w[0]})
-    R['idioma']=inf.language;R['falas']=fr;t=sum(f['z']-f['a'] for f in fr);R['palavras_por_min']=round(len(pal)/t*60) if t>1 else 0;R['silencio_na_fala']=round(1-t/d,2)
+    R['idioma']=idioma;R['falas']=fr;t=sum(f['z']-f['a'] for f in fr);R['palavras_por_min']=round(len(pal)/t*60) if t>1 else 0;R['silencio_na_fala']=round(1-t/d,2)
     if t>1:  # altura da voz
         f0=[]
         for f in fr[:25]:

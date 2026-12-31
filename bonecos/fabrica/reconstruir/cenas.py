@@ -65,6 +65,8 @@ def luz_do_quadro(x,p,m):
         sw=w.sum();ma,mb=(w*a).sum()/sw,(w*b).sum()/sw;g=((w*(a-ma)*(b-mb)).sum()/max((w*(a-ma)**2).sum(),1e-3));o=mb-g*ma
         if o<6 or g>1:g=(w*a*b).sum()/max((w*a*a).sum(),1);o=0
         r=np.abs(b-g*a-o);w=1/np.maximum(r,2.)
+    li=max(0.,float(np.percentile(b,.4))-2)  # clarao verdadeiro nao deixa ponto escuro na tela: letra preta ja visivel desmente o clarao
+    if o>li:o=li if li>=6 else 0;g=(w*a*(b-o)).sum()/max((w*a*a).sum(),1)
     c=float(np.clip(o/255,0,1));return float(np.clip(g/max(1-c,.02),0,3)),c
 
 # ---------- uma cena ----------

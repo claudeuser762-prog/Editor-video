@@ -1118,6 +1118,12 @@ Qualidade acima de quantidade. A máquina antiga (fila de 12 vídeos, produção
 - **Nota de edição mais justa:** perguntas curtas, "Até que…", "E então…" contam como regancho. O refinamento também troca o movimento de câmera repetido 3 vezes seguidas.
 - **Capa com o título inteiro:** até 10 palavras, com letra menor e uma linha a mais antes de cortar.
 
+## 🧩 Reconstrução: legenda com caixa e vídeos longos — 11.6
+- **Legenda com caixa na palavra falada:** aparece igual ao original e continua editável; a cor da caixa muda em *Caixa da palavra*.
+- **Neste instante:** abaixo da linha do tempo, botões com as camadas que estão na tela agora. *⏮ texto* e *texto ⏭* pulam de legenda em legenda.
+- **Frase maior que a tela:** ao trocar o texto, a letra diminui só o necessário.
+- **Retoques:** trechos com a imagem original por cima. Somem quando você muda o texto que eles cobrem.
+
 ## 🧩 Reconstrução de vídeo, quadro a quadro — 11.5
 Em **Editar › 🧩 Reconstrução**, abra o `pacote.zip` feito pela fábrica (`bonecos/fabrica/reconstruir/`). Você manda o vídeo pronto ao Claude; a fábrica lê todos os quadros e devolve o pacote. A leitura em si não roda no celular.
 - **Um vídeo por projeto:** abrir um pacote guarda o projeto atual e começa outro do zero. Dois vídeos nunca se misturam.

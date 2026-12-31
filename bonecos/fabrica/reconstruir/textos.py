@@ -2,7 +2,7 @@
 import os,sys,re,difflib,numpy as np,cv2,multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor
 A=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[A,os.path.join(A,'..','copia')]
-from projeto import quadros,simplifica,desenha_texto,FONTES
+from projeto import quadros,simplifica,desenha_texto,FONTES,aceso
 _o=None
 def le(z):
     global _o
@@ -330,7 +330,7 @@ def monta(T,fonte,W,H,fps,n,C,mov,falas=()):
         for g in G:
             q=[(t,r) for (g2,t),r in zip(J,R) if g2 is g and r and r['nota']>.5]
             if not q:continue
-            C=[np.array(c,float) for _,r in q for c in r['cor'] if c];a=max(C,key=lambda c:sum(np.linalg.norm(c-d)<40 for d in C));I=[c for c in C if np.linalg.norm(c-a)<40];rest=[c for c in C if np.linalg.norm(c-a)>75];cor=np.median(I,0);dest=None
+            C=[np.array(c,float) for _,r in q for c in r['cor'] if c] or [np.array(r['it']['cor'],float) for _,r in q];a=max(C,key=lambda c:sum(np.linalg.norm(c-d)<40 for d in C));I=[c for c in C if np.linalg.norm(c-a)<40];rest=[c for c in C if np.linalg.norm(c-a)>75];cor=np.median(I,0);dest=None
             if rest:
                 b=max(rest,key=lambda c:sum(np.linalg.norm(c-d)<40 for d in rest));Ib=[c for c in rest if np.linalg.norm(c-b)<40]
                 if len(Ib)>=max(3,.12*len(C)) and len(q)>=4 and sum(any(c and np.linalg.norm(np.array(c)-b)<40 for c in r['cor']) and any(c and np.linalg.norm(np.array(c)-a)<40 for c in r['cor']) for _,r in q)>=3:dest=np.median(Ib,0)
@@ -346,9 +346,9 @@ def monta(T,fonte,W,H,fps,n,C,mov,falas=()):
 # ---------- fundo limpo: o que existe atras do texto vem dos quadros vizinhos em que ele aparece ----------
 def mascara_txt(it,q,x0,y0,w,h,W,H,C):
     from projeto import valor
-    q=min(max(q,it['ini']),it['fim']-1);e=valor(it['kf'].get('escala'),q,'escala');x=valor(it['kf'].get('x'),q,'x')*W;y=valor(it['kf'].get('y'),q,'y')*H;ch=(it['id'],round(e,3),round(x,1),round(y,1))
+    q=min(max(q,it['ini']),it['fim']-1);e=valor(it['kf'].get('escala'),q,'escala');x=valor(it['kf'].get('x'),q,'x')*W;y=valor(it['kf'].get('y'),q,'y')*H;ac=aceso(it,q) if it.get('caixa_palavra') else -1;ch=(it['id'],round(e,3),round(x,1),round(y,1),ac)
     if ch not in C:
-        L,ox,oy=desenha_texto(it);a=(L[...,3]>3).astype(np.uint8)*255;M=np.float32([[e,0,x-ox*e-x0],[0,e,y-oy*e-y0]]);m=cv2.warpAffine(a,M,(w,h));C[ch]=cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*max(3,round(it['tam']*.1))+1,)*2))>0
+        L,ox,oy=desenha_texto(it,ac,dt=0 if ac>=0 else 99);a=(L[...,3]>3).astype(np.uint8)*255;M=np.float32([[e,0,x-ox*e-x0],[0,e,y-oy*e-y0]]);m=cv2.warpAffine(a,M,(w,h));C[ch]=cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*max(3,round(it['tam']*.1))+1,)*2))>0
         if it.get('nota',1)<.8:  # leitura duvidosa: a caixa toda
             ys,xs=np.where(C[ch]);C[ch][ys.min():ys.max()+1,max(0,xs.min()-round(it['tam'])):xs.max()+1+round(it['tam'])]=True
     return C[ch]
@@ -359,7 +359,7 @@ def mediana_livre(Q,MK):
     ix=np.unique(np.linspace(0,len(Q)-1,min(len(Q),25)).astype(int));S=np.stack([Q[i][al] for i in ix]).astype(np.int16);M=np.stack([MK[i][al] for i in ix]);c=(~M).sum(0);k=np.maximum(c-1,0)//2;T=S.copy();T[M]=999;T.sort(0);m=np.take_along_axis(T,k[None,:,None].repeat(3,2),0)[0];D=np.abs(S-m).max(2);D[M]=999;D.sort(0);md[al]=np.where(c[:,None]>0,m,0);nq[al]=c;dv[al]=np.where(c>0,np.take_along_axis(D,k[None],0)[0],99);return md,nq,dv
 def _limpa(z):
     from projeto import Grava
-    fonte,sai,W,H,fps,a,b,ca,cb,TX=z;cv2.setNumThreads(1);G=Grava(sai,W,H,fps,8,gop=round(fps));tx=[t for t in TX if t['ini']-2<cb and t['fim']+2>ca]
+    fonte,sai,W,H,fps,a,b,ca,cb,TX=z;cv2.setNumThreads(1);G=Grava(sai,W,H,fps,8,gop=round(fps),extra=('-bf','0'));tx=[t for t in TX if t['ini']-2<cb and t['fim']+2>ca]
     if not tx:
         for q in quadros(fonte,a,b,fps,W,H):G(q)
         G.fecha();return sai
@@ -369,7 +369,7 @@ def _limpa(z):
     for j in fora:
         if gr and gr[-1][1]==j:gr[-1][1]=j+1
         else:gr.append([j,j+1])
-    cores=[np.array(c[::-1],np.float32) for c in {tuple(x) for t in tx for x in(t['cor'],t.get('destaque')) if x}];tm=max(t['tam'] for t in tx);bd=[int(v) for v in(min(t['cx'][0] for t in tx)*W-x0,min(t['cx'][1] for t in tx)*H-y0,max(t['cx'][2] for t in tx)*W-x0,max(t['cx'][3] for t in tx)*H-y0)];kd=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*round(tm*.2)+1,)*2)
+    cores=[np.array(c[::-1],np.float32) for c in {tuple(x) for t in tx for x in(t['cor'],t.get('destaque'),(t.get('caixa_palavra') or {}).get('cor')) if x}];tm=max(t['tam'] for t in tx);bd=[int(v) for v in(min(t['cx'][0] for t in tx)*W-x0,min(t['cx'][1] for t in tx)*H-y0,max(t['cx'][2] for t in tx)*W-x0,max(t['cx'][3] for t in tx)*H-y0)];kd=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*round(tm*.2)+1,)*2)
     def poe(j,q):
         r=q[y0:y1,x0:x1].copy();m=np.zeros((h,w),bool)
         for t in tx:
@@ -421,9 +421,11 @@ def limpa_fundo(fonte,D,W,H,fps,n,cortes,TX):
     c=[0]+cortes+[n];J=[]
     for u,v in zip(c,c[1:]):
         k=max(1,round((v-u)/max(90,n/10)));z=np.linspace(u,v,k+1).astype(int);J+=[(u,v,int(x),int(y)) for x,y in zip(z,z[1:]) if y>x]
-    with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as ex:P=list(ex.map(_limpa,[(fonte,f'{D}/_l{i:03d}.mp4',W,H,fps,a,b,u,v,TX) for i,(u,v,a,b) in enumerate(J)]))
-    open(D+'/_l.txt','w').write(''.join(f"file '{p}'\n" for p in P));subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',D+'/_l.txt','-c','copy',D+'/limpo.mp4'],check=True)
-    for p in P+[D+'/_l.txt']:os.remove(p)
+    with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as ex:P=list(ex.map(_limpa,[(fonte,f'{D}/_l{i:03d}.h264',W,H,fps,a,b,u,v,TX) for i,(u,v,a,b) in enumerate(J)]))
+    # colado como fluxo unico e com o tempo contado de novo: colar mp4 por mp4 deixava os quadros escorregarem
+    with open(D+'/_l.h264','wb') as t:
+        for p in P:t.write(open(p,'rb').read());os.remove(p)
+    subprocess.run(['ffmpeg','-v','error','-y','-r',str(fps),'-i',D+'/_l.h264','-c','copy',D+'/limpo.mp4'],check=True);os.remove(D+'/_l.h264')
 def _confere(z):
     """o texto desenhado por cima do fundo fica mesmo igual ao do video? (1 = igual)"""
     fonte,W,H,fps,it=z;cv2.setNumThreads(1);p=int(it['tam']*.6);x0,y0=max(0,int(it['cx'][0]*W)-p)//2*2,max(0,int(it['cx'][1]*H)-p)//2*2;w,h=min(W-x0,int(it['cx'][2]*W)+p-x0)//2*2,min(H-y0,int(it['cx'][3]*H)+p-y0)//2*2;v=[]
