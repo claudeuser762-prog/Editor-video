@@ -32,3 +32,14 @@ Músicas: praia, calma, triste, coracao, esperanca, voo, noite, tensa, folga, ma
 Cada fala é gravada em até 7 versões, ouvida por um reconhecedor e só passa se disser o texto; o som final é ouvido de novo. `REVISAR` pede trocar a frase ou olhar se é só diferença de escrita.
 Pausa na imagem: `python3 ritmo.py VIDEO PASTA/.obra/tempo.json` mostra o tempo quase parado de cada plano.
 Reprova também: pausa na imagem (0,5 s no short, 1,5 s no longo), tamanho, duração, volume, buraco de som nos primeiros 15 s, primeiro quadro apagado, trecho preto, lavado ou parado, segunda cena depois de 4 s (short), título longo ou com hashtag. História, rosto, sobreposição e emoção **só olhando** as folhas `conferir-*.jpg`.
+
+## Copiar a edição de um vídeo (`copia/`)
+`bash copia/copiar.sh VIDEO PASTA` só analisa; com `MATERIAL falas.txt` no fim, monta e compara. A primeira vez instala o que falta em `.deps`.
+| Arquivo | O que faz |
+|---|---|
+| `ver.py` | lê quadro por quadro: `receita.json`, `RECEITA.md`, `quadro-a-quadro.csv`, `folha.jpg`, `quadros/`. Terceiro argumento: só os primeiros N segundos |
+| `fazer.py` | monta o vídeo novo com a receita e o material |
+| `som.py` | música e efeitos próprios, no ritmo, tom e volume medidos |
+| `comparar.py` | lê o resultado com o mesmo olho e dá nota item por item |
+
+Limites conhecidos: a fonte é sempre Inter (não identifica a original); uma segunda legenda ou figurinhas animadas não são copiadas sozinhas; efeitos especiais (giro 3D, distorção, máscara) precisam ser desenhados no plano; vídeo de mais de 2 minutos ainda não foi testado. A nota de câmera cai quando o material já se mexe: com imagens paradas o teste deu 100% nos cortes e 89% na câmera.

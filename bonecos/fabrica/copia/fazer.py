@@ -15,7 +15,7 @@ def folga(cv):  # quanto ampliar para a borda nunca aparecer
 def mexe(im,k,q):
     h,w=im.shape[:2];s,x,y,r=q;M=cv2.getRotationMatrix2D((w/2,h/2),-r,k*s);M[0,2]+=x*w;M[1,2]+=y*h;return cv2.warpAffine(im,M,(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
 def tabela(X,alvo):  # leva a cor do material para a da referencia
-    l=np.concatenate([cv2.cvtColor(cv2.resize(x,(96,96)),cv2.COLOR_BGR2LAB).reshape(-1,3) for x in X]).astype(np.float32);m,d=l.mean(0),l.std(0)+1e-3;am,ad=np.array(alvo['media']),np.array(alvo['desvio']);k=np.clip(ad/d,[.55,.5,.5],[1.7,1.9,1.9]);f=np.array([.6,.5,.5]);i=np.arange(256)[:,None]
+    l=np.concatenate([cv2.cvtColor(cv2.resize(x,(96,96)),cv2.COLOR_BGR2LAB).reshape(-1,3) for x in X]).astype(np.float32);m,d=l.mean(0),l.std(0)+1e-3;am,ad=np.array(alvo['media']),np.array(alvo['desvio']);k=np.clip(ad/d,[.6,.5,.5],[1.25,1.6,1.6]);am[0]=m[0]+np.clip(am[0]-m[0],-70,38);f=np.array([.78,.62,.62]);i=np.arange(256)[:,None]
     return np.clip(i*(1-f)+((i-m)*k+am)*f,0,255).astype(np.uint8)
 def pinta(im,T):l=cv2.cvtColor(im,cv2.COLOR_BGR2LAB);return cv2.cvtColor(cv2.LUT(l,T[None]),cv2.COLOR_LAB2BGR)
 FT='/usr/share/fonts/opentype/inter/Inter-%s.otf'
@@ -23,7 +23,7 @@ def grupos(R,falas,D):  # grava a voz e devolve as legendas com o tempo de cada 
     A_=R['som'];V=A_['falas'];n=len(V);os.makedirs('audio',exist_ok=True)
     if len(falas)!=n:print(f'AVISO: {len(falas)} linhas de fala para {n} vagas; uso as {min(n,len(falas))} primeiras')
     hz=A_.get('voz_hz',0);v='af_heart' if hz>175 else 'am_puck' if hz>140 else 'am_fenrir';ppm=A_.get('palavras_por_min') or 160
-    json.dump({'nar':[v,float(np.clip(ppm/185,.85,1.15)),1]},open('vozes.json','w'));open('roteiro.js','w').write('module.exports='+json.dumps([[f'f{i:03d}',[['nar',t]],{}] for i,t in enumerate(falas[:n])]))
+    json.dump({'nar':[v,float(np.clip(ppm/215,.76,1.1)),1]},open('vozes.json','w'));open('roteiro.js','w').write('module.exports='+json.dumps([[f'f{i:03d}',[['nar',t]],{}] for i,t in enumerate(falas[:n])]))
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(4) as x:o=list(x.map(lambda i:subprocess.run([sys.executable,A+'/../motor/voz.py',D,str(i),'4'],capture_output=True,text=True),range(4)))
     for q in o:
@@ -34,7 +34,7 @@ def grupos(R,falas,D):  # grava a voz e devolve as legendas com o tempo de cada 
     for f in glob.glob('pal_*.json'):pal.update(json.load(open(f)))
     voz=np.zeros(int(R['dur']*SR)+SR);G=[];pp=max(1,round(R['legenda'].get('palavras_por_vez',3))) if R['legenda']['tem'] else 4;solta=0
     for i,t in enumerate(falas[:n]):
-        w=wave.open(f'audio/f{i:03d}_0.wav');a=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(np.float32)/32768;sr=w.getframerate();ini=max(V[i]['a'],solta);lim=(V[i+1]['a'] if i+1<n else R['dur'])-ini-.04;k=min(1.28,max(.86,len(a)/sr/max(.3,min(lim,max(V[i]['z']-ini,len(a)/sr if len(a)/sr<lim*.8 else 0) or lim))))
+        w=wave.open(f'audio/f{i:03d}_0.wav');a=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(np.float32)/32768;sr=w.getframerate();ini=max(V[i]['a'],solta);lim=(V[i+1]['a'] if i+1<n else R['dur'])-ini-.04;q=len(a)/sr;k=float(np.clip(q/max(.3,V[i]['z']-ini),.88,1.05)) if q/1.05<=lim else min(1.28,q/max(lim,.3))
         if len(a)/sr/k>lim+.25:print(f'AVISO: fala {i+1} e longa para a vaga ({len(a)/sr:.1f}s em {lim:.1f}s); encurte: {t}')
         b=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(sr),'-ac','1','-i','-','-af',f'atempo={k:.4f}','-ar',str(SR),'-f','f32le','-'],input=a.tobytes(),capture_output=True,check=True).stdout,np.float32);p=int(ini*SR);b=b[:len(voz)-p];voz[p:p+len(b)]+=b;solta=ini+len(b)/SR
         ts=[max(0,q[1])/k+ini for q in pal.get(f'f{i:03d}_0',[])];W=t.split();ts=np.interp(np.linspace(0,1,len(W)),np.linspace(0,1,len(ts)),ts) if len(ts)>1 else np.linspace(ini,solta,len(W)+1)[:-1];j=0
@@ -50,7 +50,7 @@ _c={}
 def legenda(im,g,t,L,W,H):  # desenha uma vez por palavra acesa e so mistura nos quadros
     at=[i for i,w in enumerate(g['w']) if w[1]<=t+.02];at=at[-1] if at else 0;ch=(g['a'],at if L['destaque'] else 0)
     if ch not in _c:
-        sz=int(L['altura']*H*L.get('_k',.74));ws=[(w.upper() if L['maiusculas'] else w,i) for i,(w,_) in enumerate(g['w'])];mx=L['largura_max']*W*1.02
+        sz=int(L['altura']*H*L.get('_k',.88));ws=[(w.upper() if L['maiusculas'] else w,i) for i,(w,_) in enumerate(g['w'])];mx=L['largura_max']*W*1.02
         while True:
             f=ImageFont.truetype(FT%('Black' if L['maiusculas'] else 'Bold'),sz);e=f.getlength(' ');li=[[]];x=0;tot=sum(f.getlength(w[0])+e for w in ws)-e;alvo=mx if L['linhas']<2 or len(ws)<3 or tot<mx*.45 else min(mx,tot*.62)
             for w in ws:
@@ -97,6 +97,8 @@ def plano(z):  # um plano inteiro, num arquivo proprio; varios ao mesmo tempo
         if fr in luz:t,a=luz[fr];q=cv2.addWeighted(q,1-a,np.full_like(q,255 if t=='branco' else 0),a,0)
         g=next((g for g in G if g['a']<=fr/fps<g['z']),None)
         if g and R['legenda']['tem']:q=legenda(q,g,fr/fps,R['legenda'],W,H)
+        if R.get('barra'):
+            B=R['barra'];a,z=round(B['y'][0]*H),round(B['y'][1]*H);z=max(z,a+3);q=q.copy();q[a:z,:round(W*min(1,(fr+1)/ini[-1]))]=B['cor'][::-1]
         P.stdin.write(np.ascontiguousarray(q).tobytes())
     P.stdin.close()
     if P.wait():raise SystemExit('ffmpeg falhou no plano '+str(i+1))
@@ -106,6 +108,9 @@ def principal(rc,mat,sai,falas=None):
     W,H,fps=R['w']//2*2,R['h']//2*2,R['fps'];S=R['planos'];N=round(R['dur']*fps)
     M=sorted(f for f in glob.glob(mat+'/*') if f.lower().endswith(('.jpg','.jpeg','.png','.webp','.mp4','.mov','.webm','.mkv')))
     if not M:sys.exit('sem imagens nem videos na pasta de material')
+    for i,s in enumerate(S[:len(M)]):  # avisa quando a imagem deitada seria cortada demais
+        o=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height','-of','json',M[i]],capture_output=True,text=True).stdout)['streams'][0];u=(s['janela'][2]-s['janela'][0])*W/((s['janela'][3]-s['janela'][1])*H);v=o['width']/o['height']
+        if max(u/v,v/u)>1.9:print(f"AVISO: plano {i+1} pede imagem {'em pe' if u<1 else 'deitada'}; {os.path.basename(M[i])} perde {1-min(u/v,v/u):.0%}")
     if len(M)<len(S):print(f'AVISO: {len(M)} materiais para {len(S)} planos; alguns se repetem com outro recorte')
     open('falas.txt','w').write('\n'.join(fl));voz,G=grupos(R,fl,D) if fl and R['som'].get('falas') else (np.zeros(int(R['dur']*SR)),[])
     if not fl and R['som'].get('falas'):print('AVISO: sem falas.txt; o video sai sem narracao e sem legenda')
@@ -119,7 +124,8 @@ def principal(rc,mat,sai,falas=None):
             m=som.musica(R['dur'],X['bpm'],*X['tom'],X.get('musica_curva'),X.get('bateria',0),X.get('batida_forca',0));g=np.clip(rel,-24,-5) if X['falas'] else 0;mix=mix+m*10**((base+g-lufs(m))/20)
         for e in X['efeitos']:
             if e['no_corte'] or e['forca']>.55:x=som.EF[e['som']]();x=x/np.abs(x).max();som.poe(mix,e['t'],x,.09*min(1.2,.5+e['forca']))
-        alvo=float(np.clip(X['lufs'],-17,-14));mix=mix*10**((alvo-lufs(mix))/20) if np.abs(mix).max()>0 else mix
+        alvo=float(np.clip(X['lufs'],-17,-14));
+        for _ in range(5 if np.abs(mix).max()>0 else 0):mix=mix*10**((alvo-lufs(np.tanh(mix*1.05)/1.05*.95))/20)
     w=wave.open('mix.wav','w');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(np.tanh(mix*1.05)/1.05*.95,-1,1)*32767).astype('<i2').tobytes());w.close()
     ini=[round(s['a']*fps) for s in S]+[N]
     with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as x:o=list(x.map(plano,[(R,M,G,i,ini) for i in range(len(S))]))

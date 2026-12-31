@@ -21,6 +21,7 @@ def nota(P,v,ref=None):
     if z:n('movimento da camera',np.mean(z),f'{len(z)} planos medidos')
     if fu:n('enquadramento',np.mean(fu),f'{sum(fu)} de {len(fu)} planos');n('cor',np.mean(co),'media por plano')
     if A['luz']:n('claroes e escuros',2*junta([q[0] for q in A['luz']],[q[0] for q in B['luz']],2)/max(1,len(A['luz'])+len(B['luz'])),'quadro a quadro')
+    if A.get('barra'):n('barra de progresso',1 if B.get('barra') else 0,'copiada' if B.get('barra') else 'faltou')
     L,M=A['legenda'],B['legenda']
     if L['tem']:
         if M['tem']:n('legenda',np.mean([max(0,1-abs(L['y']-M['y'])/.1),max(0,1-abs(L['altura']/M['altura']-1)/.5),L['maiusculas']==M['maiusculas'],bool(L['destaque'])==bool(M['destaque']),max(0,1-abs(L['palavras_por_vez']-M['palavras_por_vez'])/4)]),f"altura {L['y']:.0%} e {M['y']:.0%}; {L['palavras_por_vez']} e {M['palavras_por_vez']} palavras; letra {L['altura']:.1%} e {M['altura']:.1%}; {L['linhas']} e {M['linhas']} linhas")

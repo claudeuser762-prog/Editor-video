@@ -123,6 +123,14 @@ def le(a):
         hsv=cv2.cvtColor(z,cv2.COLOR_BGR2HSV).reshape(-1,3);px=z.reshape(-1,3);cl=hsv[:,2]>185;br=cl&(hsv[:,1]<70);sat=cl&(hsv[:,1]>110);esc=float((hsv[:,2]<60).mean())
         o.append({'x':[float(x0/w),float(x1/w)],'y':[float(y0/h),float(y1/h)],'s':tx.strip(),'claro':float(br.mean()),'vivo':float(sat.mean()),'escuro':esc,'cv':[int(q) for q in np.median(px[sat],0)[::-1]] if sat.sum()>20 else None})
     return t,o
+def barra(F,fps):  # barra de progresso colada em cima ou embaixo
+    n,(H,W)=len(F),F[0].shape[:2];ix=np.linspace(n*.06,n-2,24).astype(int);best=None
+    for y in [*range(0,max(3,int(.03*H))),*range(int(.97*H),H)]:
+        X=np.stack([F[i][y] for i in ix]).astype(np.float32);c=np.median(X[:,1:4].reshape(-1,3),0)
+        if c.max()-c.min()<60:continue
+        w=np.array([int(np.argmax(np.r_[np.abs(x-c).max(1)>45,True])) for x in X])/W;a,b=np.polyfit(ix/fps,w,1);e=float(np.abs(a*ix/fps+b-w).mean())
+        if a>0 and abs(b)<.03 and e<.012 and w[-1]-w[0]>.12:best=best or [y,y,c,a];best[1]=y
+    return best and {'y':[round(best[0]/H,4),round((best[1]+1)/H,4)],'cor':[int(q) for q in best[2][::-1]],'por_segundo':round(float(best[3]),5)}
 def legendas(v,W,H,fps,d,F):
     hh=min(H,960);ww=round(W*hh/H/2)*2;pas=2.5;Q=quadros(v,ww,hh,pas,d)
     with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as x:T=list(x.map(le,[(i/pas,q) for i,q in enumerate(Q)],chunksize=4))
@@ -150,7 +158,7 @@ def legendas(v,W,H,fps,d,F):
     for i,g in enumerate(G):g['z']=round(G[i+1]['a'] if i+1<len(G) and G[i+1]['a']-g['z']<.9 else min(d,muda(g['z'],min(d,g['z']+1/pas))),3)
     G=[g for g in G if g['z']-g['a']>.08];tx=''.join(g['texto'] for g in G);le_=[q for q in tx if q.isalpha()]
     viv=np.array(vi) if vi else np.zeros(1);des=float((viv>.05).mean())
-    return {'tem':True,'y':round(float(np.median([sum(g['y'])/2 for g in G])),3),'altura':round(float(np.median(ha)),4),'linhas':int(round(np.median(lin))),'largura_max':round(float(np.clip(mx,.3,.94)),2),'letra':round(float(np.median(car)),4),'maiusculas':sum(q.isupper() for q in le_)/max(1,len(le_))>.7,'destaque':[int(q) for q in np.median(cv,0)] if des>.35 and cv else None,'contorno':float(np.median(es))>.16,'palavras_por_vez':round(float(np.median([len(g['texto'].split()) for g in G])),1),'duracao':round(float(np.median([g['z']-g['a'] for g in G])),2),'textos_na_cena':dif},G
+    return {'tem':True,'y':round(float(np.median([sum(g['y'])/2 for g in G])),3),'altura':round(float(np.median(ha)),4),'linhas':int(round(np.median(lin))),'largura_max':round(float(np.clip(mx,.3,.94)),2),'letra':round(float(np.median(car)),4),'maiusculas':sum(q.isupper() for q in le_)/max(1,len(le_))>.7,'destaque':[int(q) for q in np.median(cv,0)] if des>.35 and cv else None,'contorno':float(np.median(es))>.16,'palavras_por_vez':round(float(np.median([max(len(g['texto'].split()),sum(q.isalnum() for q in g['texto'])/5.2) for g in G])),1),'duracao':round(float(np.median([g['z']-g['a'] for g in G])),2),'textos_na_cena':dif},G
 def parecido(a,b):
     import difflib;return difflib.SequenceMatcher(None,a.lower(),b.lower()).ratio()
 # ---------- som ----------
@@ -227,8 +235,23 @@ def analisa(v,P,ate=0,quiet=False):
                 q=(L[i]-fo)/(255-fo+1) if t=='branco' else (fo-L[i])/(fo+1)
                 if q>.06:luz.append([i,t,round(float(min(1,q)),2)])
     A=som(v,d,[c/fps for c,_ in C]) if au else {'tem':False}
-    ds=[s['d'] for s in S];rc={'video':os.path.basename(v),'w':W,'h':H,'fps':fps,'dur':round(d,3),'ritmo':{'planos':len(S),'media':round(float(np.mean(ds)),2),'mediana':round(float(np.median(ds)),2),'menor':min(ds),'maior':max(ds)},'planos':S,'luz':luz,'legenda':LG,'falas_na_tela':G,'som':A}
+    ds=[s['d'] for s in S];rc={'video':os.path.basename(v),'w':W,'h':H,'fps':fps,'dur':round(d,3),'ritmo':{'planos':len(S),'media':round(float(np.mean(ds)),2),'mediana':round(float(np.median(ds)),2),'menor':min(ds),'maior':max(ds)},'planos':S,'luz':luz,'barra':barra(F,fps),'legenda':LG,'falas_na_tela':G,'som':A}
     json.dump(rc,open(P+'/receita.json','w'),ensure_ascii=False)
+    # todos os quadros, um por linha
+    lz={q[0]:q[1:] for q in luz}
+    with open(P+'/quadro-a-quadro.csv','w') as t:
+        t.write('quadro,segundo,plano,entrada,zoom,desloca_x,desloca_y,giro,brilho,mudou,clarao_ou_escuro,texto\n')
+        for i,z in enumerate(S):
+            for j,c in enumerate(z['curva']):
+                k=cc[i]+j;g=next((g['texto'] for g in G if g['a']<=k/fps<g['z']),'');t.write(f"{k},{k/fps:.3f},{i+1},{z['entra'] if j==0 else ''},{c[0]},{c[1]},{c[2]},{c[3]},{L[k]:.0f},{b[k]:.2f},{' '.join(map(str,lz.get(k,[])))},\"{g.replace(chr(34),'')}\"\n")
+    # comeco, meio e fim de cada plano em tamanho cheio, para redesenhar a cena com os nossos personagens
+    qd=P+'/quadros';os.makedirs(qd,exist_ok=True);[os.remove(qd+'/'+f) for f in os.listdir(qd) if f.endswith('.jpg')]
+    if not quiet:
+        ix=sorted({min(len(F)-1,cc[i]+int((cc[i+1]-cc[i]-1)*k)) for i in range(len(S)) for k in(.08,.5,.92)});ix=ix[:900]
+        subprocess.run(['ffmpeg','-v','error','-y','-i',v,'-vf',f"fps={fps},select='"+'+'.join(f'eq(n,{k})' for k in ix)+"',scale='min(720,iw)':-2",'-fps_mode','vfr','-q:v','4',qd+'/t%04d.jpg'],check=True)
+        for j,k in enumerate(ix):
+            i=max(q for q in range(len(S)) if cc[q]<=k)
+            if os.path.exists(f'{qd}/t{j+1:04d}.jpg'):os.rename(f'{qd}/t{j+1:04d}.jpg',f'{qd}/plano{i+1:03d}_{k/fps:07.2f}s.jpg')
     # folha: um quadro por plano, com o que foi medido
     cel=[];ct={k:sum(s['camera']==k for s in S) for k in('aproxima','afasta','desliza','parado')}
     for i,s in enumerate(S[:60]):
@@ -241,9 +264,10 @@ def analisa(v,P,ate=0,quiet=False):
 NT='Do Do# Re Re# Mi Fa Fa# Sol Sol# La La# Si'.split()
 def relatorio(r,P):
     S,A,G=r['planos'],r['som'],r['legenda'];q=lambda k,v:sum(s[k]==v for s in S);L=[f"# Receita de {r['video']}",f"\n{r['w']}x{r['h']}, {r['fps']} quadros por segundo, {r['dur']:.1f} s",'\n## Edicao',f"- {len(S)} planos; media {r['ritmo']['media']} s (menor {r['ritmo']['menor']}, maior {r['ritmo']['maior']})",'- Entradas: '+', '.join(f"{k} {q('entra',k)}" for k in('corte','branco','preto','fusao') if q('entra',k)),'- Camera: '+', '.join(f"{k} {q('camera',k)}" for k in('aproxima','afasta','desliza','parado') if q('camera',k)),'- Quadro: '+', '.join(f"{k} {q('fundo',k)}" for k in('cheio','borrado','barras') if q('fundo',k)),'\n## Legenda']
+    if r.get('barra'):L.insert(-1,f"- Barra de progresso na cor {r['barra']['cor']}")
     L.append(f"- altura {G['y']:.0%} da tela, letra {G['altura']:.1%}, {G['linhas']} linha(s), {G['palavras_por_vez']} palavras por vez, {G['duracao']} s cada; {'MAIUSCULAS' if G['maiusculas'] else 'normal'}; destaque {G['destaque'] or 'nenhum'}; contorno {'sim' if G['contorno'] else 'nao'}" if G['tem'] else '- sem legenda fixa');L.append('\n## Som')
     if A['tem']:
-        L+=[f"- volume {A['lufs']} LUFS; voz {A['voz_lufs']}; musica e efeitos {A['musica_lufs']}",f"- fala: {A['palavras_por_min']} palavras por minuto, idioma {A['idioma']}, voz perto de {A.get('voz_hz',0)} Hz",f"- musica: {A['bpm']} batidas por minuto (certeza {A['batida_forca']}), {NT[A['tom'][0]]} {A['tom'][1]}",f"- efeitos: {len(A['efeitos'])} ({sum(e['no_corte'] for e in A['efeitos'])} em cima de cortes)",'\n## Molde das falas: escreva uma linha por vaga em falas.txt, com o seu texto','| # | comeca | dura | palavras |','|---|---|---|---|']+[f"| {i+1} | {f['a']:.1f} | {f['z']-f['a']:.1f} | {len(f['s'].split())} |" for i,f in enumerate(A['falas'])]
+        L+=[f"- volume {A['lufs']} LUFS; voz {A['voz_lufs']}; musica e efeitos {A['musica_lufs']}",f"- fala: {A['palavras_por_min']} palavras por minuto, idioma {A['idioma']}, voz perto de {A.get('voz_hz',0)} Hz",f"- musica: {A['bpm']} batidas por minuto (certeza {A['batida_forca']}), {NT[A['tom'][0]]} {A['tom'][1]}",f"- efeitos: {len(A['efeitos'])} ({sum(e['no_corte'] for e in A['efeitos'])} em cima de cortes)",'\n## Molde das falas: escreva uma linha por vaga em falas.txt, com o seu texto','| # | comeca | dura | ate quantas palavras (ingles) |','|---|---|---|---|']+[f"| {i+1} | {f['a']:.1f} | {f['z']-f['a']:.1f} | {max(1,int(((A['falas'][i+1]['a'] if i+1<len(A['falas']) else r['dur'])-f['a'])*min(3.2,max(2.2,A['palavras_por_min']/60))))} |" for i,f in enumerate(A['falas'])]
     L+=['\n## Planos','| # | comeca | dura | entra | camera | quadro |','|---|---|---|---|---|---|']+[f"| {i+1} | {s['a']:.2f} | {s['d']:.2f} | {s['entra']} | {s['camera']} | {s['fundo']} |" for i,s in enumerate(S)];open(P+'/RECEITA.md','w').write('\n'.join(L)+'\n')
 if __name__=='__main__':
     r=analisa(sys.argv[1],sys.argv[2],float(sys.argv[3]) if len(sys.argv)>3 else 0);print(open(sys.argv[2]+'/RECEITA.md').read().split('\n## Molde')[0].split('\n## Planos')[0])

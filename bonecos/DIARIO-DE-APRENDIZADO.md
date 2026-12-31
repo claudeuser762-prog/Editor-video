@@ -364,6 +364,12 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Ordem para investigar uma queda daqui em diante: (1) a tela parou? (2) o som caiu? (3) a história parou para explicar? Só depois culpar o tema.
 - O dono reforçou a lição: "mantenha constante movimento". Quatro linhas antigas das regras ainda pediam câmera ou corpo parado; corrigidas. Movimento constante vem da câmera, do fundo e do gesto, não de cortar mais rápido (3 s por plano no longo ele já achou acelerado).
 
+### Sistema de copiar edição (31/12/2026)
+- Pedido do dono: vídeo de um estúdio que "copia qualquer edição, frame por frame, áudio, estilo, tudo". Feito em `fabrica/copia/`.
+- Testado em 3 estilos (meme com fundo borrado, curiosidades com legenda amarela, história escura 16:9), só trechos de até 28 s. Todos os cortes da referência saíram no mesmo quadro. Nota geral perto de 80%.
+- O que mais baixa a nota: material com corte ou balão próprio, frase maior que a vaga, imagem deitada em plano que pede em pé.
+- Lição: a edição sai sozinha; a composição de cada plano ainda depende de olhar os quadros e redesenhar a cena.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
