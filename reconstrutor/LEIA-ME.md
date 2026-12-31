@@ -32,6 +32,8 @@ Recebe um vídeo pronto, lê **todos os quadros**, refaz a montagem em camadas, 
 ## Tipo TOI
 O motor de desenho não está aqui, porque a licença dele não permite confirmar que pode ser público. Com a pasta da skill em mãos: `node toi/empacota.js PASTA_DA_SKILL toi/motor.js` e copiar os sons usados de `assets/sfx` para `toi/sons`.
 
+Há duas aparências: a original e **TOI preto** (você todo preto com contorno branco; os outros também, com a roupa escurecida). Trocar em cada plano por “Aparência dos personagens”.
+
 ## Bibliotecas incluídas em `lib` e `fontes`
 - Mediabunny, MPL-2.0, sem alteração: https://github.com/Vanilagy/mediabunny
 - Tesseract.js e tesseract.js-core, Apache-2.0: https://github.com/naptha/tesseract.js

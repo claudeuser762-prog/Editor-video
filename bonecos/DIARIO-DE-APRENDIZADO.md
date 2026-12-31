@@ -419,3 +419,10 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Lição: cena parada no modelo recebe zoom leve no vídeo novo, pela regra de a tela não parar.
 - Cada vídeo novo usa um assunto e cada imagem aparece uma vez.
 - Dono disse: (aguardando)
+
+### TOI preto: estilo novo pedido pelo dono (31/12/2026)
+- Dono pediu o TOI com o personagem preto e contorno branco. Virou um tipo próprio no Reconstrutor; o TOI azul continua igual.
+- Decisão a confirmar com o dono: os outros personagens também ficaram pretos, com roupa escurecida na cor deles.
+- Lição: luz de noite por cima do preto deixa cinza. No tipo preto essa luz é bem mais fraca.
+- Lição: conferir o começo de cada frase contra a voz. Uma frase entrava 1,6 s atrasada; com o encaixe novo o maior erro no teste foi 0,26 s.
+- Dono perguntou se ainda fazemos shorts como o do pai no frio: sim, pela fábrica.
