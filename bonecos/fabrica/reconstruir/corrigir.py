@@ -166,6 +166,62 @@ def acerta_textos(D,P):
         tr+=n>0
     if tr:P['correcoes'].append({'volta':1,'cena':0,'conserto':f'tempo de {tr} textos','antes':0,'depois':0})
     return tr
+def _borda(z):
+    """quadros logo antes e logo depois do texto em que ele ja aparece (entrando ou saindo): acha altura e opacidade em cada um"""
+    D,P,it,antes,depois=z;cv2.setNumThreads(1);W,H,fps=P['w'],P['h'],P['fps'];k=min(1,960/max(W,H));w,h=round(W*k/2)*2,round(H*k/2)*2;m=max(3,round(.014*h));x0,y0,x1,y1=[int(a*b) for a,b in zip(it['cx'],(w,h,w,h))];c=slice(max(0,y0-m),y1+m+1),slice(max(0,x0-2),x1+3);R=pj.Render(P,D,k);R._rgb=True;o=[[],[]]
+    for lado,qs in enumerate((antes,depois)):
+        if not qs:continue
+        a,b=min(qs),max(qs)+1;G=dict(zip(range(a,b),zip(pj.quadros(D+'/fonte.mp4',a,b,fps,w,h),pj.quadros(D+'/limpo.mp4',a,b,fps,w,h))));ref=it['ini'] if lado==0 else it['fim']-1;j={**it,'ini':a-1,'fim':b+1}
+        for q in qs:
+            if q not in G:break
+            g,l=[v[c].astype(np.float32) for v in G[q]];e0=float(np.abs(g-l).mean())
+            if e0<3:break
+            # o desenho pronto, uma vez; depois so anda na vertical e muda a opacidade
+            T=np.zeros((h,w,3),np.float32);U=np.full((h,w,3),255,np.float32);jj={**j,'kf':{**it['kf'],'opacidade':[[a-1,1]],'y':[[a-1,pj.valor(it['kf'].get('y'),ref,'y')]]}};A1=R.pinta(T,jj,ref).copy();B1=R.pinta(U,jj,ref).copy();al=1-(B1-A1).mean(2,keepdims=True)/255;best=None
+            for dy in range(-m,m+1):
+                A2,a2=np.roll(A1,dy,0)[c],np.roll(al,dy,0)[c]
+                d=A2-l*a2;op=float(np.clip((d*(g-l)).sum()/max((d*d).sum(),1),0,1));e=float(np.abs(l+d*op-g).mean())
+                if best is None or e<best[0]:best=(e,dy,op)
+            if best[0]>.6*e0 or best[2]<.12:break
+            o[lado].append((q,pj.valor(it['kf'].get('y'),ref,'y')+best[1]/h,1. if best[2]>.95 else round(best[2],3)))
+    R.fecha();return o
+def fecha_buracos(D,P,maior=3):
+    L=sorted(next(t for t in P['trilhas'] if t['id']=='textos')['itens'],key=lambda i:i['ini'])
+    if not L or not os.path.exists(D+'/limpo.mp4'):return 0
+    corte=[0]+[c['q'] for c in P['cortes']]+[P['n']];mini={x:P[x] for x in('w','h','fps')};mini['trilhas']=[];J=[];junto=lambda i,j:j is not i and j['cx'][0]<i['cx'][2] and i['cx'][0]<j['cx'][2] and j['cx'][1]<i['cx'][3] and i['cx'][1]<j['cx'][3];livre=lambda i,q:0<=q<P['n'] and not any(junto(i,j) and j['ini']<=q<j['fim'] for j in L)
+    for i in L:
+        me=(i['ini']+i['fim'])//2;u=max(c for c in corte if c<=me);v=min(c for c in corte if c>me);a=[];b=[]
+        for q in range(i['ini']-1,max(u,i['ini']-maior)-1,-1):
+            if not livre(i,q):break
+            a.append(q)
+        for q in range(i['fim'],min(v,i['fim']+maior)):
+            if not livre(i,q):break
+            b.append(q)
+        J.append((D,mini,i,a,b))
+    with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as x:R=list(x.map(_borda,J,chunksize=2))
+    n=0
+    for lado in(0,1):  # a entrada tem preferencia sobre a saida do texto anterior
+        for i,r in zip(L,R):
+            for q,y,op in r[lado]:
+                if not livre(i,q):break
+                b=i['ini'] if lado==0 else i['fim']-1
+                for p,v in(('y',y),('opacidade',op)):
+                    k=i['kf'].setdefault(p,[[i['ini'],pj.PADRAO[p]]]);x=pj.valor(k,b,p)
+                    if abs(v-x)>1e-4 or len(k)>1:
+                        if not any(z[0]==b for z in k):k.append([b,x])
+                        k.append([q,v])
+                    k.sort(key=lambda z:z[0])
+                if lado==0:
+                    for w_ in i['palavras']:
+                        if w_.get('acende')==i['ini']:w_['acende']=q
+                    i['ini']=q
+                else:
+                    for w_ in i['palavras']:
+                        if w_.get('apaga')==i['fim']:w_['apaga']=q+1
+                    i['fim']=q+1
+                n+=1
+    if n:P['correcoes'].append({'volta':1,'cena':0,'conserto':f'{n} quadros de entrada e saida de texto','antes':0,'depois':0})
+    return n
 def _bate(z):
     """nota do pior trecho deste texto no resultado montado (1 = igual ao original)"""
     D,P,it=z;cv2.setNumThreads(1);k=min(1,960/max(P['w'],P['h']));R=pj.Render(P,D,k);w,h=R.W,R.H;c=slice(int(it['cx'][1]*h),int(it['cx'][3]*h)+1),slice(int(it['cx'][0]*w),int(it['cx'][2]*w)+1);a,b=max(0,it['ini']-4),min(P['n'],it['fim']+4);o=[]
@@ -186,9 +242,45 @@ def volta_original(D,P,meta=.6):
     T['textos']['itens']=[i for i in L if i not in ruins]
     if ruins:P['correcoes'].append({'volta':9,'cena':0,'conserto':f'{len(ruins)} textos voltaram ao recorte original','antes':0,'depois':0})
     return len(ruins)
+def _faixa_ruim(z):
+    """quadros em que a faixa das legendas ainda nao esta igual ao original"""
+    D,P,a,b,CX=z;cv2.setNumThreads(1);k=min(1,960/max(P['w'],P['h']));R=pj.Render(P,D,k);w,h=R.W,R.H;o=[];tx=next(t for t in P['trilhas'] if t['id']=='textos')['itens']
+    for q,f in enumerate(pj.quadros(D+'/fonte.mp4',a,b,P['fps'],w,h),a):
+        r=np.round(R(q)).astype(np.uint8)
+        for g,(x0,y0,x1,y1) in enumerate(CX):
+            if any(i['ini']<=q<i['fim'] and i['cx'][1]<y1 and i['cx'][3]>y0 for i in tx):continue  # ja tem texto montado aqui
+            c=slice(int(y0*h),int(y1*h)+1),slice(int(x0*w),int(x1*w)+1);d=cv2.GaussianBlur(cv2.absdiff(f[c],r[c]),(3,3),0).max(2)
+            if (d>70).mean()>.02:o.append((g,q))
+    R.fecha();return o
+def remenda(D,P):
+    """ultima checagem dos textos: onde ainda falta ou sobra palavra, o recorte do original cobre a faixa"""
+    T={t['id']:t for t in P['trilhas']};L=T['textos']['itens']
+    if not L:return 0
+    G=[]
+    for i in L:
+        c=i['cx'];g=next((g for g in G if abs(g[1]-c[1])+abs(g[3]-c[3])<.04),None)
+        if g:g[:4]=[min(g[0],c[0]),min(g[1],c[1]),max(g[2],c[2]),max(g[3],c[3])];g[4]+=1
+        else:G.append(list(c)+[1])
+    G=[g[:4] for g in G if g[4]>=5]
+    if not G:return 0
+    W,H,n=P['w'],P['h'],P['n'];p=max(40,n//12+1)
+    with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as x:o=sum(x.map(_faixa_ruim,[(D,P,a,min(n,a+p),G) for a in range(0,n,p)]),[])
+    m=int(.012*H);nr=0
+    for g,(x0,y0,x1,y1) in enumerate(G):
+        qs=sorted(q for k,q in o if k==g);tr=[]
+        for q in qs:
+            if tr and q-tr[-1][1]<=3 and not any(tr[-1][1]<=c['q']<=q for c in P['cortes']) and not any(i['ini']<q and i['fim']>tr[-1][1] and i['cx'][1]<y1 and i['cx'][3]>y0 for i in L):tr[-1][1]=q+1
+            else:tr.append([q,q+1])
+        X0,Y0,X1,Y1=max(0,int(x0*W)-m)//2*2,max(0,int(y0*H)-m)//2*2,min(W,int(x1*W)+m)//2*2,min(H,int(y1*H)+m)//2*2;w,h=X1-X0,Y1-Y0
+        for a,b in tr:
+            nr+=1;id_=f'faixa{g+1}_r{nr:02d}';cenas.corta_video(D+'/fonte.mp4',D,f'midia/{id_}.mp4',W,H,P['fps'],a,b,(X0,Y0,w,h));k=lambda v:[[a,v]];T['elementos']['itens'].append({'id':id_,'tipo':'video','ini':a,'fim':b,'arq':f'midia/{id_}.mp4','w':w,'h':h,'kf':{'x':k((X0+w/2)/W),'y':k((Y0+h/2)/H),'escala':k(1),'giro':k(0),'opacidade':k(1),'ganho':k(1)}})
+    if nr:P['correcoes'].append({'volta':9,'cena':0,'conserto':f'{nr} trechos da faixa de legenda cobertos com o original','antes':0,'depois':0})
+    return nr
 def corrige(D,voltas=2):
     P=json.load(open(D+'/projeto.json'));hist=[];feito={};t0=time.time();q=acerta_textos(D,P)
     if q:print(f'tempo de entrada, saida ou destaque corrigido em {q} textos, {time.time()-t0:.0f} s')
+    q=fecha_buracos(D,P)
+    if q:print(f'{q} quadros de entrada e saida de texto preenchidos')
     for v in range(voltas):
         t0=time.time();C=P['cortes'];b=[0]+[c['de']-(round(.4*P['fps']) if c['tipo']=='fusao' else 0) for c in C]+[P['n']]
         for i in range(1,len(b)-1):b[i]=min(max(b[i],b[i-1]+2),P['n']-1)  # cena curtinha antes de uma fusao: o trecho nunca fica vazio
@@ -212,5 +304,7 @@ def corrige(D,voltas=2):
         if not tot:break
     q=volta_original(D,P)
     if q:print(f'{q} textos voltaram ao recorte original')
+    q=remenda(D,P)
+    if q:print(f'{q} trechos curtos da faixa de legenda cobertos com o recorte original')
     pj.salva(P,D);return P
 if __name__=='__main__':corrige(os.path.abspath(sys.argv[1]),int(sys.argv[2]) if len(sys.argv)>2 else 2)
