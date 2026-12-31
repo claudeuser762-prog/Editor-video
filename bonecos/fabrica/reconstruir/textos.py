@@ -405,7 +405,11 @@ def _limpa(z):
         b1|=~t1;b2|=~t2
         if (b1&b2).any() and I is x:I=cv2.inpaint(Q[j][sb],mm.astype(np.uint8)*255,3,cv2.INPAINT_TELEA)[mm].astype(np.float32)
         r[b1&~b2]=y[b1&~b2];r[b2&~b1]=x[b2&~b1];r[b1&b2]=I[b1&b2]
-        md=MD[0][m];lg=~(b1&b2)&(np.minimum(d1,d2)>3)&(MD[1][m]>=6)&(np.abs(r-md).max(1)>70)&(MD[2][m]<22);r[lg]=md[lg]  # muito diferente do costume num lugar parado: era resto de letra
+        md=MD[0][m];lg=~(b1&b2)&(np.minimum(d1,d2)>3)&(MD[1][m]>=6)&(np.abs(r-md).max(1)>70)&(MD[2][m]<22)
+        if lg.any():  # so se o costume combina com o que esta em volta agora (a cena pode ter mudado)
+            if I is x:I=cv2.inpaint(Q[j][sb],mm.astype(np.uint8)*255,3,cv2.INPAINT_TELEA)[mm].astype(np.float32)
+            lg&=np.abs(md-I).max(1)+12<np.abs(r-I).max(1)
+        r[lg]=md[lg]  # muito diferente do costume num lugar parado: era resto de letra
         s=np.maximum(cv2.GaussianBlur(mm.astype(np.float32),(0,0),1.2)[mm]*2-0,0).clip(0,1)[:,None];o=Q[j].copy();o[m]=(r*s+Q[j][m]*(1-s)).clip(0,255);O[IX[j]]=o
     for j,q in enumerate(quadros(fonte,a,b,fps,W,H)):
         if a+j in O:q=q.copy();q[y0:y1,x0:x1]=O[a+j]
@@ -442,6 +446,13 @@ def editaveis(fonte,D,W,H,fps,n,cq,fica):
     """texto que ficou na cena tambem pode ser mudado: guarda, escondidos, o fundo sem ele e o texto desenhado. No editor, os dois aparecem quando a pessoa muda a palavra"""
     import cenas,tempfile;L=[f.pop('item') for f in fica];L=[t for t in L if t['fim']-t['ini']>=.4*fps and t['nota']>=.55 and len(''.join(w['s'] for w in t['palavras']))>1];o=[]
     if not L:return o
+    # caixa e contorno lidos por engano (cor do fundo da cena): fica o visual que mais parece com o original
+    V=[]
+    for t in L:
+        x=[t];x+=[{k:v for k,v in t.items() if k!='caixa'}] if t.get('caixa') else [];x+=[{**y,'contorno':0} for y in x if y.get('contorno')];V.append([{k:v for k,v in y.items() if k!='sombra'} for y in x if y.get('sombra')]+x)
+    with ProcessPoolExecutor(4,mp_context=mp.get_context('spawn')) as ex:nt=list(ex.map(_confere,[(fonte,W,H,fps,y) for x in V for y in x],chunksize=2))
+    k=0
+    for i,x in enumerate(V):q=nt[k:k+len(x)];k+=len(x);sim=[n-.015*(bool(y.get('caixa'))+bool(y.get('contorno'))+bool(y.get('sombra'))) for n,y in zip(q,x)];L[i]=x[int(np.argmax(sim))]
     with tempfile.TemporaryDirectory(dir=D) as tmp:
         limpa_fundo(fonte,tmp,W,H,fps,n,cq,L)
         for t in L:
