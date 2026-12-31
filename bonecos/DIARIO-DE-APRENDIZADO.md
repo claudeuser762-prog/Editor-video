@@ -395,3 +395,8 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Dono disse:
 - Números (cliques da capa, retenção em 30 s, porcentagem média, onde cai):
 - Lição para o próximo:
+
+### Reconstrução: a média esconde legenda faltando (31/12/2026)
+- O vídeo com legendas tinha 99,6% de semelhança e mesmo assim 65 quadros com legenda errada ou ausente (a legenda entra 1 quadro antes, um pouco mais acima). Só a folha lado a lado mostrou.
+- Agora a correção procura cada texto nos quadros vizinhos e, onde ainda falta, cobre com o recorte original. Resultado: 0 de 1562 quadros errados.
+- Regra: olhar sempre `quadros_com_texto_errado_ou_faltando` e a `comparacao.jpg`, nunca só a média.
