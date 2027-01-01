@@ -29,6 +29,9 @@ def seg(z,mn):
     return r
 e=seg(m<30,.4);c('sem trecho preto',not e,e or 'nenhum');e=seg(s<18,.6);c('sem trecho lavado',not e,e or 'nenhum')
 e=seg(np.abs(np.diff(q[:-2],axis=0)).mean((1,2))<.25,1.5);c('sem trecho parado',not e,e or 'nenhum')
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import ritmo
+pr=[z for z in ritmo.medir(V,P+'/.obra/tempo.json') if z[3]>=(1.5 if HZ else .5)];c('sem pausa na imagem',not pr,' '.join(f'{z[0]} ({z[3]}s quase parado)' for z in pr) or 'nenhuma')
 D=[z['d'] for z in T['sh']];HZ or c('segunda cena ate 4 s',D[0]<=4,f'{D[0]}s');c('nenhum plano longo',max(D)<=(9 if HZ else 5.5),f'maior {max(D)}s',False)
 c('titulo curto e sem hashtag',len(TX['title'])<=60 and '#' not in TX['title'],f"{len(TX['title'])} letras")
 f=[z for z in R if not z[0] and z[1]];print(f"\n{'APROVADO na parte tecnica' if not f else str(len(f))+' item(ns) reprovado(s)'}. Falta olhar: entrega/conferir-video.jpg e entrega/conferir-capa.jpg");sys.exit(1 if f else 0)

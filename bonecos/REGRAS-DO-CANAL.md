@@ -39,7 +39,7 @@
 13. **"Mas" e "por isso", não "e depois":** cada cena acontece por causa da anterior. Cena que pode sair sem fazer falta sai.
 14. **Custo crescente:** todo ganho traz um problema novo e mais pessoal. Só ficar maior não basta.
 15. **Quebra de padrão:** no longo, a cada 45 a 60 s mudar algo de verdade (lugar, música, tom, silêncio, formato da cena). No short, pelo menos duas vezes.
-16. **Contraste de ritmo:** pausa curta antes da piada e silêncio antes do momento emocional. Não acelerar tudo.
+16. **Contraste de ritmo:** alternar movimento grande e pequeno, e baixar a música antes do momento emocional. A imagem nunca para (ver "Nunca parar a tela"). Não acelerar tudo.
 17. **Som com função:** efeito no instante da ação e música que muda na virada. Nunca encobrir a voz.
 18. **Piada recorrente:** um detalhe que volta 3 vezes e muda na última (a escova número 11, o ovo 312).
 
@@ -59,6 +59,15 @@ Preencher antes de produzir. Se faltar um item, não está pronto:
 - Em short: a primeira situação concreta começa **até o segundo 4**. Regra, número ou contexto entram durante a ação, em uma frase de até 2 s.
 - Evitar "horas antes" em short. Se a abertura mostra perigo, continuar nele.
 - Antes de produzir, marcar no roteiro o segundo da primeira piada ou virada. Passou de 4 s, cortar.
+
+### Nunca parar a tela (pedido do dono, 31/12/2026)
+"Busque manter o vídeo sem parar, pois é na pausa que as pessoas saem." Vale para todo vídeo.
+- **Sempre algo se move:** ambiente vivo em toda cena (neve, folhas, vaga-lumes, luzes, raios girando), câmera que nunca trava e personagem que respira ou gesticula.
+- **A ação começa no primeiro instante do plano:** balão ou som até 0,25 s. Nada de esperar para a cena acontecer.
+- **Cortar quando a ação acaba.** Em short, 1,4 a 3 s por plano. No longo, manter 4 a 7 s (ritmo que o dono pediu), com movimento dentro do plano.
+- Emoção pode ser calma, mas não parada: aproximar o rosto, lágrima caindo, fio tremendo.
+- Foto, mapa ou texto na tela também se mexe: aproximação, objeto entrando, luz passando.
+- **Medido pela fábrica:** `ritmo.py` mostra cada plano; `confere.py` reprova short com 0,5 s ou mais quase parado (1,5 s no longo).
 
 ### Prender até o fim
 
@@ -289,13 +298,13 @@ As regras do dono e o modelo `short-frio` vêm primeiro. Números de views e med
 
 **Corte e câmera**
 - Com narração: o corte cai no começo da frase, não depois.
-- Repetição de gesto pode ter planos de 0,3 a 0,7 s. Sentimento pede 4 s ou mais, câmera parada, só respiração e olhos.
+- Repetição de gesto pode ter planos de 0,3 a 0,7 s. Sentimento pede mais tempo, com movimento pequeno e constante: aproximação lenta, respiração, olhos, lágrima, fundo vivo.
 - Ritmo dos nossos shorts continua perto de 2 a 3 s por plano. A mediana de 1,2 a 1,9 s da skill só entra em trecho cômico: o dono já achou 3 s acelerado em vídeo longo.
-- Câmera parada na metade dos planos. Aproximação lenta ou um soco rápido, nada no meio. Inclinar só em pânico ou comédia.
+- A câmera nunca trava: aproximação lenta ou um soco rápido, nada no meio. Inclinar só em pânico ou comédia.
 
 **Atuação**
 - Rosto padrão entediado, para o olho arregalado valer como acontecimento (cerca de um terço dos planos).
-- Problema pequeno, gesto grande. Problema sério, mãos baixas e corpo parado.
+- Problema pequeno, gesto grande. Problema sério, mãos baixas e gestos pequenos, mas corpo respirando e fundo em movimento.
 - Contato em três passos: aproximação, batida (som, tremor, poeira), e o que mudou continua mudado nos planos seguintes.
 - O objeto fica na mesma mão até ser largado ou entregue. Todo objeto importante ganha um plano só dele.
 

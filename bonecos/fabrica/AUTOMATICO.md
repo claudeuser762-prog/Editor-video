@@ -17,8 +17,17 @@ Passos de cada pedido (qualidade antes de quantidade: corrigir até ficar bom):
 4. Criar a pasta `../short-NOME`, rodar `prova`, olhar a folha e corrigir até ficar limpa (rostos, mãos, balões, sobreposição).
 5. **Capa:** rosto com 30% ou mais da altura, emoção exagerada, até 4 palavras, a história entendida sem o título. Olhar `conferir-capa.jpg` no tamanho pequeno.
 6. **Título:** diz o que o vídeo mostra; até 60 letras, sem hashtag. O título afirma, a capa pergunta (ou o contrário).
-7. Rodar tudo. Só segue com APROVADO. Olhar `conferir-video.jpg` inteiro.
+7. Rodar tudo. Só segue com APROVADO. A tela nunca para: rodar `ritmo.py` e corrigir qualquer plano com pausa (mover câmera, fundo ou personagem, ou cortar antes); movimento constante não é corte mais rápido. Olhar `conferir-video.jpg` inteiro.
 8. Entregar ao dono, em português: vídeo, as duas capas e `PUBLISH.txt`; dizer a ideia em uma frase e o que não foi conferido (o som é medido, não ouvido).
 9. Anotar no diário (ideia, o que é novo, "Já usado") e guardar no ramo de trabalho. Nunca no `main`, nunca apagar vídeo antigo.
+
+## Quando o dono manda um vídeo e quer a reconstrução e um modelo dele
+**Ordem do dono (31/12/2026):** "não misture vídeos, quero que um vídeo fale sobre uma coisa e o outro fale sobre outra"; "que cada tipo de vídeo tenha o seu próprio com base no vídeo do YouTube que eu mandar".
+
+1. `reconstruir/reconstruir.py VIDEO PASTA --autorizado "..."` em pasta nova. Ver `comparacao.jpg` e os números.
+2. `reconstruir/modelo.py aprende PASTA NOME`: um modelo por tipo de vídeo. Não juntar dois vídeos num modelo.
+3. Escolher **um** assunto, escrever `tema.json` em inglês com material próprio ou livre, dentro das palavras por plano, e conferir os fatos.
+4. `reconstruir/modelo.py usa NOME TEMA SAIDA`. Corrigir todo AVISO e REVISAR, olhar `folha.jpg`, rodar `ritmo.py`.
+5. Entregar vídeo e `pacote.zip`, dizendo o modelo e o assunto.
 
 Não faz: postar no YouTube ou no TikTok, gastar créditos de outros serviços, fazer mais vídeos do que ele pediu.

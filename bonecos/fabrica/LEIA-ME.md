@@ -30,4 +30,5 @@ Músicas: praia, calma, triste, coracao, esperanca, voo, noite, tensa, folga, ma
 
 ## Conferência
 Cada fala é gravada em até 7 versões, ouvida por um reconhecedor e só passa se disser o texto; o som final é ouvido de novo. `REVISAR` pede trocar a frase ou olhar se é só diferença de escrita.
-Reprova também: tamanho, duração, volume, buraco de som nos primeiros 15 s, primeiro quadro apagado, trecho preto, lavado ou parado, segunda cena depois de 4 s (short), título longo ou com hashtag. História, rosto, sobreposição e emoção **só olhando** as folhas `conferir-*.jpg`.
+Pausa na imagem: `python3 ritmo.py VIDEO PASTA/.obra/tempo.json` mostra o tempo quase parado de cada plano.
+Reprova também: pausa na imagem (0,5 s no short, 1,5 s no longo), tamanho, duração, volume, buraco de som nos primeiros 15 s, primeiro quadro apagado, trecho preto, lavado ou parado, segunda cena depois de 4 s (short), título longo ou com hashtag. História, rosto, sobreposição e emoção **só olhando** as folhas `conferir-*.jpg`.
