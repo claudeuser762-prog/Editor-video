@@ -221,7 +221,7 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 | Força (short) | 1.296 (20 h) | 3 | 2,3 | 63,3% (21 h) | pendente |
 | Folga da mãe (short) | pendente | pendente | pendente | pendente | pendente |
 | Pai no frio (short) | pendente | pendente | pendente | pendente | pendente |
-| Mãe nas fotos (short) | pendente | pendente | pendente | pendente | pendente |
+| Mãe nas fotos (short) | 1.233 (23 h) | 2 | 1,6 | 32,8% (23 h) | 0:20 (72,2%) |
 
 Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: medidas diferentes, não comparar.
 
@@ -457,3 +457,14 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Lição: cada personagem com uma cor de legenda; avô e irmã de vermelho ficavam iguais, então a irmã virou azul.
 - Lição: conferir hora e objeto de cada plano: a sala estava com pôr do sol no meio da noite e a mãe segurava um bilhete em vez da foto. Novos: sala da família à noite e pose "Segura uma foto". Com legenda, o objeto em close sobe para não ficar embaixo do texto.
 - Dono disse: (aguardando)
+
+### Resultado do short da mãe nas fotos (prints de 01/01/2027, 23 h no ar)
+- 1.233 views, +2 inscritos, 413 visualizações intencionais, 297 espectadores únicos. **32,8% continuaram e 67,2% ignoraram**; o da força teve 63,3%. Média de 0:20 (72,2%), a melhor medida até aqui (folga da mãe: 58,1%).
+- Cerca de 1,06 mil views vieram nas primeiras 3 h; depois a linha ficou quase reta.
+- Curva lida nos pixels (aproximada, passa de 100% por repetições): 0 s 137; 2 s 125; 4 s 121; 5 s 106; 7 s 85; 10 s 71; 15 s 63; 20 s 54; 23 s 53; 28 s 43.
+- **Problema 1, o maior: a abertura não para o dedo.** Hipóteses: quatro pessoas pequenas posando, nada errado na imagem, e o título já entrega a história. A da força abria com um ônibus erguido.
+- **Problema 2: de 4 a 10 s caem 50 pontos.** Na tela: três fotos quase iguais (7, 12, 17 anos) e os irmãos parados com o álbum. A pergunta "WHERE'S MOM?" só vem aos 9 s e repete o título. Nada novo por 5 s.
+- O short da folga da mãe também perdeu cerca de 50 pontos entre 4 e 13 s. Dois de dois: o segundo 4 é o nosso ponto fraco.
+- Depois dos 10 s segura bem: 71% para 53% em 13 s. A virada e o final funcionam.
+- Não se sabe qual arquivo foi postado, o de 28,9 s ou o refeito sem pausa de 28,0 s. Então este resultado não prova nem desmente a regra de nunca parar a tela.
+- Falta: "continuaram assistindo" e retenção do pai no frio, para comparar a abertura.
