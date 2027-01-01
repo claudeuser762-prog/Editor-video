@@ -60,6 +60,12 @@ Preencher antes de produzir. Se faltar um item, não está pronto:
 - Evitar "horas antes" em short. Se a abertura mostra perigo, continuar nele.
 - Antes de produzir, marcar no roteiro o segundo da primeira piada ou virada. Passou de 4 s, cortar.
 
+### O primeiro quadro e o segundo 4 (medido na mãe nas fotos, 01/01/2027)
+- Só 32,8% continuaram assistindo. **Primeiro quadro:** um rosto grande, no máximo duas pessoas e algo visivelmente errado ou em perigo. Nunca grupo posando.
+- **O título da tela abre a pergunta e não conta a resposta.**
+- **Entre 4 e 10 s, cada plano traz uma informação nova.** Não provar três vezes o que o título já disse. A primeira virada vem até o segundo 5.
+- Meta do próximo short: mais de 60% continuando, e queda menor que 25 pontos entre 4 e 10 s.
+
 ### Nunca parar a tela (pedido do dono, 31/12/2026)
 "Busque manter o vídeo sem parar, pois é na pausa que as pessoas saem." Vale para todo vídeo.
 - **Sempre algo se move:** ambiente vivo em toda cena (neve, folhas, vaga-lumes, luzes, raios girando), câmera que nunca trava e personagem que respira ou gesticula.
@@ -368,3 +374,11 @@ Ideia central: view não vira inscrito sozinha. A pessoa se inscreve quando ente
 - Um short por vídeo, com a história inteira condensada: escolher cenas, nunca acelerar as falas.
 - Capa vertical junto, também nos últimos 0,6 s do vídeo. Base: `shorts-forca/`.
 - Gancho, final e composição da capa diferentes do short anterior.
+
+## Canal YouWake (estilo TOI, criado em 01/01/2027)
+
+- Histórias em segunda pessoa, cores da família, legenda na tela e uma voz por personagem.
+- Foto: garoto de moletom amarelo, noite de um lado e amanhecer do outro. Frase: "Every story happens to you."
+- Estreia em par: o longo sai primeiro; o curto sai depois, com o longo em "Related video" e no comentário fixado.
+- O curto mostra a pergunta e as pistas. A resposta fica só no longo.
+- O verbo de cada frase aparece na imagem: se a fala diz "abraça", o desenho abraça.

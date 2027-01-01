@@ -40,6 +40,8 @@ Há quatro aparências. Trocar em cada plano por “Aparência dos personagens�
 
 **Personagens que falam:** no roteiro, comece a linha com o nome em inglês: `Grandpa: There you are.` Linha sem nome é do narrador. O plano mostra quem fala, com a boca mexendo só durante a fala.
 
+**Novidades do YouWake (01/01/2027):** `Sam:` ou `Twin:` é o menino igual a você, de moletom vermelho. Plano `abraco` (o primeiro abraça o segundo). Campo `frente: sofa`, `mesa` ou `mesa5` põe o móvel na frente das pessoas. Vídeo em pé (1080x1920) sai nítido, com legenda acima dos botões do YouTube; `divide: rosto` mostra um personagem em cima e outro embaixo. Lugares novos: porta de casa na neve (fechada e aberta), quarto, garagem, lago congelado, embaixo da água.
+
 **Uma voz para cada personagem:** `python vozes.py roteiro.txt voz.wav tempos.json` grava tudo aqui na máquina, sem custo. São 19 vozes e nenhuma se repete. `[0.6]` no fim da linha é a pausa. Depois, usar o `voz.wav` em “Narração gravada”.
 
 **Legendas na tela:** opção ao criar o vídeo, já marcada. Narrador em branco com a palavra falada em amarelo; cada personagem na cor da roupa dele.
