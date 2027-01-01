@@ -339,7 +339,7 @@ Ideia central: view não vira inscrito sozinha. A pessoa se inscreve quando ente
 1. **Uma promessa só para o canal:** a mesma família, uma emoção por história. Tema, objeto e final mudam; família, traço e promessa não. Nada de assunto solto.
 2. **Pergunta do público vira vídeo:** ler os comentários de cada short. História ou dúvida que se repete entra no banco de ideias. Usar só o tema, nunca o relato de alguém.
 3. **Primeiro quadro completo:** título e ação já no quadro 0. Proibido abrir em preto, com fade ou com logo.
-4. **Short e longo ligados:** todo short aponta, em "Vídeo relacionado", para um longo do mesmo tema.
+4. **Short e longo ligados:** todo short aponta, em "Vídeo relacionado", para um longo do mesmo tema. **Ordem do dono (01/01/2027): todo short vem acompanhado do seu longo.** Mesmos personagens e mesma cena de abertura; o longo responde o que o short deixa no ar, não só estica a história. O longo entra no ar primeiro; o short leva o link dele em "Vídeo relacionado" e no comentário fixado.
 5. **Medir inscritos por mil views:** inscritos ganhos ÷ views × 1.000, vídeo por vídeo. Repetir o formato que trouxe inscritos, não só o que trouxe views.
 6. **Etapas numeradas com progresso na tela** (1/5, 2/5): só para vídeo de lista. Em história, quem faz esse papel é a idade ou o dia.
 7. **Número na tela junto com a fala:** uma informação por vez, destacada no momento em que é dita.

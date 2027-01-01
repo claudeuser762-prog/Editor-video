@@ -6,6 +6,7 @@
 - O pedido dele manda em tudo: tema, com ou sem fala, short ou longo, duração, personagem, capa, título. Não trocar por outra ideia.
 - Pedido com tema: **fazer direto, do roteiro à entrega, sem pedir aprovação no meio.** O que ele não disse, escolher pelas regras do canal e contar na entrega.
 - Pedido sem tema ("faz um vídeo"): mandar 3 ideias curtas e fazer a que ele escolher.
+- **Todo short sai com o seu longo** (ordem de 01/01/2027), mesmo quando ele só pedir o short, a menos que diga "só o short". Pastas `short-NOME` e `longo-NOME`; modelo de longo feito de um short: `../longo-monstro`. Entregar os dois e dizer onde ligar um ao outro.
 - Pedido de mudança: mudar só o que ele pediu e entregar de novo.
 - Só interromper se algo pedido não puder ser feito; dizer o quê e a opção mais próxima.
 

@@ -101,7 +101,11 @@ def trim(d=.5,f=2350):  # um toque de sineta de bicicleta
     k=K(d);return sum(np.sin(2*np.pi*f*m*k)*np.exp(-k*(5+m*3))/m for m in(1,1.52,2.41))*(.62+.38*np.sin(2*np.pi*27*k))*np.minimum(1,k*900)
 SF.update({'sineta':lambda:(seq([(0,trim(),1),(.2,trim(.7),1)],1.),.075),'corrente':lambda:(seq([(i*.085,fil(.03,1800,6000)*np.exp(-K(.03)*120),1+.4*(i%2)) for i in range(28)],2.5),.1),
 'estica':lambda:(np.sin(2*np.pi*np.cumsum(170+190*K(.45)/.45)/SR)*np.exp(-K(.45)*5)*(1+.4*np.sin(2*np.pi*43*K(.45))),.13),'folhas':lambda:(fil(.9,900,7500)*np.exp(-K(.9)*4.5)*(1+.7*np.sin(2*np.pi*19*K(.9))),.3),
-'rolar':lambda:((lp(nz(2.6),900)-lp(nz(2.6),150))*np.sin(np.pi*K(2.6)/2.6)**.35*(1+.25*np.sin(2*np.pi*6*K(2.6))),.11),'grito':lambda:(np.sin(2*np.pi*np.cumsum(620+260*np.sin(K(.8)*4)+25*np.sin(K(.8)*60))/SR)*np.sin(np.pi*K(.8)/.8)**.6,.045)})
+'asas':lambda:(np.sign(np.sin(2*np.pi*np.cumsum(185+16*np.sin(K(1.6)*9))/SR))*np.sin(np.pi*K(1.6)/1.6)*.3,.06),
+ 'ganso':lambda:(sum(np.sin(2*np.pi*m*np.cumsum(430+90*np.sin(np.pi*K(.34)/.34)+40*np.sin(K(.34)*190))/SR)/m**.7 for m in(1,2,3,4,5))*np.sin(np.pi*K(.34)/.34)**.5,.05),
+ 'buzina':lambda:(sum(np.sin(2*np.pi*f*m*K(.95))/m for f in(349,440) for m in(1,2,3))*np.minimum(1,np.minimum(K(.95)*40,(.95-K(.95))*9)),.07),
+ 'coracao_':lambda:(seq([(0,sweep(70,42,.16)*np.exp(-K(.16)*14),1),(.24,sweep(62,40,.18)*np.exp(-K(.18)*13),.8)],.6),.55),
+ 'rolar':lambda:((lp(nz(2.6),900)-lp(nz(2.6),150))*np.sin(np.pi*K(2.6)/2.6)**.35*(1+.25*np.sin(2*np.pi*6*K(2.6))),.11),'grito':lambda:(np.sin(2*np.pi*np.cumsum(620+260*np.sin(K(.8)*4)+25*np.sin(K(.8)*60))/SR)*np.sin(np.pi*K(.8)/.8)**.6,.045)})
 def trov(d=2.6):  # raio perto: estalo e ronco que some
     k=K(d);r=lp(nz(d),110)*7*np.exp(-k*1.5)*(1+.5*np.sin(2*np.pi*5.3*k)+.35*np.sin(2*np.pi*11*k));e=lp(nz(d),2500)*np.exp(-k*15)*1.6;return np.tanh(r+e)*np.minimum(1,k*400)*np.minimum(1,(d-k)/.4)
 def ronco(d,f,am):k=K(d);p=np.cumsum(f*(1+.12*np.sin(2*np.pi*2.1*k)))/SR;return sum(np.sin(2*np.pi*p*m)/m for m in(1,2,3,5))*(.6+.4*np.sin(2*np.pi*am*k))*np.sin(np.pi*k/d)**.6
