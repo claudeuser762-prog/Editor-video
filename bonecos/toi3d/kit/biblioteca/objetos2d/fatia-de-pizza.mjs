@@ -1,0 +1,3 @@
+// fatia de pizza, ponta para cima, borda em baixo; centro em (0,0). mordida 0 a 3
+import {T,L,f,m,r,corta,bola,grupo} from '../base/desenho.mjs';
+export default (o={})=>{const n=o.mordida??0,p=n?`M-44 44L${-44+n*11} ${44-n*30}Q${-20+n*7} ${22-n*24} ${n*1} ${44-n*32}Q${16-n*2} ${20-n*20} ${44-n*11} ${44-n*30}L44 44Z`.replace(/undefined/g,'0'):'M-44 44L0 -76L44 44Z',q=[1,.72,.5,.3][n],d=`M-44 44L${-44*(1-q)} ${44-120*q}${n?`Q${-22*(1-q)} ${62-120*q} 0 ${46-120*q}Q${22*(1-q)} ${64-120*q} ${44*(1-q)} ${44-120*q}`:''}L44 44Z`;return grupo(o,f(d,'#ffc84a')+corta(d,[[-14,20],[18,8],[-2,-24]].map(([x,y])=>m(bola(x,y,12),'#e2452f')+m(bola(x-3,y-3,4),'#ff7a5a')).join(''))+r(d,T,L)+f('M-52 38Q0 56 52 38Q60 56 46 62Q0 76 -46 62Q-60 56 -52 38Z','#d98a4a'))};

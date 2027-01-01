@@ -1,0 +1,3 @@
+// chama de fogueira, base em 0,0
+import {T,L,f,m,r,corta,bola,tubo,mao,pessoa,grupo,listras,xadrez,flor,PRETO,pele1,pele2,pele3} from '../base/desenho.mjs';
+export default (o={})=>grupo(o,m('M-92 0C-116 -70 -64 -96 -60 -150C-34 -132 -26 -112 -28 -94C-14 -130 -20 -186 16 -222C14 -170 54 -150 50 -96C62 -104 66 -118 64 -134C94 -96 110 -50 90 0Q0 30 -92 0Z','#ff6a2a')+m('M-66 2C-80 -46 -42 -70 -38 -104C-20 -88 -18 -72 -16 -62C-4 -92 0 -128 18 -150C20 -106 42 -92 40 -56C50 -62 52 -72 54 -80C74 -50 78 -26 66 2Q0 22 -66 2Z','#ffb02e')+m('M-38 4C-46 -28 -20 -40 -14 -68C2 -52 4 -40 6 -30C14 -44 16 -56 20 -66C40 -40 46 -18 38 4Q0 16 -38 4Z','#fff0a0'));

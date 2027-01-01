@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+.obra/
+kit/**/quadros/
+kit/**/f_*.png
+kit/**/m_*.png
+kit/**/c_*.png
+kit/**/s_*.png
+kit/gaivota/som/tudo.wav
+kit/biblioteca/fichas/

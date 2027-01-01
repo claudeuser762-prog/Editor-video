@@ -525,3 +525,26 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - "What coat?" era entendido como "What code?" pelo reconhecedor; "What coat, honey?" resolveu.
 - Medir: retenção em 30 s, 1:30 e 4:00; cliques vindos do short.
 - Dono disse: (aguardando)
+
+### Kit TOI Style completo: gente 2D em cenário 3D (enviado pelo dono, 01/01/2027)
+Pedido: "Cópia tudo desse arquivo: a edição, efeitos, frames, estilo, resumindo, tudo e adicione no diário e os aprendizados na produção e criação dos vídeos."
+
+**O que foi copiado.** O kit inteiro (TOI Style 1.0.1, GuiaLab, licença MIT, sons CC0) em `bonecos/toi3d/kit`: 30 personagens, 6 animais, 39 objetos 2D, 159 objetos 3D, 45 movimentos, 29 expressões, 32 gravações reais, as curvas de câmera e o curta completo da gaivota. É outro kit, diferente do `.skill` anterior: lá tudo era plano; aqui a pessoa é desenho 2D dentro de um lugar 3D.
+
+**O que virou produção.** A fábrica ganhou `"estilo":"toi3d"`. Voz, som, legenda, capa e conferência são as mesmas; mudam o cenário (Blender) e o desenho das pessoas. A família do canal foi redesenhada neste traço (`toi3d/fabrica/familia.mjs`) e quatro móveis novos entraram na biblioteca: poltrona, TV de tubo, abajur de pé e mesinha.
+
+**Por que o estilo funciona.** O fundo dá profundidade e luz; o personagem chapado, com contorno roxo, salta na frente. O olhar vai direto ao rosto. O humor mora na pálpebra e na sobrancelha: a mesma cabeça muda de sono para desconfiança só com isso.
+
+**Edição medida pelo kit (94.956 quadros de três vídeos).** Plano médio de 1,6 a 1,9 s, 31 a 37 cortes por minuto, quase todos secos. Metade dos planos tem câmera parada no enquadramento, mas algo sempre mexe dentro; cerca de 30% aproximam devagar, 6 a 8% no total. Cabeça com uns 23% da altura no comum e metade no fechado. O fim emocionante é mais lento.
+
+**Câmera.** O segredo não é mexer muito: é o movimento seguinte começar antes de o anterior terminar, e chegar junto com a palavra. Agora a câmera aceita `@palavra` e espera a fala de verdade.
+
+**Erros da amostra "Dad Was NOT Sleeping" e como evitar.**
+- Em pé (9:16) a câmera vê muito acima: sem teto, os planos abertos ficaram com uma faixa vazia. Todo lugar fechado precisa de teto e de algo pendurado.
+- O móvel que passa na frente cobriu quem estava mais perto da câmera. Quem está à frente do móvel leva `diante`.
+- Braço de quem senta: mão no colo. Do lado do corpo, some atrás do braço da poltrona.
+- Sombra 3D é fixa: quem anda ou sai do plano usa só a sombra desenhada, senão ela fica no chão sozinha.
+- Três pessoas em pé na tela vertical só cabem bem juntas; separadas, a aproximação corta as das pontas.
+- Gesto conferido na folha pequena engana: ampliar sempre mão e cotovelo.
+
+**Limite daqui.** Sem placa de vídeo, a câmera anda dentro de uma imagem 3D grande por ângulo; não dá a volta nos objetos. O caminho que calcula o 3D em cada quadro continua no kit, só que é muito mais demorado.

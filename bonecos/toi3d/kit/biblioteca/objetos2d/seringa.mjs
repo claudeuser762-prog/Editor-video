@@ -1,0 +1,3 @@
+// seringa em pé, agulha para cima; centro do tubo em (0,0). cheio 0 a 1, cor do líquido
+import {T,L,f,m,r,corta,bola,grupo} from '../base/desenho.mjs';
+export default (o={})=>{const q=o.cheio??1,c=o.cor??'#2f9bff',y=-50+100*q;return grupo(o,r('M0 -118V-74',T,9)+r('M0 -118V-74','#c9c4e0',4)+f('M-12 -78H12V-58H-12Z','#fffaf0',4)+f(`M-7 ${y+6}H7V${y+128}H-7Z`,'#fffaf0',4)+f(`M-26 ${y+126}H26V${y+140}H-26Z`,'#fffaf0',4)+f('M-24 -60H24V64H-24Z','#eef3ff',4)+(q>.02?m(`M-21 -57H21V${y}H-21Z`,c)+m(`M-21 -57H-10V${y}H-21Z`,'#1f5ac0','opacity=".6"'):'')+m(`M-21 ${y-4}H21V${y+9}H-21Z`,T)+r('M8 -40H20M12 -20H20M8 0H20M12 20H20M8 40H20',T,3)+r('M-13 -46V40','#fff',5,'opacity=".7"')+f('M-36 60H36V72H-36Z','#fffaf0',4))};

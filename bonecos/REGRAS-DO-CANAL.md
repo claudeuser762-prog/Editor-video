@@ -382,3 +382,20 @@ Ideia central: view não vira inscrito sozinha. A pessoa se inscreve quando ente
 - Estreia em par: o longo sai primeiro; o curto sai depois, com o longo em "Related video" e no comentário fixado.
 - O curto mostra a pergunta e as pistas. A resposta fica só no longo.
 - O verbo de cada frase aparece na imagem: se a fala diz "abraça", o desenho abraça.
+
+## Estilo toi3d: gente 2D em cenário 3D (kit TOI Style da GuiaLab, enviado pelo dono, 01/01/2027)
+Como montar: `bonecos/toi3d/COMO-USAR.md`. Usar quando o dono pedir este estilo; ele não troca os outros sozinho. Os princípios de câmera, som e ritmo abaixo valem para todos os estilos.
+
+**Desenho.** Contorno roxo-escuro, nunca preto. Corpo de 2,4 a 2,9 cabeças (jovem perto de 3). Uma faixa de sombra chapada à esquerda e um brilho fino à direita. Pálpebra reta: é ela, com a sobrancelha, que dá o humor; a boca é pequena. Protagonista não usa olho redondo arregalado o tempo todo. Pisca a cada 2 a 4 s; falando, a boca troca umas 9 vezes por segundo.
+
+**Cenário.** 3D fosco, cantos macios, sem contorno, tinta com manchas. Parede em duas zonas: base colorida até quase metade, faixa clara, parte de cima mais clara, rodapé e teto. Duas cores de base e uma ou duas fortes por lugar. Plano aberto com 8 a 15 tipos de objeto, médio 6 a 11, fechado 3 a 6 desfocados. Móveis grandes nos cantos, centro livre, nada pequeno e contrastado atrás do rosto. Janela mostra alguma coisa lá fora.
+
+**Gente dentro do lugar.** Cada pessoa tem um ponto em metros, com o pé no chão e sombra. Ninguém ocupa o espaço de um móvel; o que está na frente cobre quem está atrás. Objeto na mão em camadas: corpo, objeto, dedos. Luz creme, sombra violeta. À noite, uma fonte quente tinge quem está perto.
+
+**Câmera.** Um movimento grande por vez, começando antes de o anterior acabar (0,3 a 1,3 s) e chegando junto com a palavra importante. Depois, deriva lenta até o corte: parada por mais de 1 s, nunca. Aproximação comum de 6 a 8% no plano todo.
+
+**Ritmo medido pelo kit em três vídeos de referência.** Plano médio de 1,6 a 1,9 s, quase tudo corte seco, sem escurecer a tela. No começo e na piada, rápido; no fim emocionante, planos mais longos. Isto é para short; no longo segue a regra de 4 a 7 s. Passagens especiais só com motivo: roxo para lembrança, objeto cobrindo a tela, chicote, quadro de impacto.
+
+**Som.** Gravação real no instante do contato (pé, porta, pano), som do lugar contínuo e eco de sala. Nada de estalo genérico.
+
+**Conferir antes de entregar.** Ampliar e olhar: mão livre pendurada natural, mão fechada no objeto, pé no chão, ninguém dentro de móvel, nada flutuando, teto fechado no plano aberto em pé, rosto sem objeto atrás, e um fim que dá emoção.

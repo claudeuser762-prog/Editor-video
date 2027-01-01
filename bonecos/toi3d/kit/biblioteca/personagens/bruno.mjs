@@ -1,0 +1,6 @@
+// BRUNO: 9 anos, robusto, bone vermelho virado, camisa roxa com raio. Serve para o valentao e para a copia baixinha (k menor)
+import {T,L,f,m,r,corta,bola,tubo,mao,pessoa,grupo,listras,xadrez,flor,PRETO,pele1,pele2,pele3,pele4} from '../base/desenho.mjs';
+export const bone=f('M-110 -22C-116 -96 -66 -134 0 -134C66 -134 116 -96 110 -22Q0 -54 -110 -22Z','#e2452f')+corta('M-110 -22C-116 -96 -66 -134 0 -134C66 -134 116 -96 110 -22Q0 -54 -110 -22Z',m('M-130 -10C-116 -90 -84 -122 -40 -140H-140Z','#8b1f55')+r('M40 -116Q80 -92 90 -50','#ff8a66',7))+f('M-46 -40Q0 -66 46 -40Q40 -14 0 -20Q-40 -14 -46 -40Z','#ffc233',4)+f(bola(0,-134,9),'#ffc233',4);
+export const bruno={pele:pele3,larg:1.2,roupa:['#7a4fb0','#43246a','#b08ae0'],mangaCurta:1,calca:['#3f7a5a','#23504c','#76b08a'],sapato:['#fff3df','#7a4fb0'],vira:0,pup:[0,.1],boca:'torta',cora:'#d0603f',sE:[-32,-30,-14],sD:[-16,-32,-34],estampa:m('M10 160l-34 52h24l-14 46l46 -62h-26l16 -36z','#ffc233'),
+ atrasCab:f('M-100 -10C-116 30 -104 64 -92 70L-84 20ZM100 -10C116 30 104 64 92 70L84 20Z','#4a2a2e'),cabelo:bone,bE:['-78 152','-124 215','-102 262'],mE:['solta',0],bD:['78 152','124 215','102 262'],mD:['solta',0,-1]};
+export default (o={})=>pessoa({x:0,y:0,k:1,...bruno,...o});

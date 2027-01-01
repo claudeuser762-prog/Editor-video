@@ -1,0 +1,4 @@
+#!/bin/bash
+# Faz o pacote bpy (pip) responder como o programa blender: blender -b --factory-startup -P arquivo.py -- argumentos
+D="$(cd "$(dirname "$0")/../.." && pwd)"
+exec "$D/fabrica/.deps/blender/bin/python" "$(dirname "$0")/blender.py" "$@"

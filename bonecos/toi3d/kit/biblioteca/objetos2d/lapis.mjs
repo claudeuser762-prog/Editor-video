@@ -1,0 +1,3 @@
+// lapis, ponta para baixo em (0,0). mordido = 1 com marcas de dente; giro = graus
+import {T,L,f,m,r,corta,bola,tubo,mao,pessoa,grupo,listras,xadrez,flor,PRETO,pele1,pele2,pele3,pele4} from '../base/desenho.mjs';
+export default (o={})=>grupo(o,`<g transform="rotate(${o.giro??30})">`+f('M-10 -30L0 0L10 -30Z','#f3cf9a',3.6)+m('M-4 -11L0 0L4 -11Z',T)+f('M-10 -150H10V-30H-10Z',o.mordido?'#c98a3a':'#ffb52e')+m('M-8 -148h6v116h-6z',o.mordido?'#8a5238':'#e07a2a')+f('M-11 -164H11V-148H-11Z','#cfd4e2',3.6)+f('M-10 -182Q0 -190 10 -182V-164H-10Z',o.mordido?'#b9707a':'#ff8fa0',3.6)+(o.mordido?r('M-10 -136l8 5l-8 5M10 -122l-8 5l8 5M-10 -108l7 4l-7 5M10 -98l-7 4l7 5',T,3.4):'')+'</g>');

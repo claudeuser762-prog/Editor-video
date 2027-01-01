@@ -1,0 +1,8 @@
+// MISS MARSHA: professora de ciencias, cabelo grisalho-roxo num coque torto com tres lapis, jaleco e fita metrica no pescoco
+import {T,L,f,m,r,corta,bola,tubo,mao,pessoa,grupo,listras,xadrez,flor,PRETO,pele1,pele2,pele3,pele4} from '../base/desenho.mjs';
+const h=['#8d6bb8','#4d3a8a','#c4a6e6'],jal=['#fdfaff','#bcb4e0','#ffffff'],lap=(x,y,g,c)=>`<g transform="translate(${x} ${y}) rotate(${g})">`+f('M-7 -58H7V34L0 50L-7 34Z',c,4)+m('M-7 -58H7V-44H-7Z','#ff9ab0')+'</g>',D='M-112 10C-126 -92 -70 -128 0 -128C70 -128 126 -92 112 10C98 -30 70 -54 30 -62C-10 -46 -70 -42 -112 10Z';
+export const marsha={alto:64,pernaA:2.5,pele:pele2,roupa:jal,manga:jal,calca:['#d9546a','#8b2a5a','#ff90a0'],sapato:['#4a3f78','#2a2048'],vira:0,pup:[0,0],boca:'ri',cora:'#e0603f',cilios:1,
+ frente:f('M-38 106L0 200L38 106L26 98H-26Z','#ffc233',4)+r('M0 200V352',T,3.2)+f('M20 220H64V262H20Z','#fdfaff',3)+[246,296].map(y=>f(bola(-12,y,5.5),'#bcb4e0',2.6)).join('')+r('M-44 110C-56 170 -50 230 -54 292M44 110C56 150 50 178 54 214',T,17)+r('M-44 110C-56 170 -50 230 -54 292M44 110C56 150 50 178 54 214','#ffe14a',10)+[150,176,202,228,254,280].map(y=>r(`M-56 ${y}h7`,T,2.6)).join('')+[140,166,192].map(y=>r(`M46 ${y}h7`,T,2.6)).join(''),
+ atrasCab:lap(-34,-176,-42,'#ffc233')+lap(38,-184,38,'#e2452f')+lap(6,-196,4,'#3f8fc0')+f(bola(4,-146,46),h[0])+r('M-24 -156q26 -24 56 -2M-20 -134q28 -16 50 4',h[1],6),
+ cabelo:f(D,h[0])+corta(D,m('M-130 10C-118 -84 -84 -116 -40 -136H-140Z',h[1],'opacity=".85"')+r('M20 -110Q66 -100 86 -54',h[2],8))+r('M-20 -124Q-44 -150 -66 -140M70 -106Q98 -118 104 -100',h[0],8),oculos:{r:38,cor:'#2f8f86'},bE:['-66 152','-112 215','-90 262'],mE:['solta',0],bD:['66 152','112 215','90 262'],mD:['solta',0,-1]};
+export default (o={})=>pessoa({x:0,y:0,k:1,...marsha,...o});

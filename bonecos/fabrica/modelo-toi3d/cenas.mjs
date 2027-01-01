@@ -1,0 +1,40 @@
+// Dad Was NOT Sleeping. Cada plano: cam (x,y,z), gente (pose por instante), luz, brilho, leg (altura da legenda)
+import {f,m,r,corta,bola,T} from '../../toi3d/kit/biblioteca/base/desenho.mjs';
+const S=Math.sin,P2=Math.PI*2;
+// dormindo sentado: o peito sobe e a cabeca cai devagar e volta no susto
+const dorme=(t,a)=>{const q=(t%3.4)/3.4,c=q<.8?a.suave(q/.8):1-a.freio((q-.8)/.2);return{resp:.02*S(t*P2/3.4),cab:3+9*c,cabY:5*c,cabX:3*c,tronco:1.5*S(t*.9),bE:{x:-50,y:270+2*S(t*1.8),m:'solta'},bD:{x:48,y:268,m:'punho'},rosto:a.E.dormindo}};
+const SENTA={senta:478};
+const controle=(p,a,n='pai',l='D')=>{const [x,y]=a.mao(n,p,l);return`<g transform="translate(${x} ${y}) rotate(-14)">`+f('M-15 -62Q-15 -72 -5 -72H7Q17 -72 17 -62V30Q17 40 7 40H-5Q-15 40 -15 30Z','#3a3560',4)+m(bola(1,-56,6),'#ff5a4a')+[-38,-22,-6].map(v=>m(bola(-6,v,3.6)+bola(8,v,3.6),'#fff1da')).join('')+'</g>'};
+const bolha=(t,a)=>{const q=(t%1.7)/1.7,k=4+30*a.suave(Math.min(1,q*1.25))*(q<.93?1:0);return`<circle cx="${24+k*.8}" cy="${58+k*.35}" r="${k}" fill="#bfe8ff" opacity=".72" stroke="${T}" stroke-width="3"/><circle cx="${18+k*.9}" cy="${52+k*.1}" r="${k*.22}" fill="#fff" opacity=".95"/>`};
+const paiDorme=(o={})=>(t,s,a)=>{const p={...dorme(t,a),...o.p};return{d:SENTA,pose:p,depois:(o.semControle?'':controle(p,a))+(o.semBolha?'':`<g transform="rotate(${p.cab} 0 100) translate(${p.cabX} ${p.cabY})">${bolha(t,a)}</g>`)+(o.depois??'')}};
+const tv=t=>.34+.10*S(t*7.3)+.07*S(t*17.1)+.05*S(t*3.1);
+const LTV={sombra:['#3a2a7a',.16],focos:[[.5,1.02,.75,'#9fdcff',t=>tv(t)*.75],[.86,.34,.5,'#ffb765',.26]]},BTV=[[.5,1.0,.7,'#7fc4ff',t=>tv(t)*.42],[.8,.33,.34,'#ffb765',.22]];
+const LNO={sombra:['#35207a',.2],focos:[[.86,.34,.55,'#ffb765',.4]]},BNO=[[.8,.33,.4,'#ffb765',.3]];
+const LEN={sombra:['#35207a',.10],focos:[[.3,.2,.6,'#ffc98a',.28]]};
+const naPonta=(t,o,a,x0,x1,q=1.2)=>{const w=a.suave(t/q),ang=t<q;const p=a.mover(a.F[o].d,ang?'andar':'parado',t*1.1,{d:1,e:'determinado'});return{w,p,x:(x0+(x1-x0)*w)}};
+const nuca=f('M-112 10C-128 -92 -74 -140 0 -140C74 -140 128 -92 112 10C112 62 74 104 0 106C-74 104 -112 62 -112 10Z','#2c2340')+m('M-108 30C-118 -60 -90 -112 -50 -128C-84 -70 -86 20 -50 92C-84 80 -104 56 -108 30Z','#191028','opacity=".8"')+['M-60 -124L-52 -158L-22 -136','M-10 -138L8 -172L30 -136','M44 -128L72 -152L82 -112','M-96 -90L-126 -108L-112 -62','M96 -84L128 -96L114 -54'].map(d=>f(d+'Z','#2c2340')).join('')+r('M40 -104Q78 -84 90 -44','#5a4a80',7,'opacity=".8"');
+const cobertor=(a,t)=>{const k=a.freio((t-.15)/.55),y=190+(1-k)*150,c=`M-150 ${y+10}C-90 ${y-16} 90 ${y-16} 150 ${y+10}C166 320 164 420 150 470Q0 496 -150 470C-164 420 -166 320 -150 ${y+10}Z`;let x='';for(let i=-3;i<4;i++)x+=`M${i*46} 120V520`;for(let j=0;j<6;j++)x+=`M-180 ${y+36+j*50}Q0 ${y+52+j*50} 180 ${y+36+j*50}`;
+ return f(c,'#e2452f',5)+corta(c,r(x,'#ffc233',9,'opacity=".75"')+m(`M-170 ${y-20}H-96C-118 300 -112 400 -100 500H-170Z`,'#8b1f4a','opacity=".55"'))+r(c,T,5)+r(`M-150 ${y+10}C-90 ${y-16} 90 ${y-16} 150 ${y+10}`,'#fff1da',12)};
+export const cenas={
+a1:{cam:{z:[1.3,.015,[['@closed',1.1,1.12,'pico']]],y:[-.25,-.02],x:[0,.05]},gente:{pai:paiDorme()},luz:LTV,brilho:BTV,leg:1010},
+b1:{cam:{z:[1.0,.012,[['@take',1.2,1.05,'suave']]],x:[-.1,.1]},gente:{pai:paiDorme({semBolha:1}),
+  leo:(t,s,a)=>{const w=a.suave(t/1.3),p=a.mover(a.F.leo.d,t<1.3?'andar':'olharEmVolta',t,{d:1,e:'nervoso'});return{diante:1,dx:-150*(1-w),pose:{...p,tronco:(p.tronco??0)+8}}},
+  mia:(t,s,a)=>{const k=a.freio(t/.3);return{diante:1,pose:{...a.mover(a.F.mia.d,'parado',t),cab:-7,bE:{o:14,c:-12,m:'solta'},...(t>s.q('@take')-.2?{bE:{o:78*a.freio((t-s.q('@take')+.2)/.3),c:4,m:'aponta'}}:{}),rosto:{...a.E.convencido,vira:-.5*k,pup:[-.6,.1]}}}}},luz:LTV,brilho:BTV,leg:1060},
+b2:{cam:{z:[1.14,.06],x:[.0,.16],y:[.15,0]},gente:{pai:paiDorme({p:{cab:5}}),
+  leo:(t,s,a)=>{const k=a.pico(t/1.25);return{diante:1,pose:{...a.mover(a.F.leo.d,'parado',t),tronco:4+9*k,cab:-3+3*S(t*19)*.3,bD:{x:80+152*k,y:215-4*k+2*S(t*23),m:.85},rosto:{...a.E.nervoso,vira:.55,pup:[.8,.35]}}}}},luz:LTV,brilho:BTV,leg:1060},
+c1:{fundo:'a1',entra:'impacto',cam:{z:[1.42,.03],y:[-.28,0],x:[.02,-.04],treme:[.02,14]},gente:{pai:(t,s,a)=>{const k=a.freio(t/.18);return{d:SENTA,pose:{...dorme(0,a),cab:3-3*k,cabY:-6*k,bE:{x:-50,y:270,m:'solta'},bD:{x:56,y:240-20*k,m:'punho'},rosto:t<.16?a.E.dormindo:{...a.E.desconfiado,palp:[1,.5],pup:[.1,.1],palpD:[.42,.4]}}}}},luz:LTV,brilho:BTV,leg:1010},
+c2:{cam:{z:[1.05,-.03],treme:[.05,16]},gente:{pai:(t,s,a)=>({d:SENTA,pose:{...dorme(0,a),cab:0,rosto:{...a.E.tedio,pup:[0,0]}}}),
+  leo:(t,s,a)=>t<.55?{diante:1,pose:a.mover(a.F.leo.d,'susto',t)}:{diante:1,dx:-260*a.tardio((t-.5)/.75),pose:a.mover(a.F.leo.d,'correr',t,{d:-1,e:'assustado'})},
+  mia:(t,s,a)=>t<.55?{diante:1,pose:a.mover(a.F.mia.d,'susto',t+.03)}:{diante:1,dx:260*a.tardio((t-.5)/.75),pose:a.mover(a.F.mia.d,'correr',t,{d:1,e:'assustado'})}},luz:LTV,brilho:BTV,leg:1060},
+d1:{cam:{z:[1.12,.02,[['@about',.8,1.14,'pico']]],x:[.2,-.12]},gente:{mia:(t,s,a)=>({diante:1,pose:{...a.mover(a.F.mia.d,'parado',t),cab:-6+5*a.freio((t-s.q('@what'))/.3),bE:{x:-64,y:214,m:'punho'},bD:{x:64,y:214,m:'punho'},rosto:{...a.E.desconfiado,vira:-.35,pup:[-.6,0]}}})},luz:LTV,brilho:BTV,leg:1010},
+d2:{fundo:'a1',cam:{z:[1.2,.012,[['@big',1,1.12,'suave']]],x:[-.1,.08],y:[-.05,0]},gente:{pai:(t,s,a)=>{const b=t>s.q('@big')-.15,k=a.freio((t-s.q('@big')+.15)/.3);return{d:SENTA,pose:{...dorme(0,a),cab:4-9*k+2*S(t*2.1),cabY:3*S(t*2.1),bE:{o:17+14*k,c:-58+166*k,m:b?1:'solta'},bD:{o:17+14*k,c:-58+160*k,m:b?1:'solta'},rosto:{...a.E.dormindo,sb:b?[18,27,17]:[8,16,9]}}}}},luz:LTV,brilho:BTV,leg:1010},
+d3:{cam:{z:[1.1,.02,[[-.9,.8,1.2,'pico']]],x:[-.1,.1]},gente:{leo:(t,s,a)=>({diante:1,pose:{...a.mover(a.F.leo.d,'parado',t),cab:4*S(t*1.6),...(t<s.q('@weather')+.5?{bE:{o:40,c:86,m:'aponta'}}:{}),rosto:{...a.E.tedio,vira:t<s.q('@weather')+.45?.3:0,pup:[t<s.q('@weather')+.45?.5:0,.1]}}})},luz:LTV,brilho:BTV,leg:1010},
+e1:{entra:'memoria',cam:{z:[1.05,.02,[[1.0,2.0,1.14,'suave']]],x:[.35,-.16]},gente:{leo:(t,s,a)=>{const w=a.suave(t/1.4);return{dx:-20+60*(1-w),pose:{...a.mover(a.F.leo.d,t<1.4?'andar':'olharEmVolta',t,{d:-1,e:'cansado'})}}}},luz:LEN,brilho:[[.3,.2,.4,'#ffb765',.16]],leg:1060},
+e2:{cam:{z:[1.04,.012,[['@chair',1.9,1.3,'pico']]],x:[-.1,.08],y:[.1,-.05]},gente:{pai:paiDorme({semControle:1}),
+  leo:(t,s,a)=>{const k=a.tardio((t-s.q('@chair')+.1)/1.5);return{diante:1,dx:-330*k,d:{costas:1,cabelo:nuca},pose:{...a.mover(a.F.leo.d,'parado',t),cab:3*S(t*1.3)}}}},luz:LNO,brilho:BNO,leg:1080},
+f1:{cam:{z:[1.14,.02,[['@waiting',1.1,1.12,'suave']]],x:[.1,-.1]},gente:{leo:(t,s,a)=>({pose:{...a.mover(a.F.leo.d,'parado',t),cab:-5+2*S(t*1.7),bE:{o:16,c:-16,m:'solta'},bD:{x:30,y:190+2*S(t*2),m:'punho'},rosto:{...a.pisca(t,a.E.triste),pup:[0,.1],sb:[6,20,22]}}})},luz:LEN,brilho:[[.3,.2,.4,'#ffb765',.16]],leg:1010},
+f2:{cam:{z:[1.14,.012,[['@watching',1.3,1.1,'pico']]],x:[.05,-.04],y:[-.05,0]},gente:{pai:(t,s,a)=>{const q=s.q('@watching')-.15,k=a.freio((t-q)/.35),fim=s.d-1;return{d:SENTA,pose:{...dorme(t*.5,a),cab:5-6*k,bE:{x:-50,y:270,m:'solta'},bD:{o:17+6*k,c:-58+182*k,m:k>.3?'aponta':'solta'},rosto:t>fim?{...a.E.dormindo,boca:'sorri',rubor:.6}:a.E.dormindo}}}},luz:LNO,brilho:BNO,leg:1010},
+g1:{cam:{z:[1.16,-.01,[[.9,1.9,.9,'suave']]],y:[.1,0],x:[-.75,.1]},gente:{pai:(t,s,a)=>{const x=paiDorme({semControle:1,semBolha:1})(t,s,a);x.pose.rosto={...a.E.dormindo,boca:'sorri',rubor:.5};x.depois=cobertor(a,t);return x},
+  leo:(t,s,a)=>{const k=a.suave((t-1.2)/.9);return{diante:1,d:{senta:336},pose:{...a.mover(a.F.leo.d,'parado',t),cab:13*k,cabX:7*k,tronco:4*k,bE:{x:-34,y:232,m:'solta'},bD:{x:34,y:236,m:'solta'},rosto:t<1.5?{...a.E.feliz,vira:.4,pup:[.5,-.4],boca:'sorri'}:{...a.E.dormindo,boca:'sorri',rubor:.5}}}}},luz:LNO,brilho:BNO,leg:1060},
+};
+export const capa={fundo:'a1',t:1.2,cam:{z:1.5,y:-.3,x:0},gente:{pai:paiDorme({semBolha:0})},luz:LTV,brilho:BTV,texto:[{t:'NOT',x:360,y:210,f:150,cor:'#ffd23c',g:-3},{t:'SLEEPING',x:360,y:1120,f:118,g:-2}]};

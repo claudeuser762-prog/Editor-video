@@ -1,0 +1,8 @@
+// TURISTA: camisa florida, chapeu claro, celular na mao. pes em y=541
+import {T,L,f,m,r,corta,bola,tubo,mao,pessoa,grupo,listras,xadrez,flor,PRETO,pele1,pele2,pele3} from '../base/desenho.mjs';
+import celular from '../objetos2d/celular.mjs';
+// uso: turista({x, y, k}) -> cabeca centrada em (x,y); k = raio da cabeca em px / 108. Qualquer campo pode ser trocado.
+export const turista={pele:pele1,alto:66,dono:{depois:'D'},larg:1.22,roupa:['#1fa5a0','#1b6a8c','#6fe0d0'],mangaCurta:1,manga:['#1fa5a0','#1b6a8c','#6fe0d0'],estampa:[[-70,160],[-20,190],[50,150],[80,215],[20,250],[-50,250],[-85,310],[0,320],[70,300],[40,205]].map(([x,y],i)=>flor(x,y,['#ff8fb0','#fff1da','#ff7a3d'][i%3],1.5)).join(''),calca:['#e8cfa0','#b58f92','#fff0cc'],sapato:['#a5683c','#fff3df'],vira:.7,pup:[.8,0],boca:'ri',cora:'#e2604a',corS:'#b4532a',sE:[-28,-38,-28],sD:[-28,-38,-28],frente:f('M-34 108L0 160L34 108L52 124L14 178L0 164L-14 178L-52 124Z','#1fa5a0',4)+r('M0 172V360',T,3),
+  cabelo:f('M-106 -20C-112 10 -106 30 -96 40C-88 20 -90 -4 -92 -22Z','#d0622e')+f('M92 -22C90 -4 88 20 96 40C106 30 112 10 106 -20Z','#d0622e')+f('M-140 -28Q0 -76 140 -28Q120 -6 0 -30Q-120 -6 -140 -28Z','#fff1da')+f('M-86 -42C-84 -110 -44 -128 0 -128C44 -128 84 -110 86 -42Q0 -66 -86 -42Z','#fff1da')+corta('M-86 -42C-84 -110 -44 -128 0 -128C44 -128 84 -110 86 -42Q0 -66 -86 -42Z',r('M-90 -56Q0 -80 90 -56','#ff7a3d',20)+m('M-90 -130h36v100h-36z','#b58fc4','opacity=".4"')),
+  bE:['-84 150','-140 210','-110 262'],mE:['solta',0],bD:['86 150','160 176','214 120'],mD:['punho',20],depois:celular()};
+export default (o={})=>pessoa({x:0,y:0,k:1,...turista,...o});

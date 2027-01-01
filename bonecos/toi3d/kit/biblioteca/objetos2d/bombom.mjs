@@ -1,0 +1,3 @@
+// BOMBOM embrulhado. o={derrete:0..1}. centro (0,0)
+import {T,L,f,m,r,corta,bola,tubo,grupo,flor,mao,PRETO,pele1} from '../base/desenho.mjs';
+export default (o={})=>{const k=o.derrete??0;return grupo(o,f('M-52 0L-104 -34L-92 0L-104 34ZM52 0L104 -34L92 0L104 34Z','#ffc233')+f(bola(0,0,58+k*10,50-k*8),'#e2354a')+m('M-50 -20C-56 10 -40 40 -8 48C-30 20 -34 -10 -18 -46Q-40 -40 -50 -20Z','#8b1f4a','opacity=".8"')+f('M0 26C-34 2 -26 -28 0 -14C26 -28 34 2 0 26Z','#fff1da',4)+(k?f(`M-46 ${30}Q-50 ${40+70*k} -34 ${44+76*k}Q-22 ${40+50*k} -20 44Q-6 ${50+110*k} 8 ${50+108*k}Q22 ${46+70*k} 22 42Q34 ${46+44*k} 44 26Q0 58 -46 30Z`,'#5a2f34',4):''))};

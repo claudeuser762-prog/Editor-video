@@ -1,0 +1,5 @@
+// COISA QUE ACENA: criatura do mundo sem ar, agua nem calor; um corpo so, um olho e um braco. aceno = graus do braco; apagada = 1 fica cinza e murcha
+import {T,L,f,m,r,corta,bola,tubo,mao,pessoa,grupo,listras,xadrez,flor,PRETO,pele1,pele2,pele3,pele4} from '../base/desenho.mjs';
+export default (o={})=>{const g=o.aceno??0,a=o.apagada??0,c=a?'#8a86a0':'#8fe3d2',s=a?'#5c5878':'#3f8fae',l=a?'#a8a4bc':'#e4fff6',d='M-110 300C-150 180 -120 40 -40 0C30 -34 100 20 112 120C122 200 118 260 110 300Q70 280 40 304T-36 302T-110 300Z';
+ return `<g transform="translate(${o.x??0} ${o.y??0}) scale(${o.k??1})">`+`<g transform="rotate(${a?106:g} 86 150)">`+tubo('M86 150Q170 130 176 20',44,[c,s,l])+[-34,0,34].map(q=>`<g transform="rotate(${q} 176 20)">`+tubo('M176 16V-34',22,[c,s,l])+'</g>').join('')+'</g>'+f(d,c)+corta(d,m('M-160 320C-150 180 -130 40 -40 -20H-180Z',s,'opacity=".85"')+m(bola(20,220,16)+bola(64,250,11)+bola(-10,262,9),s,'opacity=".6"'))+r(d,T,L)
+ +(a?r('M-34 118Q0 138 38 116',T,8.5):f(bola(2,110,42),'#fff')+m(bola(8,112,19),T)+m(bola(2,104,6),'#fff'))+r(a?'M-14 188Q4 178 22 188':'M-20 176Q4 200 30 174',T,6.5)+'</g>'};

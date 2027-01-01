@@ -16,7 +16,8 @@ def diz(m):print(f'[{time.time()-T0:4.0f}s] {m}',flush=True)
 def erros(o):
     e=[l for l in o.split('\n') if 'ERRO' in l or l.startswith('quadro ')]
     if e:sys.exit('ERRO NAS CENAS:\n'+'\n'.join(e[:12]))
-for f in('roteiro.js','f.js','capa.js','vista.json','textos.json'):
+TOI=os.path.exists(P+'/textos.json') and json.load(open(P+'/textos.json')).get('estilo')=='toi3d'   # gente 2D em cenario 3D: cenas.mjs + fundos.py
+for f in(('roteiro.js','cenas.mjs','fundos.py','textos.json') if TOI else ('roteiro.js','f.js','capa.js','vista.json','textos.json')):
     if not os.path.exists(f'{P}/{f}'):sys.exit('falta '+f)
 TX=json.load(open(P+'/textos.json'));HZ=TX.get('formato')=='horizontal';KQ='1.5' if HZ else '1';NP=4 if HZ else 3
 # 1. dependencias (uma vez)
@@ -26,6 +27,9 @@ if not os.path.exists(D+'/node_modules/three'):
 # 2. obra
 os.makedirs(W,exist_ok=True);os.makedirs(OUT,exist_ok=True)
 for a in glob.glob(AQUI+'/motor/*')+[f for f in glob.glob(P+'/*') if os.path.isfile(f)]:shutil.copy(a,W)
+if TOI:
+    sys.path.insert(0,AQUI+'/../toi3d/fabrica');import obra3d
+    obra3d.prepara(P,W)
 if not os.path.lexists(W+'/node_modules'):os.symlink(D+'/node_modules',W+'/node_modules')
 for d in('audio','s1','ft'):os.makedirs(f'{W}/{d}',exist_ok=True)
 # 3. voz e som
@@ -52,16 +56,19 @@ if FALA and MODO!='capa':
     diz('legendas prontas')
 # 4. cenas
 def monta():
+    if TOI:return
     o=sh(['python3','prepara.py']);f=[l for l in o.split('\n') if 'FALTA' in l and not re.search('P.rect|1160|Q636',l)]
     if f:sys.exit('motor mudou:\n'+'\n'.join(f))
 monta()
 if os.path.exists(W+'/fotos_gera.js') and not os.path.exists(W+'/fotos.pronto'):
     erros(sh(['node','fotos_gera.js']));sh(['python3','fotos_cola.py']);monta();open(W+'/fotos.pronto','w').write('')
 def rs(d,l,k='1'):
+    if TOI:erros(sh(['node',obra3d.DESENHA,W,d,l,k],env={**os.environ,'FUNDOS':FD}));return
     o=sh(['node','rs.js','1',d,l,k],env={**os.environ,'BUN':'v.min.js'});erros(o)
 CAPJ="""const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage();p.on('pageerror',e=>console.log('ERRO',e.message));await p.setContent('<body></body>');await p.addScriptTag({content:`window.__K=${process.argv[2]};window.__T=${fs.readFileSync('s1/tempo.json')};window.__L=[];`});await p.addScriptTag({path:'v.min.js'});await p.waitForFunction('window.pronto',{timeout:20000});fs.writeFileSync('capa.png',Buffer.from((await p.evaluate(()=>window.capa())).slice(22),'base64'));await b.close()})()"""
 def capa():
-    open(W+'/capa_run.js','w').write(CAPJ);erros(sh(['node','capa_run.js',KQ if HZ else '2']))
+    if TOI:erros(sh(['node',obra3d.DESENHA,W,'capa','capa.png',KQ if HZ else '2'],env={**os.environ,'FUNDOS':FD}))
+    else:open(W+'/capa_run.js','w').write(CAPJ);erros(sh(['node','capa_run.js',KQ if HZ else '2']))
     from PIL import Image
     a=Image.open(W+'/capa.png').convert('RGB')
     if HZ:
@@ -71,6 +78,9 @@ def capa():
     m=Image.new('RGB',(660,360),'#fff');m.paste(a.resize((200,356)),(0,2))
     for i,(y0,y1) in enumerate(((480,3360),(316,3196))):m.paste(a.crop((0,y0,2160,y1)).resize((200,267)),(220+i*220,2))
     m.save(OUT+'/conferir-capa.jpg',quality=92)
+FD='fundos'
+if TOI:
+    FD='fundos' if MODO!='prova' else 'fundos_prova';n=obra3d.fundos(W,FD,HZ,MODO,[s['id'] for s in T['sh']],diz);diz(f'{n} cenarios 3D novos')
 if MODO=='capa':capa();diz('capa: olhe entrega/conferir-capa.jpg');sys.exit()
 if MODO=='prova':
     shutil.rmtree(W+'/pv',ignore_errors=True);ids=[s['id'] for s in T['sh']];L=[f'{i}@{q}' for i in ids for q in(.06,.45,.92)]
@@ -78,7 +88,7 @@ if MODO=='prova':
     sh(['python3','folha.py','pv','prova.jpg','6' if HZ else '9','330' if HZ else '200']);shutil.copy(W+'/prova.jpg',OUT+'/conferir-cenas.jpg');diz('prova: olhe entrega/conferir-cenas.jpg');sys.exit()
 # 5. quadros: so aproveita os prontos se nada mudou
 import hashlib
-h=hashlib.sha1(open(W+'/v.min.js','rb').read()+open(W+'/vista.json','rb').read()+open(W+'/tempo.json','rb').read()+open(W+'/s1/leg.json','rb').read()).hexdigest()
+h=hashlib.sha1((obra3d.marca(W) if TOI else open(W+'/v.min.js','rb').read()+open(W+'/vista.json','rb').read())+open(W+'/tempo.json','rb').read()+open(W+'/s1/leg.json','rb').read()).hexdigest()
 if not os.path.exists(W+'/qs.sha') or open(W+'/qs.sha').read()!=h:shutil.rmtree(W+'/qs',ignore_errors=True);open(W+'/qs.sha','w').write(h)
 P3=[(N*i//NP,N*(i+1)//NP) for i in range(NP)]
 with ThreadPoolExecutor(5) as x:

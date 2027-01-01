@@ -1,0 +1,4 @@
+// AVIAOZINHO DE PAPEL com adesivo de estrela na asa. o={estrela:0|1, giro, brilho:0..1}. bico para a direita, centro (0,0)
+import {T,L,f,m,r,corta,bola,tubo,grupo,flor,mao,PRETO,pele1} from '../base/desenho.mjs';
+export const adesivo=(x,y,k=1,g=0)=>`<g transform="translate(${x} ${y}) rotate(${g}) scale(${k})">`+f('M0 -30L9 -10L31 -8L14 6L20 28L0 16L-20 28L-14 6L-31 -8L-9 -10Z','#ffffff',13)+m('M0 -30L9 -10L31 -8L14 6L20 28L0 16L-20 28L-14 6L-31 -8L-9 -10Z','#ffffff','stroke="#fff" stroke-width="6" stroke-linejoin="round"')+m('M0 -26L8 -9L27 -7L12 5L17 24L0 14L-17 24L-12 5L-27 -7L-8 -9Z','#ffc233')+'</g>';
+export default (o={})=>grupo(o,`<g transform="rotate(${o.giro??0})">`+f('M-150 -20L170 0L-96 88Z','#cfc4ea')+f('M-150 -20L170 0L-84 28L-110 96Z','#e8e0f8')+f('M-196 -84L170 0L-86 26Z','#fffdf6')+r('M-150 -62L120 -8','#d9cdea',4)+(o.estrela!==0?adesivo(-104,-36,.86,12):'')+'</g>');

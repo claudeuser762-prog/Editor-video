@@ -1,4 +1,4 @@
-import re
+import re,os,sys
 _U='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split();_D='x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
 def num(p):
     m=re.match(r'^\$?(\d+)',p)
@@ -112,7 +112,12 @@ def ronco(d,f,am):k=K(d);p=np.cumsum(f*(1+.12*np.sin(2*np.pi*2.1*k)))/SR;return 
 SF.update({'raio':lambda:(trov(),.34),'raiol':lambda:(lp(trov(2.2),320),.3),'rosna':lambda:(ronco(.8,74,27),.13),'ronrona':lambda:(ronco(1.1,92,22),.07),
 'unhas':lambda:(seq([(i*.075,fil(.05,1500,6500)*np.exp(-K(.05)*90)+.5*sweep(520,260,.05)*np.exp(-K(.05)*80),1) for i in range(4)],.45),.2),
 'range2':lambda:(np.sign(np.sin(2*np.pi*np.cumsum(95+70*np.sin(K(.7)*5))/SR))*np.sin(np.pi*K(.7)/.7)*(.5+.5*np.sin(2*np.pi*23*K(.7))),.045)})
-for x,n in fx:a,g=SF[n]();add(x,a,g)
+def gravada(n):  # 'k:porta-frente' ou 'k:corrida*.6': gravacao real do kit toi3d, com o CONTATO no instante pedido
+    import glob,subprocess
+    n,_,v=n[2:].partition('*');f=glob.glob(os.environ.get('GRAVACOES','gravacoes')+f'/{n}-*.ogg')
+    if not f:sys.exit('sem gravacao: '+n)
+    a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f[0],'-ac','1','-ar',str(SR),'-t','6','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float);p=np.abs(a).max() or 1;k=max(0,int(np.argmax(np.abs(a)>.25*p))-int(.012*SR));a=a[k:k+int(3.2*SR)]/p;c=min(len(a),int(.25*SR));a[-c:]*=np.linspace(1,0,c);return a,.3*float(v or 1)
+for x,n in fx:a,g=gravada(n) if n.startswith('k:') else SF[n]();add(x,a,g)
 # ---- musica propria: valsa em 3/4. tema de duas notas (a palavra que falta) + resposta
 def acord(f,d):  # sanfona
     k=K(d);v=1+.004*np.sin(2*np.pi*5.5*k);return sum(np.sin(2*np.pi*f*m*np.cumsum(v)/SR)/m**1.1*(1 if m%2 else .5) for m in range(1,8))*np.minimum(1,k/.05)*np.minimum(1,(d-k)/.08)*.5
