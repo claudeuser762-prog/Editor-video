@@ -20,7 +20,7 @@ Recebe um vídeo pronto, lê **todos os quadros**, refaz a montagem em camadas, 
 | MP4 | `saida.js` |
 | Modelo por tipo de vídeo e vídeo novo de um assunto só | `modelo.js` |
 | Quatro modelos prontos, só números e estilos | `modelos.json` |
-| Tipo TOI | `toi.js` |
+| Tipo TOI | `toi.js`, `toi-extra.js` |
 
 ## Limites
 - Cena filmada, com gente andando, fica como trecho de vídeo com a câmera medida. Não vira desenho em camadas.
@@ -32,7 +32,12 @@ Recebe um vídeo pronto, lê **todos os quadros**, refaz a montagem em camadas, 
 ## Tipo TOI
 O motor de desenho não está aqui, porque a licença dele não permite confirmar que pode ser público. Com a pasta da skill em mãos: `node toi/empacota.js PASTA_DA_SKILL toi/motor.js` e copiar os sons usados de `assets/sfx` para `toi/sons`.
 
-Há duas aparências: a original e **TOI preto** (você todo preto com contorno branco; os outros também, com a roupa escurecida). Trocar em cada plano por “Aparência dos personagens”.
+Há três aparências. Trocar em cada plano por “Aparência dos personagens”:
+- **TOI azul forte:** você com rosto e mãos azul forte, camisa vermelha e calça verde clara; cada outro personagem tem a sua cor, nunca branco.
+- **TOI preto:** todos pretos com contorno branco e a roupa escurecida.
+- **TOI azul:** a original.
+
+`toi-extra.js` traz lugares (casa com trancas, rua, beco, cofre, plateia, estrada), o avô e objetos para mostrar sozinhos na tela (foto, chave, jornal, carta, mala e outros). A direção com IA escolhe o objeto pela frase; sem IA, escolher no editor, em “Objeto”.
 
 ## Bibliotecas incluídas em `lib` e `fontes`
 - Mediabunny, MPL-2.0, sem alteração: https://github.com/Vanilagy/mediabunny
