@@ -429,10 +429,13 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 
 ### TOI azul forte e o vídeo do avô (01/01/2027)
 - **Retorno do dono sobre o TOI preto:** quer só o principal de rosto e mãos azul forte, camisa vermelho forte e calça verde clara; os outros com cores diferentes, nunca branco. Virou o tipo `TOI azul forte`; os outros dois continuam iguais.
-- Vídeo: "What If Your Grandpa Hid You From Someone for 15 Years?", 13 min 37 s, história inventada, 399 planos, 1,97 s por plano no meio.
+- Vídeo: "What If Your Grandpa Hid You From Someone for 15 Years?", 13 min 37 s, história inventada, 398 planos, 1,97 s por plano no meio.
 - O que é novo: cada personagem tem a cor dele; regras do avô que voltam uma por uma como saída; mistério com pistas mostradas antes.
 - Lição: a primeira folha mostrou a vilã cedo demais (a rainha da história tinha a cara dela). Em mistério, conferir se a imagem entrega o que a fala ainda esconde.
 - Lição: olhar em cada plano se o lugar, a hora e a emoção batem com a frase. Trocados: sala clara à noite, perseguição parada, retrato do avô jovem igual ao velho.
 - Lição: frase curta sozinha ("tea", "Neel") engana o transcritor. Ouvir também em trechos longos antes de regravar.
+- Lição: a primeira versão pronta tinha 92 planos com 1,5 s ou mais quase parados, embora a câmera andasse. O motor agora dá mais curso à câmera, move o fundo e passa uma faixa de luz em todo plano: sobrou 1. Medir isso numa amostra antes de renderizar tudo.
+- Lição: conferir a hora dos arquivos antes de juntar som e imagem; uma tarefa atrasada quase deixou a mixagem antiga no vídeo.
+- Lição: plano longo é dividido sozinho em dois; no último, isso cortava a família e terminava só no pai. Olhar sempre o último quadro.
 - Fraco: 13 min e meio fica abaixo dos 15 a 26 min do canal de referência.
 - Dono disse: (aguardando)
