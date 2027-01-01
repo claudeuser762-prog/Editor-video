@@ -42,4 +42,4 @@ def roda(g):
             for o in esc:o.visible_camera=True
             for o in som:o.visible_camera=False
         for o in som:bpy.data.objects.remove(o)
-        json.dump({'frente':tem,'g':J},open(f'{OUT}/p_{id}.json','w'));print('PLANO',id,flush=True)
+        json.dump({'frente':tem,'g':J},open(f'{OUT}/p_{id}.json','w'));open(f'{OUT}/{id}.ok','w').write(json.loads(os.environ.get('MARCAS','{}')).get(id,''));print('PLANO',id,flush=True)

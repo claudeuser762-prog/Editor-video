@@ -384,7 +384,7 @@ Ideia central: view não vira inscrito sozinha. A pessoa se inscreve quando ente
 - O verbo de cada frase aparece na imagem: se a fala diz "abraça", o desenho abraça.
 
 ## Estilo toi3d: gente 2D em cenário 3D (kit TOI Style da GuiaLab, enviado pelo dono, 01/01/2027)
-Como montar: `bonecos/toi3d/COMO-USAR.md`. Usar quando o dono pedir este estilo; ele não troca os outros sozinho. Os princípios de câmera, som e ritmo abaixo valem para todos os estilos.
+Como montar: `bonecos/toi3d/COMO-USAR.md`. **É a aparência do TOI e do canal YouWake a partir de 01/01/2027** (pedido do dono: "Aplique no Toi"). Elenco: leo, outro (moletom vermelho), pai, mae, mia, avo. Os princípios de câmera, som e ritmo abaixo valem para todos os estilos.
 
 **Desenho.** Contorno roxo-escuro, nunca preto. Corpo de 2,4 a 2,9 cabeças (jovem perto de 3). Uma faixa de sombra chapada à esquerda e um brilho fino à direita. Pálpebra reta: é ela, com a sobrancelha, que dá o humor; a boca é pequena. Protagonista não usa olho redondo arregalado o tempo todo. Pisca a cada 2 a 4 s; falando, a boca troca umas 9 vezes por segundo.
 
@@ -399,3 +399,11 @@ Como montar: `bonecos/toi3d/COMO-USAR.md`. Usar quando o dono pedir este estilo;
 **Som.** Gravação real no instante do contato (pé, porta, pano), som do lugar contínuo e eco de sala. Nada de estalo genérico.
 
 **Conferir antes de entregar.** Ampliar e olhar: mão livre pendurada natural, mão fechada no objeto, pé no chão, ninguém dentro de móvel, nada flutuando, teto fechado no plano aberto em pé, rosto sem objeto atrás, e um fim que dá emoção.
+
+## Visual novo dos vídeos do menino (pedido do dono, 01/01/2027)
+Pedido: melhorar a aparência dos personagens e mudar os cenários. Vale sozinho em todo vídeo novo da fábrica.
+- **Personagens:** mão com dedos, soco com polegar, punho da manga e barra do moletom canelados, tênis com sola e cadarço, sombra do cabelo na testa, mechas no cabelo, olho com íris em degradê e cílio grosso em cima, óculos do pai finos e com reflexo (o grosso parecia olheira). Cores e proporções continuam as mesmas: é a mesma família.
+- **Cômodos:** parede em duas zonas com painéis, tinta com manchas leves, chão de tábuas de tons diferentes, teto com vigas, luminária pendente. Quarto com bandeirinhas e blocos; cozinha com prateleira de potes e fruteira; sala com estante, abajur, planta e retratos; rua com caixa de correio, hidrante, flores e caminho de pedra.
+- **Para variar sem repetir:** `planta`, `abajur`, `pendente`, `retrato`, `estante`, `lambril` e `pintura` ficam em `motor/mundo.js`. Cada vídeo troca cores e objetos do cômodo; não usar sempre a mesma sala.
+- Nada pequeno e contrastado atrás do rosto: os móveis vão para os cantos.
+- Som real do kit também vale aqui: `k:porta-frente`, `k:passos-tenis` e outros, no instante do contato.

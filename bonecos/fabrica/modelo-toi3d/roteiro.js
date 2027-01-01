@@ -1,10 +1,10 @@
 // Dad Was NOT Sleeping (amostra do estilo toi3d)
 module.exports=[
-['a1',[['nar','My dad can watch TV with his eyes closed.']],{mus:'folga',pre:.1,pos:.12,sfx:[[.02,'k:cadeira'],[1.1,'ronco']]}],
+['a1',[['nar','My dad can watch TV with his eyes closed.']],{mus:'folga',pre:.1,pos:.12,sfx:[[.02,'k:cadeira'],[1.1,'ronco'],[2.3,'ronco']]}],
 ['b1',[['mia','He\'s asleep. Take the remote.']],{pre:.12,pos:.1,sfx:[[.1,'k:passos-tenis']]}],
-['b2',[],{mus:'silencio',min:1.5,sfx:[[.1,'tique']]}],
+['b2',[],{mus:'tensa',min:1.5,sfx:[[0,'ronco'],[.1,'tique'],[.5,'tique']]}],
 ['c1',[['pai','I\'m watching that.']],{pre:.1,pos:.1,sfx:[[.05,'baque']]}],
-['c2',[],{mus:'tensa',min:1.25,sfx:[[0,'claque'],[.5,'k:corrida']]}],
+['c2',[],{min:1.25,sfx:[[0,'claque'],[.5,'k:corrida']]}],
 ['d1',[['mia','Okay. What is it about?']],{mus:'folga',pre:.12,pos:.12}],
 ['d2',[['pai','A man. He has a big problem.']],{pre:.45,pos:.1}],
 ['d3',[['voce','Dad, this is the weather.']],{pre:.15,pos:.55,sfx:[[-.5,'k:relogio']]}],

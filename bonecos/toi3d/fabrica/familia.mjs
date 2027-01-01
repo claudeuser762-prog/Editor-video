@@ -21,4 +21,12 @@ export const mae=casa(52,{pele:PM,roupa:['#1f9a8c','#1a5f74','#6ad6c4'],calca:['
 const pufe=s=>f(`M${s*92} -46C${s*128} -84 ${s*172} -58 ${s*168} -12C${s*178} 26 ${s*140} 56 ${s*108} 34C${s*84} 16 ${s*80} -22 ${s*92} -46Z`,CM[0])+r(`M${s*118} -36Q${s*150} -30 ${s*150} 4`,CM[2],6,'opacity=".8"')+m(bola(s*98,2,11),'#ffc233');
 export const mia=casa(0,{pele:PE,roupa:['#e2452f','#a3285a','#ff8f70'],calca:['#3f7fc8','#2a3f8c','#86b8ee'],sapato:['#ffc233','#fff3df'],cora:'#e0503f',cilios:1,atrasCab:pufe(-1)+pufe(1),cabelo:f(CF,CM[0])+corta(CF,m('M-130 10C-122 -80 -80 -120 -36 -140H-140Z',CM[1])),
  frente:f('M-50 180H50L60 297H-60Z','#3f7fc8',4)+r('M-46 184L-40 110M46 184L40 110',T,17)+r('M-46 184L-40 110M46 184L40 110','#3f7fc8',9)+m(bola(-44,190,6)+bola(44,190,6),'#ffc233')+f('M-22 212H22V240Q22 250 12 250H-12Q-22 250 -22 240Z','#3f7fc8',3.4)});
-export const F=Object.fromEntries(Object.entries({leo,pai,mae,mia}).map(([n,d])=>[n,{d,chao:chaoDe(d),desenha:(o,x={})=>pessoa({x:0,y:0,k:1,...d,...x,...o})}]));
+const BRANCO=['#f1ecf6','#b9aacf','#ffffff'],lat='M-112 26C-128 -6 -124 -50 -98 -74C-104 -40 -98 -10 -92 20ZM112 26C128 -6 124 -50 98 -74C104 -40 98 -10 92 20Z',topo='M-98 -66C-92 -122 -44 -148 2 -140C48 -148 94 -122 98 -66C84 -72 66 -84 46 -84C34 -72 14 -76 4 -88C-10 -74 -32 -72 -44 -84C-66 -84 -84 -74 -98 -66Z';
+// avo do YouWake: cabelo branco, bigode, cardigan vinho, calca creme
+export const avo=casa(60,{pernaA:2.4,pele:['#d6a07a','#a8645c','#f0c49c'],larg:1.04,roupa:['#9c3550','#5c1f4a','#d0667a'],punho:'#5c1f4a',calca:['#c9a878','#8a6050','#ead2a4'],sapato:['#5a3a3c','#33202e'],cora:'#d0603f',
+ atrasCab:f(lat,BRANCO[0])+m('M-112 26C-128 -6 -124 -50 -98 -74C-116 -44 -112 -4 -104 24Z',BRANCO[1]),cabelo:f(topo,BRANCO[0])+corta(topo,m('M-110 -60C-90 -110 -60 -128 -30 -140H-130Z',BRANCO[1]))+r('M30 -120Q62 -112 78 -88','#ffffff',6),oculos:{r:36,cor:'#8a6a3a'},
+ bigode:{vira:0,svg:f('M0 58C-14 47 -38 51 -47 69C-31 76 -12 73 0 66C12 73 31 76 47 69C38 51 14 47 0 58Z',BRANCO[0],4)},bocaY:20,
+ frente:f('M-34 106L0 186L34 106L24 96H-24Z','#fff6ea',4)+r('M0 186V330',T,4)+[214,254,294].map(y=>f(bola(13,y,6),'#ffc233',3)).join('')+r('M-66 250H-34M34 250H66',T,4)});
+// o menino igual, do YouWake: so a cor do moletom muda
+export const outro=(()=>{const V=['#e2452f','#a3285a','#ff8f70'],t=x=>typeof x=='string'?x.replaceAll('#f7b32b',V[0]).replaceAll('#c9772b','#a3285a').replaceAll('#ffdb80',V[2]):x;return{...leo,roupa:V,barra:'#b8324a',punho:'#b8324a',atrasCab:t(leo.atrasCab),frente:t(leo.frente)}})();
+export const F=Object.fromEntries(Object.entries({leo,pai,mae,mia,avo,outro}).map(([n,d])=>[n,{d,chao:chaoDe(d),desenha:(o,x={})=>pessoa({x:0,y:0,k:1,...d,...x,...o})}]));

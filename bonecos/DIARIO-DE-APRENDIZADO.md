@@ -548,3 +548,15 @@ Pedido: "Cópia tudo desse arquivo: a edição, efeitos, frames, estilo, resumin
 - Gesto conferido na folha pequena engana: ampliar sempre mão e cotovelo.
 
 **Limite daqui.** Sem placa de vídeo, a câmera anda dentro de uma imagem 3D grande por ângulo; não dá a volta nos objetos. O caminho que calcula o 3D em cada quadro continua no kit, só que é muito mais demorado.
+
+### Kit aplicado no TOI e visual novo do menino (01/01/2027)
+Complemento do pedido: "Aplique no Toi e acrescente algumas coisas no do nino, mas com relação a aparência dos personagens, melhore elas, e também mude os cenários e etc..." Entendi "o do nino" como os vídeos do menino, o canal principal (confirmar com o dono).
+- **TOI:** o traço e os cenários 3D do kit passam a ser a aparência do YouWake. Entraram o avô (bigode e cabelo branco) e o menino igual de moletom vermelho, que é da história do canal.
+- **Menino:** levei o que melhora sem trocar a identidade: dedos, punhos, sola, mechas, sombra na testa, óculos finos, e cômodos com duas zonas de parede, vigas, tábuas e móveis.
+- Lição: a primeira tinta com manchas ficou parecendo nuvem na parede; metade da força bastou. Tábua só aparece com fresta mais escura.
+- Lição: um brilho pequeno no nariz virou sujeira. Detalhe de 2 pontos não lê; melhor tirar.
+- Lição: renderizar o mesmo vídeo antes e depois, na mesma cena, mostra o ganho e garante que nada antigo quebrou.
+- Lição: detalhe novo no boneco precisa ser visto em TODOS os personagens e idades: o punho saiu com pontas e a mecha marrom apareceu no cabelo branco. Conferir ampliado antes de gerar o vídeo.
+- Lição: no toi3d o fundo em 70% do tamanho não se distingue do cheio e sai bem mais rápido; a máscara da frente só no plano que precisa.
+- Lição: a capa do toi3d também precisa passar pelo corte do TikTok: texto entre y=300 e y=1000 em 720x1280.
+- Dono disse: (aguardando)

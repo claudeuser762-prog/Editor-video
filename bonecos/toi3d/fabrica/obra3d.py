@@ -33,13 +33,13 @@ def fundos(W,FD,HZ,modo,ids,diz):
     g={}
     for i in sorted(P_):
         if novo(i):g.setdefault(R[i][0],[]).append(i)
-    E,A=(40,10) if modo=='prova' else (100,int(os.environ.get('AMOSTRAS',16)))
+    # 70% no fundo: ele ja e levemente desfocado, e a pessoa 2D sai em tamanho cheio; comparado lado a lado, nao se ve diferenca
+    E,A=(40,10) if modo=='prova' else (int(os.environ.get('ESCALA',70)),int(os.environ.get('AMOSTRAS',16)))
     def um(x):      # um lugar por processo; dois por vez usam melhor os 4 nucleos do que um so
-        l,L=x;diz(f'cenario {l}: {len(L)} angulos');r=subprocess.run([AQ+'/blender','-b','-P',W+'/fundos.py','--',O,*(['2304','1296'] if HZ else ['1296','2304']),str(E),str(A),','.join(L)],capture_output=True,text=True,env={**os.environ,'PYTHONPATH':AQ});return L,l,r
+        l,L=x;diz(f'cenario {l}: {len(L)} angulos');r=subprocess.run([AQ+'/blender','-b','-P',W+'/fundos.py','--',O,*(['2304','1296'] if HZ else ['1296','2304']),str(E),str(A),','.join(L)],capture_output=True,text=True,env={**os.environ,'PYTHONPATH':AQ,'MARCAS':json.dumps({i:R[i][1] for i in L})});return L,l,r
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(2) as x:
         for L,l,r in x.map(um,g.items()):
             for i in L:
                 if f'PLANO {i}\n' not in r.stdout:sys.exit(f'FALHOU o cenario {l} ({i})\n{r.stdout[-800:]}\n{r.stderr[-2500:]}')
-                open(f'{O}/{i}.ok','w').write(R[i][1])
     return sum(map(len,g.values()))

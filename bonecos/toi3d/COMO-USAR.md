@@ -26,7 +26,7 @@ Basta o dono dizer "no estilo toi3d". A pasta do vídeo tem:
 - `luz` tinge as pessoas com a luz do lugar; `brilho` soma clarão por cima (TV, abajur); `extra` desenha na tela; `leg` é a altura da legenda.
 - `entra`: corte seco (padrão), `impacto`, `chicote`, `memoria` (roxo), `tapa` (algo cobre a tela).
 
-Família pronta em `fabrica/familia.mjs`: leo, pai, mae, mia. Personagem só de um vídeo: exportar `elenco` no `cenas.mjs`. Móvel ou objeto novo entra em `kit/biblioteca/objetos3d/` para servir de novo.
+Família pronta em `fabrica/familia.mjs`: leo, outro (o menino igual, de vermelho), pai, mae, mia, avo. Personagem só de um vídeo: exportar `elenco` no `cenas.mjs`. Móvel ou objeto novo entra em `kit/biblioteca/objetos3d/` para servir de novo.
 
 ## Limite daqui
 Sem placa de vídeo, o cenário é uma imagem 3D grande por ângulo, e a câmera anda e aproxima dentro dela: não dá a volta ao redor dos objetos. Para isso existe o caminho original do kit (`kit/gaivota`), que calcula o 3D em cada quadro e é muito mais demorado.

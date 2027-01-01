@@ -23,7 +23,7 @@ Passos de cada pedido (qualidade antes de quantidade: corrigir até ficar bom):
 9. Anotar no diário (ideia, o que é novo, "Já usado") e guardar no ramo de trabalho. Nunca no `main`, nunca apagar vídeo antigo.
 
 ## Estilo toi3d (gente 2D em cenário 3D)
-Quando o dono pedir "toi3d", "cenário 3D" ou "igual ao kit": mesma fábrica, com `"estilo":"toi3d"` em `textos.json`. Em vez de `f.js`, `capa.js` e `vista.json`, a pasta tem `fundos.py` (lugares e câmera) e `cenas.mjs` (pessoas, movimento e capa). Partir de `fabrica/modelo-toi3d`, com história e lugar novos, e seguir `bonecos/toi3d/COMO-USAR.md` e a seção "Estilo toi3d" das regras.
+Quando o dono pedir TOI, YouWake, "toi3d", "cenário 3D" ou "igual ao kit": mesma fábrica, com `"estilo":"toi3d"` em `textos.json`. Em vez de `f.js`, `capa.js` e `vista.json`, a pasta tem `fundos.py` (lugares e câmera) e `cenas.mjs` (pessoas, movimento e capa). Partir de `fabrica/modelo-toi3d`, com história e lugar novos, e seguir `bonecos/toi3d/COMO-USAR.md` e a seção "Estilo toi3d" das regras.
 Ordem: procurar na biblioteca (`toi3d/kit/biblioteca`: personagens, objetos2d, objetos3d, sons) antes de criar; o que for criado entra nela; `prova` e corrigir; só então a versão final. Olhar quadros ampliados, não só a folha.
 
 ## Quando o dono manda um vídeo e pede para copiar
