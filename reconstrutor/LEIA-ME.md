@@ -32,12 +32,19 @@ Recebe um vídeo pronto, lê **todos os quadros**, refaz a montagem em camadas, 
 ## Tipo TOI
 O motor de desenho não está aqui, porque a licença dele não permite confirmar que pode ser público. Com a pasta da skill em mãos: `node toi/empacota.js PASTA_DA_SKILL toi/motor.js` e copiar os sons usados de `assets/sfx` para `toi/sons`.
 
-Há três aparências. Trocar em cada plano por “Aparência dos personagens”:
+Há quatro aparências. Trocar em cada plano por “Aparência dos personagens”:
+- **TOI cores da família:** pele, cabelo, roupas e cenários com as cores dos vídeos do pai no frio e da mãe nas fotos. É a única que também troca as cores dos cenários. Você tem moletom amarelo, calça azul e cabelo azul-escuro.
 - **TOI azul forte:** você com rosto e mãos azul forte, camisa vermelha e calça verde clara; cada outro personagem tem a sua cor, nunca branco.
 - **TOI preto:** todos pretos com contorno branco e a roupa escurecida.
 - **TOI azul:** a original.
 
-`toi-extra.js` traz lugares (casa com trancas, rua, beco, cofre, plateia, estrada), o avô e objetos para mostrar sozinhos na tela (foto, chave, jornal, carta, mala e outros). A direção com IA escolhe o objeto pela frase; sem IA, escolher no editor, em “Objeto”.
+**Personagens que falam:** no roteiro, comece a linha com o nome em inglês: `Grandpa: There you are.` Linha sem nome é do narrador. O plano mostra quem fala, com a boca mexendo só durante a fala.
+
+**Uma voz para cada personagem:** `python vozes.py roteiro.txt voz.wav tempos.json` grava tudo aqui na máquina, sem custo. São 19 vozes e nenhuma se repete. `[0.6]` no fim da linha é a pausa. Depois, usar o `voz.wav` em “Narração gravada”.
+
+**Legendas na tela:** opção ao criar o vídeo, já marcada. Narrador em branco com a palavra falada em amarelo; cada personagem na cor da roupa dele.
+
+`toi-extra.js` traz lugares (ponto de ônibus na neve, sala da família de dia, no fim da tarde e à noite, casa com trancas, rua, beco, cofre, plateia, estrada), o avô e objetos para mostrar sozinhos na tela (foto, chave, jornal, carta, mala e outros). A direção com IA escolhe o objeto pela frase; sem IA, escolher no editor, em “Objeto”.
 
 ## Bibliotecas incluídas em `lib` e `fontes`
 - Mediabunny, MPL-2.0, sem alteração: https://github.com/Vanilagy/mediabunny

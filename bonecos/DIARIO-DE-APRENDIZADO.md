@@ -439,3 +439,21 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Lição: plano longo é dividido sozinho em dois; no último, isso cortava a família e terminava só no pai. Olhar sempre o último quadro.
 - Fraco: 13 min e meio fica abaixo dos 15 a 26 min do canal de referência.
 - Dono disse: (aguardando)
+
+### TOI cores da família (01/01/2027)
+- **Pedido do dono:** pôr no TOI as cores dos vídeos do pai no frio e da mãe nas fotos, nos personagens e nos cenários. Sinal de que ele gosta dessa paleta: pele natural, roupa de cor viva, contorno azul-escuro, parede verde, cortina mostarda, chão de madeira, neve lilás com luz amarela.
+- Virou a aparência `historia`; as outras três ficaram idênticas (168 imagens comparadas ponto a ponto).
+- **"Veja qual fica melhor":** comparei 8 cenas só com as cores do pai, só com as da mãe e com as duas juntas. Ficou a mistura: dia quente (verde, mostarda, madeira, coral) e noite fria (roxo, lilás) com um ponto de luz amarela. Só pai deixa o dia cinzento; só mãe tira o azul da noite.
+- Cenários novos: ponto de ônibus na neve e sala da família, de dia e no fim da tarde. Os outros cenários passam para a cor mais próxima da paleta.
+- Amostra: "Grandpa Waited Every Night", 34 s, história inventada.
+- Lição: o principal careca com pele natural parecia doente; com o cabelo dos vídeos ficou parecido com o nosso menino.
+- Lição: óculos grossos no TOI viram olheira. Usar aro fino e maior que o olho.
+- Lição: trocar um trecho de código que aparece duas vezes apagou parte do azul forte; a comparação com a versão anterior é obrigatória.
+- Lição: se a fala diz "foto", mostrar a foto em close; papel na mão parece bilhete. Novo objeto: foto do menino sozinho na neve.
+- Lição: o aplicativo divide frase longa; listar os planos antes de gravar, para a imagem cair na frase certa.
+- **Pedido do dono na sequência:** legendas na tela e uma voz diferente para cada personagem. No TOI, a legenda passou a ser o padrão; antes ia só em arquivo separado.
+- Amostra refeita com 5 vozes: narrador 124 Hz, avô 105, menino 170, mãe 203, irmã 222. A história agora é contada pelas falas, com menos narrador.
+- Lição: medir o tom das vozes. Na primeira gravação o avô e o menino tinham 145 e 147 Hz e pareciam a mesma pessoa.
+- Lição: cada personagem com uma cor de legenda; avô e irmã de vermelho ficavam iguais, então a irmã virou azul.
+- Lição: conferir hora e objeto de cada plano: a sala estava com pôr do sol no meio da noite e a mãe segurava um bilhete em vez da foto. Novos: sala da família à noite e pose "Segura uma foto". Com legenda, o objeto em close sobe para não ficar embaixo do texto.
+- Dono disse: (aguardando)
