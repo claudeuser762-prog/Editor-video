@@ -102,6 +102,12 @@ def trim(d=.5,f=2350):  # um toque de sineta de bicicleta
 SF.update({'sineta':lambda:(seq([(0,trim(),1),(.2,trim(.7),1)],1.),.075),'corrente':lambda:(seq([(i*.085,fil(.03,1800,6000)*np.exp(-K(.03)*120),1+.4*(i%2)) for i in range(28)],2.5),.1),
 'estica':lambda:(np.sin(2*np.pi*np.cumsum(170+190*K(.45)/.45)/SR)*np.exp(-K(.45)*5)*(1+.4*np.sin(2*np.pi*43*K(.45))),.13),'folhas':lambda:(fil(.9,900,7500)*np.exp(-K(.9)*4.5)*(1+.7*np.sin(2*np.pi*19*K(.9))),.3),
 'rolar':lambda:((lp(nz(2.6),900)-lp(nz(2.6),150))*np.sin(np.pi*K(2.6)/2.6)**.35*(1+.25*np.sin(2*np.pi*6*K(2.6))),.11),'grito':lambda:(np.sin(2*np.pi*np.cumsum(620+260*np.sin(K(.8)*4)+25*np.sin(K(.8)*60))/SR)*np.sin(np.pi*K(.8)/.8)**.6,.045)})
+def trov(d=2.6):  # raio perto: estalo e ronco que some
+    k=K(d);r=lp(nz(d),110)*7*np.exp(-k*1.5)*(1+.5*np.sin(2*np.pi*5.3*k)+.35*np.sin(2*np.pi*11*k));e=lp(nz(d),2500)*np.exp(-k*15)*1.6;return np.tanh(r+e)*np.minimum(1,k*400)*np.minimum(1,(d-k)/.4)
+def ronco(d,f,am):k=K(d);p=np.cumsum(f*(1+.12*np.sin(2*np.pi*2.1*k)))/SR;return sum(np.sin(2*np.pi*p*m)/m for m in(1,2,3,5))*(.6+.4*np.sin(2*np.pi*am*k))*np.sin(np.pi*k/d)**.6
+SF.update({'raio':lambda:(trov(),.34),'raiol':lambda:(lp(trov(2.2),320),.3),'rosna':lambda:(ronco(.8,74,27),.13),'ronrona':lambda:(ronco(1.1,92,22),.07),
+'unhas':lambda:(seq([(i*.075,fil(.05,1500,6500)*np.exp(-K(.05)*90)+.5*sweep(520,260,.05)*np.exp(-K(.05)*80),1) for i in range(4)],.45),.2),
+'range2':lambda:(np.sign(np.sin(2*np.pi*np.cumsum(95+70*np.sin(K(.7)*5))/SR))*np.sin(np.pi*K(.7)/.7)*(.5+.5*np.sin(2*np.pi*23*K(.7))),.045)})
 for x,n in fx:a,g=SF[n]();add(x,a,g)
 # ---- musica propria: valsa em 3/4. tema de duas notas (a palavra que falta) + resposta
 def acord(f,d):  # sanfona
