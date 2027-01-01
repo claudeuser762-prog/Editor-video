@@ -89,21 +89,21 @@ Views e idade lidas na tela; inscritos não aparecem, então não dá para saber
 
 ## Já usado (não repetir; atualizar a cada entrega)
 
-| | Força | Sono | Não | Mãe (short) | Pai no frio (short) | Mãe nas fotos (short) |
-|---|---|---|---|---|---|---|
-| Premissa | força dobra todo dia | pedido de nunca mais dormir | a palavra "não" vai embora por 10 anos | a mãe tira um dia de folga e o mundo depende da lista dela | o pai diz que não está com frio, e o filho repete a mentira | a mãe nunca aparece nas fotos da família |
-| Abertura | pergunta com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias | pai pede "segura um segundo", salta 10 anos | casa voando às 5 da tarde, volta 9 horas | garoto tremendo na neve, título na tela | aniversário, a mãe com a câmera, título na tela |
-| Contador | Day N + peso | Night N + lista de 100 itens | Year N + YES × n | hora do dia + Task N/212 | idade 7, 12, 17, 30 + tamanho do casaco | idade nas fotos: 7, 12, 17, hoje |
-| Conflito | medo de machucar a irmã | promessa adiada à irmã, noites sozinho | só consegue dizer sim; o pai tem o mesmo problema | pular uma tarefa que parecia mentira | esconder o próprio frio | procurar a mãe no álbum e não achar |
-| Virada | "one part nobody warns you about" | "nobody warned you about the nights" | o último no escritório é o pai, com pilha igual | a última linha está vazia | o filho vê a mão do pai tremendo | o dedão no canto de toda foto é ela |
-| Solução | treino com ovos, segurar a mão | outra estrela cadente, construir a casa na árvore | o pai diz não ao chefe; o "não" volta | a mãe volta e estala os dedos; ele escreve DAY OFF | o filho devolve o casaco; o pai descobre o mesmo tremor | o filho pega a câmera e fotografa a mãe |
-| Lição | gentileza vale mais que força | com quem você passa o tempo | do outro lado do não havia só um "okay" | quem cuida de tudo não chega a cuidar de si | cuidar é dividir, não só se sacrificar | quem registra tudo também precisa aparecer |
-| Objetos | ovo, maçaneta, pote, celular, ônibus, carro, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista, casa na árvore, violão, lagosta, xadrez, robô, baleia | caneca #1 DAD, piano, geladeiras, canoa, cabra, placa NO, postais, sofá | lista de 212, chapéu, mala, panela, poste, sofá, geladeira | casaco vermelho, poste, banco | câmera, fotos instantâneas, álbum |
-| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore, sonho | dentro da cabeça, escritório, avião, prisão, casamento, praia, boca, lago | bairro, quarto, cozinha, sala com janelão, topo do planeta | ponto de ônibus na neve | sala com festa, praia, formatura, mesa |
-| Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida | "one second", cabra Brenda, postais do NO | Sol de touca, pai de cabeça para baixo tomando café | "I'm not cold" repetido até trocar de boca | o dedão no canto, que passa da mãe para o filho |
-| Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido | o "sim" sai de férias; pescaria com o pai | a gravidade falha de novo e liga ao começo | os dois no mesmo casaco; o vento liga ao começo | foto com todos, 3-2-1; o flash liga ao começo |
-| Última pergunta | o que levantaria primeiro? | o que faria primeiro? | um favor que devia ter recusado? | qual é a número 213 da lista da sua mãe? | o que seu pai dizia que não precisava? | quem sempre tira as fotos na sua família? |
-| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul | garoto no poste de cabeça para baixo, DAY OFF, verde-água | pai batendo os dentes e garoto quentinho, balão I'M NOT COLD com gelo, azul-gelo e vermelho | foto da família e a mãe triste com a câmera, WHERE'S MOM?, laranja |
+| | Força | Sono | Não | Mãe (short) | Pai no frio (short) | Mãe nas fotos (short) | Pai na bicicleta (short) | Avô que esconde (longo TOI) |
+|---|---|---|---|---|---|---|---|---|
+| Premissa | força dobra todo dia | pedido de nunca mais dormir | a palavra "não" vai embora por 10 anos | a mãe tira um dia de folga e o mundo depende da lista dela | o pai diz que não está com frio, e o filho repete a mentira | a mãe nunca aparece nas fotos da família | o pai promete não soltar a bicicleta, solta, e o filho descobre o fio | o avô proíbe fotos e aniversário há 15 anos; ele escondeu você de alguém |
+| Abertura | pergunta com o ônibus erguido | 3 da manhã no telhado, depois volta 200 dias | pai pede "segura um segundo", salta 10 anos | casa voando às 5 da tarde, volta 9 horas | garoto tremendo na neve, título na tela | aniversário, a mãe com a câmera, título na tela | filho em pânico na bicicleta, "DON'T LET GO!" no primeiro quadro | foto da turma com um buraco no seu lugar |
+| Contador | Day N + peso | Night N + lista de 100 itens | Year N + YES × n | hora do dia + Task N/212 | idade 7, 12, 17, 30 + tamanho do casaco | idade nas fotos: 7, 12, 17, hoje | idade 18 e 30 | regras 1 a 5; horas até os 15 anos |
+| Conflito | medo de machucar a irmã | promessa adiada à irmã, noites sozinho | só consegue dizer sim; o pai tem o mesmo problema | pular uma tarefa que parecia mentira | esconder o próprio frio | procurar a mãe no álbum e não achar | a promessa parece quebrada | quem é o perigo: o avô, o homem de casaco cinza ou a professora |
+| Virada | "one part nobody warns you about" | "nobody warned you about the nights" | o último no escritório é o pai, com pilha igual | a última linha está vazia | o filho vê a mão do pai tremendo | o dedão no canto de toda foto é ela | o fio vermelho amarrado no pulso do pai | a professora sabe o nome e a data que você não contou |
+| Solução | treino com ovos, segurar a mão | outra estrela cadente, construir a casa na árvore | o pai diz não ao chefe; o "não" volta | a mãe volta e estala os dedos; ele escreve DAY OFF | o filho devolve o casaco; o pai descobre o mesmo tremor | o filho pega a câmera e fotografa a mãe | o pai puxa o fio e a sineta toca, mesmo longe | ler o livro de contas no palco, diante de todos |
+| Lição | gentileza vale mais que força | com quem você passa o tempo | do outro lado do não havia só um "okay" | quem cuida de tudo não chega a cuidar de si | cuidar é dividir, não só se sacrificar | quem registra tudo também precisa aparecer | soltar não é abandonar | família é quem te guardou |
+| Objetos | ovo, maçaneta, pote, celular, ônibus, carro, baleia, avião, Torre Eiffel, pirâmides, Lua, Terra | lista, casa na árvore, violão, lagosta, xadrez, robô, baleia | caneca #1 DAD, piano, geladeiras, canoa, cabra, placa NO, postais, sofá | lista de 212, chapéu, mala, panela, poste, sofá, geladeira | casaco vermelho, poste, banco | câmera, fotos instantâneas, álbum | bicicleta, fio vermelho com laço, sineta | foto, três trancas, chá, mala, lata, chave 147, jornal, livro de contas |
+| Lugares | quarto, cozinha, rua, academia, campo, deserto, espaço | casa, rua à noite, academia, telhado, casa na árvore, sonho | dentro da cabeça, escritório, avião, prisão, casamento, praia, boca, lago | bairro, quarto, cozinha, sala com janelão, topo do planeta | ponto de ônibus na neve | sala com festa, praia, formatura, mesa | rua de árvores em movimento, quarto à noite, porta de casa à noite | sala com trancas, corredor, sala de aula no escuro, beco, estrada, cofre, palco |
+| Piadas recorrentes | escova 11, ovo 312 | travesseiro no médico, "tomorrow", mãe escondendo comida | "one second", cabra Brenda, postais do NO | Sol de touca, pai de cabeça para baixo tomando café | "I'm not cold" repetido até trocar de boca | o dedão no canto, que passa da mãe para o filho | "UM..." do pai com as mãos para cima; pernas para fora do arbusto | "the tea is cold / still warm"; "fever"; bule na cabeça do pai |
+| Final | está de pé na Terra que levantou | a irmã fez o mesmo pedido | o "sim" sai de férias; pescaria com o pai | a gravidade falha de novo e liga ao começo | os dois no mesmo casaco; o vento liga ao começo | foto com todos, 3-2-1; o flash liga ao começo | pai velho e filho adulto pedalando ligados pelo fio; a mesma frase liga ao começo | segunda foto, borrada porque o avô se mexeu; porta com uma tranca só |
+| Última pergunta | o que levantaria primeiro? | o que faria primeiro? | um favor que devia ter recusado? | qual é a número 213 da lista da sua mãe? | o que seu pai dizia que não precisava? | quem sempre tira as fotos na sua família? | quem te ensinou a andar de bicicleta? | qual era a regra mais estranha da sua casa? (comentário fixado) |
+| Capa | tela dividida DAY 1 x DAY 78, laranja e roxo | NIGHT 200 com relógio; NIGHT 1 x NIGHT 200 | pilha com cabra e YES × 1,000,000, turquesa; COME BACK!, roxo; refeita: boca tapada com fita YES, vermelho; soterrado, azul | garoto no poste de cabeça para baixo, DAY OFF, verde-água | pai batendo os dentes e garoto quentinho, balão I'M NOT COLD com gelo, azul-gelo e vermelho | foto da família e a mãe triste com a câmera, WHERE'S MOM?, laranja | garoto gritando na bicicleta e o pai lá atrás de mãos soltas, DON'T LET GO!, azul e amarelo | foto com o menino circulado e o avô assustado, 15 YEARS HIDDEN, roxo e rosa |
 
 **Já virou fórmula, evitar no próximo:** ganha poder, se isola e se acerta com a irmã; "nobody warns you" como virada; baleia; capa de antes e depois com números; pergunta final "... first?"; cena que congela na resposta errada ("Yes.") repetida.
 
@@ -345,6 +345,44 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Ponto fraco: inscritos por 1.000 views = 0,4 (força 2,3; mãe 0,9). Quem vê gosta, mas não segue. Testar no próximo um motivo para voltar (história que continua, comentário fixado).
 - É um vídeo só: o formato sem fala é o favorito, não uma certeza. Conferir com o da mãe nas fotos, no mesmo horário.
 
+### Short do pai ensinando a andar de bicicleta (30/12/2026, primeiro pedido feito pela fábrica)
+- Pedido do dono: "Faz um short sem fala do pai ensinando a andar de bicicleta". Tema e formato dele; escolhi a virada: o pai solta, mas um fio amarrado no pulso nunca se solta.
+- Novo no canal: cenário que passa (pedalar para a câmera), bicicleta de frente, fio em 3D entre dois personagens, sineta como "voz" do pai.
+- Pista plantada: o laço vermelho está no pulso do pai desde o primeiro plano. Serve para o segundo olhar. Medir se há replay acima de 100% no começo.
+- Dúvida até o segundo 3 ("ele vai soltar?"), solta aos 3,3 s, virada no segundo 16.
+- Tem idade 18 e 30, como o do pai no frio. No próximo, não usar saltos de idade.
+- Busca rápida na internet: há curtas de pai ensinando a filha a pedalar; não achei a ideia do fio. É uma busca, não uma garantia.
+
+### Vídeo sem parar (referência de 8 s enviada pelo dono, 31/12/2026)
+- O trecho diz: o vídeo não trava porque o assunto é ruim; muitas vezes trava no segundo em que a tela para, e é aí que a pessoa vai embora.
+- Medi os shorts, plano a plano. Pai no frio (o melhor, 2.479 views em 13 h): **nenhuma pausa**, a neve cai o tempo todo. Mãe nas fotos: cinco planos com cerca de 1 s quase parado (as fotos soltas na mesa). Combina com o que o dono disse, mas são poucos vídeos: não prova a causa.
+- Bicicleta refeito: de 29,5 para 24,3 s, com as mesmas cenas; balões entram antes, a câmera não para, folhas ao vento, vaga-lumes e luzes da cidade ao fundo.
+- A fábrica agora reprova short com pausa de 0,5 s ou mais.
+- Mãe nas fotos refeito antes de postar (`short-mom-photos-no-pause.mp4`, 28,0 s): as cinco cenas de fotos na mesa iam de 0,9 a 1,5 s quase paradas; agora têm aproximação, balanço, luz passando e confete. Maior pausa: 0,44 s.
+- Como ler o resultado: comparar a retenção nos segundos 3 a 7 (as fotos) com a do short da mãe de folga, que caiu nesse trecho.
+- Confronto com a curva do short da mãe de folga (31/12/2026): de 10 a 13 s a retenção caiu de 78% para 61%. O segundo 10 é o de menor movimento dos primeiros 20 s (0,5, contra 3 a 4 nos segundos 5 a 7), e o plano de 9,3 a 13,6 s tem 0,9 s quase parado. A tela parada coincide com a queda. No mesmo trecho havia explicação, e o som baixou antes dele: são três suspeitos juntos.
+- Ordem para investigar uma queda daqui em diante: (1) a tela parou? (2) o som caiu? (3) a história parou para explicar? Só depois culpar o tema.
+- O dono reforçou a lição: "mantenha constante movimento". Quatro linhas antigas das regras ainda pediam câmera ou corpo parado; corrigidas. Movimento constante vem da câmera, do fundo e do gesto, não de cortar mais rápido (3 s por plano no longo ele já achou acelerado).
+
+### Sistema de copiar edição (31/12/2026)
+- Pedido do dono: vídeo de um estúdio que "copia qualquer edição, frame por frame, áudio, estilo, tudo". Feito em `fabrica/copia/`.
+- Testado em 3 estilos (meme com fundo borrado, curiosidades com legenda amarela, história escura 16:9), só trechos de até 28 s. Todos os cortes da referência saíram no mesmo quadro. Nota geral perto de 80%.
+- O que mais baixa a nota: material com corte ou balão próprio, frase maior que a vaga, imagem deitada em plano que pede em pé.
+- Lição: a edição sai sozinha; a composição de cada plano ainda depende de olhar os quadros e redesenhar a cena.
+- O dono recusou o teste feito com cenas dos nossos vídeos: "eu não quero que o sistema copie vídeos já existentes feitos por você, estou falando de vídeos prontos do yt, Instagram, tiktok". Agora cada plano é redesenhado do zero (`desenha.py`). Primeiro caso completo: "Stop Being So Strong", 20 planos, 27,8 s, nota 89% (antes 81%).
+- O original tinha 1 a 2 s quase parados em vários planos. Copiar a composição, não a pausa: feixe de luz, chuva, brilho, estrela cadente e balanço resolvem sem mexer na câmera.
+
+### Reconstrução quadro a quadro e um modelo por tipo de vídeo (31/12/2026)
+- Pedido do dono: reconstruir vídeos prontos da internet de verdade (todos os quadros, cortes, câmera, efeitos, textos, som, comparação e correção) e depois "que cada tipo de vídeo tenha o seu próprio com base no vídeo do YouTube que eu mandar". "Não misture vídeos."
+- Feito em `fabrica/reconstruir/`. Fontes de teste baixadas da internet, com licença que permite: Chaplin e Trifles (simon_lanciaux), trailer Sintel (Blender Foundation), Igneous Rock Formation (My Science).
+- Três modelos, três assuntos separados, fotos livres da NASA: história em fotos (Apollo 13), fatos com legenda (disco de ouro da Voyager), trailer de cinema (pouso do Perseverance em Marte).
+- Lição: a fala precisa caber no plano. Acima de umas 15 palavras em 5,5 s o plano estica e perde o ritmo do modelo. Cortar a frase, não acelerar a voz.
+- Lição: o modelo aprendido de uma pessoa falando para a câmera não tem movimento de câmera para copiar. Com fotos, a tela quase parava; agora cada plano anda no mínimo 4% por segundo.
+- Lição: letreiro nunca em cima de rosto ou do objeto principal; em trailer, letra com perto de 9% da altura.
+- Limite: o YouTube recusa download neste servidor. O dono precisa mandar o arquivo.
+- Medir quando postar: retenção de cada um dos três no segundo 3 e no segundo 10, para saber qual tipo rende mais no canal.
+- Já usado: Apollo 13, disco de ouro da Voyager, pouso do Perseverance.
+
 ## Modelo de ficha
 
 ### N. Título (`pasta`, duração)
@@ -357,3 +395,65 @@ Os 78,3% dele são média assistida e os nossos 63,3% são quem não deslizou: m
 - Dono disse:
 - Números (cliques da capa, retenção em 30 s, porcentagem média, onde cai):
 - Lição para o próximo:
+
+### Reconstrução: a média esconde legenda faltando (31/12/2026)
+- O vídeo com legendas tinha 99,6% de semelhança e mesmo assim 65 quadros com legenda errada ou ausente (a legenda entra 1 quadro antes, um pouco mais acima). Só a folha lado a lado mostrou.
+- Agora a correção procura cada texto nos quadros vizinhos e, onde ainda falta, cobre com o recorte original. Resultado: 0 de 1562 quadros errados.
+- Regra: olhar sempre `quadros_com_texto_errado_ou_faltando` e a `comparacao.jpg`, nunca só a média.
+
+### Reconstrução: teste com vídeo narrado de 6 min 38 s enviado pelo dono (31/12/2026)
+- Tipo: canal narrado, legenda com caixa na palavra falada, cenas curtas, letras grandes no preto. Virou o modelo `canal-narrado-caixa-na-palavra` (só números da montagem).
+- Final: 11.963 quadros comparados, semelhança média 98,9%, pior quadro 93,8%, 268 de 269 cortes, som sem atraso, 21 quadros ainda acusados com texto diferente.
+- Esses números contam com remendos: 55 retoques (645 quadros) por cima de tudo, além dos trechos cobertos antes. Sem os retoques finais eram 219 quadros de texto acusados e pior quadro 85,6%.
+- Lição: a transcrição pulava trechos inteiros da narração (1.019 palavras; 1.573 depois de ouvir de novo os vazios). Conferir sempre se há voz onde não há palavra.
+- Lição: clarão falso lavava o texto digitado no branco. Clarão de verdade não deixa ponto escuro na tela.
+- Lição: juntar vídeos por arquivo fazia quadros escorregarem no corte. Juntar o fluxo e contar o tempo de novo.
+- Lição: em vídeo longo a legenda fica fina demais para tocar na linha do tempo. O editor agora mostra as camadas do instante em botões.
+
+### Reconstrutor: aplicativo novo, com vídeos da internet (31/12/2026)
+- Dono pediu para largar o editor antigo e fazer um só para reconstruir quadro a quadro e guardar um modelo por tipo de vídeo. Está em `reconstrutor/`.
+- Quatro vídeos novos da internet, um assunto cada: Futurismo (documentário com fotos), letras animadas, curto vertical da NASA, explicação da gota de chuva. Todos os quadros comparados: 1764, 1921, 2273 e 5101. Semelhança média 99,2%, 99,6%, 99,5% e 99,6%. Pior quadro entre 95,1% e 96,5%. Som sem atraso.
+- Lição: 100% de semelhança pode ser só o original posto por cima. Olhar quantas cenas foram remontadas e quantos retoques há.
+- Lição: 24 quadros por segundo não é 23,976. A confusão tirava 2 quadros do fim.
+- Lição: modelo não é só ritmo de corte. Em vídeo de letras, a letra e o fundo liso são o vídeo; a primeira versão trocou por foto parada e perdeu o tipo.
+- Lição: cena parada no modelo recebe zoom leve no vídeo novo, pela regra de a tela não parar.
+- Cada vídeo novo usa um assunto e cada imagem aparece uma vez.
+- Dono disse: (aguardando)
+
+### TOI preto: estilo novo pedido pelo dono (31/12/2026)
+- Dono pediu o TOI com o personagem preto e contorno branco. Virou um tipo próprio no Reconstrutor; o TOI azul continua igual.
+- Decisão a confirmar com o dono: os outros personagens também ficaram pretos, com roupa escurecida na cor deles.
+- Lição: luz de noite por cima do preto deixa cinza. No tipo preto essa luz é bem mais fraca.
+- Lição: conferir o começo de cada frase contra a voz. Uma frase entrava 1,6 s atrasada; com o encaixe novo o maior erro no teste foi 0,26 s.
+- Dono perguntou se ainda fazemos shorts como o do pai no frio: sim, pela fábrica.
+
+### TOI azul forte e o vídeo do avô (01/01/2027)
+- **Retorno do dono sobre o TOI preto:** quer só o principal de rosto e mãos azul forte, camisa vermelho forte e calça verde clara; os outros com cores diferentes, nunca branco. Virou o tipo `TOI azul forte`; os outros dois continuam iguais.
+- Vídeo: "What If Your Grandpa Hid You From Someone for 15 Years?", 13 min 37 s, história inventada, 398 planos, 1,97 s por plano no meio.
+- O que é novo: cada personagem tem a cor dele; regras do avô que voltam uma por uma como saída; mistério com pistas mostradas antes.
+- Lição: a primeira folha mostrou a vilã cedo demais (a rainha da história tinha a cara dela). Em mistério, conferir se a imagem entrega o que a fala ainda esconde.
+- Lição: olhar em cada plano se o lugar, a hora e a emoção batem com a frase. Trocados: sala clara à noite, perseguição parada, retrato do avô jovem igual ao velho.
+- Lição: frase curta sozinha ("tea", "Neel") engana o transcritor. Ouvir também em trechos longos antes de regravar.
+- Lição: a primeira versão pronta tinha 92 planos com 1,5 s ou mais quase parados, embora a câmera andasse. O motor agora dá mais curso à câmera, move o fundo e passa uma faixa de luz em todo plano: sobrou 1. Medir isso numa amostra antes de renderizar tudo.
+- Lição: conferir a hora dos arquivos antes de juntar som e imagem; uma tarefa atrasada quase deixou a mixagem antiga no vídeo.
+- Lição: plano longo é dividido sozinho em dois; no último, isso cortava a família e terminava só no pai. Olhar sempre o último quadro.
+- Fraco: 13 min e meio fica abaixo dos 15 a 26 min do canal de referência.
+- Dono disse: (aguardando)
+
+### TOI cores da família (01/01/2027)
+- **Pedido do dono:** pôr no TOI as cores dos vídeos do pai no frio e da mãe nas fotos, nos personagens e nos cenários. Sinal de que ele gosta dessa paleta: pele natural, roupa de cor viva, contorno azul-escuro, parede verde, cortina mostarda, chão de madeira, neve lilás com luz amarela.
+- Virou a aparência `historia`; as outras três ficaram idênticas (168 imagens comparadas ponto a ponto).
+- **"Veja qual fica melhor":** comparei 8 cenas só com as cores do pai, só com as da mãe e com as duas juntas. Ficou a mistura: dia quente (verde, mostarda, madeira, coral) e noite fria (roxo, lilás) com um ponto de luz amarela. Só pai deixa o dia cinzento; só mãe tira o azul da noite.
+- Cenários novos: ponto de ônibus na neve e sala da família, de dia e no fim da tarde. Os outros cenários passam para a cor mais próxima da paleta.
+- Amostra: "Grandpa Waited Every Night", 34 s, história inventada.
+- Lição: o principal careca com pele natural parecia doente; com o cabelo dos vídeos ficou parecido com o nosso menino.
+- Lição: óculos grossos no TOI viram olheira. Usar aro fino e maior que o olho.
+- Lição: trocar um trecho de código que aparece duas vezes apagou parte do azul forte; a comparação com a versão anterior é obrigatória.
+- Lição: se a fala diz "foto", mostrar a foto em close; papel na mão parece bilhete. Novo objeto: foto do menino sozinho na neve.
+- Lição: o aplicativo divide frase longa; listar os planos antes de gravar, para a imagem cair na frase certa.
+- **Pedido do dono na sequência:** legendas na tela e uma voz diferente para cada personagem. No TOI, a legenda passou a ser o padrão; antes ia só em arquivo separado.
+- Amostra refeita com 5 vozes: narrador 124 Hz, avô 105, menino 170, mãe 203, irmã 222. A história agora é contada pelas falas, com menos narrador.
+- Lição: medir o tom das vozes. Na primeira gravação o avô e o menino tinham 145 e 147 Hz e pareciam a mesma pessoa.
+- Lição: cada personagem com uma cor de legenda; avô e irmã de vermelho ficavam iguais, então a irmã virou azul.
+- Lição: conferir hora e objeto de cada plano: a sala estava com pôr do sol no meio da noite e a mãe segurava um bilhete em vez da foto. Novos: sala da família à noite e pose "Segura uma foto". Com legenda, o objeto em close sobe para não ficar embaixo do texto.
+- Dono disse: (aguardando)
