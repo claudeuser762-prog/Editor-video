@@ -407,3 +407,15 @@ Pedido: melhorar a aparência dos personagens e mudar os cenários. Vale sozinho
 - **Para variar sem repetir:** `planta`, `abajur`, `pendente`, `retrato`, `estante`, `lambril` e `pintura` ficam em `motor/mundo.js`. Cada vídeo troca cores e objetos do cômodo; não usar sempre a mesma sala.
 - Nada pequeno e contrastado atrás do rosto: os móveis vão para os cantos.
 - Som real do kit também vale aqui: `k:porta-frente`, `k:passos-tenis` e outros, no instante do contato.
+
+## Dois estilos separados (regra do dono, 01/01/2027)
+Dono: "Mantenha o do segundo vídeo separado do primeiro, pois são dois estilos diferentes".
+| | Estilo TOI | Estilo do menino |
+|---|---|---|
+| Canal | YouWake | canal principal |
+| Modelo | `fabrica/modelo-toi3d` ("Dad Was NOT Sleeping") | `fabrica/modelo`, `modelo-fala`, `modelo-longo` ("short da mãe") |
+| Personagens | `toi3d/fabrica/familia.mjs` | `fabrica/motor/gente.js` |
+| Cenários | 3D do kit (`fundos.py`) | `fabrica/motor/mundo.js` e `comum.js` |
+- Nunca misturar no mesmo vídeo, na mesma capa ou no par short + longo: o longo usa o estilo do seu short.
+- Melhorar um não muda o outro. Mudança de aparência só no estilo que o dono citar.
+- Pedido sem dizer o estilo: vídeo do canal principal = estilo do menino. TOI só quando ele disser TOI ou YouWake.

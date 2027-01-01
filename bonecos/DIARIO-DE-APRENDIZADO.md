@@ -559,4 +559,4 @@ Complemento do pedido: "Aplique no Toi e acrescente algumas coisas no do nino, m
 - Lição: detalhe novo no boneco precisa ser visto em TODOS os personagens e idades: o punho saiu com pontas e a mecha marrom apareceu no cabelo branco. Conferir ampliado antes de gerar o vídeo.
 - Lição: no toi3d o fundo em 70% do tamanho não se distingue do cheio e sai bem mais rápido; a máscara da frente só no plano que precisa.
 - Lição: a capa do toi3d também precisa passar pelo corte do TikTok: texto entre y=300 e y=1000 em 720x1280.
-- Dono disse: (aguardando)
+- Dono disse: "Mantenha o do segundo vídeo separado do primeiro, pois são dois estilos diferentes". Virou regra fixa: TOI (YouWake) e menino (canal principal) não se misturam, e melhorar um não altera o outro.

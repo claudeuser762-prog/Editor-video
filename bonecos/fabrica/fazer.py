@@ -17,6 +17,8 @@ def erros(o):
     e=[l for l in o.split('\n') if 'ERRO' in l or l.startswith('quadro ')]
     if e:sys.exit('ERRO NAS CENAS:\n'+'\n'.join(e[:12]))
 TOI=os.path.exists(P+'/textos.json') and json.load(open(P+'/textos.json')).get('estilo')=='toi3d'   # gente 2D em cenario 3D: cenas.mjs + fundos.py
+mistura=[f for f in(('f.js','capa.js') if TOI else ('cenas.mjs','fundos.py')) if os.path.exists(P+'/'+f)]
+if mistura:sys.exit('dois estilos na mesma pasta ('+', '.join(mistura)+'): o TOI e o do menino sao separados')
 for f in(('roteiro.js','cenas.mjs','fundos.py','textos.json') if TOI else ('roteiro.js','f.js','capa.js','vista.json','textos.json')):
     if not os.path.exists(f'{P}/{f}'):sys.exit('falta '+f)
 TX=json.load(open(P+'/textos.json'));HZ=TX.get('formato')=='horizontal';KQ='1.5' if HZ else '1';NP=4 if HZ else 3
