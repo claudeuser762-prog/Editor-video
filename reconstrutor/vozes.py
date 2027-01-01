@@ -6,12 +6,12 @@ Rodar com bonecos/fabrica/.deps/voz/bin/python."""
 import sys, os, re, json, subprocess, numpy as np, soundfile as sf
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bonecos', 'fabrica', '.deps')
 # voz, velocidade, tom (1 = natural; maior = mais fino). Nenhuma voz se repete.
-V = {'narrator': ('am_michael', 1.02, 1), 'you': ('am_puck', 1.0, 1.28), 'grandpa': ('bm_lewis', .86, .93), 'mom': ('af_heart', 1.0, 1),
+V = {'narrator': ('am_michael', 1.02, 1), 'you': ('am_puck', 1.0, 1.28), 'twin': ('am_liam', 1.0, 1.24), 'grandpa': ('bm_lewis', .86, .93), 'mom': ('af_heart', 1.0, 1),
      'dad': ('am_fenrir', .98, .97), 'sister': ('af_sky', 1.02, 1.17), 'grandma': ('bf_emma', .9, .97), 'young grandpa': ('bm_george', 1, .95),
      'teacher': ('af_kore', 1, 1), 'principal': ('bm_daniel', .96, .96), 'bully': ('am_adam', 1, 1.04), 'guard': ('am_onyx', .97, .96),
      'scientist': ('bf_isabella', 1.04, 1.03), 'stranger': ('am_echo', .93, .92), 'uncle': ('am_eric', 1, .97), 'friend': ('am_liam', 1.03, 1.1),
      'girl': ('af_nova', 1.02, 1.1), 'neighbor': ('af_sarah', 1, .98), 'seller': ('bm_fable', 1.05, 1)}
-IGUAL = {'boy': 'you', 'hero': 'you', 'kid': 'you', 'mum': 'mom', 'mother': 'mom', 'mama': 'mom', 'father': 'dad', 'papa': 'dad', 'grandfather': 'grandpa',
+IGUAL = {'sam': 'twin', 'boy': 'you', 'hero': 'you', 'kid': 'you', 'mum': 'mom', 'mother': 'mom', 'mama': 'mom', 'father': 'dad', 'papa': 'dad', 'grandfather': 'grandpa',
          'granddad': 'grandpa', 'grandmother': 'grandma', 'granny': 'grandma', 'little sister': 'sister', 'professor': 'principal', 'police': 'guard',
          'officer': 'guard', 'doctor': 'scientist', 'man': 'stranger', 'new girl': 'girl', 'neighbour': 'neighbor', 'vendor': 'seller'}
 

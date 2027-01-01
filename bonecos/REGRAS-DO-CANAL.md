@@ -374,3 +374,11 @@ Ideia central: view não vira inscrito sozinha. A pessoa se inscreve quando ente
 - Um short por vídeo, com a história inteira condensada: escolher cenas, nunca acelerar as falas.
 - Capa vertical junto, também nos últimos 0,6 s do vídeo. Base: `shorts-forca/`.
 - Gancho, final e composição da capa diferentes do short anterior.
+
+## Canal YouWake (estilo TOI, criado em 01/01/2027)
+
+- Histórias em segunda pessoa, cores da família, legenda na tela e uma voz por personagem.
+- Foto: garoto de moletom amarelo, noite de um lado e amanhecer do outro. Frase: "Every story happens to you."
+- Estreia em par: o longo sai primeiro; o curto sai depois, com o longo em "Related video" e no comentário fixado.
+- O curto mostra a pergunta e as pistas. A resposta fica só no longo.
+- O verbo de cada frase aparece na imagem: se a fala diz "abraça", o desenho abraça.
