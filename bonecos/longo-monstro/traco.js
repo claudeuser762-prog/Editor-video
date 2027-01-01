@@ -71,7 +71,7 @@ const rai2=(a,b,x=640,y=330,n=16)=>{c.fillStyle=a;c.fillRect(-300,-300,1880,1400
 /* ---------- cenarios 3D da casa e da rua, desenhados uma vez ---------- */
 const B3_={};const b3=(nome,set,amb,cm,o={})=>{if(!B3_[nome]){const tr=c.getTransform(),T0=TT;c.save();cena({set,amb,cam:cm,blur:o.blur??3,mesa:o.mesa,faz:()=>({g:[]})},0,1,1);c.restore();const v=document.createElement('canvas');v.width=cv.width;v.height=cv.height;v.getContext('2d').drawImage(cv,0,0);B3_[nome]=v;TT=T0;c.setTransform(tr)}c.drawImage(B3_[nome],-70,-40,1420,799)};
 const coz=(n)=>b3('coz'+n,'cozinha',n?'noite':'cozinha',Z(33,-1,2.35,6.8));
-const sal=()=>b3('sal','sala','breu',Z(34,0,2.5,7.4),{blur:2});
+const sal=()=>{b3('sal','sala','breu',Z(34,0,2.5,7.4),{blur:2});c.save();c.beginPath();c.rect(395,-60,520,500);c.clip();chuvF(46,1.1);c.restore()};
 const ruaD=()=>b3('rua','rua','rua',Z(38,0,2.1,8.5),{blur:2});
 const bai=()=>b3('bai','bairro','dia8',Z(38,0,2,9),{blur:2});
 /* ---------- objetos ---------- */

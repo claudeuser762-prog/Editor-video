@@ -101,7 +101,7 @@ p('e19',['nar: Mia had been doing it right the whole time.'],{pos:1,sfx:[['@righ
 p('e20',["pai: Sorry I'm late. There was a goose."],{pre:1.3,mus:'folga',pos:1.2,sfx:[[0,'porta'],[.3,'vento'],[1,'passos'],[-.9,'ganso']]}),
 p('e21',['voce: Dad. I was scared.'],{pos:.9,mus:'silencio',sfx:[[.1,'chuva']]}),
 p('e22',['nar: He opened his mouth, and I knew what was coming.'],{pos:.9,sfx:[['@mouth','coracao_'],['@coming','coracao_']]}),
-p('e23',['pai: Hi, Scared.'],{pre:.5,pos:1.6,sfx:[[.1,'chuva']]}),
+p('e23',['pai: Hi, Scared'],{pre:.5,pos:1.6,sfx:[[.1,'chuva']]}),
 p('e24',['pai: I was scared too.'],{pre:.4,pos:1.6,mus:'coracao',sfx:[['@too','gota']]}),
 p('e25',['nar: In the garage, something went pop.'],{pos:1.3,mus:'esperanca',sfx:[['@pop','pop'],[-1,'claque'],[-.8,'ganso']]}),
 // ---- fim
