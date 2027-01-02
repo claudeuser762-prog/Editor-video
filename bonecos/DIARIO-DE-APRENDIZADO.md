@@ -621,3 +621,10 @@ O dono gravou a tela com as transcrições do @FossilVideos (14 mi) e do @toi-hi
 - **Correção:** média assistida alta não basta. O monstro tem 103,5% e parou em 1,1 mil; o pai no frio tem 100,8% e chegou a 2,5 mil. A diferença medida é a porcentagem que ficou: 42,1% contra 58,7%. A força teve 63,3% e parou em 1,3 mil, mas a média dela ainda não foi medida. Hipótese: precisa das duas.
 - **Correção:** rosto grande e perigo no quadro 0 não garantem parar o dedo. O pai no frio abre com plano aberto, dois personagens e uma frase que todo mundo entende. Hipótese: situação da vida real para mais gente que fantasia.
 - Short da bicicleta entregue ao dono para postar. É o teste desta hipótese: pai e filho, conflito falado no quadro 0, 24 s, sem fala. Medir em 24 h: continuaram (meta acima de 60%) e média (meta acima de 100%).
+
+### Longos sem entrega (print de 02/01/2027)
+- Dono: "Vídeo longo não tá pegando nada". Longo do monstro: 2 views em 15 h, 1 curtida, 1 comentário. Longo da força (2:50): 35 views em 5 dias, 4 curtidas.
+- Leitura: com 2 views, a retenção não diz nada; quase ninguém viu o vídeo. Falta confirmar pelas impressões (aba Alcance). Não é motivo para refazer o vídeo.
+- O longo da força ainda está com a capa antiga, de rosto pequeno.
+- Os títulos dos longos contam a vida do menino; nas referências, os longos que estouraram falam com "você" ou fazem uma pergunta. Título proposto para o buraco: "How Deep Can You Go Before the Earth Stops You?".
+- Conferir com o dono: os shorts têm o longo em "Vídeo relacionado"?
