@@ -608,3 +608,9 @@ O dono gravou a tela com as transcrições do @FossilVideos (14 mi) e do @toi-hi
 - Leitura: o que passou de mil foi o único com abertura razoável E média acima de 100% (28 s, sem fala, fim que volta ao começo). Força mostra que só a abertura não basta. São quatro vídeos: pista, não prova.
 - Risco: o short do buraco tem 51 s e fala, mais perto do formato que parou em mil. Proposta ao dono: versão de 25 a 30 s, sem fala, que emenda no começo.
 - Falta: prints de "continuaram assistindo" e duração média dos vídeos mais novos.
+
+### Canal parado perto de mil views (print de 02/01/2027)
+- Dono: "Meu canal não sai de mil views em cada vídeo, o que preciso mudar?" Views no print: monstro 1,1 mil; mãe nas fotos 1,2 mil; pai no frio 2,5 mil; folga da mãe 1,2 mil; força 1,3 mil.
+- Cinco temas, com e sem fala: quatro pararam entre 1,1 e 1,3 mil. O tema sozinho não explica. Leitura: o feed testa e não amplia. Causa não provada.
+- O único que dobrou (pai no frio) é o de maior média assistida: 100,8%, contra 72,2% (fotos) e 58,1% (folga). Três vídeos medidos é pista, não prova.
+- Falta pedir: "continuaram x ignoraram" e média assistida do monstro, que estreou a abertura nova.
