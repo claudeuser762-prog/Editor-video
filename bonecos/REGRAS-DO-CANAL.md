@@ -1,6 +1,7 @@
 # Regras do canal (aprovadas ou pedidas pelo dono)
 
 - Estilo aprovado: personagens, cenários, edição e humor de `filme-forca-en`. Manter.
+- **Só existem dois estilos: o do menino (canal principal) e o TOI (YouWake). Nunca criar um terceiro sem o dono pedir.** "Não se limite" vale para tema, história, personagem e lugar, não para o estilo. Antes de produzir, pôr uma cena de teste ao lado de um vídeo aprovado (`longo-monstro`, `longo-frio` ou um do TOI): se não parecer do mesmo canal, refazer antes de seguir.
 - Idioma: tudo em inglês (narração, tela, capa, textos). Medidas americanas.
 - Retorno do vídeo 1 (2:58, 60 planos, corte a cada ~3 s): "muito acelerado e muito curto".
 - Próximos vídeos:
