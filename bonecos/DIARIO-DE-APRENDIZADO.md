@@ -614,3 +614,10 @@ O dono gravou a tela com as transcrições do @FossilVideos (14 mi) e do @toi-hi
 - Cinco temas, com e sem fala: quatro pararam entre 1,1 e 1,3 mil. O tema sozinho não explica. Leitura: o feed testa e não amplia. Causa não provada.
 - O único que dobrou (pai no frio) é o de maior média assistida: 100,8%, contra 72,2% (fotos) e 58,1% (folga). Três vídeos medidos é pista, não prova.
 - Falta pedir: "continuaram x ignoraram" e média assistida do monstro, que estreou a abertura nova.
+
+### Números do short do monstro (print de 02/01/2027, cerca de 30 h no ar)
+- 483 visualizações intencionais, 380 espectadores únicos. **42,1% continuaram, 57,9% ignoraram.** Média de 0:25 (**103,5%**), a maior até aqui. A curva de views ficou reta nas primeiras horas (por volta da 4ª).
+- Curva lida nos pixels (aproximada): 0 s 177; 4 s 165; 6 s 146; 10 s 108; 15 s 92; 20 s 80. De 4 a 10 s caem 57 pontos (meta era menos de 25).
+- **Correção:** média assistida alta não basta. O monstro tem 103,5% e parou em 1,1 mil; o pai no frio tem 100,8% e chegou a 2,5 mil. A diferença medida é a porcentagem que ficou: 42,1% contra 58,7%. A força teve 63,3% e parou em 1,3 mil, mas a média dela ainda não foi medida. Hipótese: precisa das duas.
+- **Correção:** rosto grande e perigo no quadro 0 não garantem parar o dedo. O pai no frio abre com plano aberto, dois personagens e uma frase que todo mundo entende. Hipótese: situação da vida real para mais gente que fantasia.
+- Short da bicicleta entregue ao dono para postar. É o teste desta hipótese: pai e filho, conflito falado no quadro 0, 24 s, sem fala. Medir em 24 h: continuaram (meta acima de 60%) e média (meta acima de 100%).
