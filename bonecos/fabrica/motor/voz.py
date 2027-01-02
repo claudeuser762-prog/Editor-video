@@ -16,8 +16,9 @@ def num(n):
     if n%1000 and n<10000 and n//100%10:return num(n//100)+' hundred'+(' '+num(n%100) if n%100 else '')
     return num(n//1000)+' thousand'+(' '+num(n%1000) if n%1000 else '')
 def nz(s):
-    s=re.sub(r'(?<=\d),(?=\d)','',s.lower().replace('’',"'"));s=re.sub(r'\d+',lambda m:' '+num(int(m[0]))+' ',s).replace("'",'');s=re.sub(r'[^a-z ]',' ',s)
-    s=' '.join(s.split());return s.replace('a hundred','one hundred').replace(' and ',' ').replace('number ','')
+    s=re.sub(r'(?<=\d),(?=\d)','',s.lower().replace('’',"'"));s=re.sub(r'(\d)\.(\d+)',lambda m:m[1]+' point '+' '.join(m[2]),s);s=re.sub(r'\d+',lambda m:' '+num(int(m[0]))+' ',s).replace("'",'');s=re.sub(r'[^a-z ]',' ',s)
+    s=' '.join(s.split());u='one two three four five six seven eight nine'.split();s=re.sub(r'\b(%s) thousand (%s) hundred'%('|'.join(u),'|'.join(u)),lambda m:num((u.index(m[1])+1)*10+u.index(m[2])+1)+' hundred',s)
+    return s.replace('a hundred','one hundred').replace(' and ',' ').replace('number ','')
 def liga():
     global K,M,g
     if K:return

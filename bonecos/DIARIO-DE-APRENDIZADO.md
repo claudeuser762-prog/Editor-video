@@ -580,3 +580,14 @@ Dono: "Talvez meus vídeos não estejam pegando views altas devido a não ter al
 ### Transcrições de dois campeões (02/01/2027)
 O dono gravou a tela com as transcrições do @FossilVideos (14 mi) e do @toi-histoire (28 mi). Estrutura completa em `REFERENCIAS-VIRAIS.md`, "Por dentro de dois campeões".
 - Nossos longos já tinham objeto e emoção. Faltava: VOCÊ na primeira frase, um placar que a pessoa acompanha, veredito curto em cada fase e detalhes plantados que resolvem o final.
+
+### Longo e short do buraco: Your Dog's Ball Fell to the Center of the Earth (`longo-buraco`, 9:06; `short-buraco`, 0:48; 02/01/2027)
+- Referências: tema e mecanismo de @FossilVideos (você no lugar, mesmas perguntas em toda fase, placar) e alma de @toi-histoire (o que falta é uma pessoa). Nenhuma frase, personagem ou arte deles.
+- Motor (uma frase, sem o assunto): você vai buscar uma coisa pequena e acha a coisa grande que perdeu.
+- Novidades: primeiro vídeo sem a família; "você" adulto de capacete, o cão Pancake, a bactéria Bob, a amiga Mo, a cabine IMPOSSIBLE; mundo inteiro novo (camadas da Terra até o centro); placar AR, CALOR, ROCHA contra VOCÊ; medidor de profundidade sempre andando.
+- Título trocado: o da ideia ("How Deep Could You Go...") já tinha um Short quase igual no ar. Conferir o título na busca sempre antes de escrever.
+- Já usado: poço sem fundo, centro da Terra, rádio de brinquedo, amiga que se mudou, cão que puxa a corda, bactéria solitária.
+- Ciência: números conferidos em fonte; idades, temperatura do núcleo e água escondida são estimativas e a descrição diz isso. Kola: os 356 F foram medidos perto do fundo, não no fundo.
+- Erros achados antes de entregar: (a) bola caindo ficava quase preta no segundo 5 e no fim: fundo clareado, e bola nunca menor que um tamanho visível; (b) mãos levantadas tampavam os olhos; (c) palavras na borda da tela; (d) capa do short perdia a palavra de cima no recorte do TikTok: texto desce para dentro do miolo; (e) legenda em cima da placa.
+- Oficina: fala curtíssima de uma palavra ("Pull!", "No.") é ouvida errada; juntar com outra palavra. Números viram algarismo na escuta: o conferidor agora entende 7.6 = "seven point six". Nunca pôr limite de 10 minutos no render do longo. Conferir disco antes (precisa de 4 GB livres).
+- Hipótese a medir: assunto com número e curiosidade pega mais gente de fora do que história de família. Comparar com o pai no frio: cliques da capa, retenção em 30 s, e quantos vêm do short para o longo.
