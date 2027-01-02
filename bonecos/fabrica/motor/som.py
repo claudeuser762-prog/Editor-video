@@ -131,11 +131,30 @@ def caixa(d=.09):h=nz(d);return (h-lp(h,1800))*np.exp(-K(d)*42)
 for q in('acord','pizz','marim','tuba','uke','assob','orgao'):globals()[q]=functools.lru_cache(None)(globals()[q])
 D_=[(50,(62,66,69)),(45,(61,64,67)),(47,(59,62,66)),(43,(59,62,67)),(50,(62,66,69)),(43,(59,62,67)),(45,(61,64,67)),(50,(62,66,69))]
 DM=[(47,(59,62,66)),(43,(59,62,67)),(50,(62,66,69)),(45,(61,64,69))]
-TEMA=[(0,78,2),(2,74,1),(3,76,2),(5,73,1),(6,74,1),(7,78,1),(8,81,1),(9,79,3),(12,78,2),(14,74,1),(15,71,1),(16,74,1),(17,79,1),(18,76,2),(20,73,1),(21,74,3)]
 #        tempo, tempos por compasso, acordes
 MO={'folga':(.40,4,[(45,(60,64,67,71)),(50,(60,65,69,72)),(43,(59,62,65,69)),(48,(59,64,67,71))]),'valsa':(.36,3,D_),'cabeca':(.40,3,D_),'marcha':(.30,4,D_),'calma':(.50,3,DM),'praia':(.34,4,[(50,(62,66,69)),(43,(59,62,67)),(45,(61,64,67)),(43,(59,62,67))]),'tensa':(.33,3,[(47,(59,62,66)),(46,(58,61,66)),(45,(57,61,64)),(46,(58,61,66))]),
 'orgao':(.55,4,[(50,(62,66,69)),(43,(59,62,67)),(45,(61,64,69)),(50,(62,66,69))]),'triste':(.62,3,DM),'noite':(.58,3,[(47,(59,62,66)),(40,(55,59,64)),(43,(59,62,67)),(42,(58,61,66))]),'coracao':(.66,3,[(43,(59,62,67)),(50,(62,66,69)),(47,(59,62,66)),(45,(61,64,69))]),
 'esperanca':(.44,3,[(43,(62,66,71)),(45,(61,64,69)),(50,(62,66,69)),(47,(62,66,71))]),'voo':(.36,3,[(43,(59,62,67)),(45,(61,64,69)),(47,(62,66,71)),(50,(62,66,74))])}
+# cada video tem a sua musica: tom, andamento, ordem dos acordes e melodia saem do nome do arquivo
+# (o YouTube cita canais com a mesma musica em muitos videos como producao em massa)
+import random,hashlib
+TX_=json.load(open('textos.json')) if os.path.exists('textos.json') else {}
+SEM=hashlib.sha1(str(TX_.get('musica') or TX_.get('arquivo','')).encode()).hexdigest();AZ=random.Random(SEM)
+TRANS=AZ.choice([-4,-3,-2,-1,1,2,3,4]);AND=AZ.choice([.9,.94,.97,1.03,1.07,1.12]);H_=H;H=lambda n:H_(n+TRANS)
+def progressao(ch):  # gira pares de acordes do mesmo tom e pode repetir o primeiro no fim
+    c=list(ch);r=AZ.randrange(len(c));c=c[r:]+c[:r]
+    if len(c)>3 and AZ.random()<.5:c[1],c[-2]=c[-2],c[1]
+    return c
+MO={q:(b*AND,nb,progressao(ch)) for q,(b,nb,ch) in MO.items()}
+RIT=[[(0,2),(2,1)],[(0,1),(1,2)],[(0,1),(1,1),(2,1)],[(0,3)],[(0,1.5),(1.5,.5),(2,1)],[(.5,1),(1.5,1.5)]];CEL=AZ.sample(RIT,3);DES=[AZ.randrange(3) for _ in range(6)]
+def melodia(ch):  # motivo de dois compassos sobre as notas do acorde, com resposta; ultimo compasso pousa
+    L=[];ant=77
+    for i in range(8):
+        tr=ch[i%len(ch)][1];cel=[(0,3)] if i==7 else CEL[(0,1,0,2)[i%4]]
+        for k,(o_,l) in enumerate(cel):
+            ops=sorted((n+d for n in tr for d in(0,12,24) if 69<=n+d<=83),key=lambda n:abs(n-ant));n=ops[DES[(i%2*3+k)%6]%min(3,len(ops))];ant=n;L.append((i*3+o_,n,l))
+    return L
+json.dump({'semente':SEM[:10],'tom':TRANS,'andamento':AND,'melodia':[n+TRANS for _,n,_ in melodia(MO['valsa'][2])]},open('musica.json','w'))
 mus.append([end,'']);m0=mix;mix=np.zeros(N+SR*6)
 for (a,q),(z,_) in zip(mus,mus[1:]):
     if q=='silencio':continue
@@ -195,7 +214,7 @@ for (a,q),(z,_) in zip(mus,mus[1:]):
         ini=8 if q in('valsa','cabeca') else 4;L=ini*bar;j=0
         while a+L<z-1:
             if j%2==0:
-                for s,n,l in TEMA:
+                for s,n,l in melodia(ch):
                     t0=a+L+s*b
                     if t0>z-.4:break
                     x=marim(H(n),1.1) if q in('valsa',) else assob(H(n),l*b*.95) if q=='cabeca' else nota(H(n),2.4,'piano')

@@ -560,3 +560,11 @@ Complemento do pedido: "Aplique no Toi e acrescente algumas coisas no do nino, m
 - Lição: no toi3d o fundo em 70% do tamanho não se distingue do cheio e sai bem mais rápido; a máscara da frente só no plano que precisa.
 - Lição: a capa do toi3d também precisa passar pelo corte do TikTok: texto entre y=300 e y=1000 em 720x1280.
 - Dono disse: "Mantenha o do segundo vídeo separado do primeiro, pois são dois estilos diferentes". Virou regra fixa: TOI (YouWake) e menino (canal principal) não se misturam, e melhorar um não altera o outro.
+
+### Regras de monetização conferidas (02/01/2027)
+Dono: "checa as regras de monetização do YouTube e anote no diário para os vídeos saírem de acordo sem viola-lás". Regras completas em REGRAS-DO-CANAL.md, "Regras do YouTube".
+- **Erro nosso achado:** a trilha da fábrica usava a mesma melodia e os mesmos acordes em todos os vídeos, e o YouTube cita música idêntica em muitos vídeos como sinal de produção em massa. Agora tom, andamento, acordes e melodia mudam por vídeo. Os vídeos já postados continuam com a trilha antiga.
+- Antes de cada roteiro: teste dos 10 vídeos, começo-meio-fim, susto leve, capa cumprida, nada dirigido só a crianças.
+- Novidade que muda o plano: a partir de 01/02/2027, receber por anúncio de Shorts pede 10 milhões de views em 90 dias, todo mês. O short traz gente; o longo é o que deve pagar.
+- A fábrica confere o texto antes de desenhar e para se algo viola.
+- Lição: regra lida uma vez envelhece. Reler a cada 3 meses e anotar a data.

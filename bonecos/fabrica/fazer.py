@@ -22,6 +22,8 @@ if mistura:sys.exit('dois estilos na mesma pasta ('+', '.join(mistura)+'): o TOI
 for f in(('roteiro.js','cenas.mjs','fundos.py','textos.json') if TOI else ('roteiro.js','f.js','capa.js','vista.json','textos.json')):
     if not os.path.exists(f'{P}/{f}'):sys.exit('falta '+f)
 TX=json.load(open(P+'/textos.json'));HZ=TX.get('formato')=='horizontal';KQ='1.5' if HZ else '1';NP=4 if HZ else 3
+# 0. regras de monetizacao do YouTube, antes de gastar tempo desenhando
+import monetizacao;MON=monetizacao.confere(P,TX,json.loads(sh(['node','-e','console.log(JSON.stringify(require("./roteiro.js")))'],cwd=P)),AQUI)
 # 1. dependencias (uma vez)
 D=AQUI+'/.deps'
 if not os.path.exists(D+'/node_modules/three'):
@@ -111,7 +113,7 @@ for f in glob.glob(W+'/qf/*'):os.unlink(f)
 for i in range(N):os.symlink(OUT+'/cover-tiktok.jpg' if i>=N-NCAPA and not HZ else f'{W}/qs/{i:05d}.jpg',f'{W}/qf/{i:05d}.jpg')
 V=f"{OUT}/{TX['arquivo']}.mp4"
 sh(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-i','qf/%05d.jpg','-i','audio/final.wav','-af','apad','-t',str(N/FPS),'-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709:out_range=tv'+(',format=yuv420p,ass=leg.ass' if HZ and FALA else ''),'-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart',V])
-open(OUT+'/PUBLISH.txt','w').write(f"=== TITLE ===\n{TX['title']}\n\n=== DESCRIPTION ===\n{TX['description']}\n\n=== PINNED COMMENT ===\n{TX['pinned']}\n")
+open(OUT+'/PUBLISH.txt','w').write(f"=== TITLE ===\n{TX['title']}\n\n=== DESCRIPTION ===\n{TX['description']}\n\n=== PINNED COMMENT ===\n{TX['pinned']}\n"+monetizacao.STUDIO)
 sh(['ffmpeg','-v','error','-y','-i',V,'-vf',f'fps={72/(N/FPS):.4f},scale=260:-1,tile=8x9' if HZ else 'fps=2,scale=150:-1,tile=12x10','-frames:v','1',OUT+'/conferir-video.jpg'])
 if FALA:shutil.copy(W+'/legenda.srt',OUT+'/captions.srt')
 # 8. conferencia

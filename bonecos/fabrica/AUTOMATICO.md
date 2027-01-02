@@ -48,3 +48,7 @@ Copia: cortes, transições, câmera, janela e fundo borrado, cor, clarões, bar
 5. Entregar vídeo e `pacote.zip`, dizendo o modelo e o assunto.
 
 Não faz: postar no YouTube ou no TikTok, gastar créditos de outros serviços, fazer mais vídeos do que ele pediu.
+
+## Regras do YouTube
+Ler "Regras do YouTube" em REGRAS-DO-CANAL.md antes do roteiro. A fábrica confere o texto sozinha (`monetizacao.py`) e para se reprovar: mudar a história ou a frase, nunca a trava. No longo, pôr em `textos.json` `"par":"pasta-do-short"` (e o contrário no short), porque os dois contam a mesma história. A música nasce do `arquivo`; para outra, pôr `"musica":"outro-nome"`.
+Na entrega, dizer ao dono o que marcar no Studio (está no fim do `PUBLISH.txt`).

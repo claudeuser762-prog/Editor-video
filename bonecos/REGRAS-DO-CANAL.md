@@ -419,3 +419,50 @@ Dono: "Mantenha o do segundo vídeo separado do primeiro, pois são dois estilos
 - Nunca misturar no mesmo vídeo, na mesma capa ou no par short + longo: o longo usa o estilo do seu short.
 - Melhorar um não muda o outro. Mudança de aparência só no estilo que o dono citar.
 - Pedido sem dizer o estilo: vídeo do canal principal = estilo do menino. TOI só quando ele disser TOI ou YouWake.
+
+## Regras do YouTube (conferidas nas páginas oficiais em 02/01/2027)
+Pedido do dono: checar as regras de monetização para os vídeos saírem de acordo. Páginas: 1311392, 72851, 12843009, 12504220, 14328491, 6162278, 9528076, 10774223, 2801973 e 3399767 em support.google.com/youtube/answer. Reler a cada 3 meses e antes de pedir a monetização. Nenhuma checagem nossa garante aprovação: quem decide é o YouTube.
+
+**1. Conteúdo repetido ou em massa (o maior risco para nós)**
+- Proibido: vídeos que parecem trocáveis entre si; personagens na mesma situação com o mesmo desfecho; IA sobre modelo genérico.
+- A página de spam cita canais com exatamente a mesma música e imagens repetidas em muitos vídeos, lendo roteiro de IA. A nossa trilha repetia a mesma melodia em todos: corrigido, cada vídeo tem a sua.
+- Permitido: série com os mesmos personagens, se cada episódio tem história, foco ou ideia própria. IA pode ajudar no roteiro e no cenário quando o resultado é criação nossa.
+- Poucos vídeos bons valem mais que muitos parecidos. Nunca soltar vários quase iguais.
+
+**2. História**
+- Começo, meio e fim claros. Nada de cenas soltas para chocar.
+- Não repetir fórmula de sofrimento ou de emoção manipulada. Tristeza só com motivo, e uma virada.
+- Nada de personagem de IA dando conselho de saúde, dinheiro, lei ou política.
+
+**3. Próprio para anúncios (vale para vídeo, capa, título, descrição e tags)**
+- Sem palavrão, sobretudo no começo.
+- Susto leve e resolvido pode. Sem sangue, ferimento ou aflição. Briga entre crianças nunca é o foco; brincadeira sem machucar pode.
+- Não mostrar criança imitando perigo como se fosse bom. Monstro simpático, nunca terror com cara de desenho infantil.
+
+**4. Capa e título:** o que aparece neles acontece no vídeo. Promessa falsa é clickbait e pode dar punição.
+
+**5. Público infantil (o dono marca em cada vídeo)**
+- Ser "para a família" não torna o vídeo infantil. Desenho que agrada a todos pode ser "não é para crianças". Se crianças forem um dos públicos buscados, mesmo que não o principal, a regra manda marcar "é para crianças".
+- Desenho com personagem criança pesa para o lado infantil. Escrever para todo mundo: memória de família, emoção de adulto, humor que pai e mãe entendem. Não usar #kids, "for kids", música infantil nem chamar crianças.
+- Marcar errado de propósito pode trazer punição do YouTube e problema com a lei americana. Nunca marcar "não" só para ganhar mais.
+
+**6. Aviso de IA:** desenho que não parece real não exige. Exige quando houver pessoa, lugar ou fato com aparência real, ou música de IA como assunto principal. A página não fala da voz sintética de narrador fictício; reler a pergunta do Studio ao enviar. Marcar o aviso não reduz alcance nem ganho.
+
+**7. Shorts**
+- Não original, republicado sem mudança ou com views falsas: não conta.
+- Short acima de 1 minuto com música reivindicada é bloqueado. Usar só a nossa trilha e sons livres.
+
+**8. Engajamento:** pedir curtida, comentário e inscrição pode. Troca de inscrição, comprar views e sorteio por inscrição não.
+
+**9. Números**
+- Entrada até 31/01/2027: 1.000 inscritos e 4.000 horas em 12 meses, ou 10 milhões de views de Shorts em 90 dias.
+- Entrada a partir de 01/02/2027: 1.000 inscritos e 8.000 horas em 365 dias, ou 20 milhões de views de Shorts em 90 dias.
+- **Novo:** a partir de 01/02/2027, para receber a parte dos anúncios de Shorts em cada mês, o canal precisa de 10 milhões de views de Shorts em 90 dias. Por isso o longo é o caminho mais realista para ganhar.
+- Quem já está no programa: aceitar os termos novos no Studio até 31/01/2027. Manter ativo: 1.000 horas em 365 dias, ou 1 milhão de views de Shorts em 90 dias, ou 2 longos ou 5 Shorts a cada 90 dias.
+- Também precisa: nenhum aviso ativo por violar as diretrizes, verificação em duas etapas e conta do AdSense.
+
+**O que a fábrica faz sozinha** (`fabrica/monetizacao.py`, antes de desenhar)
+- Para o vídeo: palavrão, troca de engajamento, título ou descrição dirigidos a crianças, título repetido, mais de 25% do texto igual a outro vídeo.
+- Avisa: palavra pesada, cara de conselho, títulos com o mesmo começo.
+- Música própria por vídeo; `PUBLISH.txt` traz o que marcar no Studio.
+- Não enxerga: história igual contada com outras palavras, capa que promete demais, cena assustadora. Isso é conferido na leitura, com o teste dos 10 vídeos.
