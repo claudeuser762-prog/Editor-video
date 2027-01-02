@@ -50,7 +50,7 @@ p('e0',["mae: Are you going out? Take a jacket."],{mus:'folga',pos:.7,sfx:[[0,'p
 p('e1',["nar: So I did. I made it out of ice."],{mus:'marcha',pos:.6,sfx:[['@made','baque'],['@ice','vidro']]}),
 p('e2',["nar: Two and a half miles down, there is a gold mine in South Africa. It is the deepest place where people go to work."],{pos:.5,sfx:[['@gold','plim'],['@work','grade']]}),
 p('e3',["nar: The rock is so hot, they pump in ice all day long.","min: You lost, kid?"],{pos:.5,sfx:[['@ice','vidro'],['@lost','pop']]}),
-p('e4',["voce: Did you see a red ball?","min: Yes. It hit Steve."],{mus:'cabeca',pos:1,sfx:[['@steve','claque']]}),
+p('e4',["voce: Did you see a red ball?","min: It hit Steve. Right on the head."],{mus:'cabeca',pos:1,sfx:[['@steve','claque']]}),
 p('e5',["nar: Below that line, nobody has ever gone to work. From there, it was only drills. And me."],{mus:'tensa',pos:.6,sfx:[['@line','risca'],['@me','coracao_']]}),
 p('e6',["nar: Five and a half miles. You could drop Mount Everest in there, and it would be gone."],{pos:.7,sfx:[['@everest','tremor'],['@gone','baque']]}),
 p('e7',["nar: Seven point six miles. The deepest hole humans ever made. It took almost twenty years. And it is nine inches wide."],{pos:.7,sfx:[['@made','baque'],['@nine','plim']]}),

@@ -3,8 +3,8 @@ const p=(id,l,o={})=>[id,l.map(x=>{const i=x.indexOf(': ');return[x.slice(0,i),x
 module.exports=[
 p('a1',['nar: When I was nine, my dog dropped his ball down a hole.'],{pre:.15,mus:'tensa',sfx:[[0,'pop'],['@dropped','vup'],['@hole','baque'],[-.62,'vup']]}),
 p('a2',['nar: We never heard it land.'],{pos:.3,sfx:[[0,'volta'],[.6,'vento']]}),
-p('a3',['nar: So I went to get it.'],{mus:'marcha',sfx:[[0,'pano'],['@get','corrente']]}),
-p('b1',['nar: One hundred feet. Bad air.','voce: Pancake! Pull!'],{sfx:[['@bad','vento'],['@pull','estica']]}),
+p('a3',['nar: So I went to get it.'],{mus:'marcha',sfx:[[.85,'corrente'],[1.15,'vup'],[0,'pano'],['@get','corrente']]}),
+p('b1',['nar: One hundred feet. Bad air.','voce: Pancake! Pull!'],{sfx:[[0,'corrente'],['@bad','vento'],['@pull','estica'],[-.75,'vup'],[-.35,'vup']]}),
 p('b2',['nar: One point seven miles. One hundred forty degrees. And a lonely bacterium, named Bob.'],{sfx:[['@degrees','gluglu'],['@bob','pop']]}),
 p('b3',['bob: Somebody came!','voce: Pancake! Pull!'],{sfx:[['@somebody','plim2'],['@pull','estica']]}),
 p('b4',['nar: Seven point six miles. The deepest hole humans ever made. It is nine inches wide.'],{mus:'tensa',sfx:[['@deepest','baque'],['@nine','range2']]}),

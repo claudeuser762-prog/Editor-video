@@ -58,7 +58,7 @@ const dDiam=(x,y,i)=>{if(i%2)diam(x,y,.9+(i%3)*.25,i)};
 const dCris=(x,y,i,s)=>cristal(x,y,.9+(i%3)*.25,-s*1.1+(i%3-1)*.3,['#4fc4e8','#62e0c0','#7f9cff'][i%3]);
 const vel=(n=18,dir=-1,a=.35,cor='#fff')=>{c.save();c.globalAlpha=a;for(let i=0;i<n;i++){const l=(TT*(1.5+(i%4)*.4)+i*.37)%1,x=330+((i*197)%620),y=dir<0?820-l*960:-140+l*960;linha(new Path2D(`M${x} ${y} v${90+(i%3)*50}`),5,cor)}c.restore()};
 // fundo do poco visto de cima: aneis que descem
-const abaixo=(o={})=>{fundo(o.a||'#a874b8',o.b||'#5f58b0');for(let i=0;i<11;i++){const q=(i+((TT*(o.v??.7))%1))/11,r=900*Math.pow(1-q,1.9)+26;const w=el(640+sn(i*1.7)*6*(1-q),o.y||380,r,r*.86);c.fillStyle=`rgba(20,8,42,${.03+q*.3})`;c.fill(w);linha(w,5*(1-q)+1.5,`rgba(20,8,42,${.5})`)}c.fillStyle='#0c0620';c.fill(el(640,o.y||380,26,22))};
+const abaixo=(o={})=>{fundo(o.a||'#c48ad8',o.b||'#6a62c8');for(let i=0;i<11;i++){const q=(i+((TT*(o.v??.7))%1))/11,r=900*Math.pow(1-q,1.9)+26;const w=el(640+sn(i*1.7)*6*(1-q),o.y||380,r,r*.86);c.fillStyle=`rgba(20,8,42,${.02+q*.42})`;c.fill(w);linha(w,5*(1-q)+1.5,`rgba(20,8,42,${.5})`)}c.fillStyle='#0c0620';c.fill(el(640,o.y||380,26,22))};
 // boca do poco vista de baixo: ceu do tamanho de uma moeda
 const acima=(r,o={})=>{fundo(o.a||'#2f2558',o.b||'#130c2c');for(let i=8;i>=0;i--){const R=r+40+i*i*13+i*26,w=el(640,330,R,R*.94);c.fillStyle=`rgba(${128-i*12},${88-i*8},${140-i*10},1)`;c.fill(w);linha(w,3,'rgba(20,8,42,.5)')}const g=el(640,330,r,r*.94);forma(g,'#33408e',0,{ol:6});c.save();c.clip(g);c.fillStyle='#fff';for(let i=0;i<16;i++){c.globalAlpha=.5+.4*sn(TT*2+i);c.beginPath();c.arc(640+sn(i*2.4)*r*.86,330+Math.cos(i*3.7)*r*.8,Math.max(1.4,r*.012),0,7);c.fill()}c.globalAlpha=1;if(o.f)o.f();c.restore()};
 /* ---------- quintal ---------- */
@@ -100,3 +100,6 @@ const pizza=(x,y,k,r=0)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(k,k);for
 const maca=(x,y,k,o={})=>{c.save();c.translate(x,y);c.scale(k,k);c.rotate(o.r||0);linha(new Path2D('M4 -116 Q2 -150 20 -166'),17);linha(new Path2D('M4 -116 Q2 -150 20 -166'),8,'#7a4f34');quad('M14 -138 Q50 -176 96 -150 Q60 -116 14 -138 Z','#6abf5a',6,{ol:5.5});quad('M0 -104 C-40 -146 -142 -120 -136 -10 C-130 84 -62 142 0 118 C62 142 130 84 136 -10 C142 -120 40 -146 0 -104 Z','#e0403a',18,{ol:7.5});c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(-84,-50,16,34,.35,0,7);c.fill();c.restore()};
 const pont=(f)=>{c.save();f();c.restore()};
 const ondas=(x,y,y1,u)=>{for(let i=0;i<7;i++){const l=(u*.55+i/7)%1,Y=lerp(y,y1,l),p=new Path2D();p.arc(x,Y+90,120,-PI/2-.6,-PI/2+.6);c.globalAlpha=sn(l*PI);linha(p,15);linha(p,8,'#ffe23c');c.globalAlpha=1}};
+
+/* estrelas andando no fundo do espaco */
+const estA=(v=26)=>{c.fillStyle='#fff';for(let i=0;i<70;i++){const x=((i*211+TT*v*(1+i%3*.5))%1500)-110;c.globalAlpha=.35+.4*sn(TT*2+i);c.beginPath();c.arc(x,(i*131)%800-30,1.8+i%3*1.1,0,7);c.fill()}c.globalAlpha=1};

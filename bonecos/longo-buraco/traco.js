@@ -86,7 +86,7 @@ const cob2=(x,y,k)=>{c.save();c.translate(x,y);c.scale(k,k);vinc(-110,-34,220,68
 const fumo=(x,y,n=6)=>{for(let i=0;i<n;i++){const l=(TT*.6+i/n)%1;c.save();c.globalAlpha=(1-l)*.75;c.fillStyle='#8d87a8';c.beginPath();c.arc(x+sn(l*6+i)*24,y-l*260,16+l*48,0,7);c.fill();c.restore()}};
 const tel_=(x,y,k)=>fone(x,y,k);
 /* ---------- plano: z0->z1 em torno de (x,y); camera nunca para ---------- */
-const S_=(z0,z1,x,y,f,o={})=>({f:(u,d,t)=>{HD_=[];const e=u/d;zoom(lerp(z0,z1,e)+.006*sn(t*.9),x,y,()=>{c.translate(sn(t*.7)*4,Math.cos(t*.55)*3);f(u,d,t)},o.r?o.r*sn(t*.6):0);if(o.p!==0)poe(o.p||14,o.pc);if(o.h)o.h(u,d,t);vin_(o.v);for(const h of HD_)h()},tr:o.tr});
+const S_=(z0,z1,x,y,f,o={})=>({f:(u,d,t)=>{HD_=[];const e=u/d;zoom(lerp(z0,z1,e)+.006*sn(t*.9),x,y,()=>{c.translate(sn(t*.7)*4+(o.mv?sn(t*1.7)*o.mv:0),Math.cos(t*.55)*3+(o.mv?Math.cos(t*1.35)*o.mv*.6:0));f(u,d,t)},o.r?o.r*sn(t*.6):0);if(o.p!==0)poe(o.p||14,o.pc);if(o.h)o.h(u,d,t);vin_(o.v);for(const h of HD_)h()},tr:o.tr});
 const w_=(n)=>pw(n,99);
 
 // barraca de coberta com lanterna
