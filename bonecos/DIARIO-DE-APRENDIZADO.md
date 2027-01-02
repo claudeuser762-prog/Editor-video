@@ -628,3 +628,6 @@ O dono gravou a tela com as transcrições do @FossilVideos (14 mi) e do @toi-hi
 - O longo da força ainda está com a capa antiga, de rosto pequeno.
 - Os títulos dos longos contam a vida do menino; nas referências, os longos que estouraram falam com "você" ou fazem uma pergunta. Título proposto para o buraco: "How Deep Can You Go Before the Earth Stops You?".
 - Conferir com o dono: os shorts têm o longo em "Vídeo relacionado"?
+- **Crítica do dono (02/01/2027):** "Acho que tu não sabe como fazer o vídeo viralizar, tu só sabe como fazer". Procede: nenhum vídeo passou de 2,5 mil. Print do longo do monstro: as 2 views vieram logo no começo e nada mais em 15 h.
+- Erro meu: a pesquisa mostrava família sozinha em 1,0x da mediana e "regra estranha no dia a dia" em 5,1x (só 14 vídeos), e mesmo assim os temas que escolhi foram quase todos de família. Gastei esforço no acabamento e pouco na escolha da ideia.
+- Proposta feita ao dono, à espera do sim: testar ideias em shorts curtos primeiro e fazer longo só do que passar do normal do canal.
