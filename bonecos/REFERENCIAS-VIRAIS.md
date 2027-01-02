@@ -46,7 +46,7 @@ Limite: a lista vem de buscas da web e de um relatório da Ozillo; não é uma a
 
 ## Ideias próprias (ainda não produzidas)
 Busca simples em 02/01/2027: não achei vídeo igual, mas há parecidos. Conferir de novo antes de produzir.
-1. **(PRODUZIDA em 02/01/2027: `longo-buraco` + `short-buraco`, com outro título, porque já existe um Short quase igual a este nome)** How Deep Could You Go Before Earth Stops You? Você desce metro a metro; o número na tela nunca para e cada camada quer te matar de um jeito. Motor: @FossilVideos (14 mi). Cenário sempre novo, sem família. Exige ciência conferida com fonte.
+1. **(PRODUZIDA em 02/01/2027: `longo-buraco` + `short-buraco`, com outro título, porque já existe um Short quase igual a este nome; refeita no estilo do menino a pedido do dono)** How Deep Could You Go Before Earth Stops You? Você desce metro a metro; o número na tela nunca para e cada camada quer te matar de um jeito. Motor: @FossilVideos (14 mi). Cenário sempre novo, sem família. Exige ciência conferida com fonte.
 2. **The Sun Didn't Come Up. Day 3,650.** Dia 1 todo mundo dorme mais; dia 9 as plantas caem; ano 10 uma luz acende longe. Motor: @alex-pmr1 (2 mi) e @causality_labs. Personagens novos.
 3. **What If Your Broken Promises Moved Into Your House?** Cada promessa quebrada vira um bichinho que mora com você. Começa engraçado; o menor deles é o mais antigo. Motor: regra estranha no dia a dia (@what1fy). Elenco de criaturas.
 

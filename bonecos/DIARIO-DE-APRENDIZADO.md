@@ -592,3 +592,11 @@ O dono gravou a tela com as transcrições do @FossilVideos (14 mi) e do @toi-hi
 - Oficina: fala curtíssima de uma palavra ("Pull!", "No.") é ouvida errada; juntar com outra palavra. Números viram algarismo na escuta: o conferidor agora entende 7.6 = "seven point six". Nunca pôr limite de 10 minutos no render do longo. Conferir disco antes (precisa de 4 GB livres).
 - Hipótese a medir: assunto com número e curiosidade pega mais gente de fora do que história de família. Comparar com o pai no frio: cliques da capa, retenção em 30 s, e quantos vêm do short para o longo.
 - **Dono disse (02/01/2027): "Esse estilo é diferente do toi e do outro, eu não pedi isso."** Erro meu: entendi "não se limite" como liberdade para mudar também o estilo. Troquei o elenco inteiro, a narração em primeira pessoa por "você", o clima (quarto e noite, cores roxas) por quintal claro e chapado, e pus medidor e placar na tela. Não postar até refazer no estilo que o dono escolher.
+- **REFEITO no estilo do menino (escolha do dono), nas mesmas pastas.** Agora: My Dog's Ball Fell to the Center of the Earth e We Never Heard It Land. Mesma aventura e mesma ciência; mudou o que fazia parecer outro canal:
+  - quem conta é o menino, no passado ("When I was nine..."), nunca "você";
+  - menino de capuz amarelo com uma lanterna na testa e o cabelo à vista; pai, mãe e Mia entram para ligar a aventura à casa (mesa do jantar, banheira com gelo, "Take a jacket");
+  - a máquina impossível virou invenção do pai feita de uma máquina de lavar; o ganso voltou como piada;
+  - noite, roxo e azul, fundo desfocado, cozinha, corredor e quarto do canal; camadas da Terra repintadas nessas cores;
+  - sem medidor, sem placar, sem "Attempt". A profundidade quem diz é o narrador.
+- Lição: em ideia nova, guardar do canal cinco coisas antes de desenhar: quem conta, o tempo do verbo, o elenco, a hora do dia e as cores. Mudar o resto à vontade.
+- Oficina: no short, fundo 3D é gravado em pé; desenhar na proporção em pé, senão as árvores amassam.

@@ -69,7 +69,7 @@ const vin_=(a=.34)=>{const g=c.createRadialGradient(640,350,330,640,350,860);g.a
 const poe=(n=16,cor='255,240,190')=>{for(let i=0;i<n;i++){const x=(i*173)%1280+sn(TT*1.3+i)*40,y=640-((TT*34+i*83)%640),a=.28+.28*sn(TT*4+i*1.7);c.fillStyle=`rgba(${cor},${a})`;c.beginPath();c.arc(x,y,2.6+i%3*1.4,0,7);c.fill()}};
 const rai2=(a,b,x=640,y=330,n=16)=>{c.fillStyle=a;c.fillRect(-300,-300,1880,1400);c.save();c.translate(x,y);c.rotate(TT*.12);c.fillStyle=b;for(let i=0;i<n;i++){c.rotate(2*PI/n);c.beginPath();c.moveTo(0,0);c.lineTo(-150,-1500);c.lineTo(150,-1500);c.fill()}c.restore()};
 /* ---------- cenarios 3D da casa e da rua, desenhados uma vez ---------- */
-const B3_={};const b3=(nome,set,amb,cm,o={})=>{if(!B3_[nome]){const tr=c.getTransform(),T0=TT;c.save();cena({set,amb,cam:cm,blur:o.blur??3,mesa:o.mesa,faz:()=>({g:[]})},0,1,1);c.restore();const v=document.createElement('canvas');v.width=cv.width;v.height=cv.height;v.getContext('2d').drawImage(cv,0,0);B3_[nome]=v;TT=T0;c.setTransform(tr)}c.drawImage(B3_[nome],-70,-40,1420,799)};
+const B3_={};const b3=(nome,set,amb,cm,o={})=>{if(!B3_[nome]){const tr=c.getTransform(),T0=TT;c.save();cena({set,amb,cam:cm,blur:o.blur??3,mesa:o.mesa,faz:()=>({g:[]})},0,1,1);c.restore();const v=document.createElement('canvas');v.width=cv.width;v.height=cv.height;v.getContext('2d').drawImage(cv,0,0);B3_[nome]=v;TT=T0;c.setTransform(tr)}c.drawImage(B3_[nome],640-420,400-747,840,1494)};
 const coz=(n)=>b3('coz'+n,'cozinha',n?'noite':'cozinha',Z(33,-1,2.35,6.8));
 const sal=()=>{b3('sal','sala','breu',Z(34,0,2.5,7.4),{blur:2});c.save();c.beginPath();c.rect(395,-60,520,500);c.clip();nevF(60,.9,1.3,.9);c.restore()};
 const ruaD=()=>b3('rua','rua','rua',Z(38,0,2.1,8.5),{blur:2});
