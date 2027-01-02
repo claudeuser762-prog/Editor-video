@@ -382,7 +382,7 @@ Ideia central: view não vira inscrito sozinha. A pessoa se inscreve quando ente
 
 - Histórias em segunda pessoa, cores da família, legenda na tela e uma voz por personagem.
 - Foto: garoto de moletom amarelo, noite de um lado e amanhecer do outro. Frase: "Every story happens to you."
-- Estreia em par: o longo sai primeiro; o curto sai depois, com o longo em "Related video" e no comentário fixado.
+- Estreia em par: o longo sai primeiro; o curto sai depois, com o longo em "Related video" (link em comentário de Short não é clicável).
 - O curto mostra a pergunta e as pistas. A resposta fica só no longo.
 - O verbo de cada frase aparece na imagem: se a fala diz "abraça", o desenho abraça.
 
@@ -480,3 +480,41 @@ Dono: "procure referências de temas e histórias em vídeos que já têm milhõ
 6. **Capa pelo motor:** causa e consequência em uma imagem, rosto grande, um objeto com número ou rótulo, até 4 palavras.
 7. **Na entrega:** dizer a referência, os números dela, o motor usado e o que é nosso. Depois anotar o resultado para saber se o motor serve ao nosso canal.
 8. Referência aumenta a chance, não garante views. Nunca prometer resultado.
+
+## Distribuição: como o vídeo chega às pessoas (pesquisa pedida pelo dono, 02/01/2027)
+Ordem do dono: pesquisar como viralizar, reviver canal e o que atrapalha o alcance, deixar como padrão e **avisar o que fazer antes de cada postagem**. Fazer o vídeo é metade do trabalho.
+
+**Em toda entrega, sempre:** mandar no chat a lista "Antes de postar" (short e longo), em português e curta. A fábrica também a escreve no fim do `PUBLISH.txt` (`monetizacao.studio`). Pedir os prints de volta.
+
+**O que o YouTube afirma** (páginas support.google.com/youtube/answer)
+- Ele recomenda vídeo por vídeo, pela resposta de quem viu: tempo, porcentagem assistida, curtidas e pesquisas (11914225). Um vídeo fraco não condena o canal; muitos seguidos pesam com o tempo (16533387).
+- Nos curtos pesa mais a porcentagem assistida; nos longos, os minutos (141805).
+- Não mudam o alcance a longo prazo: hora da postagem, intervalo entre vídeos, pausa, tags (quase nada), ter ou não monetização (141805). Marcar o aviso de IA também não reduz (14328491).
+- Trocar título e capa pode ajudar se as pessoas reagirem melhor; não mexer no que funciona (141805).
+- Metade dos vídeos tem taxa de cliques entre 2% e 10%; abaixo de 100 views varia muito (7628154).
+- **Link em comentário ou descrição de Short não é clicável** (13748639). Só "Vídeo relacionado" leva ao longo, e exige recursos avançados (14075157).
+- Título exato e curto, com as palavras importantes no começo; capa simples e legível no celular (12340300).
+
+**O que atrapalha de verdade**
+1. Marcar "para crianças" sem ser: perde comentários, sininho, cards e tela final. Marcar "não" sendo infantil é pior: punição.
+2. Restrição de idade: some para menores e para quem está sem conta.
+3. Aviso ativo no canal, reivindicação de direitos, vídeo de outra pessoa republicado.
+4. Apagar e subir o mesmo vídeo (pode parecer spam; fonte não oficial). Comprar views ou troca de inscrição.
+5. Vídeo que não entrega o que título e capa prometem.
+
+**O que não tem prova** (não repetir como fato): limite oficial de 70%, melhor horário, número certo de posts por dia, "conta queimada", hashtag mágica.
+
+**Medidas de fora (empresas que vendem ferramentas; tendência, não lei)**
+- Canais com menos de 1.000 inscritos: Short mediano 518 views (metade entre 75 e 1.340); longo mediano 155 (metade entre 38 e 610), com vídeos de 14 dias ou mais (TubeMind, 911 mil vídeos).
+- 27.710 Shorts de canais pequenos: só um terço chegou a 1.000. Até 15 s, metade chegou; de 1 a 3 min, um quinto (Highlightz).
+- Estudo de 5.400 Shorts (Paddy Galloway, 2023): abaixo de 60% continuando, raramente vai bem; os melhores ficam entre 70% e 90%.
+
+**Metas do canal para Short:** continuar assistindo 60% ou mais (bom: 70%); média 100% ou mais; 15 a 28 s. Um vídeo só cresce quando passa nas duas. Quem falha na primeira: refazer a abertura do próximo. Quem falha na segunda: cortar o meio.
+
+**Plano para reviver o canal**
+1. Julgar em blocos de 5 Shorts, não vídeo a vídeo. Mudar uma coisa por bloco.
+2. Repetir o MOTOR do que foi melhor, com situação nova (nunca a mesma história).
+3. Primeiro segundo = capa em movimento: situação que qualquer pessoa reconhece, com algo errado.
+4. Longo com título que fala com "you" ou faz pergunta, ligado ao Short por "Vídeo relacionado".
+5. Longo parado: esperar 14 dias; se houver impressões e poucos cliques, trocar capa e título. Não apagar.
+6. Antes de culpar o vídeo, ver se há falha do YouTube (uma de views de Shorts foi marcada como corrigida em 21/12/2026; criadores ainda reclamavam em 01/01/2027).

@@ -3,15 +3,21 @@ We Never Heard It Land
 
 === DESCRIPTION ===
 My dog dropped his ball down a hole. So I went to get it.
-What else is down there? Full story: "My Dog’s Ball Fell to the Center of the Earth"
+What else is down there? Full story: "How Deep Can You Go Before the Earth Stops You?"
 #shorts #animation #earth
 
 === PINNED COMMENT ===
-There was something else down there. Full story: PASTE THE LONG VIDEO LINK
+There was something else down there. Tap the video link under our channel name for the full story.
 
-=== NO YOUTUBE STUDIO (nao colar; so marcar) ===
-1. Publico: "Nao e conteudo para criancas" SO se o video for para todo mundo ou adultos. Se foi pensado para criancas, marcar "Sim". A escolha e do dono do canal.
-2. Uso de IA / conteudo alterado: "Nao" (desenho que nao parece real). Mudar para "Sim" se houver imagem ou voz realista de pessoa, lugar ou fato.
-3. Conteudo pago: "Nao", a menos que haja patrocinio.
-4. Nao adicionar musica da biblioteca do YouTube: a trilha do video ja e propria.
-5. Short: em "Video relacionado", apontar para o longo.
+=== ANTES DE POSTAR (para voce; nao colar no YouTube) ===
+[ ] Publico: "Nao e conteudo para criancas" SO se for para todo mundo ou adultos; se foi pensado para criancas, "Sim". Marcar "Sim" tira comentarios, sininho, cards e tela final. A escolha e sua e tem de ser verdadeira.
+[ ] Conteudo alterado/IA: "Nao" (desenho que nao parece real). "Sim" se houver pessoa, lugar ou fato com cara de real.
+[ ] Promocao paga: "Nao", a menos que haja patrocinio.
+[ ] Idioma do video: Ingles. Titulo e descricao iguais aos deste arquivo; sem musica da biblioteca.
+[ ] Restricao de idade: "Nao". Visibilidade: Publico. Notificar inscritos: ligado.
+[ ] Subir uma vez so. Nao apagar e postar de novo porque parou.
+[ ] "Video relacionado": escolher o longo (ele precisa ja estar publico). Link escrito em comentario ou descricao de Short NAO e clicavel.
+[ ] Se "Video relacionado" nao aparecer: Studio > Configuracoes > Canal > Qualificacao para recursos > Recursos avancados.
+[ ] Conferir a capa na grade do canal.
+DEPOIS
+[ ] 24 a 48 h: mandar o print de Envolvimento (continuaram assistindo e media) e de Alcance.

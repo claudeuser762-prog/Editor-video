@@ -631,3 +631,12 @@ O dono gravou a tela com as transcrições do @FossilVideos (14 mi) e do @toi-hi
 - **Crítica do dono (02/01/2027):** "Acho que tu não sabe como fazer o vídeo viralizar, tu só sabe como fazer". Procede: nenhum vídeo passou de 2,5 mil. Print do longo do monstro: as 2 views vieram logo no começo e nada mais em 15 h.
 - Erro meu: a pesquisa mostrava família sozinha em 1,0x da mediana e "regra estranha no dia a dia" em 5,1x (só 14 vídeos), e mesmo assim os temas que escolhi foram quase todos de família. Gastei esforço no acabamento e pouco na escolha da ideia.
 - Proposta feita ao dono, à espera do sim: testar ideias em shorts curtos primeiro e fazer longo só do que passar do normal do canal.
+
+### Pesquisa de alcance (02/01/2027)
+- Dono: "Acho que tu não sabe como fazer o vídeo viralizar, tu só sabe como fazer." Ele tem razão em parte: eu cuidava do vídeo e quase nada da distribuição. Virou a seção "Distribuição" nas regras e uma lista em toda entrega.
+- Print do longo do monstro: 2 visualizações intencionais, as duas no começo; nada nas 15 h seguintes. Sem retenção. Não dá para julgar o vídeo.
+- **Erro meu:** mandei pôr o link do longo no comentário fixado do Short. Não é clicável. Corrigido nos textos do buraco, do monstro e do frio, e a fábrica avisa se voltar.
+- Nossos cinco Shorts (1,1 a 2,5 mil) estão acima da mediana de canal pequeno (518). Nenhum chegou a 70% continuando: força 63,3, pai 58,7, monstro 42,1, mãe nas fotos 32,8. É esse o número a subir.
+- Longo do buraco: título trocado para "How Deep Can You Go Before the Earth Stops You?" e descrição do short ajustada.
+- Não li vídeos do YouTube por dentro: só páginas, buscas e resumos. Não achei caso provado de canal igual ao nosso.
+- Falta: print de Alcance do longo, saber se os recursos avançados estão ativos e como o público está marcado.

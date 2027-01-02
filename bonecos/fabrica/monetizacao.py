@@ -1,14 +1,29 @@
 """Confere o video contra as regras do YouTube antes de desenhar. Fontes e datas: REGRAS-DO-CANAL.md, "Regras do YouTube".
 So pega o que da para medir em texto; historia repetida com outras palavras continua sendo conferida na leitura."""
 import re,json,glob,os,subprocess,sys
-STUDIO='''
-=== NO YOUTUBE STUDIO (nao colar; so marcar) ===
-1. Publico: "Nao e conteudo para criancas" SO se o video for para todo mundo ou adultos. Se foi pensado para criancas, marcar "Sim". A escolha e do dono do canal.
-2. Uso de IA / conteudo alterado: "Nao" (desenho que nao parece real). Mudar para "Sim" se houver imagem ou voz realista de pessoa, lugar ou fato.
-3. Conteudo pago: "Nao", a menos que haja patrocinio.
-4. Nao adicionar musica da biblioteca do YouTube: a trilha do video ja e propria.
-5. Short: em "Video relacionado", apontar para o longo.
+COMUM='''
+=== ANTES DE POSTAR (para voce; nao colar no YouTube) ===
+[ ] Publico: "Nao e conteudo para criancas" SO se for para todo mundo ou adultos; se foi pensado para criancas, "Sim". Marcar "Sim" tira comentarios, sininho, cards e tela final. A escolha e sua e tem de ser verdadeira.
+[ ] Conteudo alterado/IA: "Nao" (desenho que nao parece real). "Sim" se houver pessoa, lugar ou fato com cara de real.
+[ ] Promocao paga: "Nao", a menos que haja patrocinio.
+[ ] Idioma do video: Ingles. Titulo e descricao iguais aos deste arquivo; sem musica da biblioteca.
+[ ] Restricao de idade: "Nao". Visibilidade: Publico. Notificar inscritos: ligado.
+[ ] Subir uma vez so. Nao apagar e postar de novo porque parou.
 '''
+SHORT='''[ ] "Video relacionado": escolher o longo (ele precisa ja estar publico). Link escrito em comentario ou descricao de Short NAO e clicavel.
+[ ] Se "Video relacionado" nao aparecer: Studio > Configuracoes > Canal > Qualificacao para recursos > Recursos avancados.
+[ ] Conferir a capa na grade do canal.
+DEPOIS
+[ ] 24 a 48 h: mandar o print de Envolvimento (continuaram assistindo e media) e de Alcance.
+'''
+LONGO='''[ ] Postar ANTES do short, com a capa 16:9 e o arquivo captions.srt em Legendas (ingles).
+[ ] Descricao com os capitulos. Tela final: outro longo e o botao de inscricao.
+[ ] Depois abrir o short deste tema e ligar este longo em "Video relacionado".
+[ ] Com recursos avancados, no computador: testar ate 3 titulos ou capas em "Teste A/B".
+DEPOIS
+[ ] 48 h e 14 dias: mandar o print de Alcance (impressoes e taxa de cliques). Poucas impressoes: tema e titulo. Muitas impressoes e poucos cliques: capa e titulo.
+'''
+def studio(longo):return COMUM+(LONGO if longo else SHORT)
 PALAVRAO=r'\b(fuck\w*|shit\w*|bitch\w*|asshole\w*|bastard\w*|cunt\w*|dick|slut\w*|whore\w*|damn\w*|hell|crap)\b'
 PESADO=r'\b(kill\w*|murder\w*|suicid\w*|blood\w*|corpse\w*|gore|gun|guns|shoot\w*|stab\w*|dead|die[ds]?|dying|rape\w*|drug\w*|drunk|beer|wine|cigarette\w*|kidnap\w*|abus\w*)\b'
 TROCA=r'sub\s?(4|for)\s?sub|like\s?(4|for)\s?like|subscribe (and|to) win|free (views|subs)|if you (don.t|do not) (subscribe|like|share)'
@@ -36,6 +51,7 @@ def analisa(TX,voz,OUT_):
     if a(PESADO,meta):A.append('palavra pesada no titulo ou descricao: '+', '.join(a(PESADO,meta)))
     if a(PESADO,voz):A.append('palavra pesada na fala (ok se leve e resolvida): '+', '.join(a(PESADO,voz)))
     if a(CONSELHO,tudo):A.append('parece conselho de saude, dinheiro ou lei: '+', '.join(a(CONSELHO,tudo)))
+    if not TX.get('horizontal') and re.search(r'paste the|https?://|youtu\.be',TX.get('pinned','')+TX.get('description',''),re.I) and '0:00' not in TX.get('description',''):A.append('link em comentario ou descricao de Short nao e clicavel: usar Video relacionado')
     w=limpa(voz);g=lambda w:{tuple(w[i:i+5]) for i in range(len(w)-4)};meu=g(w);ini=limpa(tit)[:2];par=TX.get('par')
     for n,t,v in OUT_:
         if t.get('arquivo') and t.get('arquivo')==TX.get('arquivo'):A.append(f'mesmo "arquivo" de {n}: tratado como nova versao desse video; nao publicar os dois');continue

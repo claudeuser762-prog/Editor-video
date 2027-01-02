@@ -20,6 +20,7 @@ Passos de cada pedido (qualidade antes de quantidade: corrigir até ficar bom):
 6. **Título:** diz o que o vídeo mostra; até 60 letras, sem hashtag. O título afirma, a capa pergunta (ou o contrário).
 7. Rodar tudo. Só segue com APROVADO. A tela nunca para: rodar `ritmo.py` e corrigir qualquer plano com pausa (mover câmera, fundo ou personagem, ou cortar antes); movimento constante não é corte mais rápido. Olhar `conferir-video.jpg` inteiro.
 8. Entregar ao dono, em português: vídeo, as duas capas e `PUBLISH.txt`; dizer a ideia em uma frase e o que não foi conferido (o som é medido, não ouvido).
+   **Obrigatório em toda entrega:** escrever no chat a lista "Antes de postar" do short e do longo (está no fim do `PUBLISH.txt`; motivos em "Distribuição" nas regras), a ordem de postagem e qual print mandar depois.
 9. Anotar no diário (ideia, o que é novo, "Já usado") e guardar no ramo de trabalho. Nunca no `main`, nunca apagar vídeo antigo.
 
 ## Estilo toi3d (gente 2D em cenário 3D)
