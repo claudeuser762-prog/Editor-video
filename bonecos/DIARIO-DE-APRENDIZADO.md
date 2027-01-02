@@ -640,3 +640,12 @@ O dono gravou a tela com as transcrições do @FossilVideos (14 mi) e do @toi-hi
 - Longo do buraco: título trocado para "How Deep Can You Go Before the Earth Stops You?" e descrição do short ajustada.
 - Não li vídeos do YouTube por dentro: só páginas, buscas e resumos. Não achei caso provado de canal igual ao nosso.
 - Falta: print de Alcance do longo, saber se os recursos avançados estão ativos e como o público está marcado.
+
+### Alcance do longo do monstro (prints de 02/01/2027, 17 h no ar)
+- **98 impressões, 0,0% de cliques**, 3 views: 1 de vídeos sugeridos, 1 de outros recursos, 1 de Shorts relacionados. Quase todas as impressões vieram na primeira hora; depois parou.
+- Corrige o que eu disse antes ("quase não está mostrando"): mostrou 98 vezes e ninguém clicou pela capa. A 2% seria normal esperar 2 cliques, a 4% seriam 4: zero aponta para capa e título, mas a amostra é pequena.
+- "Shorts relacionados" com 1 view: a ligação do short para o longo existe e funciona, mas quase ninguém toca. Público está como "não é para crianças" (dito pelo dono).
+- Diagnóstico da capa antiga: roxo sobre azul, cara de desenho de criança pequena, e o título fala do monstro DELE.
+- Capa e título novos: mãe com sorriso forçado e "I'M FINE.", monstro enorme atrás, fundo laranja. "Every Time You Say “I’m Fine,” It Gets Bigger". Mesmo motor do "I'M NOT COLD" (mentira que todo mundo conta, imagem desmente), o melhor short.
+- Como os dois mudam juntos, não dará para saber qual fez efeito. Medir: cliques nas próximas 100 a 300 impressões contra 0%.
+- Lição: com 0 cliques em cerca de 100 impressões, trocar capa e título já, sem esperar 14 dias. Os 14 dias valem para julgar views.

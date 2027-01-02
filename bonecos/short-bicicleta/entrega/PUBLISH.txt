@@ -15,7 +15,7 @@ Who taught you how to ride a bike?
 [ ] Idioma do video: Ingles. Titulo e descricao iguais aos deste arquivo; sem musica da biblioteca.
 [ ] Restricao de idade: "Nao". Visibilidade: Publico. Notificar inscritos: ligado.
 [ ] Subir uma vez so. Nao apagar e postar de novo porque parou.
-[ ] "Video relacionado": ainda nao ha longo deste tema; usar "My Monster Was More Scared Than Me". Link escrito em comentario ou descricao de Short NAO e clicavel.
+[ ] "Video relacionado": ainda nao ha longo deste tema; usar "Every Time You Say “I’m Fine,” It Gets Bigger". Link escrito em comentario ou descricao de Short NAO e clicavel.
 [ ] Se "Video relacionado" nao aparecer: Studio > Configuracoes > Canal > Qualificacao para recursos > Recursos avancados.
 [ ] Conferir a capa na grade do canal.
 DEPOIS

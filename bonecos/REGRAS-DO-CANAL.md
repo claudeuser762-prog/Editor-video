@@ -516,5 +516,6 @@ Ordem do dono: pesquisar como viralizar, reviver canal e o que atrapalha o alcan
 2. Repetir o MOTOR do que foi melhor, com situação nova (nunca a mesma história).
 3. Primeiro segundo = capa em movimento: situação que qualquer pessoa reconhece, com algo errado.
 4. Longo com título que fala com "you" ou faz pergunta, ligado ao Short por "Vídeo relacionado".
-5. Longo parado: esperar 14 dias; se houver impressões e poucos cliques, trocar capa e título. Não apagar.
+5. Longo parado: não apagar. Com cerca de 100 impressões e nenhum clique, trocar capa e título já. Para julgar as views, esperar 14 dias.
+   Capa de longo: uma frase que todo adulto já disse, desmentida pela imagem; fundo que contraste com o personagem (nunca roxo sobre azul).
 6. Antes de culpar o vídeo, ver se há falha do YouTube (uma de views de Shorts foi marcada como corrigida em 21/12/2026; criadores ainda reclamavam em 01/01/2027).
