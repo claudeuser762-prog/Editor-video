@@ -1,67 +1,67 @@
 1
-00:00:00,150 --> 00:00:02,328
-Your dog just dropped his ball down a hole.
+00:00:00,150 --> 00:00:03,261
+When I was nine, my dog dropped his ball down a hole.
 
 2
-00:00:02,859 --> 00:00:04,133
-It is still falling.
+00:00:03,780 --> 00:00:05,111
+We never heard it land.
 
 3
-00:00:04,819 --> 00:00:05,937
-So, you go get it.
+00:00:05,780 --> 00:00:06,923
+So I went to get it.
 
 4
-00:00:06,459 --> 00:00:08,199
+00:00:07,459 --> 00:00:09,199
 One hundred feet. Bad air.
 
 5
-00:00:08,349 --> 00:00:09,301
+00:00:09,349 --> 00:00:10,289
 Pancake! Pull!
 
 6
-00:00:09,820 --> 00:00:16,379
+00:00:10,820 --> 00:00:17,379
 One point seven miles. One hundred forty degrees. And a lonely bacterium, named Bob.
 
 7
-00:00:16,899 --> 00:00:18,281
+00:00:17,899 --> 00:00:19,281
 Somebody came!
 
 8
-00:00:18,431 --> 00:00:19,383
+00:00:19,431 --> 00:00:20,371
 Pancake! Pull!
 
 9
-00:00:19,899 --> 00:00:25,183
+00:00:20,899 --> 00:00:26,183
 Seven point six miles. The deepest hole humans ever made. It is nine inches wide.
 
 10
-00:00:25,699 --> 00:00:26,737
-So, you cheat.
+00:00:26,699 --> 00:00:28,222
+So my dad built me something.
 
 11
-00:00:27,259 --> 00:00:29,709
+00:00:28,739 --> 00:00:31,189
 Eighteen hundred miles. Liquid iron.
 
 12
-00:00:30,219 --> 00:00:35,126
-And then, the center of the Earth. Everything anybody ever dropped down a hole is here.
+00:00:31,699 --> 00:00:37,436
+And then, the center of the Earth. Everything anybody ever dropped down a hole was there.
 
 13
-00:00:35,660 --> 00:00:36,960
+00:00:37,940 --> 00:00:39,224
 Got you! Pancake! Pull!
 
 14
-00:00:37,780 --> 00:00:39,933
-It is exactly four. He naps at four.
+00:00:40,060 --> 00:00:42,663
+It was exactly eight. He falls asleep at eight.
 
 15
-00:00:40,620 --> 00:00:41,986
+00:00:43,340 --> 00:00:44,776
 Pancake? I have the ball.
 
 16
-00:00:42,950 --> 00:00:43,744
+00:00:45,750 --> 00:00:46,544
 The ball.
 
 17
-00:00:46,219 --> 00:00:47,174
+00:00:49,019 --> 00:00:50,050
 Pancake. No.

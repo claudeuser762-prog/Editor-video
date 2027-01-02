@@ -1,479 +1,503 @@
 1
-00:00:00,500 --> 00:00:02,678
-Your dog just dropped his ball down a hole.
+00:00:00,500 --> 00:00:03,796
+When I was nine, my dog dropped his ball down a hole.
 
 2
-00:00:03,940 --> 00:00:05,213
-It is still falling.
+00:00:05,189 --> 00:00:06,545
+We never heard it land.
 
 3
-00:00:06,940 --> 00:00:08,376
-And now he is looking at you.
+00:00:08,709 --> 00:00:10,040
+And then he looked at me.
 
 4
-00:00:08,776 --> 00:00:09,515
+00:00:10,460 --> 00:00:11,138
 No way.
 
 5
-00:00:10,940 --> 00:00:12,289
-No! Absolutely not!
+00:00:12,669 --> 00:00:13,965
+It's gone, buddy.
 
 6
-00:00:13,820 --> 00:00:16,632
-So. How deep can you go, before the Earth stops you?
+00:00:14,385 --> 00:00:15,654
+It's in China now.
 
 7
-00:00:17,940 --> 00:00:21,226
-Three things are going to try. The air. The heat. And the rock.
+00:00:17,190 --> 00:00:20,822
+They said three things would stop me. The air. The heat. And the rock.
 
 8
-00:00:22,540 --> 00:00:26,108
-And every time one of them beats you, your dog pulls you back up.
+00:00:22,270 --> 00:00:25,881
+But I had a rope. And I had Pancake. When I yelled, he pulled.
 
 9
-00:00:27,340 --> 00:00:30,746
-But he only pulls when he hears you yell. And he naps at four.
+00:00:27,350 --> 00:00:31,635
+There was only one problem. He falls asleep at eight. Every single night.
 
 10
-00:00:32,259 --> 00:00:34,427
-Attempt one. A T-shirt, and a rope.
+00:00:33,270 --> 00:00:37,289
+So I went down. Don't ever do this. I was nine, and I was not smart.
 
 11
-00:00:35,539 --> 00:00:40,002
-Six feet down. This is where we bury people. So, that is a great start.
+00:00:38,630 --> 00:00:41,221
+Six feet down, I already wanted to go home.
 
 12
-00:00:41,219 --> 00:00:43,968
-Sixty feet. The sky is now the size of a coin.
+00:00:42,670 --> 00:00:45,641
+Sixty feet down, the sky was the size of a coin.
 
 13
-00:00:45,299 --> 00:00:49,320
-At one hundred feet, you feel sleepy. Which is strange. You slept great.
+00:00:47,190 --> 00:00:51,669
+At one hundred feet, I got sleepy. Which was strange. I am never sleepy.
 
 14
-00:00:50,859 --> 00:00:55,943
-It is the air. Old holes can fill with bad air. You can't see it. You can't even smell it.
+00:00:53,430 --> 00:00:59,427
+It was the air. Old holes can fill up with bad air. You can't see it. You can't even smell it.
 
 15
-00:00:57,060 --> 00:00:58,011
+00:01:00,690 --> 00:01:01,731
 Pancake! Pull!
 
 16
-00:00:59,340 --> 00:01:03,344
-One hundred feet. You lasted four minutes. Air, one. You, zero.
+00:01:02,990 --> 00:01:04,177
+What did you do today?
 
 17
-00:01:04,579 --> 00:01:07,943
-Your dog does not care about the score. He wants his ball.
+00:01:04,597 --> 00:01:05,391
+Nothing.
 
 18
-00:01:09,379 --> 00:01:11,600
-Attempt two. This time, you bring your own air.
+00:01:07,230 --> 00:01:10,507
+Pancake didn't touch his dinner. He only wanted one thing.
 
 19
-00:01:12,739 --> 00:01:19,047
-At three hundred eighty feet, you pass the deepest subway stations on Earth. Somebody is late for work.
+00:01:12,150 --> 00:01:14,128
+So the next night, I brought my own air.
 
 20
-00:01:20,259 --> 00:01:26,374
-Seven thousand feet. You pass the bottom of the deepest cave anyone has ever explored.
+00:01:15,469 --> 00:01:20,878
+Three hundred eighty feet. That is as deep as the deepest subway stations in the world.
 
 21
-00:01:27,699 --> 00:01:31,758
-And then, one point seven miles down, in the dark, somebody says hello.
+00:01:22,310 --> 00:01:26,798
+Seven thousand feet. That is where the deepest caves end. I kept going.
 
 22
-00:01:33,379 --> 00:01:35,141
-Hey! Somebody came!
+00:01:28,230 --> 00:01:32,895
+And then, one point seven miles down, in the dark, somebody said hello.
 
 23
-00:01:36,579 --> 00:01:41,106
-This is Bob. Bob is a real kind of bacteria. And Bob lives alone.
+00:01:34,750 --> 00:01:36,511
+Hey! Somebody came!
 
 24
-00:01:42,339 --> 00:01:47,647
-I don't mean alone like you on a Friday. I mean almost nothing else lives in his water. At all.
+00:01:38,150 --> 00:01:42,926
+His name was Bob. Bob is a real kind of bacteria. And Bob lives alone.
 
 25
-00:01:48,979 --> 00:01:50,387
-How long have you been down here?
+00:01:44,390 --> 00:01:50,500
+Not alone like me when my parents go to the store. Almost nothing else lives in his water. At all.
 
 26
-00:01:50,787 --> 00:01:52,215
-What year is it?
+00:01:52,069 --> 00:01:53,565
+How long have you been down here?
 
 27
-00:01:53,739 --> 00:01:57,562
-That water may have been cut off from the surface for millions of years.
+00:01:53,985 --> 00:01:55,412
+What year is it?
 
 28
-00:01:58,899 --> 00:02:00,995
-Did you come to visit me?
+00:01:57,149 --> 00:02:00,957
+That water may have been cut off from the surface for millions of years.
 
 29
-00:02:01,395 --> 00:02:02,487
-I came for a ball.
+00:02:02,509 --> 00:02:04,605
+Did you come to visit me?
 
 30
-00:02:04,099 --> 00:02:05,828
-It went that way.
+00:02:05,025 --> 00:02:06,058
+I came for a ball.
 
 31
-00:02:07,659 --> 00:02:12,058
-You want to stay. But it is one hundred forty degrees in here, and you are cooking.
+00:02:07,959 --> 00:02:09,688
+It went that way.
 
 32
-00:02:13,180 --> 00:02:19,239
-When the air is this hot and this wet, sweat stops working. Your body can't cool down. You have minutes.
+00:02:11,750 --> 00:02:16,974
+I wanted to stay. But it was one hundred forty degrees in there, and I was cooking.
 
 33
-00:02:20,340 --> 00:02:21,291
-Pancake! Pull!
+00:02:18,310 --> 00:02:24,886
+When it is that hot and that wet, sweat stops working. Your body can't cool down. I had minutes.
 
 34
-00:02:22,500 --> 00:02:25,488
-One point seven miles. Heat, one. And you, still zero.
-
-35
-00:02:26,819 --> 00:02:32,995
-While you cool down, Pancake chews his other toy. Some old gray thing. He never lets you touch it.
-
-36
-00:02:34,219 --> 00:02:38,875
-And you look at the hole. Because that ball is not the first thing you lost down there.
-
-37
-00:02:40,379 --> 00:02:44,498
-You were nine. You and your best friend, Mo, had walkie talkies. One each.
-
-38
-00:02:45,620 --> 00:02:47,702
-I have to sleep now. Over.
-
-39
-00:02:48,102 --> 00:02:48,945
-Not over!
-
-40
-00:02:50,259 --> 00:02:53,800
-Every night, the same joke. She said over. You said, not over.
-
-41
-00:02:55,219 --> 00:02:58,379
-Then one summer, there was a truck in front of her house.
-
-42
-00:02:59,979 --> 00:03:02,315
-You were so mad, you threw yours down the hole.
-
-43
-00:03:04,219 --> 00:03:07,633
-She knocked on your door to say goodbye. You didn't open it.
-
-44
-00:03:09,740 --> 00:03:13,306
-That was twelve years ago. You never told anyone. Except the dog.
-
-45
-00:03:14,740 --> 00:03:17,180
-Attempt three. Now you wear a suit made of ice.
-
-46
-00:03:18,300 --> 00:03:24,648
-Two and a half miles. This is the deepest place where people go to work. A gold mine, in South Africa.
-
-47
-00:03:25,780 --> 00:03:28,760
-The rock is so hot, they pump in ice all day long.
-
-48
-00:03:29,160 --> 00:03:30,417
-You lost, kid?
-
-49
-00:03:31,539 --> 00:03:32,831
-Did you see a red ball?
-
-50
-00:03:33,231 --> 00:03:35,020
-Yeah. It hit Steve.
-
-51
-00:03:36,659 --> 00:03:42,271
-Below this line, nobody has ever gone to work. From here, it is only drills. And you.
-
-52
-00:03:43,500 --> 00:03:48,488
-Five and a half miles. You could drop Mount Everest in this hole, and it would be gone.
-
-53
-00:03:49,819 --> 00:03:57,207
-Seven point six miles. The deepest hole humans ever made. It took almost twenty years. And it is nine inches wide.
-
-54
-00:03:58,539 --> 00:04:05,405
-Down here it is over three hundred and fifty degrees. That is a pizza oven. Your ice suit is now soup.
-
-55
-00:04:06,620 --> 00:04:09,524
-But the heat is not the scary part. Look at the walls.
-
-56
-00:04:11,340 --> 00:04:18,721
-The rock is so hot, and squeezed so hard, that it starts to move like plastic. Slowly, the hole closes itself.
-
-57
-00:04:19,860 --> 00:04:21,391
-Pancake! Pull! Pull! Pull!
-
-58
-00:04:22,620 --> 00:04:28,873
-Rock, one. And you, zero again. And that is the real answer. Seven point six miles, with a drill.
-
-59
-00:04:30,100 --> 00:04:34,035
-If the Earth was an apple, we have not even made it through the skin.
-
-60
-00:04:35,660 --> 00:04:37,895
-And the ball? The ball is still falling.
-
-61
-00:04:39,420 --> 00:04:40,484
-So now, we cheat.
-
-62
-00:04:41,699 --> 00:04:49,325
-Nothing people can build goes deeper than that. So here is one impossible thing. It can't melt, and it can't be crushed.
-
-63
-00:04:50,539 --> 00:04:51,686
-Wait. Who made this?
-
-64
-00:04:52,086 --> 00:04:53,179
-I did. Get in.
-
-65
-00:04:54,379 --> 00:04:56,945
-Twenty-two miles. That's it. You are out of crust.
-
-66
-00:04:58,179 --> 00:05:01,268
-One hundred miles. Diamonds. They're just stuck in the wall.
-
-67
-00:05:02,699 --> 00:05:09,495
-And no, this is not a sea of lava. It is solid rock. But it flows. About as fast as your fingernails grow.
-
-68
-00:05:10,699 --> 00:05:17,354
-Three hundred miles. There may be an ocean of water down here. Not waves. It's locked inside the crystals.
-
-69
-00:05:18,659 --> 00:05:23,045
-And somewhere around here, you notice something. You can't hear your dog anymore.
-
-70
-00:05:24,779 --> 00:05:25,642
-Pancake?
-
-71
-00:05:27,979 --> 00:05:32,557
-And if you can't hear him, then he can't hear you. You could still go back. You know that.
-
-72
-00:05:34,059 --> 00:05:35,203
-Just a little deeper.
-
-73
-00:05:36,619 --> 00:05:40,859
-One thousand eight hundred miles. The rock ends. And the metal begins.
-
-74
-00:05:42,259 --> 00:05:46,660
-An ocean of liquid iron. The whole core is bigger than the planet Mars.
-
-75
-00:05:47,979 --> 00:05:54,510
-And it moves. That is what makes the Earth a magnet. Every compass you ever saw was pointing because of this.
-
-76
-00:05:55,739 --> 00:06:02,036
-Three thousand two hundred miles. A solid ball of metal, about as hot as the surface of the Sun.
-
-77
-00:06:03,339 --> 00:06:07,327
-It should be liquid. But the whole planet is sitting on top of it.
-
-78
-00:06:08,659 --> 00:06:11,192
-And then, something strange. You are getting lighter.
-
-79
-00:06:12,699 --> 00:06:16,836
-Three thousand nine hundred and fifty-nine miles. And you stop.
-
-80
-00:06:18,859 --> 00:06:24,739
-So this is where the Earth stops you. Not with heat. Not with rock. There is just no more down.
-
-81
-00:06:26,459 --> 00:06:29,592
-And everything anybody ever dropped down a hole is here.
-
-82
-00:06:31,099 --> 00:06:33,976
-Keys. Coins. One sock. It is always one sock.
-
-83
-00:06:35,299 --> 00:06:36,342
-And a red ball.
-
-84
-00:06:36,742 --> 00:06:37,514
-Got you!
-
-85
-00:06:38,819 --> 00:06:41,819
-You should leave now. But there is something behind it.
-
-86
-00:06:43,619 --> 00:06:46,068
-It's yours. It has been falling since you were nine.
-
-87
-00:06:47,899 --> 00:06:48,851
+00:02:26,129 --> 00:02:27,171
 Pancake! Pull!
 
+35
+00:02:28,429 --> 00:02:29,643
+Why are you so red?
+
+36
+00:02:30,063 --> 00:02:31,336
+It's a long story.
+
+37
+00:02:33,069 --> 00:02:38,727
+That night, Pancake chewed his other toy. Some old gray thing. He never let me touch it.
+
+38
+00:02:40,189 --> 00:02:46,439
+And I looked at the hole for a long time. Because that ball was not the first thing I lost down there.
+
+39
+00:02:48,189 --> 00:02:53,698
+When I was six, I had a best friend. Mo. She lived next door, and we had walkie talkies.
+
+40
+00:02:55,029 --> 00:02:57,112
+I have to sleep now. Over.
+
+41
+00:02:57,532 --> 00:02:58,484
+Not over!
+
+42
+00:03:00,029 --> 00:03:04,115
+Every night, the same joke. She said over. I said, not over.
+
+43
+00:03:05,749 --> 00:03:08,942
+Then one summer, there was a truck in front of her house.
+
+44
+00:03:10,789 --> 00:03:12,975
+I was so mad, I threw mine down the hole.
+
+45
+00:03:15,109 --> 00:03:18,539
+She knocked on my door to say goodbye. I didn't open it.
+
+46
+00:03:20,869 --> 00:03:23,308
+I never told anyone. Only the dog.
+
+47
+00:03:25,149 --> 00:03:27,042
+Are you going out? Take a jacket.
+
+48
+00:03:28,589 --> 00:03:30,522
+So I did. I made it out of ice.
+
+49
+00:03:31,989 --> 00:03:39,587
+Two and a half miles down, there is a gold mine in South Africa. It is the deepest place where people go to work.
+
+50
+00:03:40,949 --> 00:03:44,044
+The rock is so hot, they pump in ice all day long.
+
+51
+00:03:44,464 --> 00:03:45,721
+You lost, kid?
+
+52
+00:03:47,069 --> 00:03:48,439
+Did you see a red ball?
+
+53
+00:03:48,859 --> 00:03:50,769
+Yes. It hit Steve.
+
+54
+00:03:52,629 --> 00:03:58,709
+Below that line, nobody has ever gone to work. From there, it was only drills. And me.
+
+55
+00:04:00,149 --> 00:04:05,599
+Five and a half miles. You could drop Mount Everest in there, and it would be gone.
+
+56
+00:04:07,149 --> 00:04:15,008
+Seven point six miles. The deepest hole humans ever made. It took almost twenty years. And it is nine inches wide.
+
+57
+00:04:16,550 --> 00:04:23,017
+It was over three hundred and fifty degrees. That is a pizza oven. My jacket was now soup.
+
+58
+00:04:24,470 --> 00:04:27,600
+But the heat was not the scary part. Look at the walls.
+
+59
+00:04:29,550 --> 00:04:35,853
+That deep, the rock is so hot, and squeezed so hard, that it slowly moves. The hole was closing.
+
+60
+00:04:37,089 --> 00:04:38,514
+Pancake! Pull! Pull! Pull!
+
+61
+00:04:39,790 --> 00:04:43,828
+Seven point six miles. Nobody has ever gone deeper than that.
+
+62
+00:04:44,248 --> 00:04:45,591
+So the ball is winning.
+
+63
+00:04:47,230 --> 00:04:51,228
+If the Earth was an apple, we never even made it through the skin.
+
+64
+00:04:53,069 --> 00:04:55,331
+And the ball? The ball was still falling.
+
+65
+00:04:57,069 --> 00:04:59,670
+So I asked the one person who never says no.
+
+66
+00:05:00,090 --> 00:05:01,134
+How deep?
+
+67
+00:05:02,670 --> 00:05:07,676
+My dad built it in one night. He said it can't melt. And it can't be crushed.
+
+68
+00:05:09,110 --> 00:05:10,219
+Dad, what is it?
+
+69
+00:05:10,639 --> 00:05:12,526
+It used to be a washing machine.
+
+70
+00:05:14,189 --> 00:05:16,724
+Twenty-two miles. That's it. I was out of crust.
+
+71
+00:05:18,189 --> 00:05:21,822
+One hundred miles. Diamonds. They were just stuck in the wall.
+
+72
+00:05:23,469 --> 00:05:31,209
+And no, it is not a sea of lava. It is solid rock. But it flows. About as fast as your fingernails grow.
+
+73
+00:05:32,669 --> 00:05:39,122
+Three hundred miles. There may be an ocean of water down there. Not waves. It's locked inside the crystals.
+
+74
+00:05:40,669 --> 00:05:45,549
+And somewhere around there, I noticed something. I couldn't hear my dog anymore.
+
+75
+00:05:47,459 --> 00:05:48,346
+Pancake?
+
+76
+00:05:50,709 --> 00:05:55,092
+And if I couldn't hear him, then he couldn't hear me. I should have gone back. I knew that.
+
+77
+00:05:56,829 --> 00:05:57,969
+Just a little deeper.
+
+78
+00:05:59,629 --> 00:06:03,910
+One thousand eight hundred miles. The rock ends. And the metal begins.
+
+79
+00:06:05,549 --> 00:06:09,950
+An ocean of liquid iron. The whole core is bigger than the planet Mars.
+
+80
+00:06:11,509 --> 00:06:17,990
+And it moves. That is what makes the Earth a magnet. Every compass you ever saw was pointing because of this.
+
+81
+00:06:19,429 --> 00:06:25,600
+Three thousand two hundred miles. A solid ball of metal, about as hot as the surface of the Sun.
+
+82
+00:06:27,149 --> 00:06:30,904
+It should be liquid. But the whole planet is sitting on top of it.
+
+83
+00:06:32,469 --> 00:06:35,055
+And then, something strange. I was getting lighter.
+
+84
+00:06:36,789 --> 00:06:40,612
+Three thousand nine hundred and fifty-nine miles. And I stopped.
+
+85
+00:06:42,869 --> 00:06:48,910
+So this is where the Earth stops you. Not with heat. Not with rock. There is just no more down.
+
+86
+00:06:50,869 --> 00:06:54,211
+And everything anybody ever dropped down a hole was there.
+
+87
+00:06:55,949 --> 00:06:58,910
+Keys. Coins. One sock. It is always one sock.
+
 88
-00:06:51,059 --> 00:06:53,431
-He can't hear you. And it is exactly four.
+00:07:00,469 --> 00:07:01,572
+And a red ball.
 
 89
-00:06:55,139 --> 00:07:00,391
-You can't climb. There is no up, either. And the impossible thing is starting to crack.
+00:07:01,992 --> 00:07:02,852
+Got you!
 
 90
-00:07:01,699 --> 00:07:03,077
-You said it can't be crushed!
+00:07:04,389 --> 00:07:07,694
+I should have left right then. But there was something behind it.
 
 91
-00:07:03,477 --> 00:07:04,846
-I said a lot of things.
+00:07:09,749 --> 00:07:12,739
+It was mine. It had been falling since I was six.
 
 92
-00:07:06,179 --> 00:07:09,405
-So you do the only thing that is left. You press the button.
+00:07:14,739 --> 00:07:15,781
+Pancake! Pull!
 
 93
-00:07:11,019 --> 00:07:12,018
-Mo? It's me.
+00:07:18,069 --> 00:07:20,602
+He couldn't hear me. And it was exactly eight.
 
 94
-00:07:12,918 --> 00:07:14,219
-I should have opened the door.
+00:07:22,549 --> 00:07:28,368
+I couldn't climb. There is no up, either. And my dad's washing machine was starting to crack.
 
 95
-00:07:16,219 --> 00:07:22,392
-A radio can't talk through four thousand miles of rock. But you are not in the rock. You are in a hole.
+00:07:29,909 --> 00:07:31,379
+Dad said it can't be crushed!
 
 96
-00:07:23,619 --> 00:07:28,349
-And at the top of that hole, in a doghouse, an old gray thing started to talk.
+00:07:31,799 --> 00:07:33,775
+Dad also said the goose was friendly.
 
 97
-00:07:29,979 --> 00:07:34,608
-It was hers. She left it at your door the day she moved. The dog got there first.
+00:07:35,509 --> 00:07:38,628
+So I did the only thing I had left. I pressed the button.
 
 98
-00:07:36,419 --> 00:07:38,291
-Pancake? Are you there? I have the ball.
+00:07:40,469 --> 00:07:41,378
+Mo? It's me.
 
 99
-00:07:39,819 --> 00:07:40,614
-The ball.
+00:07:42,278 --> 00:07:43,539
+I should have opened the door.
 
 100
-00:07:42,219 --> 00:07:43,474
-And Pancake pulled.
+00:07:45,869 --> 00:07:51,893
+A radio can't talk through four thousand miles of rock. But I was not in the rock. I was in a hole.
 
 101
-00:07:45,379 --> 00:07:48,367
-Past the iron. Past the ocean. Past the diamonds.
+00:07:53,349 --> 00:07:58,728
+And at the top of that hole, in a doghouse, an old gray thing started to talk.
 
 102
-00:07:48,767 --> 00:07:50,234
-Hey! He found it!
+00:08:00,589 --> 00:08:05,266
+It was hers. She left it at my door the day she moved. Pancake got there first.
 
 103
-00:07:51,539 --> 00:07:52,932
-You came back!
+00:08:07,310 --> 00:08:09,111
+Pancake? Are you there? I have the ball.
 
 104
-00:07:53,332 --> 00:07:54,612
-I can't stay, Bob.
+00:08:10,920 --> 00:08:11,714
+The ball.
 
 105
-00:07:55,939 --> 00:07:58,875
-That's okay. I'm not alone anymore.
+00:08:13,550 --> 00:08:14,804
+And Pancake pulled.
 
 106
-00:07:59,275 --> 00:08:00,846
-Hi! What year is it?
+00:08:16,949 --> 00:08:19,798
+Through the iron. Through the ocean. Through the diamonds.
 
 107
-00:08:02,459 --> 00:08:08,854
-Scientists think his kind might split in two once in hundreds of years. You missed it by an hour.
+00:08:20,218 --> 00:08:21,685
+Hey! He found it!
 
 108
-00:08:10,259 --> 00:08:11,470
-And then, there was sky.
+00:08:23,229 --> 00:08:24,622
+You came back!
 
 109
-00:08:13,499 --> 00:08:18,075
-He let you hold the gray thing. Just this once. And on the back, there was tape.
+00:08:25,042 --> 00:08:26,362
+I can't stay, Bob.
 
 110
-00:08:19,499 --> 00:08:21,420
-Call me. It's not over. Mo.
+00:08:27,909 --> 00:08:30,845
+That's okay. I'm not alone anymore.
 
 111
-00:08:23,539 --> 00:08:28,345
-You went all the way to the center of the Earth. And it was in your own yard.
+00:08:31,265 --> 00:08:32,836
+Hi! What year is it?
 
 112
-00:08:30,779 --> 00:08:31,611
-Hello?
+00:08:34,669 --> 00:08:40,394
+Scientists think his kind might split in two once in hundreds of years. I missed it by an hour.
 
 113
-00:08:33,939 --> 00:08:34,651
-Over.
+00:08:42,029 --> 00:08:43,267
+And then, there was sky.
 
 114
-00:08:37,459 --> 00:08:38,398
-Not over.
+00:08:45,679 --> 00:08:46,989
+Where is your jacket?
 
 115
-00:08:41,019 --> 00:08:42,433
-She came on Saturday.
+00:08:49,029 --> 00:08:54,685
+That night, Pancake let me hold the gray thing. Just once. And on the back, there was tape.
 
 116
-00:08:42,833 --> 00:08:44,098
-So what's down there?
+00:08:56,350 --> 00:08:57,789
+Call me. It's not over.
 
 117
-00:08:44,498 --> 00:08:45,168
-Bob.
+00:09:00,350 --> 00:09:05,280
+I went all the way to the center of the Earth. And it was in my own yard.
 
 118
-00:08:46,579 --> 00:08:50,112
-So, how deep can you go? That depends on who is holding the rope.
+00:09:08,000 --> 00:09:08,694
+Hello?
 
 119
-00:08:51,939 --> 00:08:52,894
-Pancake. No.
+00:09:11,279 --> 00:09:11,953
+Over.
 
 120
-00:08:54,999 --> 00:08:56,273
-It is still falling.
+00:09:15,039 --> 00:09:15,915
+Not over.
+
+121
+00:09:18,749 --> 00:09:20,200
+She came on Saturday.
+
+122
+00:09:20,620 --> 00:09:22,050
+So what's down there?
+
+123
+00:09:22,470 --> 00:09:23,171
+Bob.
+
+124
+00:09:24,829 --> 00:09:30,142
+People ask me how deep you can go. I tell them, it depends on who is holding the rope.
+
+125
+00:09:32,139 --> 00:09:33,114
+Pancake. No.
+
+126
+00:09:35,239 --> 00:09:37,364
+We never heard that one land, either.
