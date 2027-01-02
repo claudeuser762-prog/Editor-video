@@ -602,3 +602,9 @@ O dono gravou a tela com as transcrições do @FossilVideos (14 mi) e do @toi-hi
 - Oficina: no short, fundo 3D é gravado em pé; desenhar na proporção em pé, senão as árvores amassam.
 - Oficina (buraco): fundo 3D gravado pela primeira vez dentro de um recorte fica cortado para o resto do vídeo, e a conferência automática não vê. `S_` agora grava os fundos inteiros antes de tudo. Sempre olhar `conferir-video.jpg` mesmo com tudo aprovado.
 - Entrega do buraco (estilo do menino): longo 9:47, short 0:51, os dois aprovados na conferência automática e nas folhas de cenas. Mandar o longo e o short juntos: o dono perguntou pelo longo quando o short chegou antes.
+
+### "Meu canal não sai de mil views em cada vídeo" (02/01/2027)
+- Dados que já temos: força 1.296 (63,3% continuaram; média assistida desconhecida), folga da mãe 1.062 (média 58,1%), mãe nas fotos 1.233 (32,8%; média 72,2%), pai no frio 2.479 em 13 h (58,7%; média 100,8%).
+- Leitura: o que passou de mil foi o único com abertura razoável E média acima de 100% (28 s, sem fala, fim que volta ao começo). Força mostra que só a abertura não basta. São quatro vídeos: pista, não prova.
+- Risco: o short do buraco tem 51 s e fala, mais perto do formato que parou em mil. Proposta ao dono: versão de 25 a 30 s, sem fala, que emenda no começo.
+- Falta: prints de "continuaram assistindo" e duração média dos vídeos mais novos.
