@@ -576,3 +576,7 @@ Dono: "Talvez meus vídeos não estejam pegando views altas devido a não ter al
 - O formato que mais cresce é o longo no estilo TOI, o mesmo do YouWake. A chance existe, e a concorrência também: cópias recentes ficam com poucas centenas de views.
 - Lição: três das minhas primeiras ideias já tinham sido feitas por vários canais. Buscar antes de escrever.
 - Lição: a família, sozinha, rende igual à média dos canais medidos. Ela deixa de ser obrigatória.
+
+### Transcrições de dois campeões (02/01/2027)
+O dono gravou a tela com as transcrições do @FossilVideos (14 mi) e do @toi-histoire (28 mi). Estrutura completa em `REFERENCIAS-VIRAIS.md`, "Por dentro de dois campeões".
+- Nossos longos já tinham objeto e emoção. Faltava: VOCÊ na primeira frase, um placar que a pessoa acompanha, veredito curto em cada fase e detalhes plantados que resolvem o final.

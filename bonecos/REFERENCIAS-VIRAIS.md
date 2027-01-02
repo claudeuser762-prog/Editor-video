@@ -51,3 +51,32 @@ Busca simples em 02/01/2027: não achei vídeo igual, mas há parecidos. Conferi
 3. **What If Your Broken Promises Moved Into Your House?** Cada promessa quebrada vira um bichinho que mora com você. Começa engraçado; o menor deles é o mais antigo. Motor: regra estranha no dia a dia (@what1fy). Elenco de criaturas.
 
 **Descartadas porque já foram feitas:** número em cima da cabeça com o tempo que resta; porta que abre em lugar aleatório; sombra que faz o que você não tem coragem; Arquimedes puxando o navio; QI dobrando; parente que treina você em segredo.
+
+## Por dentro de dois campeões (transcrições enviadas pelo dono, 02/01/2027)
+Só a estrutura, em palavras nossas. Não guardar nem reutilizar frases deles. Os vídeos em si não foram vistos: cortes e câmera continuam desconhecidos.
+
+### @FossilVideos, 14 milhões, 16 min: "lista com nota"
+- **0 a 32 s:** põe VOCÊ no lugar, solta três perigos rápidos, dá a regra (sem ferramenta, sozinho) e faz a pergunta. Nenhuma apresentação.
+- **Mesmas perguntas em toda fase:** ar, temperatura, água, comida, fogo, quem te come. A pessoa aprende o jogo na segunda fase e passa a torcer.
+- **Cada fase tem um veredito curto:** quanto tempo você dura. É a recompensa que segura, perto de uma por minuto (de 7 s a 1min15).
+- **Uma coisa melhora e outra piora.** Nunca é só "mais perigoso": o ar melhora, e aí aparece o bicho.
+- **A subida quebra no meio:** os tempos vão crescendo (horas, dias, semanas, meses) e de repente uma fase volta a zero.
+- **O último perigo não é o maior:** é o mais parecido com você.
+
+### @toi-histoire, 28 milhões, 16 min: "poder com semana"
+- **Primeiros 8 s:** a regra em uma pergunta e o número de hoje. Depois, uma cena que prova a regra, já com piada. A explicação do objeto só vem aos 45 s.
+- **O limite aparece cedo (1:10) e parece detalhe.** No clímax é ele que tira o poder.
+- **O número muda por motivo de história,** não para ficar maior: cada dia o valor serve a uma vontade.
+- **Tudo volta.** Um código entre irmãos, uma porta, um cachorro e um fogão de restaurante são piada no meio e solução no fim. Contei pelo menos seis objetos assim.
+- **O poder resolve tudo, menos o que importa.** A irmã não quer velocidade, quer companhia. A falha com ela vem no meio, e dói.
+- **Clímax sem o poder:** ele vence com o que aprendeu antes.
+- **Rival que vira amigo,** e uma última piada que reabre a regra com outra pessoa.
+- Pergunta para os comentários aos 1:30, feita dentro da cena.
+
+### O que passa a valer nos nossos roteiros
+1. Primeira frase: VOCÊ, a regra e um número. Cena de prova antes da explicação.
+2. Vídeo de fases: as mesmas 3 ou 4 perguntas em cada uma, veredito curto, e uma fase que quebra a subida.
+3. Plantar cedo pelo menos 4 objetos ou detalhes e usar todos no final.
+4. O limite que mata o plano aparece no primeiro quinto, disfarçado de detalhe.
+5. Uma pessoa com uma vontade pequena no meio do tema enorme.
+6. Última cena: piada que reabre a regra.
