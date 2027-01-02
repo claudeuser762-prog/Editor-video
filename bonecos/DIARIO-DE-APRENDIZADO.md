@@ -568,3 +568,11 @@ Dono: "checa as regras de monetização do YouTube e anote no diário para os v�
 - Novidade que muda o plano: a partir de 01/02/2027, receber por anúncio de Shorts pede 10 milhões de views em 90 dias, todo mês. O short traz gente; o longo é o que deve pagar.
 - A fábrica confere o texto antes de desenhar e para se algo viola.
 - Lição: regra lida uma vez envelhece. Reler a cada 3 meses e anotar a data.
+
+### Referências virais e fim da limitação à família (02/01/2027)
+Dono: "Talvez meus vídeos não estejam pegando views altas devido a não ter algo como referência… procure referências… em vídeos que já têm milhões de views, mas poucos inscritos… não se limite… não se prenda a repetição, nem a família."
+- Medi mais de 100 canais. Os casos estão em `REFERENCIAS-VIRAIS.md`, a regra em REGRAS-DO-CANAL.md, "Referência antes de criar".
+- **Hipótese principal:** nossos títulos contam a vida de outra pessoa; os que estouram põem VOCÊ dentro de uma situação. É hipótese: só o próximo vídeo testa.
+- O formato que mais cresce é o longo no estilo TOI, o mesmo do YouWake. A chance existe, e a concorrência também: cópias recentes ficam com poucas centenas de views.
+- Lição: três das minhas primeiras ideias já tinham sido feitas por vários canais. Buscar antes de escrever.
+- Lição: a família, sozinha, rende igual à média dos canais medidos. Ela deixa de ser obrigatória.

@@ -260,7 +260,9 @@ Pergunta para "você" → teste pequeno → alguém entende errado em público �
 
 "Eu também não quero repetição, logo, a cada vídeo; adicione algo novo."
 
-**Não muda (identidade do canal):**
+**Mudou em 02/01/2027, a pedido do dono:** "não se limite, pois se o vídeo em questão requerer algo novo, coloque, não se prenda a repetição, nem a família". O garoto e a família são opcionais: entram só quando forem o melhor para a história. Personagem, mundo, formato, traço de cenário e tema novos estão liberados. Ver "Referência antes de criar".
+
+**Quando o garoto e a família aparecem, a aparência deles é esta:**
 - Personagem principal: o garoto moreno de cabelo espetado e moletom amarelo.
 - Família: o pai, a mãe e a irmã (Mia). O pai estreou no vídeo do "não" e fica assim: cabelo espetado escuro, óculos redondos marrons, barba por fazer, camisa branca, colete verde e gravata laranja; têmporas grisalhas quando mais velho (`pai` em `filme-nao/gente.js`).
 - Traço, humor, inglês, voz do narrador e padrão de retenção.
@@ -466,3 +468,14 @@ Pedido do dono: checar as regras de monetização para os vídeos saírem de aco
 - Avisa: palavra pesada, cara de conselho, títulos com o mesmo começo.
 - Música própria por vídeo; `PUBLISH.txt` traz o que marcar no Studio.
 - Não enxerga: história igual contada com outras palavras, capa que promete demais, cena assustadora. Isso é conferido na leitura, com o teste dos 10 vídeos.
+
+## Referência antes de criar (regra do dono, 02/01/2027)
+Dono: "procure referências de temas e histórias em vídeos que já têm milhões de views, mas poucos inscritos" e "não se prenda a repetição, nem a família". Esta seção vale mais que as antigas quando houver conflito (família fixa, mesmos lugares).
+1. **Antes de todo roteiro:** abrir `REFERENCIAS-VIRAIS.md`, buscar na web casos novos do tema e medir com `fabrica/referencias.py`. Referência boa: 1 milhão de views ou mais, pelo menos 10 vezes os inscritos, de preferência dos últimos 3 meses.
+2. **Achar o motor em uma frase:** por que alguém clica sem conhecer o canal? Comparar com os vídeos que foram mal no mesmo canal.
+3. **Criar ideia própria com esse motor.** Buscar se já existe igual; se vários já fizeram, trocar. Nunca copiar título, história, personagem, capa ou fala.
+4. **O espectador entra na história.** Preferir "you" no título e uma situação que poderia ser a dele. História sobre outra pessoa só quando a pergunta for forte sozinha.
+5. **O que a história pedir, criar:** personagem novo, criatura, outro tempo, outro planeta, mapa, corte da Terra. Não encaixar o tema à força na família.
+6. **Capa pelo motor:** causa e consequência em uma imagem, rosto grande, um objeto com número ou rótulo, até 4 palavras.
+7. **Na entrega:** dizer a referência, os números dela, o motor usado e o que é nosso. Depois anotar o resultado para saber se o motor serve ao nosso canal.
+8. Referência aumenta a chance, não garante views. Nunca prometer resultado.
