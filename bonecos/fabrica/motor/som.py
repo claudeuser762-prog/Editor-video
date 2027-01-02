@@ -3,7 +3,10 @@ _U='zero one two three four five six seven eight nine ten eleven twelve thirteen
 def num(p):
     m=re.match(r'^\$?(\d+)',p)
     if not m:return p.split('-')[0]
-    n=int(m[1]);return _U[n] if n<20 else _D[n//10] if n<100 else _U[n//100]
+    n=int(m[1])
+    if 1000<n<2000 and n%1000:n//=100;return _U[n]
+    while n>=1000:n//=1000
+    return _U[n] if n<20 else _D[n//10] if n<100 else _U[n//100]
 import numpy as np,wave,json,subprocess
 SR=48000;FPS=25
 R=json.loads(subprocess.run(['node','-e','console.log(JSON.stringify(require("./roteiro")))'],capture_output=True,text=True).stdout)
