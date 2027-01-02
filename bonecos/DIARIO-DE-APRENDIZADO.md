@@ -601,3 +601,4 @@ O dono gravou a tela com as transcrições do @FossilVideos (14 mi) e do @toi-hi
 - Lição: em ideia nova, guardar do canal cinco coisas antes de desenhar: quem conta, o tempo do verbo, o elenco, a hora do dia e as cores. Mudar o resto à vontade.
 - Oficina: no short, fundo 3D é gravado em pé; desenhar na proporção em pé, senão as árvores amassam.
 - Oficina (buraco): fundo 3D gravado pela primeira vez dentro de um recorte fica cortado para o resto do vídeo, e a conferência automática não vê. `S_` agora grava os fundos inteiros antes de tudo. Sempre olhar `conferir-video.jpg` mesmo com tudo aprovado.
+- Entrega do buraco (estilo do menino): longo 9:47, short 0:51, os dois aprovados na conferência automática e nas folhas de cenas. Mandar o longo e o short juntos: o dono perguntou pelo longo quando o short chegou antes.
