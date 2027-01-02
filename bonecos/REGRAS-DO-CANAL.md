@@ -481,6 +481,46 @@ Dono: "procure referências de temas e histórias em vídeos que já têm milhõ
 7. **Na entrega:** dizer a referência, os números dela, o motor usado e o que é nosso. Depois anotar o resultado para saber se o motor serve ao nosso canal.
 8. Referência aumenta a chance, não garante views. Nunca prometer resultado.
 
+## História com plantio e volta (skill "Blocky 3D Story" enviada pelo dono, adaptada, 02/01/2027)
+A skill mediu 10 roteiros de outros canais (3,5 a 26 milhões de views, número dela, não conferido). Aproveitamos a estrutura e o ritmo. Os bonecos de bloco seriam um terceiro estilo e ficam de fora; mundos, nomes e frases dela também não entram.
+
+**Desenhar a virada primeiro.** Ela não traz mágica nova: explica de outro jeito a regra do começo. Só depois escrever o resto e plantar as pistas.
+
+**Ordem da história** (posição no texto; vale para short com fala e para cada bloco do longo)
+| Onde | O que acontece |
+|---|---|
+| 0% | a regra deste mundo em uma frase, que alguém desejaria ou temeria |
+| 2 a 6% | dois ou três exemplos pequenos e engraçados dessa regra na vida comum |
+| 3 a 17% | o limite, curto o bastante para caber numa placa |
+| 16 a 21% | um detalhe estranho que ninguém explica (semente da virada) |
+| 12 a 27% | quem conta, com um defeito concreto e engraçado que será a ferramenta do final |
+| 27 a 40% | o preço do defeito, e uma frase ou objeto de família que ainda não se entende |
+| 34 a 43% | uma frase curta começa o acontecimento |
+| 45 a 62% | os mais fortes tentam e falham, um por um, cada um por um motivo dito |
+| 58 a 73% | a virada: o que a regra queria dizer de verdade |
+| 62 a 90% | a ação em passos curtos; a primeira tentativa não chega lá |
+| últimos 4 a 8% | o novo normal, e a última frase vira do avesso um detalhe do começo |
+
+- **Tudo que é plantado volta.** Detalhe do primeiro terço que não volta no último, cortar.
+- Ninguém é castigado e a moral não é dita. Quem zombava é salvo.
+- Frase típica de 5 a 7 palavras, com uma ou duas de 16 a 25. Um quarto delas com até 4 palavras, guardadas para os picos. Só frase picada cansa.
+- No longo, a abertura continua sendo a imagem forte com a pergunta; a regra do mundo vem logo depois.
+
+**Silêncio entre falas.** Nos nossos longos a pausa típica era de 1,5 a 1,9 s (na skill, 0,36 s). Encurtar só o silêncio, nunca acelerar a voz: `"pausa":1.0` no longo e `"pausa":0.45` no short, em `textos.json`. Não usamos 0,36 s no longo porque o dono pediu narração calma. Plano que pede respiro leva `respira:1`.
+- Os 8 minutos do longo têm de vir de história, não de silêncio: **escrever 1.050 a 1.250 palavras**.
+
+**Imagem**
+- Quem anda sai do lugar, leva suas coisas junto e a câmera acompanha.
+- O rosto muda **na palavra** que dá o motivo; quem fala mexe a boca, todos piscam, os olhos olham para o assunto. Gente no fundo tem rosto e humor.
+- Mesa ou móvel entre duas pessoas vistas de lado, não: por cima do ombro, depois rosto, depois as duas de frente.
+- No rosto grande, aproximar no máximo 8% e conferir o **último** quadro, para não cortar a cabeça.
+- Em 2 minutos, pelo menos seis lugares; abrir cada um com plano aberto.
+
+**Som**
+- Todo lugar tem fundo: `amb:'chuva-leve'` no plano (lista em `fabrica/sons/CREDITOS.md`).
+- Som que sobe termina em cima do corte ou da revelação. Não repetir o mesmo som duas vezes seguidas.
+- A experimentar: som cortado a seco na última fala, com 1 s de imagem em silêncio.
+
 ## Distribuição: como o vídeo chega às pessoas (pesquisa pedida pelo dono, 02/01/2027)
 Ordem do dono: pesquisar como viralizar, reviver canal e o que atrapalha o alcance, deixar como padrão e **avisar o que fazer antes de cada postagem**. Fazer o vídeo é metade do trabalho.
 

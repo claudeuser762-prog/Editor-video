@@ -7,7 +7,7 @@ PASTA tem: roteiro.js, f.js (cenas), capa.js, vista.json, textos.json. O resulta
 import sys,os,json,re,shutil,subprocess,glob,time
 from concurrent.futures import ThreadPoolExecutor
 AQUI=os.path.dirname(os.path.abspath(__file__));P=os.path.abspath(sys.argv[1]);MODO=sys.argv[2] if len(sys.argv)>2 else 'tudo'
-W=P+'/.obra';OUT=P+'/entrega';FPS=25;NCAPA=8;T0=time.time()
+W=P+'/.obra';OUT=P+'/entrega';FPS=25;NCAPA=8;T0=time.time();os.environ['SONS']=AQUI+'/sons'
 def sh(cmd,**k):
     r=subprocess.run(cmd,cwd=k.pop('cwd',W),capture_output=True,text=True,**k)
     if r.returncode:sys.exit(f'FALHOU: {cmd if isinstance(cmd,str) else " ".join(cmd)}\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}')
@@ -52,6 +52,7 @@ o=sh(['python3','som.py']);e=[l for l in o.split('\n') if 'sem palavra' in l]
 if e:sys.exit('EFEITO PRESO A PALAVRA QUE NAO EXISTE:\n'+'\n'.join(e))
 shutil.copy(W+'/tempo.json',W+'/s1/');open(W+'/s1/leg.json','w').write('[]')
 T=json.load(open(W+'/tempo.json'));N=round(T['end']*FPS);diz(f"som pronto: {T['end']:.1f}s, {len(T['sh'])} planos, {N} quadros")
+if MODO!='capa':import regua;regua.medir(P,True)   # antes de gastar tempo desenhando
 if FALA and MODO!='capa':
     if HZ:
         for f in glob.glob(W+'/leg_[0-9].json'):os.unlink(f)
@@ -120,4 +121,4 @@ if FALA:shutil.copy(W+'/legenda.srt',OUT+'/captions.srt')
 if FALA:
     for f in glob.glob(W+'/final_*.json'):os.unlink(f)
     partes('ouve_final.py',min(4,FALA))
-diz('conferindo');sys.exit(subprocess.run(['python3',AQUI+'/confere.py',P]).returncode)
+diz('conferindo');rc=subprocess.run(['python3',AQUI+'/confere.py',P]).returncode;subprocess.run(['python3',AQUI+'/regua.py',P]);sys.exit(rc)

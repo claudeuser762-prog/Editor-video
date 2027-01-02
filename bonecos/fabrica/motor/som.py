@@ -9,6 +9,10 @@ def num(p):
     return _U[n] if n<20 else _D[n//10] if n<100 else _U[n//100]
 import numpy as np,wave,json,subprocess
 SR=48000;FPS=25
+TX_=json.load(open('textos.json')) if os.path.exists('textos.json') else {}
+PAUSA=float(TX_.get('pausa') or 0)  # silencio maximo entre uma fala e a proxima; plano com 'respira' ou 'min' fica como esta
+def folga(i):  # silencio que sobra depois da ultima fala do plano i
+    o=R[i][2];return o.get('pos',.55)+.32
 R=json.loads(subprocess.run(['node','-e','console.log(JSON.stringify(require("./roteiro")))'],capture_output=True,text=True).stdout)
 TOM={}
 def rd(n,w):
@@ -22,8 +26,8 @@ def tel(a):
 import os
 PAL=json.load(open('palavras.json')) if os.path.exists('palavras.json') else {}
 OFF={}
-t=0;sh=[];falas=[];mus=[];fx=[]
-for id,l,o in R:
+t=0;sh=[];falas=[];mus=[];fx=[];amb=[]
+for ip,(id,l,o) in enumerate(R):
     ini=t;u=o.get('pre',.25);L=[];pal={}
     for i,(w,tx) in enumerate(l):
         a=rd(f'{id}_{i}',w);L.append([w,round(u,3),round(len(a)/SR,3)]);falas.append((t+u,tel(a) if w in('fone','chefe') else a,w,tx))
@@ -32,7 +36,10 @@ for id,l,o in R:
             while m in pal:m=f'{p}#{j}';j+=1
             pal[m]=round(u+max(0,q-OFF[f'{id}_{i}']),2)
         gp=o.get('gap',.35);u+=len(a)/SR+gp
-    d=max(u-gp+o.get('pos',.55)+.32 if l else 0,o.get('min',0));d=round(d*FPS)/FPS
+    sobra=folga(ip);px=R[ip+1] if ip+1<len(R) else None
+    if PAUSA and l and px and px[1] and not(o.get('respira') or o.get('min')):sobra=min(sobra,max(.2,PAUSA-px[2].get('pre',.25)))
+    d=max(u-gp+sobra if l else 0,o.get('min',0));d=round(d*FPS)/FPS
+    for n in ([o['amb']] if isinstance(o.get('amb'),str) else o.get('amb',[])):amb.append([ini,d,n])
     if 'mus' in o:mus.append([ini,o['mus']])
     for x,n in o.get('sfx',[]):
         if isinstance(x,str):
@@ -46,7 +53,7 @@ for i,a,w,tx in falas:
     e=env.setdefault(w,np.zeros(int(end*FPS)+3));h=SR//FPS
     s=np.zeros(((len(a)+k%h)//h+1)*h);s[k%h:k%h+len(a)]=a;v=np.sqrt((s.reshape(-1,h)**2).mean(1));e[k//h:k//h+len(v)]=np.maximum(e[k//h:k//h+len(v)],v)
 np.save('audio/voz.npy',voz[:N].astype(np.float32))
-json.dump({'sh':sh,'end':end,'env':{w:[round(float(x),2) for x in np.clip(e/.2,0,1)] for w,e in env.items()}},open('tempo.json','w'))
+json.dump({'sh':sh,'end':end,'fx':len(fx)+len(amb),'env':{w:[round(float(x),2) for x in np.clip(e/.2,0,1)] for w,e in env.items()}},open('tempo.json','w'))
 def ts(x):return '%02d:%02d:%02d,%03d'%(x//3600,x//60%60,x%60,x%1*1000)
 open('legenda.srt','w').write('\n'.join(f'{i+1}\n{ts(a)} --> {ts(a+len(b)/SR)}\n{tx}\n' for i,(a,b,w,tx) in enumerate(falas)))
 rng=np.random.default_rng(3)
@@ -115,11 +122,23 @@ def ronco(d,f,am):k=K(d);p=np.cumsum(f*(1+.12*np.sin(2*np.pi*2.1*k)))/SR;return 
 SF.update({'raio':lambda:(trov(),.34),'raiol':lambda:(lp(trov(2.2),320),.3),'rosna':lambda:(ronco(.8,74,27),.13),'ronrona':lambda:(ronco(1.1,92,22),.07),
 'unhas':lambda:(seq([(i*.075,fil(.05,1500,6500)*np.exp(-K(.05)*90)+.5*sweep(520,260,.05)*np.exp(-K(.05)*80),1) for i in range(4)],.45),.2),
 'range2':lambda:(np.sign(np.sin(2*np.pi*np.cumsum(95+70*np.sin(K(.7)*5))/SR))*np.sin(np.pi*K(.7)/.7)*(.5+.5*np.sin(2*np.pi*23*K(.7))),.045)})
-def gravada(n):  # 'k:porta-frente' ou 'k:corrida*.6': gravacao real do kit toi3d, com o CONTATO no instante pedido
-    import glob,subprocess
-    n,_,v=n[2:].partition('*');f=glob.glob(os.environ.get('GRAVACOES','gravacoes')+f'/{n}-*.ogg')
-    if not f:sys.exit('sem gravacao: '+n)
-    a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f[0],'-ac','1','-ar',str(SR),'-t','6','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float);p=np.abs(a).max() or 1;k=max(0,int(np.argmax(np.abs(a)>.25*p))-int(.012*SR));a=a[k:k+int(3.2*SR)]/p;c=min(len(a),int(.25*SR));a[-c:]*=np.linspace(1,0,c);return a,.3*float(v or 1)
+def arquivo(n):  # procura na biblioteca do estilo e depois nos sons da fabrica
+    import glob
+    f=[x for d in(os.environ.get('GRAVACOES','gravacoes'),os.environ.get('SONS','sons')) for x in sorted(glob.glob(f'{d}/{n}-*.ogg')) if re.fullmatch(r'-\d+\.ogg',os.path.basename(x)[len(n):])]
+    return f[0] if f else sys.exit('sem gravacao: '+n)
+def le(f,t):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-t',str(t),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
+def gravada(n):  # 'k:porta-frente' ou 'k:corrida*.6': gravacao real, com o CONTATO no instante pedido
+    n,_,v=n[2:].partition('*');a=le(arquivo(n),6);p=np.abs(a).max() or 1;k=max(0,int(np.argmax(np.abs(a)>.25*p))-int(.012*SR));a=a[k:k+int(3.2*SR)]/p;c=min(len(a),int(.25*SR));a[-c:]*=np.linspace(1,0,c);return a,.3*float(v or 1)
+# fundo do lugar ('amb'): laco preso ao relogio do video, sem emenda entre planos seguidos, 16 dB abaixo da voz
+am=[]
+for a,d,n in amb:
+    j=next((x for x in am if x[2]==n and abs(x[1]-a)<.02),None)
+    if j:j[1]=a+d
+    else:am.append([a,a+d,n])
+for a,z,n in am:
+    b,_,v=n.partition('*');c=le(arquivo(b),40);f=min(len(c)//4,SR)
+    e=c[:-f].copy();e[:f]=e[:f]*np.sqrt(np.linspace(0,1,f))+c[-f:]*np.sqrt(np.linspace(1,0,f))  # o fim do laco entra por baixo do comeco
+    i=int(a*SR);m_=int((z-a)*SR);y=e[(i+np.arange(m_))%len(e)]/np.sqrt((e**2).mean())*.0206*float(v or 1);q=min(m_//2,int(.25*SR));y[:q]*=np.linspace(0,1,q);y[-q:]*=np.linspace(1,0,q);add(a,y,1)
 for x,n in fx:a,g=gravada(n) if n.startswith('k:') else SF[n]();add(x,a,g)
 # ---- musica propria: valsa em 3/4. tema de duas notas (a palavra que falta) + resposta
 def acord(f,d):  # sanfona
@@ -141,7 +160,6 @@ MO={'folga':(.40,4,[(45,(60,64,67,71)),(50,(60,65,69,72)),(43,(59,62,65,69)),(48
 # cada video tem a sua musica: tom, andamento, ordem dos acordes e melodia saem do nome do arquivo
 # (o YouTube cita canais com a mesma musica em muitos videos como producao em massa)
 import random,hashlib
-TX_=json.load(open('textos.json')) if os.path.exists('textos.json') else {}
 SEM=hashlib.sha1(str(TX_.get('musica') or TX_.get('arquivo','')).encode()).hexdigest();AZ=random.Random(SEM)
 TRANS=AZ.choice([-4,-3,-2,-1,1,2,3,4]);AND=AZ.choice([.9,.94,.97,1.03,1.07,1.12]);H_=H;H=lambda n:H_(n+TRANS)
 def progressao(ch):  # gira pares de acordes do mesmo tom e pode repetir o primeiro no fim

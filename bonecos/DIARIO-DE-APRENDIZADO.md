@@ -649,3 +649,23 @@ O dono gravou a tela com as transcrições do @FossilVideos (14 mi) e do @toi-hi
 - Capa e título novos: mãe com sorriso forçado e "I'M FINE.", monstro enorme atrás, fundo laranja. "Every Time You Say “I’m Fine,” It Gets Bigger". Mesmo motor do "I'M NOT COLD" (mentira que todo mundo conta, imagem desmente), o melhor short.
 - Como os dois mudam juntos, não dará para saber qual fez efeito. Medir: cliques nas próximas 100 a 300 impressões contra 0%.
 - Lição: com 0 cliques em cerca de 100 impressões, trocar capa e título já, sem esperar 14 dias. Os 14 dias valem para julgar views.
+
+### Skill "Blocky 3D Story" e sons (zip enviado pelo dono, 02/01/2027)
+- **O que é:** estúdio de bonecos de bloco em 3D, com análise de 10 roteiros de outros canais, sons e um sistema que dá nota a cada vídeo e anota a lição. Os números de views são dela, não conferidos.
+- **Medimos os nossos com a mesma ideia e apareceu um defeito que eu não via:** silêncio demais nos longos.
+
+| Vídeo | Palavras por minuto | Pausa típica | Frase típica | Frases de até 4 palavras | Nota |
+|---|---|---|---|---|---|
+| referência da skill | 188 | 0,36 s | 6 | 22 a 41% | |
+| longo do pai no frio | 119 | 1,78 s | 5 | 42% | 87 |
+| longo do buraco | 128 | 1,55 s | 4 | 51% | 85 |
+| longo do monstro | 110 | 1,86 s | 4 | 54% | 78 |
+| short do buraco | 132 | 0,52 s | 3 | 68% | 84 |
+
+- Com pausa máxima de 1 s, o longo do monstro cai de 8:10 para 6:34: 1 minuto e meio era silêncio, não história. O do buraco continua com 8:31.
+- **O que já fazíamos bem:** detalhes do começo voltam no fim (13 a 22 palavras próprias nos longos), muitos sons, quase nenhum quadro parado.
+- **Melhorado na fábrica:** `regua.py` (nota antes de desenhar e no fim, histórico em `notas.json`, mais fraco primeiro); `"pausa"` em `textos.json`, que encurta só o silêncio; `amb`, som contínuo do lugar; 10 gravações CC0 em `sons/`.
+- **Melhorado nas regras:** seção "História com plantio e volta" (ordem da história, virada escrita primeiro, frases, olhar e boca, som).
+- **Não usado:** bonecos de bloco (seria um terceiro estilo), ritmo de 188 palavras e corte a cada 1,5 s no longo (o dono pediu calma), paradas para aprovação (a ordem é ir até o fim), os 18 sons do pacote do autor (sem licença clara) e os arquivos da skill (sem licença, e este projeto é público).
+- **Cuidado:** a nota mede ritmo e imagem, não prevê views. O short do monstro tem nota 100 e só 42,1% continuaram assistindo: abertura e ideia continuam pesando fora da régua.
+- **Testar no próximo longo:** pausa de 1 s e 1.050 a 1.250 palavras. Comparar a porcentagem média assistida com a do longo do monstro.
